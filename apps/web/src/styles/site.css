@@ -276,31 +276,54 @@ main {
   white-space: nowrap;
   padding-block: var(--spacing-3);
 }
-/* An accent pebble on each side of the name, mirrored for symmetry. */
+/*
+ * An accent pebble on each side of the name. They balance each other but
+ * are not copies: each has its own outline, size and turn, like two stones
+ * picked up from the same beach.
+ */
 .wordmark::before,
 .wordmark::after {
   content: '';
   flex: none;
-  width: 0.42em;
-  height: 0.37em;
   border-radius: 50%;
   background: var(--color-accent);
+}
+.wordmark::before {
+  width: 0.44em;
+  height: 0.36em;
+}
+.wordmark::after {
+  width: 0.36em;
+  height: 0.4em;
 }
 @supports (clip-path: shape(from 0% 0%, line to 100% 0%, close)) {
   .wordmark::before,
   .wordmark::after {
     border-radius: 0;
+  }
+  /* Wide and low, heavier towards the lower left. */
+  .wordmark::before {
+    rotate: -12deg;
     clip-path: shape(
-      from 44% 0%,
-      curve to 100% 46% with 80% 0% / 100% 14%,
-      curve to 56% 100% with 100% 82% / 86% 100%,
-      curve to 0% 58% with 22% 100% / 0% 88%,
-      curve to 44% 0% with 0% 22% / 14% 0%,
+      from 38% 0%,
+      curve to 100% 40% with 74% 0% / 100% 8%,
+      curve to 62% 100% with 100% 80% / 90% 100%,
+      curve to 0% 62% with 20% 100% / 0% 94%,
+      curve to 38% 0% with 0% 26% / 10% 0%,
       close
     );
   }
-  .wordmark::before {
-    scale: -1 1;
+  /* Taller and rounder, with a flat shoulder at the top right. */
+  .wordmark::after {
+    rotate: 18deg;
+    clip-path: shape(
+      from 62% 0%,
+      curve to 100% 58% with 94% 0% / 100% 26%,
+      curve to 42% 100% with 100% 90% / 72% 100%,
+      curve to 0% 40% with 10% 100% / 0% 72%,
+      curve to 62% 0% with 0% 10% / 28% 0%,
+      close
+    );
   }
 }
 
