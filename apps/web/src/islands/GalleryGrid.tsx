@@ -1,12 +1,11 @@
-import type {Lang, PhotoCard, Taxonomy} from '@portfolio/content/client';
+import type {PhotoGridProps} from './PhotoGrid';
 import PhotoGrid from './PhotoGrid';
-import {Island} from './shared';
 
-/** Island entry for gallery pages: the grid and viewer, without filters. */
-export default function GalleryGrid(props: {photos: PhotoCard[]; lang: Lang; taxonomy: Taxonomy; label: string}) {
-  return (
-    <Island lang={props.lang}>
-      <PhotoGrid {...props} />
-    </Island>
-  );
+/**
+ * Island entry for gallery pages: the grid and the photo dialog, without
+ * filters. It uses no design-system components, so these pages ship only
+ * React and this island.
+ */
+export default function GalleryGrid(props: PhotoGridProps) {
+  return <PhotoGrid {...props} />;
 }

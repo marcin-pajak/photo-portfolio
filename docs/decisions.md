@@ -19,9 +19,11 @@ and Astryx components inside its interactive islands.
 stylesheet is about 48 KB compressed and the shared runtime about 115 KB.
 **Mitigations applied:** static pages load only the tokens; the theme is applied
 through the document (`data-astryx-theme` plus the prebuilt stylesheet) rather than
-the runtime provider; the lightbox loads on demand; the schema library is kept out
-of browser bundles. The Photos page went from about 400 KB to 278 KB of JavaScript.
-**Still open:** 278 KB is more than a bespoke implementation would need (a
+the runtime provider; the photo dialog is hand-written on the native `<dialog>` and
+loads on demand; the schema library is kept out of browser bundles. The Photos page
+went from about 400 KB to 269 KB of JavaScript, and gallery pages, which no longer
+use any Astryx component, ship 72 KB of JavaScript and 13 KB of CSS.
+**Still open:** 269 KB is more than a bespoke implementation would need (a
 hand-written explorer would be roughly 80 KB including React). If Photos-page
 weight becomes a priority, replace the island's controls with small components on
 the same tokens and keep Astryx for the back panel.
@@ -52,6 +54,22 @@ ring from one point (a conic gradient whose angle is an animated registered prop
 `@property` the ring changes colour at once. Keyboard focus shows the same ring and underline as hover, without the boxed outline:
 the underline is a new mark (3.6:1 against the page) and the ring thickens, because
 green to orange alone is too weak a difference to signal focus.
+
+## 4b. The photo dialog is the photo page
+
+Clicking a tile opens the photo's page as a full-size dialog instead of a separate
+lightbox with its own, thinner content. One component (`PhotoDetails`) renders the
+details both on the static page and in the dialog, so they cannot drift.
+
+While the dialog is open the address is the photo's own URL: opening pushes one
+history entry, arrows replace it, and closing goes back. Closing is always driven
+by the browser's history event, so the Close button, Escape and the Back button
+are one code path. Reloading or sharing the address gives the real page.
+**Costs:** no pinch-zoom (the previous lightbox had it); a filtered view can no
+longer be shared with a photo open in it, only the list or the photo.
+**Detail worth knowing:** after reloading a photo address that was opened as a
+dialog, browsers treat Back as a move within one document. The photo page
+therefore reloads when the address changes under it.
 
 ## 4c. Gallery page header
 
@@ -109,7 +127,6 @@ Still open, each a candidate for a small pull request:
 - Back panel: ids in URLs are matched case-insensitively on macOS, which skips reference clean-up.
 - Content: `file` in a photo entry is not validated against path tricks (only reachable by hand-editing).
 - Site: an Instagram address entered as a full link renders a broken link.
-- Site: the browser's Back button with the viewer open leaves the page instead of closing the viewer.
 - Accessibility: the hero animation has no pause control; English fallback text on Polish pages is not
   marked as English; after changing page, focus stays on the pagination control; a photo without
   categories renders an empty labelled list.

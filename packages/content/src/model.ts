@@ -24,7 +24,7 @@ export const EMPTY_FACETS: Facets = {
 export type PhotoCard = Pick<
   Photo,
   'id' | 'title' | 'types' | 'country' | 'region' | 'year' | 'color' | 'tags' | 'favorite' | 'createdAt'
-> & {description?: OptionalLocalized; image: ImageMeta};
+> & {description?: OptionalLocalized; image: ImageMeta; exif?: Photo['exif']; credit?: Photo['credit']};
 
 export function toCard(p: Photo): PhotoCard {
   const card: PhotoCard = {
@@ -41,6 +41,8 @@ export function toCard(p: Photo): PhotoCard {
     image: p.image,
   };
   if (p.description.en || p.description.pl) card.description = p.description;
+  if (p.exif) card.exif = p.exif;
+  if (p.credit?.author || p.credit?.source) card.credit = p.credit;
   return card;
 }
 

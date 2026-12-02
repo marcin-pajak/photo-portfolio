@@ -2,6 +2,11 @@ import {expect, test, type Page} from '@playwright/test';
 import {PAGE_SIZE, favourites, newest, photos, topCountry} from './content';
 
 const count = (page: Page) => page.locator('.explorer__count');
+/** Loads a page with a photo grid and waits until its controls respond. */
+async function visit(page: Page, url: string) {
+  await page.goto(url);
+  await expect(page.locator('.masonry[data-ready], .explorer__empty')).toBeVisible();
+}
 const tiles = (page: Page) => page.locator('.masonry__item');
 const plural = (n: number) => (n === 1 ? '1 photo' : `${n} photos`);
 
@@ -14,7 +19,7 @@ async function choose(page: Page, filter: string, text: RegExp) {
 
 test.describe('photos explorer', () => {
   test('shows favourites by default, newest first', async ({page}) => {
-    await page.goto('/en/photos/');
+    await visit(page, '/en/photos/');
     await expect(page.getByRole('radio', {name: /Favourites/})).toBeChecked();
     await expect(count(page)).toHaveText(plural(favourites.length));
     await expect(tiles(page)).toHaveCount(Math.min(favourites.length, PAGE_SIZE));
@@ -22,7 +27,7 @@ test.describe('photos explorer', () => {
   });
 
   test('switching to all photos paginates the archive', async ({page}) => {
-    await page.goto('/en/photos/');
+    await visit(page, '/en/photos/');
     await page.getByRole('radio', {name: /All photos/}).click();
     await expect(page).toHaveURL(/\?show=all$/);
     await expect(count(page)).toHaveText(plural(photos.length));
@@ -35,7 +40,7 @@ test.describe('photos explorer', () => {
   });
 
   test('filters combine, show as removable chips and live in the URL', async ({page}) => {
-    await page.goto('/en/photos/?show=all');
+    await visit(page, '/en/photos/?show=all');
     await choose(page, 'Country', new RegExp(`\\(${topCountry.count}\\)$`));
     await expect(page).toHaveURL(new RegExp(`country=${topCountry.id}`));
     await expect(count(page)).toHaveText(plural(topCountry.count));
@@ -56,14 +61,14 @@ test.describe('photos explorer', () => {
 
   test('a shared filter link opens with the same results', async ({page}) => {
     const expected = newest.filter((p) => p.country === topCountry.id);
-    await page.goto(`/en/photos/?country=${topCountry.id}`);
+    await visit(page, `/en/photos/?country=${topCountry.id}`);
     await expect(count(page)).toHaveText(plural(expected.length));
     await expect(tiles(page).first().locator('img')).toHaveAttribute('alt', expected[0]!.title.en);
     await expect(page.getByRole('radio', {name: /All photos/})).toBeChecked();
   });
 
   test('back and forward step through filter changes', async ({page}) => {
-    await page.goto('/en/photos/');
+    await visit(page, '/en/photos/');
     await page.getByRole('radio', {name: /All photos/}).click();
     await choose(page, 'Country', new RegExp(`\\(${topCountry.count}\\)$`));
     await expect(count(page)).toHaveText(plural(topCountry.count));
@@ -76,7 +81,7 @@ test.describe('photos explorer', () => {
   });
 
   test('sorting changes the order and the URL', async ({page}) => {
-    await page.goto('/en/photos/?show=all');
+    await visit(page, '/en/photos/?show=all');
     await page.getByRole('combobox', {name: 'Sort'}).click();
     await page.getByRole('option', {name: 'Oldest first'}).click();
     await expect(page).toHaveURL(/sort=oldest/);
@@ -84,70 +89,126 @@ test.describe('photos explorer', () => {
   });
 
   test('an impossible combination shows the empty state with a way out', async ({page}) => {
-    await page.goto('/en/photos/?country=atlantis');
+    await visit(page, '/en/photos/?country=atlantis');
     await expect(page.getByText('No photos match these filters.')).toBeVisible();
     await page.locator('.explorer__empty').getByRole('button', {name: 'Clear filters'}).click();
     await expect(tiles(page).first()).toBeVisible();
   });
 
   test('filter labels and counts are translated in Polish', async ({page}) => {
-    await page.goto('/pl/photos/');
+    await visit(page, '/pl/photos/');
     await expect(page.getByRole('radio', {name: /Ulubione/})).toBeChecked();
     await expect(page.getByRole('group', {name: 'Filtry'}).getByLabel('Kraj', {exact: true})).toBeVisible();
     await expect(count(page)).toHaveText(/zdję(cie|cia|ć)$/);
   });
 });
 
-test.describe('lightbox', () => {
-  test('opens from a tile, tracks the photo in the URL and closes with Escape', async ({page}) => {
-    await page.goto('/en/photos/');
+test.describe('photo dialog', () => {
+  const photoUrl = (id: string) => new RegExp(`/en/photos/${id}/$`);
+
+  test('opens the photo page as a dialog: big photo, details, and the photo URL', async ({page}) => {
+    await visit(page, '/en/photos/');
+    const first = favourites[0]!;
     await tiles(page).first().getByRole('link').click();
     const dialog = page.getByRole('dialog');
     await expect(dialog).toBeVisible();
-    await expect(dialog.getByRole('img', {name: favourites[0]!.title.en})).toBeVisible();
-    await expect(page).toHaveURL(new RegExp(`#photo=${favourites[0]!.id}$`));
+    await expect(dialog.getByRole('img', {name: first.title.en})).toBeVisible();
+    await expect(dialog.getByRole('heading', {level: 2})).toHaveText(first.title.en);
+    await expect(dialog.locator('.credit')).toContainText('Photo:');
+    await expect(dialog.locator('.viewer__count')).toContainText(`Photo 1 of ${favourites.length}`);
+    // The address is the photo's own page, so the link can be shared as is.
+    await expect(page).toHaveURL(photoUrl(first.id));
+  });
+
+  test('arrows step through photos without piling up history; Escape returns to the list', async ({page}) => {
+    await visit(page, '/en/photos/');
+    await tiles(page).first().getByRole('link').click();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByRole('button', {name: 'Previous photo'})).toBeDisabled();
 
     await page.keyboard.press('ArrowRight');
-    await expect(page).toHaveURL(new RegExp(`#photo=${favourites[1]!.id}$`));
-    await expect(dialog.getByRole('img', {name: favourites[1]!.title.en})).toBeVisible();
+    await expect(page).toHaveURL(photoUrl(favourites[1]!.id));
+    await expect(dialog.getByRole('heading', {level: 2})).toHaveText(favourites[1]!.title.en);
+    await dialog.getByRole('button', {name: 'Next photo'}).click();
+    await expect(page).toHaveURL(photoUrl(favourites[2]!.id));
+    await page.keyboard.press('ArrowLeft');
+    await expect(page).toHaveURL(photoUrl(favourites[1]!.id));
 
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();
-    await expect(page).not.toHaveURL(/#photo=/);
+    await expect(page).toHaveURL(/\/en\/photos\/$/);
+    // One step back leaves the Photos page: the arrows added no history entries.
+    await expect(tiles(page).first()).toBeVisible();
   });
 
-  test('a link with a photo in it opens straight into the viewer', async ({page}) => {
-    const target = favourites[2]!;
-    await page.goto(`/en/photos/#photo=${target.id}`);
-    await expect(page.getByRole('dialog').getByRole('img', {name: target.title.en})).toBeVisible();
+  test('the browser Back button closes the dialog, Forward reopens it', async ({page}) => {
+    await visit(page, '/en/photos/?show=all');
+    await tiles(page).nth(1).getByRole('link').click();
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await page.goBack();
+    await expect(page.getByRole('dialog')).toBeHidden();
+    await expect(page).toHaveURL(/\?show=all$/);
+    await expect(count(page)).toHaveText(plural(photos.length)); // filters survived
+    await page.goForward();
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await expect(page).toHaveURL(photoUrl(newest[1]!.id));
   });
 
-  test('steps through the whole result, not just the current page', async ({page}) => {
-    test.skip(photos.length <= PAGE_SIZE, 'not enough photos for a second page');
-    const beyond = newest[PAGE_SIZE]!;
-    await page.goto(`/en/photos/?show=all#photo=${beyond.id}`);
-    await expect(page.getByRole('dialog').getByRole('img', {name: beyond.title.en})).toBeVisible();
-    await page.keyboard.press('Escape');
-    // Closing lands on the page that contains the photo last viewed.
-    await expect(page).toHaveURL(/page=2/);
-    await expect(tiles(page).first().locator('img')).toHaveAttribute('alt', beyond.title.en);
-  });
-
-  test('works on gallery pages too', async ({page}) => {
-    await page.goto('/en/galleries/');
-    await page.locator('.gallery-card a').first().click();
+  test('the close button works and reloading the photo URL gives the real page', async ({page}) => {
+    await visit(page, '/en/photos/');
     await tiles(page).first().getByRole('link').click();
     await expect(page.getByRole('dialog')).toBeVisible();
-    await expect(page).toHaveURL(/#photo=/);
+    await page.reload();
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await expect(page.getByRole('heading', {level: 1})).toHaveText(favourites[0]!.title.en);
+    // Back from the reloaded page must show the list again, not just change the address.
+    await page.goBack();
+    await expect(page).toHaveURL(/\/en\/photos\/$/);
+    await expect(tiles(page).first()).toBeVisible();
+    await tiles(page).first().getByRole('link').click();
+    await page.getByRole('dialog').getByRole('button', {name: 'Close'}).click();
+    await expect(page.getByRole('dialog')).toBeHidden();
+    await expect(page).toHaveURL(/\/en\/photos\/$/);
+  });
+
+  test('steps through the whole result, and closing lands on the page of the last photo', async ({page}) => {
+    test.skip(photos.length <= PAGE_SIZE, 'not enough photos for a second page');
+    await visit(page, '/en/photos/?show=all');
+    await tiles(page).last().getByRole('link').click();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog.getByRole('heading', {level: 2})).toHaveText(newest[PAGE_SIZE - 1]!.title.en);
+    await page.keyboard.press('ArrowRight'); // first photo of page 2
+    const beyond = newest[PAGE_SIZE]!;
+    await expect(dialog.getByRole('heading', {level: 2})).toHaveText(beyond.title.en);
+    await page.keyboard.press('Escape');
+    await expect(page).toHaveURL(/page=2/);
+    const tile = tiles(page).first().getByRole('link');
+    await expect(tile.locator('img')).toHaveAttribute('alt', beyond.title.en);
+    // Focus follows the photo that was last viewed, on its new page.
+    await expect(tile).toBeFocused();
+  });
+
+  test('works on gallery pages and lists the galleries a photo is in', async ({page}) => {
+    await page.goto('/en/galleries/');
+    await page.locator('.gallery-card a').first().click();
+    await expect(page.locator('.masonry[data-ready]')).toBeVisible();
+    const heading = await page.getByRole('heading', {level: 1}).innerText();
+    await tiles(page).first().getByRole('link').click();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByText('In galleries:')).toBeVisible();
+    await expect(dialog.locator('p', {hasText: 'In galleries:'}).getByRole('link', {name: heading, exact: true})).toBeVisible();
+    await expect(page).toHaveURL(/\/en\/photos\/[a-z0-9-]+\/$/);
   });
 
   test('modified clicks keep working as ordinary links', async ({page, context}) => {
-    await page.goto('/en/photos/');
+    await visit(page, '/en/photos/');
     const [popup] = await Promise.all([
       context.waitForEvent('page'),
       tiles(page).first().getByRole('link').click({modifiers: ['ControlOrMeta']}),
     ]);
-    await expect(popup).toHaveURL(new RegExp(`/en/photos/${favourites[0]!.id}/$`));
+    await expect(popup).toHaveURL(photoUrl(favourites[0]!.id));
     await expect(page.getByRole('dialog')).toHaveCount(0);
   });
 });

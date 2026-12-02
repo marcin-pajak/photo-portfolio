@@ -3,7 +3,7 @@ import {LANGS, hasFacets, localize, toQueryString, type Lang} from '@portfolio/c
 import Base from '../../../layouts/Base.astro';
 import OrganicRule from '../../../components/OrganicRule.astro';
 import GalleryGrid from '../../../islands/GalleryGrid';
-import {content, resolvedGalleries, type ResolvedGallery} from '../../../lib/content';
+import {content, membership, resolvedGalleries, type ResolvedGallery} from '../../../lib/content';
 import {href, ui} from '../../../i18n/ui';
 
 export function getStaticPaths() {
@@ -38,6 +38,6 @@ const exploreHref = pureFilter ? `${href(lang, '/photos/')}${toQueryString({...g
       {description && <p class="lede">{description}</p>}
       <OrganicRule class="gallery-head__rule" />
     </header>
-    <GalleryGrid client:load photos={photos} lang={lang} taxonomy={taxonomy} label={title} />
+    <GalleryGrid client:load photos={photos} lang={lang} taxonomy={taxonomy} membership={membership(lang)} label={title} />
   </div>
 </Base>

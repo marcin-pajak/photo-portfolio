@@ -1,39 +1,47 @@
 /**
- * Masonry grid with a fullscreen viewer.
+ * Masonry grid whose tiles open the photo dialog.
  *
  * Layout is pure CSS (see .masonry in site.css): each photo spans
  * round(100 × height ÷ width) rows, so the server-rendered HTML is already
  * the final layout and DOM order equals reading order.
  *
- * Every tile is a real link to the photo's own page; with JavaScript the
- * click opens the lightbox instead, and the URL hash tracks the open photo
- * so the address bar is always shareable.
+ * Every tile is a real link to the photo's own page. With JavaScript a plain
+ * click opens that page as a dialog instead, and the address bar shows the
+ * photo's URL while it is open:
+ *
+ *   open            pushState(/photos/<id>/)     one history entry
+ *   arrows          replaceState(/photos/<id>/)  no extra entries
+ *   close, Escape   history.back()               back to the list URL
+ *   browser Back    closes the dialog            same path as above
+ *
+ * Closing is always driven by the popstate event, so the button, Escape and
+ * the browser's own Back button behave identically.
  */
-import {Suspense, lazy, useCallback, useEffect, useMemo, useState} from 'react';
-import type {LightboxMedia} from '@astryxdesign/core/Lightbox';
+import {Suspense, lazy, useCallback, useEffect, useRef, useState} from 'react';
 import {
-  DATA_SAVER, FULL_QUALITY, fallbackUrl, localize, mediaUrl, srcset, taxonomyLabel, widthsFor,
-  type Lang, type PhotoCard, type Taxonomy,
+  DATA_SAVER, FULL_QUALITY, fallbackUrl, localize, srcset, taxonomyLabel,
+  type Lang, type Localized, type PhotoCard, type Taxonomy,
 } from '@portfolio/content/client';
-import {useDataSaver} from './shared';
 
-// The viewer is the heaviest part of the page and is not needed to browse,
-// so it loads on demand: warmed up when a tile is hovered or focused.
-const loadLightbox = () => import('@astryxdesign/core/Lightbox').then((m) => ({default: m.Lightbox}));
-const Lightbox = lazy(loadLightbox);
+// The dialog is not needed to browse, so it loads on demand: warmed up when
+// a tile is hovered or focused.
+const loadViewer = () => import('./PhotoViewer');
+const PhotoViewer = lazy(loadViewer);
 
 const SIZES = '(min-width: 72em) 25vw, (min-width: 44em) 33vw, 50vw';
 
 export interface PhotoGridProps {
   /** Photos shown as tiles. */
   photos: PhotoCard[];
-  /** Photos the viewer steps through (defaults to the tiles). */
+  /** Photos the dialog steps through (defaults to the tiles). */
   viewerPhotos?: PhotoCard[];
   /** Index of the first tile within viewerPhotos. */
   viewerOffset?: number;
   lang: Lang;
   taxonomy: Taxonomy;
-  /** Called when the viewer closes, with the index it was on. */
+  /** Photo id → galleries it is in, shown in the dialog's details. */
+  membership?: Record<string, {slug: string; title: Localized}[]>;
+  /** Called after the dialog has closed, with the index it was on. */
   onViewerClose?: (index: number) => void;
   label: string;
 }
@@ -43,56 +51,76 @@ export function place(p: PhotoCard, taxonomy: Taxonomy, lang: Lang): string {
   return [p.region, country].filter(Boolean).join(', ');
 }
 
-/** Smallest rendition that still fills the screen at the device's density. */
-function viewerSrc(p: PhotoCard, saver: boolean): string {
-  const need = Math.max(window.innerWidth, window.innerHeight) * Math.min(window.devicePixelRatio || 1, 2);
-  const cap = saver ? DATA_SAVER.lightbox : FULL_QUALITY.lightbox;
-  const widths = widthsFor(p.image).filter((w) => w <= cap);
-  const pick = widths.find((w) => w >= need) ?? widths.at(-1) ?? widthsFor(p.image)[0]!;
-  return mediaUrl(p.id, pick, 'webp');
-}
+const photoPath = (lang: Lang, id: string) => `/${lang}/photos/${id}/`;
+const idFromPath = (pathname: string) => /^\/(?:en|pl)\/photos\/([a-z0-9-]+)\/$/.exec(pathname)?.[1];
 
-export default function PhotoGrid({photos, viewerPhotos, viewerOffset = 0, lang, taxonomy, onViewerClose, label}: PhotoGridProps) {
+export default function PhotoGrid({photos, viewerPhotos, viewerOffset = 0, lang, taxonomy, membership, onViewerClose, label}: PhotoGridProps) {
   const all = viewerPhotos ?? photos;
-  const saver = useDataSaver();
   const [open, setOpen] = useState<number | null>(null);
-
-  const media = useMemo<LightboxMedia[]>(() => {
-    if (open === null) return [];
-    return all.map((p) => {
-      const where = [place(p, taxonomy, lang), p.year].filter(Boolean).join(' · ');
-      const title = localize(p.title, lang);
-      return {src: viewerSrc(p, saver), alt: title, caption: where ? `${title} — ${where}` : title};
-    });
-    // Sources are only needed while the viewer is open.
-  }, [all, open === null, saver, lang, taxonomy]);
+  const [origin, setOrigin] = useState<{x: number; y: number}>();
+  const grid = useRef<HTMLUListElement>(null);
+  // Set once the grid is interactive; lets tests wait instead of racing hydration.
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
+  // Mirrors of state for event handlers that must not be re-bound.
+  const openRef = useRef<number | null>(null);
+  const allRef = useRef(all);
+  const closeRef = useRef(onViewerClose);
+  const focusAfterClose = useRef<string | null>(null);
+  openRef.current = open;
+  allRef.current = all;
+  closeRef.current = onViewerClose;
 
   const show = useCallback(
-    (index: number | null) => {
+    (index: number, from?: {x: number; y: number}) => {
+      const photo = allRef.current[index];
+      if (!photo) return;
+      const url = photoPath(lang, photo.id);
+      if (openRef.current === null) {
+        setOrigin(from);
+        history.pushState({viewer: true}, '', url);
+      } else {
+        history.replaceState({viewer: true}, '', url);
+      }
       setOpen(index);
-      const id = index === null ? null : all[index]?.id;
-      const url = new URL(window.location.href);
-      url.hash = id ? `photo=${id}` : '';
-      history.replaceState(history.state, '', url);
     },
-    [all],
+    [lang],
   );
 
-  // Open the photo named in the URL hash (shared links, reloads).
+  // The URL is the source of truth for whether the dialog is open.
   useEffect(() => {
-    const fromHash = () => {
-      const id = /^#photo=([a-z0-9-]+)$/.exec(window.location.hash)?.[1];
-      const index = id ? all.findIndex((p) => p.id === id) : -1;
-      setOpen(index >= 0 ? index : null);
+    const sync = () => {
+      const id = idFromPath(window.location.pathname);
+      const index = id ? allRef.current.findIndex((p) => p.id === id) : -1;
+      if (index >= 0) {
+        setOpen(index); // forward navigation back into a photo
+        return;
+      }
+      const last = openRef.current;
+      if (last === null) return;
+      focusAfterClose.current = allRef.current[last]?.id ?? null;
+      setOpen(null);
+      closeRef.current?.(last);
     };
-    fromHash();
-    window.addEventListener('hashchange', fromHash);
-    return () => window.removeEventListener('hashchange', fromHash);
-  }, [all]);
+    window.addEventListener('popstate', sync);
+    return () => window.removeEventListener('popstate', sync);
+  }, []);
+
+  // Return focus to the tile of the photo last viewed, even if the grid
+  // re-paged in the meantime (the effect re-runs when the tiles change).
+  useEffect(() => {
+    const id = focusAfterClose.current;
+    if (open !== null || !id) return;
+    const tile = grid.current?.querySelector<HTMLAnchorElement>(`a[data-photo="${id}"]`);
+    if (tile) {
+      tile.focus();
+      focusAfterClose.current = null;
+    }
+  }, [open, photos]);
 
   return (
-    <div className="masonry">
-      <ul className="masonry__grid" aria-label={label}>
+    <div className="masonry" data-ready={ready || undefined}>
+      <ul className="masonry__grid" aria-label={label} ref={grid}>
         {photos.map((p, i) => {
           const title = localize(p.title, lang);
           const where = place(p, taxonomy, lang);
@@ -101,14 +129,16 @@ export default function PhotoGrid({photos, viewerPhotos, viewerOffset = 0, lang,
             <li key={p.id} className="masonry__item" style={{'--span': span} as React.CSSProperties}>
               <a
                 className="masonry__link"
-                href={`/${lang}/photos/${p.id}/`}
-                onPointerEnter={loadLightbox}
-                onFocus={loadLightbox}
+                href={photoPath(lang, p.id)}
+                data-photo={p.id}
+                onPointerEnter={loadViewer}
+                onFocus={loadViewer}
                 onClick={(e) => {
                   // Keep modified clicks (new tab, etc.) as normal links.
                   if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
                   e.preventDefault();
-                  show(viewerOffset + i);
+                  const box = e.currentTarget.getBoundingClientRect();
+                  show(viewerOffset + i, {x: box.left + box.width / 2, y: box.top + box.height / 2});
                 }}
               >
                 <picture className="pic" style={{'--dom': p.image.dominant, backgroundImage: `url(${p.image.lqip})`} as React.CSSProperties}>
@@ -135,21 +165,18 @@ export default function PhotoGrid({photos, viewerPhotos, viewerOffset = 0, lang,
           );
         })}
       </ul>
-      {open !== null && media.length > 0 && (
+      {open !== null && all[open] && (
         <Suspense fallback={null}>
-        <Lightbox
-          isOpen
-          media={media}
-          index={open}
-          hasZoom
-          onIndexChange={show}
-          onOpenChange={(isOpen) => {
-            if (isOpen) return;
-            const last = open;
-            show(null);
-            onViewerClose?.(last);
-          }}
-        />
+          <PhotoViewer
+            photos={all}
+            index={open}
+            origin={origin}
+            lang={lang}
+            taxonomy={taxonomy}
+            membership={membership}
+            onNavigate={show}
+            onClose={() => history.back()}
+          />
         </Suspense>
       )}
     </div>

@@ -61,6 +61,9 @@ const en = {
     prev: 'Previous photo',
     next: 'Next photo',
     inGalleries: 'In galleries',
+    viewer: 'Photo viewer',
+    close: 'Close',
+    position: (i: number, n: number) => `Photo ${i} of ${n}`,
   },
   galleries: {
     title: 'Galleries',
@@ -143,6 +146,9 @@ const pl: Dict = {
     prev: 'Poprzednie zdjęcie',
     next: 'Następne zdjęcie',
     inGalleries: 'W galeriach',
+    viewer: 'Przeglądarka zdjęć',
+    close: 'Zamknij',
+    position: (i: number, n: number) => `Zdjęcie ${i} z ${n}`,
   },
   galleries: {
     title: 'Galerie',

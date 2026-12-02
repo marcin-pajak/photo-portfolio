@@ -49,3 +49,14 @@ export function resolvedGalleries(lang: Lang): ResolvedGallery[] {
     })
     .filter((g) => g.photos.length > 0);
 }
+
+export type Membership = Record<string, {slug: string; title: Gallery['title']}[]>;
+
+/** Photo id → the galleries it appears in. */
+export function membership(lang: Lang): Membership {
+  const out: Membership = {};
+  for (const {gallery, photos} of resolvedGalleries(lang)) {
+    for (const p of photos) (out[p.id] ??= []).push({slug: gallery.slug, title: gallery.title});
+  }
+  return out;
+}
