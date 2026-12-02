@@ -31,6 +31,28 @@ test.describe('home', () => {
     expect(marks).toEqual([false, true, false, true]);
   });
 
+  test('the pebble left of the name is one of two stones, picked at random per page load', async ({browser}) => {
+    const shapeWith = async (roll: number) => {
+      const context = await browser.newContext();
+      await context.addInitScript((value) => { Math.random = () => value; }, roll);
+      const page = await context.newPage();
+      await page.goto('/en/about/');
+      const result = {
+        flag: await page.locator('html').getAttribute('data-pebble'),
+        shape: await page.locator('.wordmark').evaluate((el) => getComputedStyle(el, '::before').clipPath),
+      };
+      await context.close();
+      return result;
+    };
+    const low = await shapeWith(0.1);
+    const high = await shapeWith(0.9);
+    expect(low.flag).toBe('a');
+    expect(high.flag).toBeNull();
+    expect(low.shape).toContain('shape(');
+    expect(high.shape).toContain('shape(');
+    expect(low.shape).not.toBe(high.shape);
+  });
+
   test('starts the canvas effect on top of the image', async ({page}) => {
     await page.goto('/en/');
     await expect(page.locator('canvas[data-hero-canvas]')).toHaveAttribute('data-ready', 'true', {timeout: 15_000});

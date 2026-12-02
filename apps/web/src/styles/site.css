@@ -301,15 +301,32 @@ main {
   .wordmark::after {
     border-radius: 0;
   }
-  /* A smooth oval lying on its side, slightly fuller at one end, like an egg. */
+  /* A river stone lying on its side: rounded on top, flatter underneath, one end fuller. */
   .wordmark::before {
     rotate: -10deg;
     clip-path: shape(
-      from 46% 0%,
-      curve to 100% 48% with 76% 0% / 100% 20%,
-      curve to 50% 100% with 100% 78% / 78% 100%,
-      curve to 0% 52% with 22% 100% / 0% 80%,
-      curve to 46% 0% with 0% 24% / 20% 0%,
+      from 14% 30%,
+      curve to 54% 2% with 22% 10% / 38% 2%,
+      curve to 98% 46% with 80% 2% / 98% 20%,
+      curve to 84% 90% with 98% 66% / 96% 84%,
+      curve to 20% 94% with 66% 98% / 40% 98%,
+      curve to 14% 30% with 0% 88% / 2% 56%,
+      close
+    );
+  }
+  /*
+   * On each page load a coin flip (see the inline script in Base.astro)
+   * may swap the river stone for a lopsided pebble instead.
+   */
+  [data-pebble='a'] .wordmark::before {
+    clip-path: shape(
+      from 22% 12%,
+      curve to 62% 2% with 34% 2% / 48% 0%,
+      curve to 98% 44% with 82% 4% / 98% 20%,
+      curve to 70% 96% with 98% 72% / 88% 92%,
+      curve to 26% 90% with 54% 100% / 40% 98%,
+      curve to 2% 48% with 10% 82% / 2% 68%,
+      curve to 22% 12% with 2% 30% / 10% 20%,
       close
     );
   }

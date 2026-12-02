@@ -68,6 +68,10 @@ const isCurrent = (path: string) => pathname.startsWith(href(lang, path));
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <script is:inline set:html={saverScript} />
+    {/* The pebble to the left of the name is one of two stones, chosen afresh on each page load. */}
+    <script is:inline>
+      if (Math.random() < 0.5) document.documentElement.dataset.pebble = 'a';
+    </script>
     {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}
     <slot name="head" />
   </head>
