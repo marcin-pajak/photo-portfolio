@@ -129,6 +129,23 @@ test('keyboard: skip link, then tab order reaches navigation and content', async
   await expect(page.getByRole('link', {name: 'Skip to content'})).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page.locator('#main')).toBeFocused();
+  // The first stop in the content offers a way past the filters.
+  await page.keyboard.press('Tab');
+  const skip = page.getByRole('link', {name: 'Skip filters, go to photos'});
+  await expect(skip).toBeFocused();
+  await expect(skip).toBeInViewport();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#photo-results')).toBeFocused();
+  // From there the next stop is the first photo, not a filter.
+  await page.keyboard.press('Tab');
+  await expect(page.locator('.masonry__link').first()).toBeFocused();
+});
+
+test('keyboard: without the skip link, the first control is the Favourites tab', async ({page, isMobile}) => {
+  test.skip(isMobile, 'hardware keyboard flow');
+  await page.goto('/en/photos/');
+  await expect(page.locator('.masonry[data-ready]')).toBeVisible();
+  await page.getByRole('link', {name: 'Skip filters, go to photos'}).focus();
   await page.keyboard.press('Tab');
   await expect(page.getByRole('radio', {name: /Favourites/})).toBeFocused();
 });

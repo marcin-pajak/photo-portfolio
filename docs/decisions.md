@@ -118,7 +118,9 @@ row with one button on each side and the links sit centred beneath it.
 
 Tabs for Favourites and All photos stand on a green line that divides the controls
 from the photos; the active tab opens into it. Each filter is a button with an
-organic outline that opens a list of native checkboxes (radios for Colour). A choice
+organic outline that opens a list of native checkboxes. Colour has two: ticking
+neither or both shows everything; the URL cannot express "both", so that state is
+kept on the page only. A choice
 that is off is an empty outlined box; on is filled green with a tick. There is no
 search inside the lists: the longest has about twenty entries. Sort is a native select.
 

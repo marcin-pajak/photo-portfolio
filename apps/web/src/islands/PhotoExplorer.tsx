@@ -35,6 +35,8 @@ export default function PhotoExplorer({photos, taxonomy, lang, membership}: Prop
   const t = ui(lang).photos;
   const [query, setQuery] = useState<Query>(DEFAULT_QUERY);
   const top = useRef<HTMLDivElement>(null);
+  // Colour and black & white both ticked: shows everything, like neither ticked.
+  const [bothColours, setBothColours] = useState(false);
 
   // URL → state: on load and on back/forward.
   useEffect(() => {
@@ -42,7 +44,9 @@ export default function PhotoExplorer({photos, taxonomy, lang, membership}: Prop
     // only read filters when the address is this page's.
     const home = window.location.pathname;
     const sync = () => {
-      if (window.location.pathname === home) setQuery(readQuery());
+      if (window.location.pathname !== home) return;
+      setQuery(readQuery());
+      setBothColours(false);
     };
     sync();
     delete document.documentElement.dataset.pendingQuery;
@@ -81,7 +85,10 @@ export default function PhotoExplorer({photos, taxonomy, lang, membership}: Prop
     return sort ? out.sort((a, b) => a.label.localeCompare(b.label, lang)) : out;
   };
   const menu = {anyLabel: t.any, clearLabel: t.clearOne, countLabel: t.selected};
-  const clearAll = () => update({...DEFAULT_QUERY, favorites: query.favorites, sort: query.sort});
+  const clearAll = () => {
+    setBothColours(false);
+    update({...DEFAULT_QUERY, favorites: query.favorites, sort: query.sort});
+  };
   const pageHref = (p: number) => toQueryString({...query, page: p}) || '?';
 
   const typeLabel = (id: string) => taxonomyLabel(taxonomy, 'types', id, lang);
@@ -99,6 +106,17 @@ export default function PhotoExplorer({photos, taxonomy, lang, membership}: Prop
 
   return (
     <div className="explorer" ref={top}>
+      {/* Shown only on keyboard focus: one press instead of tabbing through every control. */}
+      <a
+        className="skip-link explorer__skip"
+        href="#photo-results"
+        onClick={(e) => {
+          e.preventDefault();
+          document.getElementById('photo-results')?.focus();
+        }}
+      >
+        {t.skipFilters}
+      </a>
       {/* Tabs open into the green line that separates the controls from the photos. */}
       <div className="explorer__bar">
         <div className="explorer__tabs" role="radiogroup" aria-label={t.show}>
@@ -141,11 +159,16 @@ export default function PhotoExplorer({photos, taxonomy, lang, membership}: Prop
         <FilterMenu {...menu} label={t.country} options={options(facets.countries, countryLabel)} selected={query.countries} onChange={(countries) => update({countries})} />
         <FilterMenu
           {...menu}
-          single
           label={t.color}
           options={options(facets.color, colorLabel, false)}
-          selected={query.color ? [query.color] : []}
-          onChange={([v]) => update({color: v === 'color' || v === 'bw' ? v : null})}
+          selected={query.color ? [query.color] : bothColours ? ['color', 'bw'] : []}
+          onChange={(values) => {
+            // Both ticked means "either", which is the same as no colour filter.
+            // The URL has no way to say "both", so that is remembered here only.
+            setBothColours(values.length === 2);
+            const [only] = values;
+            update({color: values.length === 1 && (only === 'color' || only === 'bw') ? only : null});
+          }}
         />
         <FilterMenu {...menu} label={t.year} options={options(facets.years, String, false)} selected={query.years.map(String)} onChange={(years) => update({years: years.map(Number)})} />
         <FilterMenu {...menu} label={t.tags} options={options(facets.tags, tagLabel)} selected={query.tags} onChange={(tags) => update({tags})} />
@@ -176,7 +199,7 @@ export default function PhotoExplorer({photos, taxonomy, lang, membership}: Prop
         )}
       </div>
 
-      <div className="explorer__results">
+      <div className="explorer__results" id="photo-results" tabIndex={-1}>
         {page.total === 0 ? (
           <div className="explorer__empty">
             <p>{t.none}</p>

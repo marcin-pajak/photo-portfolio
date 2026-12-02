@@ -2,8 +2,7 @@
  * One filter: a button that opens a short list of choices.
  *
  * Built from native parts so behaviour comes for free: a real button, and
- * real checkboxes (or radios, when only one value can be chosen) inside a
- * labelled group.
+ * real checkboxes inside a labelled group.
  *
  * Keyboard, in the manner of a select:
  *   on the button   Enter / Space / ArrowDown / ArrowUp open the list
@@ -29,15 +28,13 @@ interface Props {
   options: FilterOption[];
   selected: string[];
   onChange: (selected: string[]) => void;
-  /** Only one value at a time (rendered as radios, with an "any" choice). */
-  single?: boolean;
   anyLabel: string;
   clearLabel: string;
   /** "3 selected", in the page's language. */
   countLabel: (n: number) => string;
 }
 
-export default function FilterMenu({label, options, selected, onChange, single = false, anyLabel, clearLabel, countLabel}: Props) {
+export default function FilterMenu({label, options, selected, onChange, anyLabel, clearLabel, countLabel}: Props) {
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
@@ -79,10 +76,7 @@ export default function FilterMenu({label, options, selected, onChange, single =
   const chosen = options.filter((o) => selected.includes(o.value));
   // Name the choices while they fit; otherwise count them.
   const summary = chosen.length === 0 ? anyLabel : chosen.length <= 2 ? chosen.map((o) => o.label).join(', ') : countLabel(chosen.length);
-  const toggle = (value: string, on: boolean) => {
-    if (single) onChange(on ? [value] : []);
-    else onChange(on ? [...selected, value] : selected.filter((v) => v !== value));
-  };
+  const toggle = (value: string, on: boolean) => onChange(on ? [...selected, value] : selected.filter((v) => v !== value));
 
   return (
     <div
@@ -161,21 +155,11 @@ export default function FilterMenu({label, options, selected, onChange, single =
         }}
       >
         <ul className="filter__options">
-          {single && (
-            <li>
-              <label className="filter__option">
-                <input type="radio" name={id} checked={chosen.length === 0} onChange={() => onChange([])} />
-                <span className="filter__mark" aria-hidden="true" />
-                <span className="filter__text">{anyLabel}</span>
-              </label>
-            </li>
-          )}
           {options.map((o) => (
             <li key={o.value}>
               <label className="filter__option" data-disabled={o.disabled || undefined}>
                 <input
-                  type={single ? 'radio' : 'checkbox'}
-                  name={single ? id : undefined}
+                  type="checkbox"
                   checked={selected.includes(o.value)}
                   disabled={o.disabled}
                   onChange={(e) => toggle(o.value, e.target.checked)}
@@ -187,7 +171,7 @@ export default function FilterMenu({label, options, selected, onChange, single =
             </li>
           ))}
         </ul>
-        {!single && chosen.length > 0 && (
+        {chosen.length > 0 && (
           <button type="button" className="filter__clear" onClick={() => onChange([])}>
             {clearLabel}
           </button>

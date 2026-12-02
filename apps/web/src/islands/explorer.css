@@ -11,6 +11,19 @@
   scroll-margin-top: calc(var(--site-header) + var(--spacing-4));
 }
 
+/* The skip link sits at the top of the explorer rather than of the page. */
+.explorer {
+  position: relative;
+}
+.explorer__skip {
+  inset-inline-start: 0;
+  top: calc(var(--spacing-8) * -1);
+}
+/* The results take focus from the skip link; they need no ring of their own. */
+.explorer__results:focus {
+  outline: none;
+}
+
 /* ── Tabs and sort ──────────────────────────────────────────────────── */
 
 /*
@@ -257,13 +270,10 @@
   border-radius: 0.4rem 0.3rem 0.45rem 0.3rem / 0.3rem 0.45rem 0.3rem 0.4rem;
   background: var(--color-background-body);
 }
-.filter__option input[type='radio'] + .filter__mark {
-  border-radius: 50% 46% 52% 48% / 48% 52% 46% 50%;
-}
 .filter__option input:checked + .filter__mark {
   background: var(--green);
 }
-.filter__option input[type='checkbox']:checked + .filter__mark::after {
+.filter__option input:checked + .filter__mark::after {
   content: '';
   width: 0.36rem;
   height: 0.62rem;
@@ -271,13 +281,6 @@
   border: solid var(--color-background-body);
   border-width: 0 2px 2px 0;
   rotate: 42deg;
-}
-.filter__option input[type='radio']:checked + .filter__mark::after {
-  content: '';
-  width: 0.45rem;
-  height: 0.42rem;
-  border-radius: 50%;
-  background: var(--color-background-body);
 }
 .filter__option input:focus-visible + .filter__mark {
   outline: var(--focus-outline-width) solid var(--focus-outline-color);

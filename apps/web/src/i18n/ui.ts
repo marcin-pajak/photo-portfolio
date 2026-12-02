@@ -44,6 +44,7 @@ const en = {
     open: 'Open photo',
     details: 'Photo details',
     active: 'Active filters',
+    skipFilters: 'Skip filters, go to photos',
     selected: (n: number) => `${n} selected`,
     clearOne: 'Clear',
     prevPage: 'Previous page',
@@ -134,6 +135,7 @@ const pl: Dict = {
     open: 'Otwórz zdjęcie',
     details: 'Szczegóły zdjęcia',
     active: 'Aktywne filtry',
+    skipFilters: 'Pomiń filtry, przejdź do zdjęć',
     selected: (n: number) => {
       const d = n % 10;
       const h = n % 100;

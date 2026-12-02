@@ -47,9 +47,7 @@ test.describe('photos explorer', () => {
 
     const bw = photos.filter((p) => p.country === topCountry.id && p.color === 'bw').length;
     const colour = topCountry.count - bw;
-    await page.getByRole('group', {name: 'Filters'}).getByRole('button', {name: /^Colour/}).click();
-    await page.getByRole('group', {name: 'Colour', exact: true}).getByRole('radio', {name: /^Colour/}).check();
-    await page.keyboard.press('Escape');
+    await choose(page, 'Colour', /^Colour/);
     await expect(page).toHaveURL(/color=color/);
     await expect(count(page)).toHaveText(plural(colour));
 
@@ -74,6 +72,31 @@ test.describe('photos explorer', () => {
     const on = await look();
     expect(on.fill).not.toBe(paper);
     expect(on.tick).not.toBe('none');
+  });
+
+  test('colour: none ticked shows all, one ticked shows that kind, both ticked shows all again', async ({page}) => {
+    await visit(page, '/en/photos/?show=all');
+    const bw = photos.filter((p) => p.color === 'bw').length;
+    const group = page.getByRole('group', {name: 'Colour', exact: true});
+    await page.getByRole('group', {name: 'Filters'}).getByRole('button', {name: /^Colour/}).click();
+    await expect(group.getByRole('checkbox')).toHaveCount(2);
+    await expect(count(page)).toHaveText(plural(photos.length));
+
+    await group.getByRole('checkbox', {name: /^Black/}).check();
+    await expect(count(page)).toHaveText(plural(bw));
+    await expect(page).toHaveURL(/color=bw/);
+
+    await group.getByRole('checkbox', {name: /^Colour/}).check();
+    await expect(count(page)).toHaveText(plural(photos.length));
+    await expect(page).not.toHaveURL(/color=/);
+    // Both stay ticked while on the page, and no chip is shown for "everything".
+    await expect(group.getByRole('checkbox', {name: /^Black/})).toBeChecked();
+    await expect(group.getByRole('checkbox', {name: /^Colour/})).toBeChecked();
+    await expect(page.getByRole('list', {name: 'Active filters'})).toHaveCount(0);
+
+    await group.getByRole('checkbox', {name: /^Black/}).uncheck();
+    await expect(count(page)).toHaveText(plural(photos.length - bw));
+    await expect(page).toHaveURL(/color=color/);
   });
 
   test('a shared filter link opens with the same results', async ({page}) => {
