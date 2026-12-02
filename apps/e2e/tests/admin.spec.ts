@@ -1,0 +1,193 @@
+/**
+ * Back panel, end to end: upload → edit → favourite → gallery → category
+ * label → site settings, checking the JSON files written to disk each time.
+ *
+ * Runs against a throwaway content directory, never the real /content:
+ *   pnpm --filter @portfolio/admin dev:test   (serves http://127.0.0.1:4319)
+ */
+import {existsSync, readFileSync} from 'node:fs';
+import {join} from 'node:path';
+import {expect, test, type Page} from '@playwright/test';
+
+const ADMIN = process.env.ADMIN_URL ?? 'http://127.0.0.1:4311';
+
+test.describe.configure({mode: 'serial'});
+
+let contentDir = '';
+let page: Page;
+let photoId = '';
+const run = Date.now().toString(36);
+
+const readJson = (...parts: string[]) => JSON.parse(readFileSync(join(contentDir, ...parts), 'utf8'));
+const toast = (text: string | RegExp) => page.getByText(text).first();
+
+/** Picks or creates a value in a category field (Astryx Tokenizer). */
+async function addToken(label: string, text: string) {
+  const input = page.getByRole('combobox', {name: label});
+  await input.click();
+  await input.fill(text);
+  await input.press('Enter');
+  // The chosen value becomes a removable token and the input empties.
+  await expect(input).toHaveValue('');
+  await expect(page.getByText(text, {exact: true}).first()).toBeVisible();
+}
+
+test.beforeAll(async ({browser, request}) => {
+  const health = await request.get(`${ADMIN}/api/health`);
+  expect(health.ok(), 'admin server must be running').toBe(true);
+  // The API reports where it writes, so the test can inspect the files.
+  contentDir = join((await health.json()).content, '..');
+  expect(contentDir, 'tests must never run against the real content').not.toMatch(/photo-portfolio\/content$/);
+  page = await browser.newPage({baseURL: ADMIN});
+});
+
+test.afterAll(async () => {
+  await page?.close();
+});
+
+test('photos screen lists, searches and filters', async () => {
+  await page.goto('/#/photos');
+  await expect(page.getByRole('heading', {level: 1, name: 'Photos'})).toBeVisible();
+  const cards = page.getByRole('list', {name: 'Photos'}).getByRole('listitem');
+  await expect(cards.first()).toBeVisible();
+  const total = await cards.count();
+  expect(total).toBeGreaterThanOrEqual(6);
+
+  await page.getByRole('searchbox', {name: 'Search'}).fill('venice');
+  await expect(cards).toHaveCount(1);
+  await expect(cards.first()).toContainText('Venice canal');
+  await page.getByRole('searchbox', {name: 'Search'}).fill('');
+
+  await page.getByRole('radio', {name: 'Hidden'}).click();
+  await expect(cards.filter({hasText: 'Draft frame'})).toHaveCount(1);
+  for (const card of await cards.all()) await expect(card).toContainText('Hidden');
+  await page.getByRole('radio', {name: 'All'}).click();
+  await expect(cards).toHaveCount(total);
+});
+
+test('uploads a photo and opens its editor', async ({request}) => {
+  // Any real image will do: reuse a rendition the server already has.
+  const sample = await request.get(`${ADMIN}/media/morskie-oko/1280.jpg`);
+  expect(sample.ok()).toBe(true);
+
+  await page.goto('/#/upload');
+  await page.locator('input[type="file"]').setInputFiles({name: `E2E upload ${run}.jpg`, mimeType: 'image/jpeg', buffer: await sample.body()});
+  await expect(page).toHaveURL(/#\/photos\/e2e-upload-/, {timeout: 30_000});
+  photoId = decodeURIComponent(page.url().split('#/photos/')[1]!);
+
+  await expect(page.getByText('This photo is not shown on the site until you publish it.')).toBeVisible();
+  const saved = readJson('photos', `${photoId}.json`);
+  expect(saved).toMatchObject({id: photoId, published: false, favorite: false});
+  expect(saved.image.width).toBe(1280);
+  expect(existsSync(join(contentDir, 'originals', saved.file))).toBe(true);
+});
+
+test('edits metadata, creates new categories and publishes', async () => {
+  await page.getByRole('textbox', {name: 'Title (English)'}).fill('Evening over the fjord');
+  await page.getByRole('textbox', {name: 'Title (Polish)'}).fill('Wieczór nad fiordem');
+  await page.getByRole('textbox', {name: 'Description (English)'}).fill('Last light on the water.');
+  await addToken('Photography type', 'Landscape');
+  await addToken('Country', 'Norway');
+  await page.getByRole('textbox', {name: 'Region or place'}).fill('Lofoten');
+  await addToken('Tags', 'Fjord');
+  await page.getByRole('textbox', {name: 'Year'}).fill('2024');
+  await page.getByRole('radio', {name: 'Black & white'}).click();
+  await page.getByRole('switch', {name: 'Favourite'}).check();
+  await expect(page.getByText('Unsaved changes')).toBeVisible();
+
+  await page.getByRole('button', {name: 'Save & publish'}).click();
+  await expect(toast(/Saved\. The photo is live/)).toBeVisible();
+  await expect(page.getByText('All changes saved')).toBeVisible();
+
+  expect(readJson('photos', `${photoId}.json`)).toMatchObject({
+    title: {en: 'Evening over the fjord', pl: 'Wieczór nad fiordem'},
+    description: {en: 'Last light on the water.'},
+    types: ['landscape'],
+    country: 'norway',
+    region: 'Lofoten',
+    tags: ['fjord'],
+    year: 2024,
+    color: 'bw',
+    favorite: true,
+    published: true,
+  });
+  // Categories are dynamic: first use creates the label entries.
+  const tax = readJson('taxonomy.json');
+  expect(tax.countries.norway).toMatchObject({en: 'Norway'});
+  expect(tax.tags.fjord).toMatchObject({en: 'Fjord'});
+});
+
+test('shows field errors from validation', async () => {
+  await page.getByRole('textbox', {name: 'Title (English)'}).fill('');
+  await page.getByRole('button', {name: 'Save', exact: true}).click();
+  await expect(page.getByText('English text is required').first()).toBeVisible();
+  expect(readJson('photos', `${photoId}.json`).title.en).toBe('Evening over the fjord');
+  await page.getByRole('textbox', {name: 'Title (English)'}).fill('Evening over the fjord');
+  await page.getByRole('button', {name: 'Save', exact: true}).click();
+  await expect(page.getByText('All changes saved')).toBeVisible();
+});
+
+test('toggles a favourite from the photo list', async () => {
+  await page.goto('/#/photos');
+  const before = readJson('photos', 'venice-canal.json').favorite as boolean;
+  const name = before ? 'Remove Venice canal from favourites' : 'Add Venice canal to favourites';
+  await page.getByRole('button', {name}).click();
+  await expect(page.getByRole('button', {name: before ? 'Add Venice canal to favourites' : 'Remove Venice canal from favourites'})).toBeVisible();
+  await expect.poll(() => readJson('photos', 'venice-canal.json').favorite).toBe(!before);
+});
+
+test('creates a gallery from a saved filter with a live preview', async () => {
+  const slug = `italy-${run}`;
+  await page.goto('/#/galleries/new');
+  await page.getByRole('textbox', {name: 'Title (English)'}).fill(`Italy ${run}`);
+  await expect(page.getByRole('textbox', {name: 'Link address'})).toHaveValue(slug);
+  await page.getByRole('textbox', {name: 'Title (Polish)'}).fill('Włochy');
+  await addToken('Country', 'Italy');
+  await expect(page.getByText('The filter matches 2 published photos.')).toBeVisible();
+  await expect(page.getByRole('list', {name: 'Gallery preview'}).getByRole('listitem')).toHaveCount(2);
+
+  await page.getByRole('button', {name: 'Create gallery'}).click();
+  await expect(toast(/Saved gallery/)).toBeVisible();
+  await expect(page).toHaveURL(new RegExp(`#/galleries/${slug}$`));
+  expect(readJson('galleries', `${slug}.json`)).toMatchObject({
+    slug,
+    title: {en: `Italy ${run}`, pl: 'Włochy'},
+    filter: {countries: ['italy'], types: [], tags: []},
+    published: true,
+  });
+
+  await page.goto('/#/galleries');
+  await expect(page.getByRole('link', {name: `Edit gallery Italy ${run}`})).toBeVisible();
+});
+
+test('edits a category label', async () => {
+  await page.goto('/#/categories');
+  await page.getByRole('radio', {name: /^Countries/}).click();
+  await page.getByRole('textbox', {name: 'Polish label for norway'}).fill('Norwegia');
+  await page.getByRole('button', {name: 'Save labels'}).click();
+  await expect(toast('Category labels saved.')).toBeVisible();
+  expect(readJson('taxonomy.json').countries.norway).toEqual({en: 'Norway', pl: 'Norwegia'});
+});
+
+test('changes site settings', async () => {
+  await page.goto('/#/site');
+  await page.getByRole('textbox', {name: 'Site name'}).fill('Marcin Pajak');
+  await page.getByRole('textbox', {name: 'Quote (English)'}).fill('Wherever there is light, one can photograph.');
+  await page.getByRole('textbox', {name: 'Quote author'}).fill('Alfred Stieglitz');
+  await page.getByRole('button', {name: 'Save settings'}).click();
+  await expect(toast('Site settings saved.')).toBeVisible();
+  expect(readJson('site.json')).toMatchObject({
+    name: 'Marcin Pajak',
+    home: {quote: {en: 'Wherever there is light, one can photograph.'}, quoteAuthor: 'Alfred Stieglitz'},
+  });
+});
+
+test('deletes the uploaded photo after confirmation', async () => {
+  await page.goto(`/#/photos/${photoId}`);
+  await page.getByRole('button', {name: 'Delete photo'}).click();
+  const dialog = page.getByRole('alertdialog');
+  await expect(dialog).toContainText('Delete this photo?');
+  await dialog.getByRole('button', {name: 'Delete photo'}).click();
+  await expect(page).toHaveURL(/#\/photos$/);
+  expect(existsSync(join(contentDir, 'photos', `${photoId}.json`))).toBe(false);
+});

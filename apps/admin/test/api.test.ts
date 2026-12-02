@@ -1,0 +1,182 @@
+import {existsSync, readFileSync, readdirSync, rmSync} from 'node:fs';
+import {join} from 'node:path';
+import {afterAll, beforeAll, describe, expect, it} from 'vitest';
+import type {Hono} from 'hono';
+import {createTempContent, fixtureImage} from './fixtures.ts';
+
+const temp = createTempContent();
+Object.assign(process.env, temp.env);
+
+let app: Hono;
+const HOST = {host: '127.0.0.1:4311'};
+const json = (path: string, method: string, body: unknown, headers: Record<string, string> = {}) =>
+  app.request(path, {method, headers: {...HOST, 'content-type': 'application/json', ...headers}, body: JSON.stringify(body)});
+const get = (path: string, headers: Record<string, string> = HOST) => app.request(path, {headers});
+const upload = async (path: string, name: string, bytes: Buffer | string) => {
+  const form = new FormData();
+  form.append('file', new File([bytes as BlobPart], name, {type: 'image/jpeg'}));
+  return app.request(path, {method: 'POST', headers: HOST, body: form});
+};
+const read = (...parts: string[]) => JSON.parse(readFileSync(join(temp.content, ...parts), 'utf8'));
+
+beforeAll(async () => {
+  // repo.ts reads the env at import time, so import only after setting it.
+  app = (await import('../server/app.ts')).createApp();
+});
+afterAll(() => rmSync(temp.root, {recursive: true, force: true}));
+
+describe('local-only guard', () => {
+  it('answers on localhost', async () => expect((await get('/api/health')).status).toBe(200));
+  it('refuses another Host (DNS rebinding)', async () => expect((await get('/api/photos', {host: 'evil.example'})).status).toBe(403));
+  it('refuses a missing Host', async () => expect((await get('/api/photos', {})).status).toBe(403));
+  it('refuses a foreign Origin', async () => {
+    const res = await json('/api/site', 'PUT', {name: 'x', home: {}, about: {}}, {origin: 'https://evil.example'});
+    expect(res.status).toBe(403);
+    expect(existsSync(join(temp.content, 'site.json'))).toBe(false);
+  });
+  it('accepts the panel own origin', async () => expect((await get('/api/photos', {...HOST, origin: 'http://127.0.0.1:4311'})).status).toBe(200));
+});
+
+describe('photos', () => {
+  let id = '';
+
+  it('uploads: stores the original, writes JSON, renders sizes', async () => {
+    const res = await upload('/api/photos', 'Morning Light, Zakopane.JPG', await fixtureImage());
+    expect(res.status).toBe(201);
+    const photo = await res.json();
+    id = photo.id;
+    expect(id).toBe('morning-light-zakopane');
+    expect(photo).toMatchObject({file: 'morning-light-zakopane.jpg', title: {en: 'Morning light zakopane'}, published: false, favorite: false});
+    expect(photo.image).toMatchObject({width: 1400, height: 933});
+    expect(photo.image.lqip).toMatch(/^data:image\/webp;base64,/);
+    expect(existsSync(join(temp.content, 'originals', photo.file))).toBe(true);
+    expect(read('photos', `${id}.json`).id).toBe(id);
+    expect(readdirSync(join(temp.media, id)).sort()).toEqual(['1280.avif', '1280.jpg', '1280.webp', '400.avif', '400.webp', '800.avif', '800.webp']);
+  });
+
+  it('gives a second upload of the same name its own id and file', async () => {
+    const photo = await (await upload('/api/photos', 'Morning Light, Zakopane.JPG', await fixtureImage({bw: true}))).json();
+    expect(photo.id).toBe('morning-light-zakopane-2');
+    expect(photo.file).toBe('morning-light-zakopane-2.jpg');
+  });
+
+  it('rejects files that are not images', async () => {
+    const res = await upload('/api/photos', 'notes.jpg', 'this is not a jpeg');
+    expect(res.status).toBe(422);
+    expect((await res.json()).issues[0].path).toBe('file');
+    expect(readdirSync(join(temp.content, 'originals'))).toHaveLength(2);
+  });
+
+  it('ignores path tricks in the uploaded file name', async () => {
+    const photo = await (await upload('/api/photos', '../../etc/passwd.jpg', await fixtureImage({width: 500, height: 500}))).json();
+    expect(photo.file).toBe('passwd.jpg');
+    expect(existsSync(join(temp.content, 'originals', 'passwd.jpg'))).toBe(true);
+    expect((await app.request(`/api/photos/${photo.id}`, {method: 'DELETE', headers: HOST})).status).toBe(200);
+  });
+
+  it('updates metadata and creates category labels on first use', async () => {
+    const current = await (await get(`/api/photos/${id}`)).json();
+    const res = await json(`/api/photos/${id}`, 'PUT', {
+      ...current,
+      title: {en: 'Morning light', pl: 'Poranne światło'},
+      types: ['landscape'], country: 'poland', tags: ['mountains', 'sunrise'], year: 2023, published: true,
+      file: '../../hack.jpg', image: {width: 1, height: 1, lqip: 'x', dominant: '#000000'},
+    });
+    expect(res.status).toBe(200);
+    const saved = read('photos', `${id}.json`);
+    expect(saved).toMatchObject({title: {pl: 'Poranne światło'}, country: 'poland', year: 2023, published: true});
+    // Server-owned fields cannot be overwritten from the form.
+    expect(saved.file).toBe('morning-light-zakopane.jpg');
+    expect(saved.image.width).toBe(1400);
+    const tax = read('taxonomy.json');
+    expect(tax.countries.poland).toEqual({en: 'Poland'});
+    expect(Object.keys(tax.tags)).toEqual(['mountains', 'sunrise']);
+  });
+
+  it('returns field-level validation errors', async () => {
+    const current = await (await get(`/api/photos/${id}`)).json();
+    const res = await json(`/api/photos/${id}`, 'PUT', {...current, title: {en: '  '}, year: 12, tags: ['Not A Slug']});
+    expect(res.status).toBe(422);
+    const body = await res.json();
+    expect(body.error).toBe('validation');
+    expect(body.issues.map((i: {path: string}) => i.path).sort()).toEqual(['tags.0', 'title.en', 'year']);
+    expect(read('photos', `${id}.json`).title.en).toBe('Morning light');
+  });
+
+  it('toggles favourite', async () => {
+    expect((await (await json(`/api/photos/${id}/favorite`, 'POST', {})).json()).favorite).toBe(true);
+    expect(read('photos', `${id}.json`).favorite).toBe(true);
+    expect((await (await json(`/api/photos/${id}/favorite`, 'POST', {favorite: false})).json()).favorite).toBe(false);
+  });
+
+  it('replaces the image and keeps the metadata', async () => {
+    const res = await upload(`/api/photos/${id}/image`, 'new.jpg', await fixtureImage({width: 900, height: 1200}));
+    expect(res.status).toBe(200);
+    const photo = await res.json();
+    expect(photo.image).toMatchObject({width: 900, height: 1200});
+    expect(photo.title.pl).toBe('Poranne światło');
+    expect(existsSync(join(temp.content, 'originals', 'morning-light-zakopane.jpg'))).toBe(false);
+    expect(existsSync(join(temp.content, 'originals', photo.file))).toBe(true);
+    expect(readdirSync(join(temp.media, id)).sort()).toEqual(['400.avif', '400.webp', '800.avif', '800.jpg', '800.webp']);
+  });
+
+  it('serves renditions and blocks traversal', async () => {
+    const ok = await get(`/media/${id}/400.webp`);
+    expect(ok.status).toBe(200);
+    expect(ok.headers.get('content-type')).toBe('image/webp');
+    expect((await get(`/media/${id}/..%2F..%2Fcontent%2Fsite.json`)).status).toBeGreaterThanOrEqual(400);
+    expect((await get('/media/..%2Fcontent/site.json')).status).toBeGreaterThanOrEqual(400);
+  });
+
+  it('lists facets with usage counts', async () => {
+    const f = await (await get('/api/facets')).json();
+    expect(f.countries).toEqual([{id: 'poland', count: 1, label: {en: 'Poland'}}]);
+    expect(f.tags.map((t: {id: string}) => t.id)).toEqual(['mountains', 'sunrise']);
+    expect(f.years).toEqual([{year: 2023, count: 1}]);
+  });
+});
+
+describe('galleries, categories, site', () => {
+  const gallery = {slug: 'tatra', title: {en: 'Tatra', pl: 'Tatry'}, filter: {countries: ['poland']}, include: ['morning-light-zakopane-2'], cover: 'morning-light-zakopane'};
+
+  it('creates, refuses duplicates, renames and deletes a gallery', async () => {
+    expect((await json('/api/galleries', 'POST', gallery)).status).toBe(201);
+    expect(read('galleries', 'tatra.json')).toMatchObject({slug: 'tatra', filter: {countries: ['poland'], favorites: false}, sort: 'newest'});
+    const dup = await json('/api/galleries', 'POST', gallery);
+    expect(dup.status).toBe(409);
+    expect((await dup.json()).issues[0].path).toBe('slug');
+    expect((await json('/api/galleries/tatra', 'PUT', {...gallery, slug: 'tatra-mountains'})).status).toBe(200);
+    expect(existsSync(join(temp.content, 'galleries', 'tatra.json'))).toBe(false);
+    expect(existsSync(join(temp.content, 'galleries', 'tatra-mountains.json'))).toBe(true);
+    expect((await json('/api/galleries', 'POST', {slug: 'Bad Slug', title: {en: ''}})).status).toBe(422);
+  });
+
+  it('saves category labels', async () => {
+    const tax = await (await get('/api/taxonomy')).json();
+    tax.countries.poland = {en: 'Poland', pl: 'Polska'};
+    expect((await json('/api/taxonomy', 'PUT', tax)).status).toBe(200);
+    expect(read('taxonomy.json').countries.poland.pl).toBe('Polska');
+  });
+
+  it('saves site settings and validates them', async () => {
+    const res = await json('/api/site', 'PUT', {name: 'Marcin Pajak', home: {photo: 'morning-light-zakopane', quote: {en: 'Light is everything.'}}, about: {}});
+    expect(res.status).toBe(200);
+    expect(read('site.json')).toMatchObject({name: 'Marcin Pajak', home: {photo: 'morning-light-zakopane'}});
+    expect((await json('/api/site', 'PUT', {name: '', home: {}, about: {}})).status).toBe(422);
+  });
+
+  it('deleting a photo removes its files and every reference to it', async () => {
+    expect((await app.request('/api/photos/morning-light-zakopane', {method: 'DELETE', headers: HOST})).status).toBe(200);
+    expect(existsSync(join(temp.content, 'photos', 'morning-light-zakopane.json'))).toBe(false);
+    expect(existsSync(join(temp.media, 'morning-light-zakopane'))).toBe(false);
+    expect(read('galleries', 'tatra-mountains.json').cover).toBeUndefined();
+    expect(read('site.json').home.photo).toBeUndefined();
+    expect((await get('/api/photos/morning-light-zakopane')).status).toBe(404);
+  });
+
+  it('answers unknown endpoints with 404 JSON', async () => {
+    const res = await get('/api/nope');
+    expect(res.status).toBe(404);
+    expect((await res.json()).error).toBe('request');
+  });
+});

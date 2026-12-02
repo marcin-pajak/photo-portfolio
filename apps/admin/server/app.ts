@@ -1,0 +1,283 @@
+/**
+ * Back-panel API. Local only: it reads and writes the content files through
+ * @portfolio/content/node and runs the image pipeline on upload.
+ *
+ * Nothing here is deployed. The guard below still refuses requests that do
+ * not come from this machine's own browser tab, so a random website cannot
+ * call the API while the panel is running.
+ */
+import {existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync} from 'node:fs';
+import {basename, extname, join, resolve, sep} from 'node:path';
+import {Hono, type Context} from 'hono';
+import sharp from 'sharp';
+import {ZodError} from 'zod';
+import {Gallery, Photo, Site, Taxonomy, humanize, slugify, type TaxonomyKind} from '@portfolio/content';
+import {
+  analyse, deleteGallery, deletePhoto, getGallery, getPhoto, getSite, getTaxonomy, listGalleries, listPhotos,
+  paths, readExif, renderPhoto, saveGallery, savePhoto, saveSite, saveTaxonomy,
+} from '@portfolio/content/node';
+
+export const MAX_UPLOAD_BYTES = 80 * 1024 * 1024;
+const FORMATS: Record<string, string> = {jpeg: 'jpg', png: 'png', webp: 'webp', tiff: 'tif', avif: 'avif', heif: 'avif'};
+const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]']);
+
+class HttpError extends Error {
+  constructor(public status: 400 | 403 | 404 | 409 | 413 | 415 | 422, message: string, public field?: string) {
+    super(message);
+  }
+}
+
+const hostname = (hostHeader: string) => hostHeader.replace(/:\d+$/, '').toLowerCase();
+
+function issuesOf(err: ZodError) {
+  return err.issues.map((i) => ({path: i.path.join('.'), message: i.message}));
+}
+
+/** A file name that is safe to join onto a directory. */
+function safeName(name: string): string {
+  if (!/^[a-z0-9][a-z0-9._-]*$/i.test(name) || name.includes('..')) throw new HttpError(400, 'Invalid file name');
+  return name;
+}
+
+function uniqueId(wanted: string): string {
+  const base = slugify(wanted) || 'photo';
+  let id = base;
+  for (let n = 2; existsSync(join(paths.photos, `${id}.json`)); n++) id = `${base.slice(0, 74)}-${n}`;
+  return id;
+}
+
+function uniqueOriginal(stem: string, ext: string): string {
+  const base = slugify(stem) || 'photo';
+  let name = `${base}.${ext}`;
+  for (let n = 2; existsSync(join(paths.originals, name)); n++) name = `${base}-${n}.${ext}`;
+  return name;
+}
+
+/** Reads the uploaded file, proves it is a real image and stores the original. */
+async function storeUpload(c: Context, stem?: string): Promise<{file: string; name: string}> {
+  const length = Number(c.req.header('content-length') ?? 0);
+  if (length > MAX_UPLOAD_BYTES) throw new HttpError(413, 'File is too large (80 MB max)');
+  if (!(c.req.header('content-type') ?? '').startsWith('multipart/form-data')) throw new HttpError(415, 'Expected a file upload');
+  const body = await c.req.parseBody();
+  const upload = body.file;
+  if (!(upload instanceof File)) throw new HttpError(400, 'No file received', 'file');
+  if (upload.size > MAX_UPLOAD_BYTES) throw new HttpError(413, 'File is too large (80 MB max)');
+  const bytes = Buffer.from(await upload.arrayBuffer());
+  let format: string | undefined;
+  try {
+    const meta = await sharp(bytes).metadata();
+    format = meta.format;
+    // Decode a small version fully: a truncated or fake file fails here.
+    await sharp(bytes).resize(16, 16, {fit: 'inside'}).raw().toBuffer();
+  } catch {
+    throw new HttpError(422, `"${upload.name}" is not a readable image`, 'file');
+  }
+  const ext = format ? FORMATS[format] : undefined;
+  if (!ext) throw new HttpError(422, `Unsupported image format${format ? ` (${format})` : ''}. Use JPEG, PNG, WebP, TIFF or AVIF.`, 'file');
+  const name = basename(upload.name, extname(upload.name));
+  mkdirSync(paths.originals, {recursive: true});
+  const file = uniqueOriginal(stem ?? name, ext);
+  writeFileSync(join(paths.originals, file), bytes);
+  return {file, name};
+}
+
+function usage() {
+  const photos = listPhotos({includeUnpublished: true});
+  const count = (values: (string | undefined)[]) => {
+    const m = new Map<string, number>();
+    for (const v of values) if (v) m.set(v, (m.get(v) ?? 0) + 1);
+    return m;
+  };
+  const tax = getTaxonomy();
+  const kind = (k: TaxonomyKind, used: Map<string, number>) =>
+    [...new Set([...Object.keys(tax[k]), ...used.keys()])]
+      .sort()
+      .map((id) => ({id, count: used.get(id) ?? 0, label: tax[k][id] ?? {en: humanize(id)}}));
+  const years = count(photos.map((p) => (p.year ? String(p.year) : undefined)));
+  return {
+    types: kind('types', count(photos.flatMap((p) => p.types))),
+    countries: kind('countries', count(photos.map((p) => p.country))),
+    tags: kind('tags', count(photos.flatMap((p) => p.tags))),
+    years: [...years].map(([y, n]) => ({year: Number(y), count: n})).sort((a, b) => b.year - a.year),
+    regions: [...count(photos.map((p) => p.region))].map(([region, n]) => ({region, count: n})).sort((a, b) => a.region.localeCompare(b.region)),
+  };
+}
+
+export function createApp(): Hono {
+  const app = new Hono();
+
+  // ── Local-only guard ────────────────────────────────────────────────────
+  app.use('*', async (c, next) => {
+    const host = c.req.header('host');
+    if (!host || !LOCAL_HOSTS.has(hostname(host))) return c.json({error: 'forbidden', message: 'The back panel only answers on localhost.'}, 403);
+    const origin = c.req.header('origin');
+    if (origin) {
+      let ok = false;
+      try {
+        ok = LOCAL_HOSTS.has(new URL(origin).hostname.toLowerCase()) || new URL(origin).hostname === '::1';
+      } catch {
+        ok = false;
+      }
+      if (!ok) return c.json({error: 'forbidden', message: 'Cross-site requests are not allowed.'}, 403);
+    }
+    if (!['GET', 'HEAD'].includes(c.req.method) && c.req.header('sec-fetch-site') === 'cross-site') {
+      return c.json({error: 'forbidden', message: 'Cross-site requests are not allowed.'}, 403);
+    }
+    await next();
+  });
+
+  app.onError((err, c) => {
+    if (err instanceof ZodError) return c.json({error: 'validation', message: 'Some fields need attention.', issues: issuesOf(err)}, 422);
+    if (err instanceof HttpError) {
+      return c.json({error: 'request', message: err.message, issues: err.field ? [{path: err.field, message: err.message}] : []}, err.status);
+    }
+    if (err instanceof SyntaxError) return c.json({error: 'request', message: 'Malformed JSON body.', issues: []}, 400);
+    console.error('[admin]', err);
+    return c.json({error: 'server', message: (err as Error).message, issues: []}, 500);
+  });
+
+  app.get('/api/health', (c) => c.json({ok: true, content: paths.photos}));
+
+  // ── Photos ──────────────────────────────────────────────────────────────
+  app.get('/api/photos', (c) => {
+    const photos = listPhotos({includeUnpublished: true}).sort((a, b) => b.createdAt.localeCompare(a.createdAt) || a.id.localeCompare(b.id));
+    return c.json(photos);
+  });
+
+  app.get('/api/photos/:id', (c) => {
+    const photo = getPhoto(safeName(c.req.param('id')));
+    if (!photo) throw new HttpError(404, 'Photo not found');
+    return c.json(photo);
+  });
+
+  app.post('/api/photos', async (c) => {
+    const {file, name} = await storeUpload(c);
+    const original = join(paths.originals, file);
+    try {
+      const [image, {exif, year}] = await Promise.all([analyse(original), readExif(original)]);
+      const title = humanize(slugify(name) || 'untitled');
+      const photo = savePhoto({
+        id: uniqueId(name),
+        file,
+        title: {en: title},
+        // New uploads stay hidden until their details are filled in.
+        published: false,
+        createdAt: new Date().toISOString(),
+        image,
+        ...(exif ? {exif} : {}),
+        ...(year ? {year} : {}),
+      });
+      await renderPhoto(photo);
+      return c.json(photo, 201);
+    } catch (err) {
+      rmSync(original, {force: true});
+      throw err;
+    }
+  });
+
+  app.put('/api/photos/:id', async (c) => {
+    const id = safeName(c.req.param('id'));
+    const current = getPhoto(id);
+    if (!current) throw new HttpError(404, 'Photo not found');
+    const body = (await c.req.json()) as Record<string, unknown>;
+    // The file, its measurements and the id are owned by the server.
+    const photo = savePhoto({...body, id, file: current.file, image: current.image, createdAt: current.createdAt, exif: current.exif});
+    return c.json(photo);
+  });
+
+  app.post('/api/photos/:id/favorite', async (c) => {
+    const id = safeName(c.req.param('id'));
+    const current = getPhoto(id);
+    if (!current) throw new HttpError(404, 'Photo not found');
+    const body = (await c.req.json().catch(() => ({}))) as {favorite?: unknown};
+    const favorite = typeof body.favorite === 'boolean' ? body.favorite : !current.favorite;
+    return c.json(savePhoto({...current, favorite}));
+  });
+
+  app.post('/api/photos/:id/image', async (c) => {
+    const id = safeName(c.req.param('id'));
+    const current = getPhoto(id);
+    if (!current) throw new HttpError(404, 'Photo not found');
+    const {file} = await storeUpload(c, id);
+    const original = join(paths.originals, file);
+    try {
+      const [image, {exif}] = await Promise.all([analyse(original), readExif(original)]);
+      const {exif: _old, ...rest} = current;
+      const photo = savePhoto({...rest, file, image, ...(exif ? {exif} : {})});
+      await renderPhoto(photo, {force: true});
+      if (current.file !== file) rmSync(join(paths.originals, current.file), {force: true});
+      return c.json(photo);
+    } catch (err) {
+      rmSync(original, {force: true});
+      throw err;
+    }
+  });
+
+  app.delete('/api/photos/:id', (c) => {
+    const id = safeName(c.req.param('id'));
+    if (!getPhoto(id)) throw new HttpError(404, 'Photo not found');
+    deletePhoto(id);
+    return c.json({ok: true});
+  });
+
+  // ── Galleries ───────────────────────────────────────────────────────────
+  app.get('/api/galleries', (c) => c.json(listGalleries({includeUnpublished: true})));
+
+  app.get('/api/galleries/:slug', (c) => {
+    const gallery = getGallery(safeName(c.req.param('slug')));
+    if (!gallery) throw new HttpError(404, 'Gallery not found');
+    return c.json(gallery);
+  });
+
+  app.post('/api/galleries', async (c) => {
+    const gallery = Gallery.parse(await c.req.json());
+    if (getGallery(gallery.slug)) throw new HttpError(409, `A gallery with the address "${gallery.slug}" already exists.`, 'slug');
+    return c.json(saveGallery(gallery), 201);
+  });
+
+  app.put('/api/galleries/:slug', async (c) => {
+    const slug = safeName(c.req.param('slug'));
+    if (!getGallery(slug)) throw new HttpError(404, 'Gallery not found');
+    const gallery = Gallery.parse(await c.req.json());
+    if (gallery.slug !== slug) {
+      if (getGallery(gallery.slug)) throw new HttpError(409, `A gallery with the address "${gallery.slug}" already exists.`, 'slug');
+      saveGallery(gallery);
+      deleteGallery(slug);
+      return c.json(gallery);
+    }
+    return c.json(saveGallery(gallery));
+  });
+
+  app.delete('/api/galleries/:slug', (c) => {
+    const slug = safeName(c.req.param('slug'));
+    if (!getGallery(slug)) throw new HttpError(404, 'Gallery not found');
+    deleteGallery(slug);
+    return c.json({ok: true});
+  });
+
+  // ── Categories, site ────────────────────────────────────────────────────
+  app.get('/api/taxonomy', (c) => c.json(getTaxonomy()));
+  app.put('/api/taxonomy', async (c) => c.json(saveTaxonomy(Taxonomy.parse(await c.req.json()))));
+  app.get('/api/facets', (c) => c.json(usage()));
+  app.get('/api/site', (c) => c.json(getSite()));
+  app.put('/api/site', async (c) => c.json(saveSite(Site.parse(await c.req.json()))));
+
+  // ── Generated renditions (for thumbnails and previews) ──────────────────
+  app.get('/media/:id/:file', (c) => {
+    const root = resolve(paths.media);
+    const file = resolve(root, safeName(c.req.param('id')), safeName(c.req.param('file')));
+    if (!file.startsWith(root + sep) || !existsSync(file) || !statSync(file).isFile()) throw new HttpError(404, 'Not found');
+    const type = {'.avif': 'image/avif', '.webp': 'image/webp', '.jpg': 'image/jpeg'}[extname(file)];
+    if (!type) throw new HttpError(404, 'Not found');
+    return c.body(new Uint8Array(readFileSync(file)), 200, {'content-type': type, 'cache-control': 'no-cache'});
+  });
+
+  app.all('/api/*', () => {
+    throw new HttpError(404, 'Unknown endpoint');
+  });
+
+  return app;
+}
+
+// Re-exported so tests can assert against the same schema the API enforces.
+export {Photo};

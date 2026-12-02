@@ -1,0 +1,248 @@
+import {useEffect, useMemo, useState} from 'react';
+import {AlertDialog} from '@astryxdesign/core/AlertDialog';
+import {Banner} from '@astryxdesign/core/Banner';
+import {Button} from '@astryxdesign/core/Button';
+import {Card} from '@astryxdesign/core/Card';
+import {Grid} from '@astryxdesign/core/Grid';
+import {HStack, VStack} from '@astryxdesign/core/Layout';
+import {Link} from '@astryxdesign/core/Link';
+import {SegmentedControl, SegmentedControlItem} from '@astryxdesign/core/SegmentedControl';
+import {Selector} from '@astryxdesign/core/Selector';
+import {Spinner} from '@astryxdesign/core/Spinner';
+import {Switch} from '@astryxdesign/core/Switch';
+import {Text} from '@astryxdesign/core/Text';
+import {TextInput} from '@astryxdesign/core/TextInput';
+import {useToast} from '@astryxdesign/core/Toast';
+import {EMPTY_FACETS, Gallery, hasFacets, resolveGallery, slugify, type Photo, type Sort} from '@portfolio/content';
+import {api, errorMessage, toFieldErrors, type FieldErrors} from '../api.ts';
+import {navigate, useDirty} from '../router.ts';
+import {GroupTitle, LocalizedField, Page, PhotoList, PhotoThumb, TokenField, fieldStatus, useLoad} from '../ui.tsx';
+
+const SORT_OPTIONS: {value: Sort; label: string}[] = [
+  {value: 'newest', label: 'Newest added first'},
+  {value: 'oldest', label: 'Oldest added first'},
+  {value: 'year-desc', label: 'Year taken, newest first'},
+  {value: 'year-asc', label: 'Year taken, oldest first'},
+  {value: 'title', label: 'Title A–Z'},
+];
+
+const BLANK: Gallery = {
+  slug: '',
+  title: {en: ''},
+  description: {en: ''},
+  filter: EMPTY_FACETS,
+  include: [],
+  exclude: [],
+  sort: 'newest',
+  pinned: [],
+  order: 0,
+  published: true,
+};
+
+export function GalleryEditor({slug}: {slug: string | undefined}) {
+  const toast = useToast();
+  const isNew = slug === undefined;
+  const loaded = useLoad<Gallery>(() => (slug ? api.gallery(slug) : Promise.resolve(BLANK)), [slug]);
+  const photos = useLoad(() => api.photos(), []);
+  const facets = useLoad(() => api.facets(), []);
+  const [draft, setDraft] = useState<Gallery>();
+  const [saved, setSaved] = useState<Gallery>();
+  const [errors, setErrors] = useState<FieldErrors>({});
+  const [slugTouched, setSlugTouched] = useState(!isNew);
+  const [order, setOrder] = useState('0');
+  const [saving, setSaving] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
+
+  useEffect(() => {
+    if (!loaded.data) return;
+    setDraft(loaded.data);
+    setSaved(loaded.data);
+    setOrder(String(loaded.data.order));
+  }, [loaded.data]);
+
+  const dirty = Boolean(draft && saved && JSON.stringify(draft) !== JSON.stringify(saved));
+  useDirty(dirty);
+
+  const published = useMemo<Photo[]>(() => (photos.data ?? []).filter((p) => p.published), [photos.data]);
+  const preview = useMemo(() => (draft ? resolveGallery(draft, published) : []), [draft, published]);
+  const byFilter = useMemo(() => (draft ? resolveGallery({...draft, include: [], exclude: [], pinned: []}, published) : []), [draft, published]);
+
+  if (loaded.error) {
+    return (
+      <Page title="Gallery">
+        <Banner status="error" title="Could not open this gallery" description={loaded.error} />
+        <Link href="#/galleries">Back to galleries</Link>
+      </Page>
+    );
+  }
+  if (!draft) {
+    return (
+      <Page title="Gallery">
+        <Spinner label="Loading gallery" />
+      </Page>
+    );
+  }
+
+  const set = (change: Partial<Gallery>) => setDraft({...draft, ...change});
+  const setFilter = (change: Partial<Gallery['filter']>) => set({filter: {...draft.filter, ...change}});
+  const usesFilter = hasFacets(draft.filter) || draft.filter.favorites;
+  const yearOptions = (facets.data?.years ?? []).map((y) => ({id: String(y.year), count: y.count, label: {en: String(y.year)}}));
+
+  const save = async () => {
+    setSaving(true);
+    try {
+      const result = isNew ? await api.createGallery(draft) : await api.saveGallery(slug, draft);
+      setErrors({});
+      setSaved(result);
+      setDraft(result);
+      toast({body: `Saved gallery "${result.title.en}".`});
+      if (isNew || result.slug !== slug) navigate(`/galleries/${result.slug}`, {force: true});
+    } catch (err) {
+      setErrors(toFieldErrors(err));
+      toast({body: errorMessage(err), type: 'error'});
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const remove = async () => {
+    try {
+      await api.deleteGallery(slug!);
+      toast({body: `Deleted gallery "${draft.title.en}".`});
+      navigate('/galleries', {force: true});
+    } catch (err) {
+      setConfirmDelete(false);
+      toast({body: errorMessage(err), type: 'error'});
+    }
+  };
+
+  return (
+    <Page
+      title={isNew ? 'New gallery' : (saved?.title.en ?? 'Gallery')}
+      description={
+        <>
+          <Link href="#/galleries">Galleries</Link> / {isNew ? 'new' : slug}
+        </>
+      }
+      actions={
+        <>
+          <Text type="supporting" color="secondary" aria-live="polite">
+            {dirty ? 'Unsaved changes' : isNew ? '' : 'All changes saved'}
+          </Text>
+          <Button label={isNew ? 'Create gallery' : 'Save'} variant="primary" onClick={() => void save()} isLoading={saving} />
+        </>
+      }
+    >
+      <div className="editor-columns form-first">
+        <VStack gap={4}>
+          <Card padding={6}>
+            <VStack gap={4}>
+              <GroupTitle title="Details" />
+              <LocalizedField
+                label="Title"
+                path="title"
+                value={draft.title}
+                isRequired
+                errors={errors}
+                onChange={(title) => set(slugTouched ? {title} : {title, slug: slugify(title.en)})}
+              />
+              <LocalizedField label="Description" path="description" value={draft.description} onChange={(description) => set({description})} errors={errors} multiline />
+              <Grid columns={{minWidth: 200}} gap={3}>
+                <TextInput
+                  label="Link address"
+                  description={`/galleries/${draft.slug || '…'}`}
+                  value={draft.slug}
+                  isRequired
+                  htmlName="slug"
+                  onChange={(v) => {
+                    setSlugTouched(true);
+                    set({slug: v.toLowerCase().replace(/[^a-z0-9-]/g, '-')});
+                  }}
+                  status={fieldStatus(errors, 'slug')}
+                />
+                <TextInput
+                  label="Position"
+                  description="Lower numbers come first."
+                  value={order}
+                  inputMode="numeric"
+                  htmlName="order"
+                  onChange={(v) => {
+                    const clean = v.replace(/[^\d-]/g, '').slice(0, 5);
+                    setOrder(clean);
+                    set({order: Number.parseInt(clean, 10) || 0});
+                  }}
+                  status={fieldStatus(errors, 'order')}
+                />
+              </Grid>
+              <Switch label="Published" description="Hidden galleries are not built into the site." value={draft.published} onChange={(v) => set({published: v})} htmlName="published" />
+            </VStack>
+          </Card>
+
+          <Card padding={6}>
+            <VStack gap={4}>
+              <GroupTitle title="Saved filter" hint="Photos matching every row are included automatically, now and in the future. Values inside one row are alternatives. Leave it empty for a purely hand-picked gallery." />
+              <TokenField label="Photography type" options={facets.data?.types ?? []} value={draft.filter.types} onChange={(types) => setFilter({types})} htmlName="filter.types" />
+              <TokenField label="Country" options={facets.data?.countries ?? []} value={draft.filter.countries} onChange={(countries) => setFilter({countries})} htmlName="filter.countries" />
+              <TokenField label="Tags" options={facets.data?.tags ?? []} value={draft.filter.tags} onChange={(tags) => setFilter({tags})} htmlName="filter.tags" />
+              <TokenField label="Year" options={yearOptions} value={draft.filter.years.map(String)} onChange={(ids) => setFilter({years: ids.map(Number).filter(Number.isInteger)})} htmlName="filter.years" />
+              <Grid columns={{minWidth: 220}} gap={3} align="end">
+                <SegmentedControl label="Colour" value={draft.filter.color ?? 'any'} onChange={(v) => setFilter({color: v === 'any' ? null : (v as 'color' | 'bw')})} layout="fill">
+                  <SegmentedControlItem value="any" label="Any" />
+                  <SegmentedControlItem value="color" label="Colour" />
+                  <SegmentedControlItem value="bw" label="B&W" />
+                </SegmentedControl>
+                <Switch label="Favourites only" value={draft.filter.favorites} onChange={(favorites) => setFilter({favorites})} htmlName="filter.favorites" />
+              </Grid>
+              <Text type="supporting" color="secondary" aria-live="polite">
+                {usesFilter ? `The filter matches ${byFilter.length} published ${byFilter.length === 1 ? 'photo' : 'photos'}.` : 'No filter set.'}
+              </Text>
+            </VStack>
+          </Card>
+
+          <Card padding={6}>
+            <VStack gap={5}>
+              <GroupTitle title="By hand" />
+              <PhotoList label="Added photos" hint="Always in the gallery, whatever the filter says." photos={published} value={draft.include} onChange={(include) => set({include})} isMultiple addLabel="Add photos" />
+              <PhotoList label="Removed photos" hint="Kept out even when the filter matches them." photos={published} value={draft.exclude} onChange={(exclude) => set({exclude})} isMultiple addLabel="Remove photos" />
+              <PhotoList label="Pinned to the front" hint="Shown first, in this order. The rest follow the sort order." photos={preview} value={draft.pinned} onChange={(pinned) => set({pinned})} isMultiple addLabel="Pin photos" />
+              <PhotoList label="Cover photo" hint="Shown on the Galleries page. Defaults to the first photo." photos={preview} value={draft.cover ? [draft.cover] : []} onChange={(ids) => set({cover: ids[0]})} />
+              <Selector label="Sort order" options={SORT_OPTIONS} value={draft.sort} onChange={(v) => v && set({sort: v as Sort})} width={280} />
+            </VStack>
+          </Card>
+
+          {!isNew ? (
+            <HStack>
+              <Button label="Delete gallery" variant="destructive" size="sm" onClick={() => setConfirmDelete(true)} />
+            </HStack>
+          ) : null}
+        </VStack>
+
+        <Card padding={6} className="sticky">
+          <VStack gap={4}>
+            <GroupTitle title={`Preview · ${preview.length} ${preview.length === 1 ? 'photo' : 'photos'}`} hint="What visitors will see, in order. Hidden photos are left out." />
+            {preview.length === 0 ? (
+              <Text color="secondary">No photos yet. Set a filter or add photos by hand.</Text>
+            ) : (
+              <ul className="preview-grid" aria-label="Gallery preview" data-count={preview.length}>
+                {preview.map((p) => (
+                  <li key={p.id} title={p.title.en}>
+                    <PhotoThumb photo={p} ratio="square" />
+                  </li>
+                ))}
+              </ul>
+            )}
+          </VStack>
+        </Card>
+      </div>
+
+      <AlertDialog
+        isOpen={confirmDelete}
+        onOpenChange={setConfirmDelete}
+        title="Delete this gallery?"
+        description={`"${draft.title.en}" will be removed. The photos themselves stay.`}
+        actionLabel="Delete gallery"
+        onAction={() => void remove()}
+      />
+    </Page>
+  );
+}

@@ -1,0 +1,235 @@
+import {useEffect, useState} from 'react';
+import {AlertDialog} from '@astryxdesign/core/AlertDialog';
+import {Banner} from '@astryxdesign/core/Banner';
+import {Button} from '@astryxdesign/core/Button';
+import {Card} from '@astryxdesign/core/Card';
+import {FileInput} from '@astryxdesign/core/FileInput';
+import {Grid} from '@astryxdesign/core/Grid';
+import {HStack, VStack} from '@astryxdesign/core/Layout';
+import {Link} from '@astryxdesign/core/Link';
+import {SegmentedControl, SegmentedControlItem} from '@astryxdesign/core/SegmentedControl';
+import {Spinner} from '@astryxdesign/core/Spinner';
+import {Switch} from '@astryxdesign/core/Switch';
+import {Text} from '@astryxdesign/core/Text';
+import {TextInput} from '@astryxdesign/core/TextInput';
+import {useToast} from '@astryxdesign/core/Toast';
+import type {Photo} from '@portfolio/content';
+import {api, errorMessage, toFieldErrors, type FieldErrors} from '../api.ts';
+import {navigate, useDirty} from '../router.ts';
+import {GroupTitle, LocalizedField, Page, TokenField, fieldStatus, thumbUrl, useLoad} from '../ui.tsx';
+
+export function PhotoEditor({id}: {id: string}) {
+  const toast = useToast();
+  const loaded = useLoad(() => api.photo(id), [id]);
+  const facets = useLoad(() => api.facets(), [id]);
+  const [draft, setDraft] = useState<Photo>();
+  const [saved, setSaved] = useState<Photo>();
+  const [errors, setErrors] = useState<FieldErrors>({});
+  const [year, setYear] = useState('');
+  const [saving, setSaving] = useState(false);
+  const [replacing, setReplacing] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  const [bust, setBust] = useState(0);
+
+  useEffect(() => {
+    if (!loaded.data) return;
+    setDraft(loaded.data);
+    setSaved(loaded.data);
+    setYear(loaded.data.year ? String(loaded.data.year) : '');
+  }, [loaded.data]);
+
+  const dirty = Boolean(draft && saved && JSON.stringify(draft) !== JSON.stringify(saved));
+  useDirty(dirty);
+
+  if (loaded.error) {
+    return (
+      <Page title="Photo">
+        <Banner status="error" title="Could not open this photo" description={loaded.error} />
+        <Link href="#/photos">Back to photos</Link>
+      </Page>
+    );
+  }
+  if (!draft) {
+    return (
+      <Page title="Photo">
+        <Spinner label="Loading photo" />
+      </Page>
+    );
+  }
+
+  const set = (change: Partial<Photo>) => setDraft({...draft, ...change});
+  const setCredit = (key: 'author' | 'license' | 'licenseUrl' | 'source', value: string) => {
+    const credit = {...draft.credit, [key]: value || undefined};
+    set({credit: Object.values(credit).some(Boolean) ? credit : undefined});
+  };
+
+  const save = async (change: Partial<Photo> = {}) => {
+    setSaving(true);
+    try {
+      const photo = await api.savePhoto({...draft, ...change});
+      setDraft(photo);
+      setSaved(photo);
+      setErrors({});
+      facets.reload();
+      toast({body: photo.published ? 'Saved. The photo is live on the next site build.' : 'Saved as hidden.'});
+    } catch (err) {
+      setErrors(toFieldErrors(err));
+      toast({body: errorMessage(err), type: 'error'});
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const replace = async (picked: File | File[] | null) => {
+    const file = Array.isArray(picked) ? picked[0] : picked;
+    if (!file) return;
+    setReplacing(true);
+    try {
+      const photo = await api.replaceImage(id, file);
+      // Keep unsaved text edits; only the image-owned fields change.
+      setDraft({...draft, file: photo.file, image: photo.image, exif: photo.exif});
+      setSaved(saved ? {...saved, file: photo.file, image: photo.image, exif: photo.exif} : photo);
+      setBust((n) => n + 1);
+      toast({body: 'Image replaced and resized.'});
+    } catch (err) {
+      toast({body: errorMessage(err), type: 'error'});
+    } finally {
+      setReplacing(false);
+    }
+  };
+
+  const remove = async () => {
+    try {
+      await api.deletePhoto(id);
+      toast({body: `Deleted "${draft.title.en}".`});
+      navigate('/photos', {force: true});
+    } catch (err) {
+      setConfirmDelete(false);
+      toast({body: errorMessage(err), type: 'error'});
+    }
+  };
+
+  const exif = draft.exif ? [draft.exif.camera, draft.exif.lens, draft.exif.focalLength, draft.exif.aperture, draft.exif.shutter, draft.exif.iso ? `ISO ${draft.exif.iso}` : null].filter(Boolean) : [];
+
+  return (
+    <Page
+      title={saved?.title.en ?? 'Photo'}
+      description={
+        <>
+          <Link href="#/photos">Photos</Link> / {id}
+        </>
+      }
+      actions={
+        <>
+          <Text type="supporting" color="secondary" aria-live="polite">
+            {dirty ? 'Unsaved changes' : 'All changes saved'}
+          </Text>
+          {!draft.published ? <Button label="Save & publish" onClick={() => void save({published: true})} isDisabled={saving} /> : null}
+          <Button label="Save" variant="primary" onClick={() => void save()} isLoading={saving} />
+        </>
+      }
+    >
+      {!draft.published ? <Banner status="warning" title="Hidden" description="This photo is not shown on the site until you publish it." collapsible={false} /> : null}
+
+      <div className="editor-columns">
+        <VStack gap={4} className="sticky">
+          <Card padding={4}>
+            <VStack gap={3}>
+              <img className="preview" src={`${thumbUrl(draft, 1280)}?v=${bust}`} alt={draft.title.en} width={draft.image.width} height={draft.image.height} style={{backgroundColor: draft.image.dominant}} />
+              <Text type="supporting" color="secondary">
+                {draft.image.width} × {draft.image.height} px · {draft.file}
+              </Text>
+              {exif.length > 0 ? (
+                <Text type="supporting" color="secondary">
+                  {exif.join(' · ')}
+                </Text>
+              ) : (
+                <Text type="supporting" color="secondary">
+                  No camera data in this file.
+                </Text>
+              )}
+            </VStack>
+          </Card>
+          <Card padding={4}>
+            <VStack gap={3}>
+              <FileInput label="Replace image" description="Keeps all details; every size is regenerated." accept="image/jpeg,image/png,image/webp,image/tiff,image/avif" value={null} onChange={(f) => void replace(f)} isLoading={replacing} isDisabled={replacing} placeholder="Choose a new file" />
+              <HStack>
+                <Button label="Delete photo" variant="destructive" size="sm" onClick={() => setConfirmDelete(true)} />
+              </HStack>
+            </VStack>
+          </Card>
+        </VStack>
+
+        <VStack gap={4}>
+          <Card padding={6}>
+            <VStack gap={4}>
+              <GroupTitle title="Text" hint="Polish is optional; the site shows English where Polish is empty." />
+              <LocalizedField label="Title" path="title" value={draft.title} onChange={(title) => set({title})} errors={errors} isRequired />
+              <LocalizedField label="Description" path="description" value={draft.description} onChange={(description) => set({description})} errors={errors} multiline />
+            </VStack>
+          </Card>
+
+          <Card padding={6}>
+            <VStack gap={4}>
+              <GroupTitle title="Categories" hint="Pick existing values or type a new one and press Enter. New values show up in the site filters automatically." />
+              <TokenField label="Photography type" options={facets.data?.types ?? []} value={draft.types} onChange={(types) => set({types})} canCreate htmlName="types" status={fieldStatus(errors, 'types')} description="One photo can have several, e.g. Landscape and Travel." />
+              <Grid columns={{minWidth: 220}} gap={3}>
+                <TokenField label="Country" options={facets.data?.countries ?? []} value={draft.country ? [draft.country] : []} onChange={(ids) => set({country: ids.at(-1)})} canCreate max={1} htmlName="country" status={fieldStatus(errors, 'country')} />
+                <TextInput label="Region or place" value={draft.region ?? ''} onChange={(v) => set({region: v || undefined})} placeholder="e.g. Dolomites" htmlName="region" status={fieldStatus(errors, 'region')} />
+              </Grid>
+              <TokenField label="Tags" options={facets.data?.tags ?? []} value={draft.tags} onChange={(tags) => set({tags})} canCreate htmlName="tags" status={fieldStatus(errors, 'tags')} />
+              <Grid columns={{minWidth: 220}} gap={3} align="end">
+                <TextInput
+                  label="Year"
+                  isOptional
+                  value={year}
+                  inputMode="numeric"
+                  placeholder="e.g. 2024"
+                  htmlName="year"
+                  onChange={(v) => {
+                    const digits = v.replace(/\D/g, '').slice(0, 4);
+                    setYear(digits);
+                    set({year: digits ? Number(digits) : undefined});
+                  }}
+                  status={fieldStatus(errors, 'year')}
+                />
+                <SegmentedControl label="Colour" value={draft.color} onChange={(v) => set({color: v as Photo['color']})} layout="fill">
+                  <SegmentedControlItem value="color" label="Colour" />
+                  <SegmentedControlItem value="bw" label="Black & white" />
+                </SegmentedControl>
+              </Grid>
+            </VStack>
+          </Card>
+
+          <Card padding={6}>
+            <VStack gap={4}>
+              <GroupTitle title="Visibility" />
+              <Switch label="Favourite" description="Favourites are what visitors see first on the Photos page." value={draft.favorite} onChange={(favorite) => set({favorite})} htmlName="favorite" />
+              <Switch label="Published" description="Turn off to keep the photo in the back panel only." value={draft.published} onChange={(published) => set({published})} htmlName="published" />
+            </VStack>
+          </Card>
+
+          <Card padding={6}>
+            <VStack gap={4}>
+              <GroupTitle title="Credit" hint="Only needed for photos that are not your own." />
+              <Grid columns={{minWidth: 220}} gap={3}>
+                <TextInput label="Author" value={draft.credit?.author ?? ''} onChange={(v) => setCredit('author', v)} htmlName="credit.author" />
+                <TextInput label="Licence" value={draft.credit?.license ?? ''} onChange={(v) => setCredit('license', v)} placeholder="e.g. CC BY-SA 4.0" htmlName="credit.license" />
+              </Grid>
+              <TextInput label="Source link" type="url" value={draft.credit?.source ?? ''} onChange={(v) => setCredit('source', v)} htmlName="credit.source" />
+            </VStack>
+          </Card>
+        </VStack>
+      </div>
+
+      <AlertDialog
+        isOpen={confirmDelete}
+        onOpenChange={setConfirmDelete}
+        title="Delete this photo?"
+        description={`"${draft.title.en}", its original file and all resized versions will be removed, and it will be taken out of any gallery. This cannot be undone from the back panel.`}
+        actionLabel="Delete photo"
+        onAction={() => void remove()}
+      />
+    </Page>
+  );
+}
