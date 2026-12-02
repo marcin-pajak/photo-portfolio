@@ -1,6 +1,42 @@
 # AGENTS.md
 
-Project-specific guidance for AI coding agents.
+Rules for any coding agent (and a reminder for humans).
+
+## Changes go through pull requests
+
+- **Never commit or push to `main`.** Every change, however small, goes on a branch and through a pull request.
+- Start from an up-to-date `main`: `git checkout main && git pull && git checkout -b <topic>`.
+- Keep pull requests small: one fix or one feature each. Content edits made in the back panel are changes too.
+- Open the PR with a description: what changed, why, trade-offs, how it was tested.
+- The `check` job of the CI workflow must pass before merge. **The repository owner merges**, not the agent.
+- Address review comments on the same branch and reply on the thread saying what changed.
+- After a merge: `git checkout main && git pull`, then branch again for the next change.
+- If a commit lands on a branch after its PR was merged, open a new PR for it. Do not cherry-pick onto `main`.
+
+## Guards
+
+GitHub's branch protection is not available for this private repo on the free plan, so the rule is enforced on the machine instead:
+
+- `.githooks/pre-push` refuses any push that would update `main`. Enable it once per clone with `git config core.hooksPath .githooks`.
+- `.claude/hooks/no-commits-on-main.sh` stops Claude Code before it commits, merges or pushes onto `main`.
+
+Neither replaces the rule above. If the repo moves to a plan with branch protection, turn it on (require a pull request and the CI check) and keep these as a second line.
+
+## Before pushing
+
+Run the full gate and push only when it passes:
+
+```sh
+pnpm check    # types, unit and API tests, production build, browser and accessibility tests
+```
+
+## Things that are easy to get wrong here
+
+- `packages/content` is the contract for both apps. Browser code imports `@portfolio/content/client` (no zod); only build-time and server code may import the full entry or `/node`.
+- After editing `packages/theme/src/portfolio.ts`, run `pnpm --filter @portfolio/theme build` and commit the generated files.
+- Renditions in `apps/web/public/media` are build products (`pnpm images`); never commit them.
+- The back panel writes to `content/`. Tests must use a temporary content directory, never the real one.
+- Open findings and known gaps live in `docs/decisions.md`; update it when one is fixed.
 
 <!-- ASTRYX:START -->
 Astryx v0.7.17 · 174 components

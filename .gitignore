@@ -9,7 +9,8 @@ apps/web/public/media
 test-results
 playwright-report
 seed/preview
-.claude
+.claude/settings.local.json
+.claude/build-start.txt
 seed/originals
 seed/preview
 apps/e2e/demo/out
