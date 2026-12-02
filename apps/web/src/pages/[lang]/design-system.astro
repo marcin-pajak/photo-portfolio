@@ -112,7 +112,14 @@ const radii = ['--radius-inner', '--radius-element', '--radius-container', '--ra
           <li><a class="chip" href="#ds-parts">Mountains</a></li>
         </ul>
         <dl class="meta-list"><dt>Location</dt><dd>Dolomites, Italy</dd><dt>Year</dt><dd>2025</dd></dl>
+        <div class="gallery-card ds-frame" tabindex="0">
+          <div class="organic"><div class="organic__gap"><span class="pic ds-frame__fill"></span></div></div>
+        </div>
       </div>
+      <p class="ds-note">
+        Organic frame (gallery covers): a brand-green ring with a gap, clipped to a hand-drawn blob with CSS
+        <code>shape()</code>, rounded corners where that is unsupported. Hover or focus it: the accent grows around the ring.
+      </p>
       <p class="ds-note">
         Interactive controls (selectors, segmented control, tokens, pagination, lightbox) are Astryx components; see them
         in use on the Photos page. The back panel uses the full component set.
@@ -203,6 +210,12 @@ const radii = ['--radius-inner', '--radius-element', '--radius-container', '--ra
     width: 4rem;
     height: 4rem;
     border: 2px solid var(--color-text-primary);
+  }
+  .ds-frame {
+    width: min(100%, 16rem);
+  }
+  .ds-frame__fill {
+    background: var(--color-background-muted);
   }
   .ds-parts {
     display: grid;

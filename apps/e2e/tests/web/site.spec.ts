@@ -68,6 +68,27 @@ test.describe('pages', () => {
     await expect(page.locator('.masonry__item').first()).toBeVisible();
   });
 
+  test('gallery covers are framed, show the title only, and the frame reacts to hover and focus', async ({page}) => {
+    await page.goto('/en/galleries/');
+    const card = page.locator('.gallery-card').first();
+    const described = galleries.find((g) => g.description?.en);
+    if (described) await expect(page.getByText(described.description.en)).toHaveCount(0);
+    await expect(card.locator('.organic img')).toBeVisible();
+    const sweep = () => card.locator('.organic').evaluate((el) => getComputedStyle(el).getPropertyValue('--frame-sweep').trim());
+    expect(await sweep()).toBe('0deg');
+    await card.hover();
+    await expect.poll(sweep).toBe('360deg');
+    await page.mouse.move(0, 0);
+    await expect.poll(sweep).toBe('0deg');
+    await card.getByRole('link').focus();
+    await expect.poll(sweep).toBe('360deg');
+    // The description stays on the gallery's own page.
+    if (described) {
+      await page.goto(`/en/galleries/${described.slug}/`);
+      await expect(page.getByText(described.description.en)).toBeVisible();
+    }
+  });
+
   test('a photo page shows its details, credit and neighbours', async ({page}) => {
     const p = photos.find((x) => x.country && x.tags.length > 0)!;
     await page.goto(`/en/photos/${p.id}/`);

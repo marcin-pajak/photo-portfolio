@@ -306,6 +306,7 @@
     --color-border-error: var(--color-text-error);
     --duration-exit: var(--duration-fast);
     --astryx-theme-neutral-color-status-fill-accent: light-dark(#0074e2, #6d9cfe);
+    --color-brand-green: #4B624B;
   }
 
   :scope {
