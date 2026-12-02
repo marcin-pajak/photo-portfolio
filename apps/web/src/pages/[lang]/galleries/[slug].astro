@@ -38,6 +38,6 @@ const exploreHref = pureFilter ? `${href(lang, '/photos/')}${toQueryString({...g
       {description && <p class="lede">{description}</p>}
       <OrganicRule class="gallery-head__rule" />
     </header>
-    <GalleryGrid client:load photos={photos} lang={lang} taxonomy={taxonomy} membership={membership(lang)} label={title} />
+    <GalleryGrid client:load photos={photos} lang={lang} taxonomy={taxonomy} membership={membership(lang)} variant="gallery" label={title} />
   </div>
 </Base>

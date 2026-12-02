@@ -28,7 +28,13 @@ import {
 const loadViewer = () => import('./PhotoViewer');
 const PhotoViewer = lazy(loadViewer);
 
-const SIZES = '(min-width: 72em) 25vw, (min-width: 44em) 33vw, 50vw';
+const SIZES = {
+  grid: '(min-width: 72em) 25vw, (min-width: 44em) 33vw, 50vw',
+  gallery: '(min-width: 44em) 33vw, 50vw',
+  lead: '(min-width: 44em) 66vw, 100vw',
+};
+/** A landscape photo wide enough to carry a gallery as its lead image. */
+const LEAD_MIN_RATIO = 1.2;
 
 export interface PhotoGridProps {
   /** Photos shown as tiles. */
@@ -41,6 +47,12 @@ export interface PhotoGridProps {
   taxonomy: Taxonomy;
   /** Photo id → galleries it is in, shown in the dialog's details. */
   membership?: Record<string, {slug: string; title: Localized}[]>;
+  /**
+   * 'gallery' is for small curated sets: larger photos (three columns at
+   * most), tighter gaps, softened corners, and the first photo shown as a
+   * lead image two columns wide when it is a landscape shot.
+   */
+  variant?: 'grid' | 'gallery';
   /** Called after the dialog has closed, with the index it was on. */
   onViewerClose?: (index: number) => void;
   label: string;
@@ -54,7 +66,7 @@ export function place(p: PhotoCard, taxonomy: Taxonomy, lang: Lang): string {
 const photoPath = (lang: Lang, id: string) => `/${lang}/photos/${id}/`;
 const idFromPath = (pathname: string) => /^\/(?:en|pl)\/photos\/([a-z0-9-]+)\/$/.exec(pathname)?.[1];
 
-export default function PhotoGrid({photos, viewerPhotos, viewerOffset = 0, lang, taxonomy, membership, onViewerClose, label}: PhotoGridProps) {
+export default function PhotoGrid({photos, viewerPhotos, viewerOffset = 0, lang, taxonomy, membership, variant = 'grid', onViewerClose, label}: PhotoGridProps) {
   const all = viewerPhotos ?? photos;
   const [open, setOpen] = useState<number | null>(null);
   const [origin, setOrigin] = useState<{x: number; y: number}>();
@@ -119,14 +131,20 @@ export default function PhotoGrid({photos, viewerPhotos, viewerOffset = 0, lang,
   }, [open, photos]);
 
   return (
-    <div className="masonry" data-ready={ready || undefined}>
+    <div className={variant === 'gallery' ? 'masonry masonry--gallery' : 'masonry'} data-ready={ready || undefined}>
       <ul className="masonry__grid" aria-label={label} ref={grid}>
         {photos.map((p, i) => {
           const title = localize(p.title, lang);
           const where = place(p, taxonomy, lang);
-          const span = Math.round((100 * p.image.height) / p.image.width);
+          const ratio = p.image.width / p.image.height;
+          // Only the first tile can be wide: anywhere else it would leave holes.
+          const lead = variant === 'gallery' && i === 0 && ratio >= LEAD_MIN_RATIO;
+          const span = Math.round(((lead ? 200 : 100) * p.image.height) / p.image.width);
+          const sizes = lead ? SIZES.lead : SIZES[variant];
+          const maxWidth = lead ? 1920 : FULL_QUALITY.grid;
+          const saverWidth = lead ? 800 : DATA_SAVER.grid;
           return (
-            <li key={p.id} className="masonry__item" style={{'--span': span} as React.CSSProperties}>
+            <li key={p.id} className={lead ? 'masonry__item masonry__item--lead' : 'masonry__item'} style={{'--span': span} as React.CSSProperties}>
               <a
                 className="masonry__link"
                 href={photoPath(lang, p.id)}
@@ -144,17 +162,17 @@ export default function PhotoGrid({photos, viewerPhotos, viewerOffset = 0, lang,
                 <picture className="pic" style={{'--dom': p.image.dominant, backgroundImage: `url(${p.image.lqip})`} as React.CSSProperties}>
                   <source
                     type="image/avif"
-                    srcSet={srcset(p.id, p.image, 'avif', {maxWidth: FULL_QUALITY.grid})}
-                    data-saver-srcset={srcset(p.id, p.image, 'avif', {maxWidth: DATA_SAVER.grid})}
-                    sizes={SIZES}
+                    srcSet={srcset(p.id, p.image, 'avif', {maxWidth})}
+                    data-saver-srcset={srcset(p.id, p.image, 'avif', {maxWidth: saverWidth})}
+                    sizes={sizes}
                   />
                   <source
                     type="image/webp"
-                    srcSet={srcset(p.id, p.image, 'webp', {maxWidth: FULL_QUALITY.grid})}
-                    data-saver-srcset={srcset(p.id, p.image, 'webp', {maxWidth: DATA_SAVER.grid})}
-                    sizes={SIZES}
+                    srcSet={srcset(p.id, p.image, 'webp', {maxWidth})}
+                    data-saver-srcset={srcset(p.id, p.image, 'webp', {maxWidth: saverWidth})}
+                    sizes={sizes}
                   />
-                  <img src={fallbackUrl(p.id, p.image)} alt={title} width={p.image.width} height={p.image.height} loading="lazy" decoding="async" />
+                  <img src={fallbackUrl(p.id, p.image)} alt={title} width={p.image.width} height={p.image.height} loading={lead ? 'eager' : 'lazy'} decoding="async" />
                 </picture>
                 <span className="masonry__caption" aria-hidden="true">
                   <span>{title}</span>

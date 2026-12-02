@@ -78,6 +78,17 @@ link now share one line above the title, separated by small green pebbles, and a
 hand-drawn green rule closes the header. The rule is a filled SVG shape rather than
 a stroked line, so its thickness can swell and thin like a brush stroke.
 
+## 4d. Gallery grids are looser than the archive
+
+Galleries are small curated sets, so their grid trades structure for presence:
+three columns at most, gaps of about 10px, corners softened unevenly at rest, and
+the first photo shown two columns wide when it is a landscape shot.
+**Why only the first:** in a masonry grid a wide tile anywhere else needs two
+columns free at the same height, which leaves holes above it. The lead photo is
+chosen with the gallery's pinned order.
+**Limit:** the gap cannot go below 8px, because the hover and focus ring is drawn in it.
+The Photos archive keeps the regular four-column grid.
+
 ## 5. Handwritten quote without a font download
 
 The quote is converted to glyph outlines at build time and animated with CSS. The
