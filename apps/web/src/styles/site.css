@@ -986,13 +986,83 @@ main {
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
   }
 }
-.about .pic {
-  border-radius: var(--radius-element);
+/* The portrait sits in the same organic frame as the gallery covers, upright. */
+.about__photo {
+  --gap: 0.5rem;
+}
+.about__photo .pic {
   aspect-ratio: 4 / 5;
 }
 .about__text {
   display: grid;
-  gap: var(--spacing-6);
+  gap: clamp(1.5rem, 3vw, 2.25rem);
+}
+/* Sections of text, each after the first introduced by a short green stroke. */
+.about__section {
+  display: grid;
+  gap: var(--spacing-4);
+}
+.about__section h2 {
+  font-size: var(--display-3);
+}
+/* A narrower column than the site's usual measure: shorter lines, more air. */
+.about__section .prose {
+  max-width: 46ch;
+}
+
+/* A heading introduced by a green pebble, the same mark as in dot lists. */
+.pebble-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+}
+.pebble-heading::before {
+  content: '';
+  flex: none;
+  width: 0.5em;
+  height: 0.45em;
+  border-radius: 50%;
+  background: var(--color-brand-green);
+}
+@supports (clip-path: shape(from 0% 0%, line to 100% 0%, close)) {
+  .pebble-heading::before {
+    border-radius: 0;
+    clip-path: shape(
+      from 44% 0%,
+      curve to 100% 46% with 80% 0% / 100% 14%,
+      curve to 56% 100% with 100% 82% / 86% 100%,
+      curve to 0% 58% with 22% 100% / 0% 88%,
+      curve to 44% 0% with 0% 22% / 14% 0%,
+      close
+    );
+  }
+  /* Turn the pebble on alternate sections so they do not look stamped. */
+  section:nth-of-type(even) > .pebble-heading::before {
+    rotate: 140deg;
+  }
+}
+.about__section .organic-rule {
+  margin-bottom: var(--spacing-2);
+}
+.about__contact {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--spacing-2) var(--spacing-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 1.0625rem;
+}
+.about__contact li {
+  display: contents;
+}
+.about__contact span {
+  color: var(--color-text-secondary);
+}
+.about__contact a,
+.about__contact .about__email {
+  justify-self: start;
+  color: var(--color-text-primary);
 }
 
 /* ── Motion preferences ─────────────────────────────────────────────── */

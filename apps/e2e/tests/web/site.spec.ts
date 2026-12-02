@@ -154,6 +154,26 @@ test.describe('pages', () => {
     await expect(page.getByRole('heading', {level: 1})).toHaveText(site.about.heading.pl);
   });
 
+  test('about: framed photo, a Bio section, and Contact only when contact details exist', async ({page}) => {
+    await page.goto('/en/about/');
+    await expect(page.locator('.about__photo.organic img')).toBeVisible();
+    await expect(page.getByRole('heading', {level: 2, name: 'Bio'})).toBeVisible();
+    await expect(page.locator('.about__section .prose p').first()).toContainText(site.about.body.en.split('\n')[0]!.slice(0, 40));
+    const hasContact = !!(site.contact?.email || site.contact?.instagram);
+    await expect(page.getByRole('heading', {level: 2, name: 'Contact'})).toHaveCount(hasContact ? 1 : 0);
+    // The short stroke only appears between sections, never above the first.
+    await expect(page.locator('.about__section .organic-rule--short')).toHaveCount(hasContact ? 1 : 0);
+
+    // An email address must never be written whole in the HTML (harvesters),
+    // yet visitors get a working link.
+    const email: string | undefined = site.contact?.email;
+    if (email) {
+      const html = await (await page.request.get('/en/about/')).text();
+      expect(html).not.toContain(email);
+      await expect(page.locator(`.about__contact a[href="mailto:${email}"]`)).toHaveText(email);
+    }
+  });
+
   test('unknown URLs get the 404 page', async ({page}) => {
     const res = await page.goto('/en/nope/');
     expect(res?.status()).toBe(404);

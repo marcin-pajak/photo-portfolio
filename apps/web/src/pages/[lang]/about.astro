@@ -2,6 +2,7 @@
 import {localize, type Lang} from '@portfolio/content/client';
 import Base from '../../layouts/Base.astro';
 import Picture from '../../components/Picture.astro';
+import OrganicRule from '../../components/OrganicRule.astro';
 import {content} from '../../lib/content';
 import {langPaths, ui} from '../../i18n/ui';
 
@@ -12,22 +13,62 @@ const {site, byId} = content();
 const photo = site.about.photo ? byId.get(site.about.photo) : undefined;
 const heading = localize(site.about.heading, lang) || t.about.title;
 const paragraphs = localize(site.about.body, lang).split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
-const instagram = site.contact.instagram?.replace(/^@/, '');
+// Accepts "@handle", "handle" or a full profile link.
+const instagram = site.contact.instagram
+  ?.trim()
+  .replace(/^https?:\/\/(www\.)?instagram\.com\//i, '')
+  .replace(/^@/, '')
+  .replace(/[/?#].*$/, '');
+const hasContact = !!(site.contact.email || instagram);
+// The address never appears whole in the HTML, where harvesters look for it:
+// the page carries a readable "[at]" form plus the two halves reversed, and
+// the script below assembles a real link in the visitor's browser.
+const reverse = (v: string) => [...v].reverse().join('');
+const [emailUser = '', emailDomain = ''] = (site.contact.email ?? '').split('@');
+const emailParts = {
+  user: reverse(emailUser),
+  domain: reverse(emailDomain),
+  readable: `${emailUser} [at] ${emailDomain.replace(/\./g, ' [dot] ')}`,
+};
 ---
 
 <Base lang={lang} title={t.about.title} description={paragraphs[0]} image={photo}>
   <div class="wrap page">
     <div class="about">
-      {photo && <Picture id={photo.id} image={photo.image} alt={localize(photo.title, lang)} sizes="(min-width: 56em) 42vw, 100vw" maxWidth={1920} saverMaxWidth={800} eager />}
+      {
+        photo && (
+          <div class="organic about__photo">
+            <div class="organic__gap">
+              <Picture id={photo.id} image={photo.image} alt={localize(photo.title, lang)} sizes="(min-width: 56em) 42vw, 100vw" maxWidth={1920} saverMaxWidth={800} eager />
+            </div>
+          </div>
+        )
+      }
       <div class="about__text">
         <h1>{heading}</h1>
-        <div class="prose">{paragraphs.map((p) => <p>{p}</p>)}</div>
+        <section class="about__section" aria-labelledby="bio-heading">
+          <h2 id="bio-heading" class="pebble-heading">{t.about.bio}</h2>
+          <div class="prose">{paragraphs.map((p) => <p>{p}</p>)}</div>
+        </section>
         {
-          (site.contact.email || instagram) && (
-            <section aria-labelledby="contact-heading" class="prose">
-              <h2 id="contact-heading" style="font-size: var(--display-3)">{t.about.contact}</h2>
-              {site.contact.email && <p><a class="text-link" href={`mailto:${site.contact.email}`}>{site.contact.email}</a></p>}
-              {instagram && <p><a class="text-link" href={`https://www.instagram.com/${instagram}/`} rel="me noopener">Instagram @{instagram}</a></p>}
+          hasContact && (
+            <section class="about__section" aria-labelledby="contact-heading">
+              <OrganicRule short />
+              <h2 id="contact-heading" class="pebble-heading">{t.about.contact}</h2>
+              <ul class="about__contact">
+                {site.contact.email && (
+                  <li>
+                    <span>{t.about.email}</span>
+                    <span class="about__email" data-u={emailParts.user} data-d={emailParts.domain}>{emailParts.readable}</span>
+                  </li>
+                )}
+                {instagram && (
+                  <li>
+                    <span>Instagram</span>
+                    <a class="quiet-link" href={`https://www.instagram.com/${instagram}/`} rel="me noopener">@{instagram}</a>
+                  </li>
+                )}
+              </ul>
             </section>
           )
         }
@@ -35,3 +76,17 @@ const instagram = site.contact.instagram?.replace(/^@/, '');
     </div>
   </div>
 </Base>
+
+<script>
+  // Turn the protected address into an ordinary email link.
+  for (const el of document.querySelectorAll<HTMLElement>('.about__email')) {
+    const flip = (v: string) => [...v].reverse().join('');
+    const address = `${flip(el.dataset.u ?? '')}@${flip(el.dataset.d ?? '')}`;
+    if (address.length < 3) continue;
+    const link = document.createElement('a');
+    link.className = 'quiet-link';
+    link.href = `mailto:${address}`;
+    link.textContent = address;
+    el.replaceWith(link);
+  }
+</script>

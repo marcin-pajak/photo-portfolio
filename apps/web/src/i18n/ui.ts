@@ -77,7 +77,7 @@ const en = {
     intro: 'Fine-art prints are in preparation.',
     body: 'A small selection of photographs will be available as signed, limited-edition prints. Check back soon.',
   },
-  about: {title: 'About', contact: 'Contact'},
+  about: {title: 'About', bio: 'Bio', contact: 'Contact', email: 'Email'},
   notFound: {title: 'Page not found', body: 'The page you are looking for does not exist or has moved.', home: 'Back to home'},
   footer: {rights: 'All rights reserved.', sample: 'Sample photographs are credited on their own pages.'},
 };
@@ -162,7 +162,7 @@ const pl: Dict = {
     intro: 'Wydruki kolekcjonerskie są w przygotowaniu.',
     body: 'Niewielki wybór zdjęć będzie dostępny jako sygnowane odbitki w limitowanych edycjach. Zajrzyj tu wkrótce.',
   },
-  about: {title: 'O mnie', contact: 'Kontakt'},
+  about: {title: 'O mnie', bio: 'Bio', contact: 'Kontakt', email: 'E-mail'},
   notFound: {title: 'Nie znaleziono strony', body: 'Strona, której szukasz, nie istnieje lub została przeniesiona.', home: 'Wróć na stronę główną'},
   footer: {rights: 'Wszelkie prawa zastrzeżone.', sample: 'Autorzy przykładowych zdjęć są podani na ich stronach.'},
 };

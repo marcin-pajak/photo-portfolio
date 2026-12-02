@@ -160,7 +160,8 @@ saveSite({
       pl: 'Jestem fotografem, którego przyciągają ciche krajobrazy: górskie granie przed wschodem słońca, puste wybrzeża i geometria miejsc ukształtowanych przez wodę i wiatr.\n\nTo portfolio zbiera prace z Islandii, Dolomitów, Polski, Holandii i dalszych stron. Każde zdjęcie można przeglądać według miejsca, tematu i nastroju.\n\nTen tekst jest przykładowy. Zmień go w panelu, w sekcji Strona.',
     },
   },
-  contact: {},
+  // Placeholders (example.com is a reserved domain). Replace in the back panel under Site.
+  contact: {email: 'hello@example.com', instagram: '@your.handle'},
 });
 
 console.log(`[seed] ${photos.length} photos, ${galleries.length} galleries. Hero: ${hero?.id}`);
