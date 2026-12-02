@@ -108,13 +108,13 @@ async function siteTour({page, pause, click, scroll}) {
 
   // Combine filters.
   await click(page.getByRole('radio', {name: /All photos/}), 1200);
-  await click(page.getByRole('group', {name: 'Filters'}).getByLabel('Country', {exact: true}), 900);
-  await click(page.getByRole('option', {name: /^Italy/}), 600);
-  await click(page.getByRole('option', {name: /^Poland/}), 900);
+  await click(page.getByRole('group', {name: 'Filters'}).getByRole('button', {name: /^Country/}), 900);
+  await click(page.locator('.filter__option', {hasText: /^Italy/}), 600);
+  await click(page.locator('.filter__option', {hasText: /^Poland/}), 900);
   await page.keyboard.press('Escape');
   await pause(900);
-  await click(page.getByRole('group', {name: 'Filters'}).getByLabel('Type', {exact: true}), 900);
-  await click(page.getByRole('option', {name: /^Landscape/}), 900);
+  await click(page.getByRole('group', {name: 'Filters'}).getByRole('button', {name: /^Type/}), 900);
+  await click(page.locator('.filter__option', {hasText: /^Landscape/}), 900);
   await page.keyboard.press('Escape');
   await pause(1200);
   await scroll(420, 1500);
@@ -131,15 +131,16 @@ async function siteTour({page, pause, click, scroll}) {
   // Clear, sort, paginate.
   await scroll(0, 800);
   await click(page.getByRole('list', {name: 'Active filters'}).getByRole('button', {name: 'Clear filters'}), 1200);
-  await click(page.getByRole('combobox', {name: 'Sort'}), 800);
-  await click(page.getByRole('option', {name: 'Year, newest'}), 1200);
+  await page.getByRole('combobox', {name: 'Sort'}).selectOption({label: 'Year, newest'});
+  await pause(1200);
   await page.evaluate(() => window.scrollTo({top: document.body.scrollHeight, behavior: 'smooth'}));
   await pause(1800);
   await click(page.getByRole('navigation', {name: 'Pages'}).getByRole('link', {name: /2/}).first(), 2000);
 
   // Black & white only.
-  await click(page.getByRole('combobox', {name: 'Colour'}), 800);
-  await click(page.getByRole('option', {name: /^Black/}), 1500);
+  await click(page.getByRole('group', {name: 'Filters'}).getByRole('button', {name: /^Colour/}), 800);
+  await click(page.locator('.filter__option', {hasText: /^Black/}), 1200);
+  await page.keyboard.press('Escape');
   await scroll(450, 1500);
 
   // Galleries.

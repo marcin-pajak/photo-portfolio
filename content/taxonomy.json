@@ -19,7 +19,8 @@
   },
   "countries": {
     "algeria": {
-      "en": "Algeria"
+      "en": "Algeria",
+      "pl": "Algieria"
     },
     "canada": {
       "en": "Canada",
@@ -96,7 +97,8 @@
       "pl": "Wybrzeże"
     },
     "countryside": {
-      "en": "Countryside"
+      "en": "Countryside",
+      "pl": "Wieś"
     },
     "desert": {
       "en": "Desert",
