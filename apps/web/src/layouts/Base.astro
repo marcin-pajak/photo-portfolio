@@ -68,6 +68,10 @@ const isCurrent = (path: string) => pathname.startsWith(href(lang, path));
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <script is:inline set:html={saverScript} />
+    {/* The pebble to the left of the name is one of two stones, chosen afresh on each page load. */}
+    <script is:inline>
+      if (Math.random() < 0.5) document.documentElement.dataset.pebble = 'a';
+    </script>
     {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}
     <slot name="head" />
   </head>
@@ -75,11 +79,23 @@ const isCurrent = (path: string) => pathname.startsWith(href(lang, path));
     <a class="skip-link" href="#main">{t.skip}</a>
     <header class:list={['site-header', overlayHeader && 'site-header--overlay']}>
       <div class="wrap site-header__inner">
-        <a class="wordmark" href={href(lang)} aria-current={pathname === href(lang) ? 'page' : undefined}>{site.name}</a>
+        {/* Links, name, links: the reading and tab order matches what is on screen. */}
         <nav class="site-nav" aria-label={t.nav.label}>
-          <ul>
+          <ul class="site-nav__list site-nav__list--start">
             {
-              nav.map((item) => (
+              nav.slice(0, 2).map((item) => (
+                <li>
+                  <a href={href(lang, item.path)} aria-current={isCurrent(item.path) ? 'page' : undefined}>
+                    {t.nav[item.key]}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+          <a class="wordmark" href={href(lang)} aria-current={pathname === href(lang) ? 'page' : undefined}>{site.name}</a>
+          <ul class="site-nav__list site-nav__list--end">
+            {
+              nav.slice(2).map((item) => (
                 <li>
                   <a href={href(lang, item.path)} aria-current={isCurrent(item.path) ? 'page' : undefined}>
                     {t.nav[item.key]}
