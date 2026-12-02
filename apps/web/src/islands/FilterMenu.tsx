@@ -3,8 +3,16 @@
  *
  * Built from native parts so behaviour comes for free: a real button, and
  * real checkboxes (or radios, when only one value can be chosen) inside a
- * labelled group. Escape or a click outside closes the list and returns
- * focus to the button.
+ * labelled group.
+ *
+ * Keyboard, in the manner of a select:
+ *   on the button   Enter / Space / ArrowDown / ArrowUp open the list
+ *   in the list     ArrowDown / ArrowUp move between choices (wrapping,
+ *                   skipping unavailable ones); Home / End jump to the ends;
+ *                   typing letters jumps to the next choice that starts so;
+ *                   Space or Enter ticks or unticks
+ *   anywhere        Escape closes and returns focus to the button; moving
+ *                   focus out of the filter closes it too
  */
 import {useEffect, useId, useRef, useState} from 'react';
 
@@ -33,7 +41,22 @@ export default function FilterMenu({label, options, selected, onChange, single =
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  // Which end to land on when the list opens: 'last' after ArrowUp on the button.
+  const landOn = useRef<'first' | 'last'>('first');
+  const typed = useRef({text: '', at: 0});
   const id = useId();
+
+  const choices = () => [...(panel.current?.querySelectorAll<HTMLInputElement>('input:not(:disabled)') ?? [])];
+
+  // Opening puts focus in the list: on a ticked choice if there is one.
+  useEffect(() => {
+    if (!open) return;
+    const all = choices();
+    const target = landOn.current === 'last' ? all.at(-1) : (all.find((i) => i.checked) ?? all[0]);
+    landOn.current = 'first';
+    target?.focus();
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -62,7 +85,16 @@ export default function FilterMenu({label, options, selected, onChange, single =
   };
 
   return (
-    <div className="filter" ref={root} data-open={open || undefined} data-active={chosen.length > 0 || undefined}>
+    <div
+      className="filter"
+      ref={root}
+      data-open={open || undefined}
+      data-active={chosen.length > 0 || undefined}
+      // Tabbing (or clicking) away closes the list.
+      onBlur={(e) => {
+        if (!root.current?.contains(e.relatedTarget as Node | null)) setOpen(false);
+      }}
+    >
       <span className="filter__label" id={`${id}-label`}>
         {label}
       </span>
@@ -74,6 +106,12 @@ export default function FilterMenu({label, options, selected, onChange, single =
         aria-controls={`${id}-panel`}
         aria-labelledby={`${id}-label ${id}-value`}
         onClick={() => setOpen((v) => !v)}
+        onKeyDown={(e) => {
+          if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+          e.preventDefault();
+          landOn.current = e.key === 'ArrowUp' ? 'last' : 'first';
+          setOpen(true);
+        }}
       >
         <span className="filter__value" id={`${id}-value`}>
           {summary}
@@ -82,7 +120,46 @@ export default function FilterMenu({label, options, selected, onChange, single =
           <path d="M6 9l6 6 6-6" />
         </svg>
       </button>
-      <div className="filter__panel" id={`${id}-panel`} role="group" aria-labelledby={`${id}-label`} hidden={!open}>
+      <div
+        ref={panel}
+        className="filter__panel"
+        id={`${id}-panel`}
+        role="group"
+        aria-labelledby={`${id}-label`}
+        hidden={!open}
+        onKeyDown={(e) => {
+          if (e.altKey || e.ctrlKey || e.metaKey) return;
+          const all = choices();
+          const at = all.indexOf(document.activeElement as HTMLInputElement);
+          if (at < 0) return;
+          const go = (to: number) => {
+            e.preventDefault();
+            all[(to + all.length) % all.length]?.focus();
+          };
+          if (e.key === 'ArrowDown') go(at + 1);
+          else if (e.key === 'ArrowUp') go(at - 1);
+          else if (e.key === 'Home') go(0);
+          else if (e.key === 'End') go(all.length - 1);
+          else if (e.key === 'Enter') {
+            // Enter ticks like Space does (natively it would do nothing).
+            e.preventDefault();
+            all[at]!.click();
+          } else if (e.key.length === 1 && e.key !== ' ') {
+            // Type-ahead: letters typed in quick succession form a prefix.
+            const now = Date.now();
+            typed.current = {text: now - typed.current.at < 700 ? typed.current.text + e.key : e.key, at: now};
+            const prefix = typed.current.text.toLocaleLowerCase();
+            const label = (i: HTMLInputElement) => i.closest('label')?.querySelector('.filter__text')?.textContent?.toLocaleLowerCase() ?? '';
+            // Start after the current choice for a single letter, so repeats cycle.
+            const order = [...all.slice(at + (prefix.length === 1 ? 1 : 0)), ...all.slice(0, at + (prefix.length === 1 ? 1 : 0))];
+            const hit = order.find((i) => label(i).startsWith(prefix));
+            if (hit) {
+              e.preventDefault();
+              hit.focus();
+            }
+          }
+        }}
+      >
         <ul className="filter__options">
           {single && (
             <li>

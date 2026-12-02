@@ -70,23 +70,56 @@ test('no violations with a filter menu open and filters applied', async ({page})
   await scan(page);
 });
 
-test('keyboard: a filter menu opens, toggles with Space, and Escape returns focus to its button', async ({page, isMobile}) => {
+test('keyboard: a filter menu works like a select (arrows, Home/End, type-ahead, Space, Enter, Escape)', async ({page, isMobile}) => {
   test.skip(isMobile, 'hardware keyboard flow');
   await page.goto('/en/photos/?show=all');
   await expect(page.locator('.masonry[data-ready]')).toBeVisible();
-  const button = page.getByRole('group', {name: 'Filters'}).getByRole('button', {name: /^Type/});
+  const button = page.getByRole('group', {name: 'Filters'}).getByRole('button', {name: /^Tags/});
+  const boxes = page.getByRole('group', {name: 'Tags', exact: true}).getByRole('checkbox');
+  const total = await boxes.count();
+  const focusedLabel = () => page.evaluate(() => document.activeElement?.closest('label')?.querySelector('.filter__text')?.textContent ?? null);
+
+  // ArrowDown on the button opens the list on its first choice.
   await button.focus();
-  await page.keyboard.press('Enter');
+  await page.keyboard.press('ArrowDown');
   await expect(button).toHaveAttribute('aria-expanded', 'true');
-  await page.keyboard.press('Tab');
-  const first = page.getByRole('group', {name: 'Type', exact: true}).getByRole('checkbox').first();
-  await expect(first).toBeFocused();
+  await expect(boxes.first()).toBeFocused();
+
+  // Arrows move, and wrap at the ends.
+  await page.keyboard.press('ArrowDown');
+  await expect(boxes.nth(1)).toBeFocused();
+  await page.keyboard.press('ArrowUp');
+  await page.keyboard.press('ArrowUp');
+  await expect(boxes.nth(total - 1)).toBeFocused();
+  await page.keyboard.press('Home');
+  await expect(boxes.first()).toBeFocused();
+  await page.keyboard.press('End');
+  await expect(boxes.nth(total - 1)).toBeFocused();
+
+  // Typing a letter jumps to a choice that starts with it.
+  await page.keyboard.press('m');
+  expect((await focusedLabel())?.toLowerCase().startsWith('m')).toBe(true);
+
+  // Space ticks, Enter unticks; the URL follows.
   await page.keyboard.press('Space');
-  await expect(first).toBeChecked();
-  await expect(page).toHaveURL(/type=/);
+  await expect(page).toHaveURL(/tag=/);
+  await page.keyboard.press('Enter');
+  await expect(page).not.toHaveURL(/tag=/);
+
+  // Escape closes and hands focus back to the button.
   await page.keyboard.press('Escape');
   await expect(button).toHaveAttribute('aria-expanded', 'false');
   await expect(button).toBeFocused();
+
+  // ArrowUp opens on the last choice; tabbing away closes the list.
+  await page.keyboard.press('ArrowUp');
+  await expect(boxes.nth(total - 1)).toBeFocused();
+  await page.keyboard.press('Home');
+  await page.keyboard.press('Shift+Tab'); // back to the button: still inside the filter
+  await expect(button).toBeFocused();
+  await expect(button).toHaveAttribute('aria-expanded', 'true');
+  await page.keyboard.press('Shift+Tab'); // out of the filter
+  await expect(button).toHaveAttribute('aria-expanded', 'false');
 });
 
 test('keyboard: skip link, then tab order reaches navigation and content', async ({page, isMobile}) => {
