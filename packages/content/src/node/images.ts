@@ -1,0 +1,99 @@
+/**
+ * Image pipeline: one original in, a ladder of web renditions out.
+ *
+ *   <media>/<id>/<width>.avif   smallest files, modern browsers
+ *   <media>/<id>/<width>.webp   wide support
+ *   <media>/<id>/1280.jpg       social cards / legacy fallback
+ *
+ * Plus two things stored in the photo's JSON so pages can paint instantly:
+ * a ~20px blurred preview (inlined data URI) and the dominant colour.
+ */
+import {existsSync, mkdirSync, readdirSync, rmSync, statSync} from 'node:fs';
+import {join} from 'node:path';
+import sharp from 'sharp';
+import {FALLBACK_WIDTH, FORMATS, widthsFor} from '../media.ts';
+import type {ImageMeta, Photo} from '../schema.ts';
+import {paths} from './repo.ts';
+
+const QUALITY = {avif: 55, webp: 78, jpg: 82} as const;
+
+const hex = (n: number) => Math.round(n).toString(16).padStart(2, '0');
+
+/** Reads dimensions and builds the instant-paint placeholders. */
+export async function analyse(original: string): Promise<ImageMeta> {
+  // rotate() applies the EXIF orientation so portrait shots stay portrait.
+  const img = sharp(original).rotate();
+  const {data, info} = await img.clone().resize(24, 24, {fit: 'inside'}).webp({quality: 40}).toBuffer({resolveWithObject: true});
+  const meta = await sharp(await img.clone().resize(64, 64, {fit: 'inside'}).toBuffer()).stats();
+  const full = await img.clone().toBuffer({resolveWithObject: true});
+  void info;
+  const d = meta.dominant;
+  return {
+    width: full.info.width,
+    height: full.info.height,
+    lqip: `data:image/webp;base64,${data.toString('base64')}`,
+    dominant: `#${hex(d.r)}${hex(d.g)}${hex(d.b)}`,
+  };
+}
+
+export interface RenditionResult {
+  written: number;
+  skipped: number;
+}
+
+/** Writes any missing or stale renditions for one photo. */
+export async function renderPhoto(photo: Pick<Photo, 'id' | 'file' | 'image'>, opts: {force?: boolean} = {}): Promise<RenditionResult> {
+  const original = join(paths.originals, photo.file);
+  if (!existsSync(original)) throw new Error(`Original missing for "${photo.id}": ${original}`);
+  const outDir = join(paths.media, photo.id);
+  mkdirSync(outDir, {recursive: true});
+  const sourceTime = statSync(original).mtimeMs;
+  const fresh = (file: string) => !opts.force && existsSync(file) && statSync(file).mtimeMs >= sourceTime;
+
+  const widths = widthsFor(photo.image);
+  const jobs: {file: string; width: number; format: 'avif' | 'webp' | 'jpg'}[] = [];
+  for (const width of widths) for (const format of FORMATS) jobs.push({file: join(outDir, `${width}.${format}`), width, format});
+  const jpgWidth = Math.min(FALLBACK_WIDTH, widths.at(-1)!);
+  jobs.push({file: join(outDir, `${jpgWidth}.jpg`), width: jpgWidth, format: 'jpg'});
+
+  // Remove renditions that are no longer part of the ladder.
+  const wanted = new Set(jobs.map((j) => j.file));
+  for (const f of readdirSync(outDir)) if (!wanted.has(join(outDir, f))) rmSync(join(outDir, f));
+
+  let written = 0;
+  let skipped = 0;
+  const base = sharp(original).rotate();
+  for (const job of jobs) {
+    if (fresh(job.file)) {
+      skipped++;
+      continue;
+    }
+    const resized = base.clone().resize({width: job.width, withoutEnlargement: true});
+    if (job.format === 'avif') await resized.avif({quality: QUALITY.avif, effort: 3}).toFile(job.file);
+    else if (job.format === 'webp') await resized.webp({quality: QUALITY.webp, effort: 4}).toFile(job.file);
+    else await resized.jpeg({quality: QUALITY.jpg, mozjpeg: true, progressive: true}).toFile(job.file);
+    written++;
+  }
+  return {written, skipped};
+}
+
+/** Reads camera settings from EXIF when the file has them. */
+export async function readExif(original: string): Promise<{exif?: Photo['exif']; year?: number}> {
+  try {
+    const {default: exifr} = await import('exifr');
+    const d = await exifr.parse(original, ['Make', 'Model', 'LensModel', 'FocalLength', 'FNumber', 'ExposureTime', 'ISO', 'DateTimeOriginal']);
+    if (!d) return {};
+    const camera = [d.Make, d.Model].filter(Boolean).join(' ').trim();
+    const exif: NonNullable<Photo['exif']> = {};
+    if (camera) exif.camera = camera;
+    if (d.LensModel) exif.lens = String(d.LensModel);
+    if (d.FocalLength) exif.focalLength = `${Math.round(d.FocalLength)} mm`;
+    if (d.FNumber) exif.aperture = `f/${d.FNumber}`;
+    if (d.ExposureTime) exif.shutter = d.ExposureTime >= 1 ? `${d.ExposureTime} s` : `1/${Math.round(1 / d.ExposureTime)} s`;
+    if (d.ISO) exif.iso = Number(d.ISO);
+    const year = d.DateTimeOriginal instanceof Date ? d.DateTimeOriginal.getFullYear() : undefined;
+    return {exif: Object.keys(exif).length ? exif : undefined, year};
+  } catch {
+    return {};
+  }
+}

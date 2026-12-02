@@ -1,0 +1,114 @@
+import {describe, expect, it} from 'vitest';
+import {
+  DEFAULT_QUERY, EMPTY_FACETS, Gallery, facetCounts, filterPhotos, paginate, parseQuery, resolveGallery,
+  runQuery, slugify, sortPhotos, srcset, toQueryString, widthsFor, type PhotoCard, type Query,
+} from '../src/index.ts';
+
+const image = {width: 3000, height: 2000, lqip: 'data:,', dominant: '#000000'};
+const photo = (id: string, o: Partial<PhotoCard> = {}): PhotoCard => ({
+  id, title: {en: id}, types: [], tags: [], color: 'color', favorite: false, createdAt: '2026-01-01T00:00:00Z', image, ...o,
+});
+
+const photos = [
+  photo('a', {types: ['landscape'], country: 'italy', tags: ['mountains'], year: 2021, favorite: true, createdAt: '2026-01-05T00:00:00Z'}),
+  photo('b', {types: ['landscape', 'travel'], country: 'poland', tags: ['mountains', 'winter'], year: 2019, color: 'bw', createdAt: '2026-01-04T00:00:00Z'}),
+  photo('c', {types: ['travel'], country: 'italy', tags: ['cities'], year: 2021, createdAt: '2026-01-03T00:00:00Z'}),
+  photo('d', {types: ['abstract'], country: 'netherlands', tags: ['minimal'], color: 'bw', favorite: true, createdAt: '2026-01-02T00:00:00Z'}),
+  photo('e', {types: ['portrait'], tags: [], createdAt: '2026-01-01T00:00:00Z'}),
+];
+const ids = (ps: PhotoCard[]) => ps.map((p) => p.id).join('');
+const q = (o: Partial<Query>): Query => ({...DEFAULT_QUERY, favorites: false, ...o});
+
+describe('filterPhotos', () => {
+  it('returns everything for empty facets', () => expect(ids(filterPhotos(photos, EMPTY_FACETS))).toBe('abcde'));
+  it('ORs values inside a facet', () => expect(ids(filterPhotos(photos, q({types: ['landscape', 'abstract']})))).toBe('abd'));
+  it('ANDs different facets', () => expect(ids(filterPhotos(photos, q({types: ['landscape'], countries: ['italy']})))).toBe('a'));
+  it('filters by colour mode', () => expect(ids(filterPhotos(photos, q({color: 'bw'})))).toBe('bd'));
+  it('filters by year and skips photos without one', () => expect(ids(filterPhotos(photos, q({years: [2021]})))).toBe('ac'));
+  it('filters favourites', () => expect(ids(filterPhotos(photos, q({favorites: true})))).toBe('ad'));
+  it('combines favourites with facets', () => expect(ids(filterPhotos(photos, q({favorites: true, color: 'bw'})))).toBe('d'));
+  it('excludes photos without a country from a country filter', () => expect(ids(filterPhotos(photos, q({countries: ['poland']})))).toBe('b'));
+});
+
+describe('URL round trip', () => {
+  it('bare URL means favourites', () => expect(parseQuery(new URLSearchParams('')).favorites).toBe(true));
+  it('show=all means the whole archive', () => expect(parseQuery(new URLSearchParams('show=all')).favorites).toBe(false));
+  it('a facet switches favourites off unless asked', () => {
+    expect(parseQuery(new URLSearchParams('country=italy')).favorites).toBe(false);
+    expect(parseQuery(new URLSearchParams('country=italy&show=favorites')).favorites).toBe(true);
+  });
+  it('writes the shortest form', () => {
+    expect(toQueryString(DEFAULT_QUERY)).toBe('');
+    expect(toQueryString(q({}))).toBe('?show=all');
+    expect(toQueryString(q({types: ['landscape', 'travel'], color: 'bw', page: 2}))).toBe('?type=landscape,travel&color=bw&page=2');
+  });
+  it('round-trips every field', () => {
+    const query = q({types: ['travel'], countries: ['italy', 'poland'], tags: ['cities'], years: [2021, 2019], color: 'color', sort: 'year-asc', page: 3, favorites: true});
+    expect(parseQuery(new URLSearchParams(toQueryString(query)))).toEqual(query);
+  });
+  it('ignores junk input', () => {
+    const parsed = parseQuery(new URLSearchParams('type=<script>&year=abc&color=pink&sort=nope&page=-4'));
+    expect(parsed).toEqual(DEFAULT_QUERY);
+  });
+});
+
+describe('sorting and paging', () => {
+  it('sorts newest first by default', () => expect(ids(sortPhotos(photos, 'newest'))).toBe('abcde'));
+  it('sorts oldest first', () => expect(ids(sortPhotos(photos, 'oldest'))).toBe('edcba'));
+  it('sorts by year with undated photos last', () => {
+    expect(ids(sortPhotos(photos, 'year-desc'))).toBe('acbde');
+    expect(ids(sortPhotos(photos, 'year-asc'))).toBe('bacde');
+  });
+  it('paginates and clamps the page', () => {
+    expect(paginate([1, 2, 3, 4, 5], 2, 2)).toEqual({items: [3, 4], page: 2, pages: 3, total: 5});
+    expect(paginate([1, 2, 3], 9, 2).page).toBe(2);
+    expect(paginate([], 1, 2)).toEqual({items: [], page: 1, pages: 1, total: 0});
+  });
+  it('runQuery filters, sorts and pages', () => {
+    const r = runQuery(photos, q({types: ['landscape', 'travel'], sort: 'oldest'}), 'en', 2);
+    expect(ids(r.items)).toBe('cb');
+    expect(r.total).toBe(3);
+  });
+});
+
+describe('facetCounts', () => {
+  it('derives options from the photos themselves', () => {
+    const f = facetCounts(photos, EMPTY_FACETS);
+    expect(f.countries.map((o) => o.value)).toEqual(['italy', 'netherlands', 'poland']);
+    expect(f.years.map((o) => o.value)).toEqual([2021, 2019]);
+    expect(f.all).toBe(5);
+    expect(f.favorites).toBe(2);
+  });
+  it('counts a facet ignoring its own selection', () => {
+    const f = facetCounts(photos, q({countries: ['italy']}));
+    expect(f.countries.find((o) => o.value === 'poland')).toEqual({value: 'poland', count: 1, selected: false});
+    expect(f.countries.find((o) => o.value === 'italy')?.selected).toBe(true);
+    expect(f.types.find((o) => o.value === 'abstract')?.count).toBe(0);
+  });
+});
+
+describe('galleries', () => {
+  const gallery = (o: object) => Gallery.parse({slug: 'g', title: {en: 'G'}, ...o});
+  it('resolves a saved filter', () => expect(ids(resolveGallery(gallery({filter: {countries: ['italy']}}), photos))).toBe('ac'));
+  it('adds hand-picked photos and removes excluded ones', () => {
+    expect(ids(resolveGallery(gallery({filter: {countries: ['italy']}, include: ['e'], exclude: ['c']}), photos))).toBe('ae');
+  });
+  it('is hand-picked only when no filter is set', () => expect(ids(resolveGallery(gallery({include: ['d', 'b']}), photos))).toBe('bd'));
+  it('puts pinned photos first, in order', () => {
+    expect(ids(resolveGallery(gallery({filter: {types: ['landscape', 'travel']}, pinned: ['c', 'b']}), photos))).toBe('cba');
+  });
+});
+
+describe('helpers', () => {
+  it('slugifies Polish and other diacritics', () => {
+    expect(slugify('Łódź & Kraków')).toBe('lodz-krakow');
+    expect(slugify('  Jökulsárlón  ')).toBe('jokulsarlon');
+  });
+  it('never offers widths above the original', () => {
+    expect(widthsFor({width: 1500})).toEqual([400, 800, 1280]);
+    expect(widthsFor({width: 300})).toEqual([300]);
+  });
+  it('caps srcset for data saver', () => {
+    expect(srcset('x', {width: 3000}, 'webp', {maxWidth: 800})).toBe('/media/x/400.webp 400w, /media/x/800.webp 800w');
+  });
+});
