@@ -391,10 +391,24 @@ main {
  * above the 4.5:1 WCAG AA needs for text this size.
  */
 .site-footer {
+  position: relative;
   padding-block: var(--spacing-8);
   font-size: 0.875rem;
   background: var(--color-brand-green);
   color: var(--color-background-body);
+}
+/*
+ * A darker brush stroke along the seam where the page meets the footer,
+ * instead of a ruled border. It straddles the edge, edge to edge.
+ */
+/* (svg in the selector: it has to outrank the rule component's own colour.) */
+.site-footer svg.site-footer__edge {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  translate: 0 -50%;
+  height: clamp(1.25rem, 2vw, 1.75rem);
+  fill: var(--color-text-secondary);
 }
 /* The accent ring is too close to green to see: use the paper colour here. */
 .site-footer :focus-visible {
