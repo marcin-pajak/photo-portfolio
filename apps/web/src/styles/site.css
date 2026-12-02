@@ -1005,6 +1005,10 @@ main {
 .about__section h2 {
   font-size: var(--display-3);
 }
+/* A narrower column than the site's usual measure: shorter lines, more air. */
+.about__section .prose {
+  max-width: 46ch;
+}
 
 /* A heading introduced by a green pebble, the same mark as in dot lists. */
 .pebble-heading {
