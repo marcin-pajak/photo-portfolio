@@ -248,6 +248,74 @@ test.describe('SEO', () => {
   });
 });
 
+test.describe('fonts', () => {
+  test('the font files are preloaded, and the ones preloaded are the ones used', async ({page}) => {
+    await page.goto('/pl/about/');
+    const preloads = await page.locator('link[rel="preload"][as="font"]').evaluateAll((els) => els.map((el) => (el as HTMLLinkElement).href));
+    expect(preloads.length).toBe(4); // Polish needs the extended Latin files too
+    await page.evaluate(() => document.fonts.ready);
+    const fetched = await page.evaluate(() => performance.getEntriesByType('resource').map((e) => e.name).filter((n) => n.endsWith('.woff2')));
+    for (const url of preloads) expect(fetched).toContain(url);
+    await page.goto('/en/about/');
+    await expect(page.locator('link[rel="preload"][as="font"]')).toHaveCount(2);
+  });
+
+  for (const path of ['/pl/about/', '/pl/photos/', '/en/galleries/']) {
+    test(`text does not jump when the web fonts arrive late on ${path}`, async ({page}) => {
+      // This measures against locally installed fonts, so it only means something
+      // where the stand-ins exist (Arial and Georgia: macOS and Windows, not the
+      // Linux CI image). Elsewhere it is skipped rather than failing on the machine.
+      // Probed on a blank page, so the site's fonts are not fetched (and cached) early.
+      await page.setContent('<p>probe</p>');
+      const installed = await page.evaluate(() => {
+        const width = (family: string) => {
+          const s = document.createElement('span');
+          s.style.cssText = `position:absolute;visibility:hidden;white-space:nowrap;font:400 72px ${family}`;
+          s.textContent = 'Marcin Pajak mmmmiiii';
+          document.body.append(s);
+          const w = s.getBoundingClientRect().width;
+          s.remove();
+          return w;
+        };
+        // A named font that is missing renders in the generic one, at the same width.
+        return width('Arial, monospace') !== width('monospace') && width('Georgia, monospace') !== width('monospace');
+      });
+      test.skip(!installed, 'Arial or Georgia is not installed on this machine');
+
+      // Worst case: hold the fonts back so the fallback is painted first.
+      await page.route('**/*.woff2', async (route) => {
+        await new Promise((r) => setTimeout(r, 1200));
+        await route.continue();
+      });
+      await page.addInitScript(() => {
+        (window as any).__cls = 0;
+        new PerformanceObserver((list) => {
+          for (const e of list.getEntries() as any[]) if (!e.hadRecentInput) (window as any).__cls += e.value;
+        }).observe({type: 'layout-shift', buffered: true});
+      });
+      await page.goto(path, {waitUntil: 'domcontentloaded'});
+      const width = (selector: string) =>
+        page.locator(selector).first().evaluate((el) => {
+          const r = document.createRange();
+          r.selectNodeContents(el);
+          return r.getBoundingClientRect().width;
+        });
+      await page.waitForTimeout(500);
+      // Guard the test itself: the web fonts must still be on their way here.
+      expect(await page.evaluate(() => document.fonts.check('16px "Fraunces Variable"'))).toBe(false);
+      const before = {name: await width('.wordmark'), h1: await width('h1')};
+      await page.evaluate(() => document.fonts.ready);
+      await page.waitForTimeout(1500);
+      const after = {name: await width('.wordmark'), h1: await width('h1')};
+      // The stand-in fonts are within 2% of the real ones.
+      expect(Math.abs(after.name - before.name) / before.name).toBeLessThan(0.02);
+      expect(Math.abs(after.h1 - before.h1) / before.h1).toBeLessThan(0.02);
+      // And nothing on the page moves in a way a visitor would notice.
+      expect(await page.evaluate(() => (window as any).__cls)).toBeLessThan(0.005);
+    });
+  }
+});
+
 test.describe('data saver', () => {
   test('swaps to small images, announces it and remembers the choice', async ({page}) => {
     await page.goto('/en/galleries/');

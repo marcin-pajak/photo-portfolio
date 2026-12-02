@@ -114,6 +114,22 @@ reading and tab order.
 Below 60em the single line would run into the buttons, so the name takes its own
 row with one button on each side and the links sit centred beneath it.
 
+## 4g. Fonts load without the text jumping
+
+Two measures, because either alone leaves a visible jump:
+- **Preload.** The exact font files the stylesheets use are preloaded (two for
+  English, four for Polish, which needs the extended Latin files), so they are
+  usually ready before the first paint.
+- **Metric-matched stand-ins.** If the fonts are late, the page is drawn in local
+  fonts resized to match: Arial at 100.7% for Figtree, Georgia at 105.9% for
+  Fraunces. Measured widths are within 2% across Polish, English and short labels.
+  Before, body text fell back to the system font (about 8% narrower).
+
+**Related trap:** column widths were set in `ch`, which is the width of "0" in
+whichever font is showing, so columns resized by about 25% on the swap. They are
+now in `em`. A test holds the fonts back and asserts that text widths stay within
+2% and that the page records no layout shift.
+
 ## 4h. Photos filters
 
 Tabs for Favourites and All photos stand on a green line that divides the controls
