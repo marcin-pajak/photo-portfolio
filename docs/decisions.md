@@ -53,6 +53,13 @@ ring from one point (a conic gradient whose angle is an animated registered prop
 the underline is a new mark (3.6:1 against the page) and the ring thickens, because
 green to orange alone is too weak a difference to signal focus.
 
+## 4c. Gallery page header
+
+The header was five stacked lines. The back link, photo count and "open in Photos"
+link now share one line above the title, separated by small green pebbles, and a
+hand-drawn green rule closes the header. The rule is a filled SVG shape rather than
+a stroked line, so its thickness can swell and thin like a brush stroke.
+
 ## 5. Handwritten quote without a font download
 
 The quote is converted to glyph outlines at build time and animated with CSS. The
