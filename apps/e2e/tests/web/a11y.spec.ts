@@ -62,16 +62,64 @@ test('keyboard: the dialog traps focus, starts on Close and names itself after t
   expect(await page.evaluate(() => !!document.activeElement?.closest('dialog'))).toBe(true);
 });
 
-test('no violations with a filter list open and filters applied', async ({page}) => {
+test('no violations with a filter menu open and filters applied', async ({page}) => {
   await page.goto('/en/photos/?show=all&color=bw');
   await expect(page.locator('.masonry[data-ready]')).toBeVisible();
-  await page.getByRole('group', {name: 'Filters'}).getByLabel('Country', {exact: true}).click();
-  await expect(page.getByRole('listbox')).toBeVisible();
-  // Known library limitation (Astryx MultiSelector 0.7): the option list's
-  // scroll container is not itself focusable. Keyboard users are not blocked:
-  // focus stays in the search box and arrow keys move through the options,
-  // which scroll into view. Revisit when upgrading the design system.
-  await scan(page, ['scrollable-region-focusable']);
+  await page.getByRole('group', {name: 'Filters'}).getByRole('button', {name: /^Country/}).click();
+  await expect(page.getByRole('group', {name: 'Country', exact: true})).toBeVisible();
+  await scan(page);
+});
+
+test('keyboard: a filter menu works like a select (arrows, Home/End, type-ahead, Space, Enter, Escape)', async ({page, isMobile}) => {
+  test.skip(isMobile, 'hardware keyboard flow');
+  await page.goto('/en/photos/?show=all');
+  await expect(page.locator('.masonry[data-ready]')).toBeVisible();
+  const button = page.getByRole('group', {name: 'Filters'}).getByRole('button', {name: /^Tags/});
+  const boxes = page.getByRole('group', {name: 'Tags', exact: true}).getByRole('checkbox');
+  const total = await boxes.count();
+  const focusedLabel = () => page.evaluate(() => document.activeElement?.closest('label')?.querySelector('.filter__text')?.textContent ?? null);
+
+  // ArrowDown on the button opens the list on its first choice.
+  await button.focus();
+  await page.keyboard.press('ArrowDown');
+  await expect(button).toHaveAttribute('aria-expanded', 'true');
+  await expect(boxes.first()).toBeFocused();
+
+  // Arrows move, and wrap at the ends.
+  await page.keyboard.press('ArrowDown');
+  await expect(boxes.nth(1)).toBeFocused();
+  await page.keyboard.press('ArrowUp');
+  await page.keyboard.press('ArrowUp');
+  await expect(boxes.nth(total - 1)).toBeFocused();
+  await page.keyboard.press('Home');
+  await expect(boxes.first()).toBeFocused();
+  await page.keyboard.press('End');
+  await expect(boxes.nth(total - 1)).toBeFocused();
+
+  // Typing a letter jumps to a choice that starts with it.
+  await page.keyboard.press('m');
+  expect((await focusedLabel())?.toLowerCase().startsWith('m')).toBe(true);
+
+  // Space ticks, Enter unticks; the URL follows.
+  await page.keyboard.press('Space');
+  await expect(page).toHaveURL(/tag=/);
+  await page.keyboard.press('Enter');
+  await expect(page).not.toHaveURL(/tag=/);
+
+  // Escape closes and hands focus back to the button.
+  await page.keyboard.press('Escape');
+  await expect(button).toHaveAttribute('aria-expanded', 'false');
+  await expect(button).toBeFocused();
+
+  // ArrowUp opens on the last choice; tabbing away closes the list.
+  await page.keyboard.press('ArrowUp');
+  await expect(boxes.nth(total - 1)).toBeFocused();
+  await page.keyboard.press('Home');
+  await page.keyboard.press('Shift+Tab'); // back to the button: still inside the filter
+  await expect(button).toBeFocused();
+  await expect(button).toHaveAttribute('aria-expanded', 'true');
+  await page.keyboard.press('Shift+Tab'); // out of the filter
+  await expect(button).toHaveAttribute('aria-expanded', 'false');
 });
 
 test('keyboard: skip link, then tab order reaches navigation and content', async ({page, isMobile}) => {
@@ -81,6 +129,30 @@ test('keyboard: skip link, then tab order reaches navigation and content', async
   await expect(page.getByRole('link', {name: 'Skip to content'})).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page.locator('#main')).toBeFocused();
+  // The link past the filters takes up no space on screen until it is focused.
+  const skip = page.getByRole('link', {name: 'Skip filters, go to photos'});
+  const size = async () => (await skip.boundingBox())!;
+  expect((await size()).width).toBeLessThanOrEqual(1);
+  expect((await size()).height).toBeLessThanOrEqual(1);
+  // The first stop in the content offers a way past the filters.
+  await page.keyboard.press('Tab');
+  expect((await size()).width).toBeGreaterThan(100);
+  await expect(skip).toBeFocused();
+  await expect(skip).toBeInViewport();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#photo-results')).toBeFocused();
+  // From there the next stop is the first photo, not a filter.
+  await page.keyboard.press('Tab');
+  await expect(page.locator('.masonry__link').first()).toBeFocused();
+  // And the link is out of sight again.
+  expect((await size()).width).toBeLessThanOrEqual(1);
+});
+
+test('keyboard: without the skip link, the first control is the Favourites tab', async ({page, isMobile}) => {
+  test.skip(isMobile, 'hardware keyboard flow');
+  await page.goto('/en/photos/');
+  await expect(page.locator('.masonry[data-ready]')).toBeVisible();
+  await page.getByRole('link', {name: 'Skip filters, go to photos'}).focus();
   await page.keyboard.press('Tab');
   await expect(page.getByRole('radio', {name: /Favourites/})).toBeFocused();
 });

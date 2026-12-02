@@ -1,25 +1,365 @@
-/* Layout for the Photos explorer. Controls themselves are Astryx components. */
+/*
+ * Photos explorer: tabs, filter menus, active filters, pagination.
+ * All controls are the site's own, drawn with the theme's tokens: organic
+ * (uneven) corners and brand-green outlines, no boxes.
+ */
 .explorer {
+  --line: 2px;
+  --green: var(--color-brand-green);
   display: grid;
   gap: var(--spacing-5);
   scroll-margin-top: calc(var(--site-header) + var(--spacing-4));
 }
+
+/* The skip link sits at the top of the explorer rather than of the page. */
+.explorer {
+  position: relative;
+}
+.explorer__skip {
+  inset-inline-start: 0;
+  /* Just above the tabs, clear of them. */
+  top: auto;
+  bottom: calc(100% + var(--spacing-1));
+  transform: none;
+}
+/*
+ * Hidden until it has keyboard focus. The page-level skip link hides by
+ * sliding above the window, which does not work for a link in mid-page, so
+ * this one is clipped to nothing instead (still reachable by Tab).
+ */
+.explorer__skip:not(:focus) {
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* The results take focus from the skip link; they need no ring of their own. */
+.explorer__results:focus {
+  outline: none;
+}
+
+/* ── Tabs and sort ──────────────────────────────────────────────────── */
+
+/*
+ * The hand-drawn green stroke under this row divides the controls from
+ * everything below. The active tab stands on it and opens into it: its
+ * sides run down into the stroke, and its paper background hides the part
+ * of the stroke beneath it.
+ */
 .explorer__bar {
+  --rule: 0.75rem; /* height of the stroke's box; the stroke runs through its middle */
+  position: relative;
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
-  gap: var(--spacing-3) var(--spacing-6);
+  gap: var(--spacing-2) var(--spacing-6);
+  /* Start the tabs a little way in: the stroke tapers to a point at each end. */
+  padding-inline: var(--spacing-6) var(--spacing-2);
+  padding-bottom: calc(var(--rule) / 2);
 }
+.explorer__rule {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  width: 100%;
+  height: var(--rule);
+  fill: var(--green);
+  pointer-events: none;
+}
+.explorer__tabs {
+  position: relative;
+  z-index: 1; /* above the stroke, so the active tab can paper over it */
+  display: flex;
+  align-items: flex-end;
+  gap: var(--spacing-1);
+  /* The tabs' sides end in the middle of the stroke, where it runs. */
+  margin-bottom: -1px;
+}
+.explorer__tab {
+  position: relative;
+  padding: var(--spacing-2) var(--spacing-5) calc(var(--spacing-2) + 2px);
+  border: var(--line) solid transparent;
+  border-bottom: 0;
+  /* Hand-drawn shoulders: each top corner curves differently. */
+  border-radius: 1.3rem 0.8rem 0 0 / 1rem 1.25rem 0 0;
+  color: var(--color-text-secondary);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    color var(--duration-fast),
+    border-color var(--duration-fast);
+}
+.explorer__tab:nth-child(2) {
+  border-radius: 0.8rem 1.35rem 0 0 / 1.2rem 0.95rem 0 0;
+}
+/* The radio covers the tab, so the whole tab is the click and focus target. */
+.explorer__tab input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.explorer__tab:hover {
+  color: var(--color-text-primary);
+}
+.explorer__tab:has(:checked) {
+  border-color: var(--green);
+  background: var(--color-background-body);
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+/* Paper over the rest of the stroke between the tab's sides, so it opens into the page. */
+.explorer__tab:has(:checked)::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: 100%;
+  height: calc(var(--rule) / 2 + 1px);
+  background: var(--color-background-body);
+}
+.explorer__tab:has(:focus-visible) {
+  outline: var(--focus-outline-width) solid var(--focus-outline-color);
+  outline-offset: 2px;
+}
+
+.explorer__sort {
+  position: relative;
+  z-index: 1;
+  padding-bottom: var(--spacing-1);
+}
+.explorer__sort select {
+  appearance: none;
+  padding: var(--spacing-1) 1.75rem var(--spacing-1) var(--spacing-2);
+  border: 0;
+  border-radius: 0.7rem 0.45rem 0.8rem 0.5rem / 0.5rem 0.8rem 0.45rem 0.7rem;
+  background: transparent
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234B624B' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")
+    right 0.4rem center / 1rem no-repeat;
+  color: var(--color-text-primary);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+.explorer__sort select:hover {
+  background-color: var(--color-background-muted);
+}
+
+/* ── Filter menus ───────────────────────────────────────────────────── */
+
 .explorer__filters {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
-  gap: var(--spacing-3) var(--spacing-4);
-  padding: var(--spacing-4);
-  border: var(--border-width, 1px) solid var(--color-border);
-  border-radius: var(--radius-container);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+  gap: var(--spacing-4);
+}
+.filter {
+  position: relative;
+  display: grid;
+  gap: var(--spacing-1);
+  min-width: 0;
+}
+.filter__label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--color-text-secondary);
+}
+.filter__button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-2);
+  width: 100%;
+  min-height: 2.75rem;
+  padding: var(--spacing-2) var(--spacing-3) var(--spacing-2) var(--spacing-4);
+  border: var(--line) solid var(--green);
+  /* A pebble rather than a pill: no two corners alike. */
+  border-radius: 1.4rem 0.9rem 1.5rem 0.8rem / 1rem 1.5rem 0.9rem 1.4rem;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font: inherit;
+  font-size: 0.9375rem;
+  text-align: start;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast),
+    border-color var(--duration-fast);
+}
+.filter:nth-child(2n) .filter__button {
+  border-radius: 0.9rem 1.5rem 0.8rem 1.4rem / 1.5rem 0.9rem 1.4rem 1rem;
+}
+.filter:nth-child(3n) .filter__button {
+  border-radius: 1.2rem 1.1rem 0.9rem 1.5rem / 0.9rem 1.4rem 1.2rem 1rem;
+}
+.filter__button:hover,
+.filter[data-open] .filter__button {
   background: var(--color-background-surface);
 }
+/* A filter that is narrowing the results reads as filled in. */
+.filter[data-active] .filter__button {
+  color: var(--color-text-primary);
+  font-weight: 600;
+  background: var(--color-background-surface);
+}
+.filter__button:focus-visible {
+  outline: var(--focus-outline-width) solid var(--focus-outline-color);
+  outline-offset: 2px;
+}
+.filter__value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.filter__chevron {
+  flex: none;
+  color: var(--green);
+  transition: rotate var(--duration-fast);
+}
+.filter[data-open] .filter__chevron {
+  rotate: 180deg;
+}
+
+.filter__panel {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + var(--spacing-2));
+  inset-inline-start: 0;
+  min-width: 100%;
+  width: max-content;
+  max-width: min(20rem, 88vw);
+  max-height: min(22rem, 60vh);
+  overflow-y: auto;
+  padding: var(--spacing-2);
+  border: var(--line) solid var(--green);
+  border-radius: 1rem 1.3rem 1.1rem 1.4rem / 1.3rem 1rem 1.4rem 1.1rem;
+  background: var(--color-background-surface);
+  box-shadow: var(--shadow-med);
+}
+.filter__options {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.filter__option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  padding: var(--spacing-2) var(--spacing-3);
+  border-radius: 0.7rem 0.5rem 0.8rem 0.5rem / 0.5rem 0.8rem 0.5rem 0.7rem;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+.filter__option:hover:not([data-disabled]) {
+  background: var(--color-background-muted);
+}
+.filter__option[data-disabled] {
+  color: var(--color-text-secondary);
+  opacity: 0.55;
+  cursor: default;
+}
+/* The real input stays in place for the keyboard and assistive technology. */
+.filter__option input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+/*
+ * The box you see. Empty means off: a plain green outline on paper, nothing
+ * inside. On means filled green with a paper-coloured tick.
+ */
+.filter__mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.2rem;
+  height: 1.2rem;
+  border: var(--line) solid var(--green);
+  border-radius: 0.4rem 0.3rem 0.45rem 0.3rem / 0.3rem 0.45rem 0.3rem 0.4rem;
+  background: var(--color-background-body);
+}
+.filter__option input:checked + .filter__mark {
+  background: var(--green);
+}
+.filter__option input:checked + .filter__mark::after {
+  content: '';
+  width: 0.36rem;
+  height: 0.62rem;
+  margin-top: -0.12rem;
+  border: solid var(--color-background-body);
+  border-width: 0 2px 2px 0;
+  rotate: 42deg;
+}
+.filter__option input:focus-visible + .filter__mark {
+  outline: var(--focus-outline-width) solid var(--focus-outline-color);
+  outline-offset: 2px;
+}
+.filter__text {
+  flex: 1;
+}
+.filter__option input:checked ~ .filter__text {
+  font-weight: 600;
+}
+.filter__count {
+  color: var(--color-text-secondary);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+.filter__clear,
+.explorer__clear {
+  padding: var(--spacing-1) var(--spacing-2);
+  border: 0;
+  background: linear-gradient(var(--color-accent), var(--color-accent)) left bottom / 0% 1.5px no-repeat;
+  color: var(--color-text-primary);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-size var(--duration-medium, 300ms) var(--ease-move, ease);
+}
+.filter__clear {
+  margin: var(--spacing-2) var(--spacing-2) var(--spacing-1);
+}
+.filter__clear:hover,
+.filter__clear:focus-visible,
+.explorer__clear:hover,
+.explorer__clear:focus-visible {
+  background-size: 100% 1.5px;
+}
+
+/* Narrow screens: the sort control moves above the tabs, so the tabs still
+   stand on the green line; and menus on the right open towards the left. */
+@media (max-width: 40em) {
+  .explorer__sort {
+    order: -1;
+    width: 100%;
+    padding-bottom: 0;
+  }
+  .explorer__tabs {
+    width: 100%;
+  }
+  .explorer__tab {
+    flex: 1;
+    padding-inline: var(--spacing-2);
+    font-size: 0.875rem;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .filter:nth-child(even) .filter__panel {
+    inset-inline: auto 0;
+  }
+}
+
+/* ── Result count and active filters ────────────────────────────────── */
+
 .explorer__status {
   display: flex;
   flex-wrap: wrap;
@@ -42,6 +382,34 @@
   padding: 0;
   list-style: none;
 }
+.explorer__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  padding: 0.15rem 0.3rem 0.15rem 0.8rem;
+  border: 1.5px solid var(--green);
+  border-radius: 1rem 0.7rem 1.1rem 0.65rem / 0.7rem 1.1rem 0.65rem 1rem;
+  font-size: 0.875rem;
+}
+.explorer__chip button {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+.explorer__chip button:hover {
+  background: var(--color-background-muted);
+  color: var(--color-text-primary);
+}
+
+/* ── Empty state ────────────────────────────────────────────────────── */
+
 .explorer__empty {
   display: grid;
   justify-items: center;
@@ -55,11 +423,63 @@
   font-size: var(--display-3);
   color: var(--color-text-primary);
 }
+.explorer__button {
+  margin-top: var(--spacing-3);
+  padding: var(--spacing-2) var(--spacing-5);
+  border: var(--line) solid var(--green);
+  border-radius: 1.4rem 0.9rem 1.5rem 0.8rem / 1rem 1.5rem 0.9rem 1.4rem;
+  background: transparent;
+  color: var(--color-text-primary);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+.explorer__button:hover {
+  background: var(--color-background-surface);
+}
+
+/* ── Pagination ─────────────────────────────────────────────────────── */
+
 .explorer__pages {
   display: flex;
   justify-content: center;
   padding-top: var(--spacing-4);
 }
+.explorer__pages ul {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.explorer__pages a {
+  display: grid;
+  place-items: center;
+  min-width: 2.5rem;
+  height: 2.5rem;
+  padding-inline: var(--spacing-2);
+  border: var(--line) solid transparent;
+  border-radius: 1.1rem 0.8rem 1.2rem 0.75rem / 0.8rem 1.2rem 0.75rem 1.1rem;
+  color: var(--color-text-secondary);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+}
+.explorer__pages li:nth-child(even) a {
+  border-radius: 0.8rem 1.2rem 0.75rem 1.1rem / 1.2rem 0.8rem 1.1rem 0.75rem;
+}
+.explorer__pages a:hover {
+  border-color: var(--green);
+  color: var(--color-text-primary);
+}
+.explorer__pages a[aria-current='page'] {
+  border-color: var(--green);
+  background: var(--green);
+  color: var(--color-background-body);
+}
+
 /* A filtered URL is applied right after hydration; hide the prerendered
    default results until then so the wrong photos never flash. */
 [data-pending-query] .explorer__results,

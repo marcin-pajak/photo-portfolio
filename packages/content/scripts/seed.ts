@@ -40,14 +40,14 @@ const PL: Record<keyof Taxonomy, Record<string, string>> = {
     'czech-republic': 'Czechy', czechia: 'Czechy', turkey: 'Turcja', egypt: 'Egipt', peru: 'Peru', argentina: 'Argentyna',
     australia: 'Australia', nepal: 'Nepal', vietnam: 'Wietnam', indonesia: 'Indonezja', greenland: 'Grenlandia',
     'faroe-islands': 'Wyspy Owcze', slovenia: 'Słowenia', belgium: 'Belgia', scotland: 'Szkocja', mongolia: 'Mongolia',
-    bolivia: 'Boliwia', kenya: 'Kenia', tanzania: 'Tanzania', 'south-africa': 'RPA', jordan: 'Jordania', iran: 'Iran',
+    algeria: 'Algieria', bolivia: 'Boliwia', kenya: 'Kenia', tanzania: 'Tanzania', 'south-africa': 'RPA', jordan: 'Jordania', iran: 'Iran',
     russia: 'Rosja', ukraine: 'Ukraina', hungary: 'Węgry', romania: 'Rumunia', mexico: 'Meksyk', brazil: 'Brazylia', cuba: 'Kuba',
   },
   tags: {
     seascape: 'Morze', mountains: 'Góry', cities: 'Miasta', forest: 'Las', architecture: 'Architektura', night: 'Noc',
     waterfall: 'Wodospad', desert: 'Pustynia', street: 'Ulica', lake: 'Jezioro', winter: 'Zima', aerial: 'Z lotu ptaka',
     minimal: 'Minimalizm', people: 'Ludzie', coast: 'Wybrzeże', fog: 'Mgła', sunrise: 'Wschód słońca', sunset: 'Zachód słońca',
-    glacier: 'Lodowiec',
+    glacier: 'Lodowiec', countryside: 'Wieś',
   },
 };
 
