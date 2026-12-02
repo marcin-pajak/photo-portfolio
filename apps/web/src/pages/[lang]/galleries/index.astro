@@ -1,0 +1,37 @@
+---
+import {localize, type Lang} from '@portfolio/content/client';
+import Base from '../../../layouts/Base.astro';
+import Picture from '../../../components/Picture.astro';
+import {resolvedGalleries} from '../../../lib/content';
+import {href, langPaths, ui} from '../../../i18n/ui';
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const t = ui(lang);
+const galleries = resolvedGalleries(lang);
+---
+
+<Base lang={lang} title={t.galleries.title} description={t.galleries.intro} image={galleries[0]?.cover}>
+  <div class="wrap page">
+    <header class="page-head">
+      <h1>{t.galleries.title}</h1>
+      <p class="lede">{t.galleries.intro}</p>
+    </header>
+    <ul class="card-grid">
+      {
+        galleries.map(({gallery, photos, cover}, i) => (
+          <li class="gallery-card">
+            {cover && (
+              <Picture id={cover.id} image={cover.image} alt="" sizes="(min-width: 72em) 30vw, (min-width: 46em) 46vw, 100vw" maxWidth={1280} saverMaxWidth={400} eager={i < 2} />
+            )}
+            <div class="gallery-card__meta">
+              <h2><a href={href(lang, `/galleries/${gallery.slug}/`)}>{localize(gallery.title, lang)}</a></h2>
+              <span class="gallery-card__count">{t.galleries.count(photos.length)}</span>
+            </div>
+            {localize(gallery.description, lang) && <p>{localize(gallery.description, lang)}</p>}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Base>

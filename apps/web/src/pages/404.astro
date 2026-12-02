@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import {ui} from '../i18n/ui';
+const en = ui('en').notFound;
+const pl = ui('pl').notFound;
+---
+
+<Base lang="en" title={en.title} noindex>
+  <div class="wrap page">
+    <header class="page-head">
+      <h1>{en.title}</h1>
+      <p class="lede">{en.body}</p>
+      <p><a class="arrow-link" href="/en/">{en.home}</a></p>
+    </header>
+    <div class="prose" lang="pl">
+      <h2 style="font-size: var(--display-3)">{pl.title}</h2>
+      <p>{pl.body}</p>
+      <p><a class="arrow-link" href="/pl/">{pl.home}</a></p>
+    </div>
+  </div>
+</Base>

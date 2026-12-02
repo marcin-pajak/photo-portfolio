@@ -1,0 +1,89 @@
+/**
+ * Turns a line of text into SVG outlines of a handwriting font at build
+ * time, one path per glyph, so the page can "write" the quote stroke by
+ * stroke with plain CSS — no font download and no JavaScript in the browser.
+ */
+import opentype from 'opentype.js';
+// Inlined as a data URI at build time, so the path survives bundling. Only
+// the build reads the font; browsers receive plain SVG paths.
+import fontData from '../assets/fonts/Caveat-wght.ttf?inline';
+
+let font: opentype.Font | undefined;
+
+function loadFont(): opentype.Font {
+  if (!font) {
+    const buf = Buffer.from(fontData.slice(fontData.indexOf(',') + 1), 'base64');
+    font = opentype.parse(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength) as ArrayBuffer);
+  }
+  return font;
+}
+
+/**
+ * Serialises outline commands with one decimal. Done by hand because the
+ * library's own rounding emits NaN for some points of this variable font.
+ */
+function toPath(commands: opentype.PathCommand[]): string {
+  const n = (v: number) => String(Math.round(v * 10) / 10);
+  return commands
+    .map((c) => {
+      switch (c.type) {
+        case 'M':
+        case 'L':
+          return `${c.type}${n(c.x)} ${n(c.y)}`;
+        case 'Q':
+          return `Q${n(c.x1)} ${n(c.y1)} ${n(c.x)} ${n(c.y)}`;
+        case 'C':
+          return `C${n(c.x1)} ${n(c.y1)} ${n(c.x2)} ${n(c.y2)} ${n(c.x)} ${n(c.y)}`;
+        default:
+          return 'Z';
+      }
+    })
+    .join('');
+}
+
+export interface Handwriting {
+  width: number;
+  height: number;
+  glyphs: {d: string; order: number}[];
+}
+
+/** Greedy word wrap by character count; keeps lines visually balanced. */
+export function wrap(text: string, maxChars: number): string[] {
+  const lines: string[] = [];
+  let line = '';
+  for (const word of text.split(/\s+/).filter(Boolean)) {
+    if (line && `${line} ${word}`.length > maxChars) {
+      lines.push(line);
+      line = word;
+    } else {
+      line = line ? `${line} ${word}` : word;
+    }
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
+export function handwriting(text: string, opts: {size?: number; maxChars?: number; lineHeight?: number} = {}): Handwriting {
+  const {size = 96, maxChars = 24, lineHeight = 1.05} = opts;
+  const f = loadFont();
+  const lines = wrap(text, maxChars);
+  const pad = size * 0.2;
+  const glyphs: Handwriting['glyphs'] = [];
+  let width = 0;
+  let order = 0;
+  lines.forEach((line, i) => {
+    const baseline = pad + size * 0.85 + i * size * lineHeight;
+    width = Math.max(width, f.getAdvanceWidth(line, size));
+    for (const path of f.getPaths(line, pad, baseline, size)) {
+      const d = toPath(path.commands);
+      // Spaces produce empty paths but still take a beat, like lifting the pen.
+      if (d) glyphs.push({d, order});
+      order++;
+    }
+  });
+  return {
+    width: Math.ceil(width + pad * 2),
+    height: Math.ceil(pad * 2 + size * 0.85 + (lines.length - 1) * size * lineHeight + size * 0.3),
+    glyphs,
+  };
+}

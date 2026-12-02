@@ -1,0 +1,108 @@
+---
+/**
+ * One page per photo: the shareable, indexable home of each image, and the
+ * no-JavaScript target of every grid tile.
+ */
+import {LANGS, fallbackUrl, localize, sortPhotos, taxonomyLabel, type Lang, type Photo} from '@portfolio/content/client';
+import Base from '../../../layouts/Base.astro';
+import Picture from '../../../components/Picture.astro';
+import {content, resolvedGalleries} from '../../../lib/content';
+import {href, ui} from '../../../i18n/ui';
+
+export function getStaticPaths() {
+  const ordered = sortPhotos(content().photos, 'newest');
+  return LANGS.flatMap((lang) =>
+    ordered.map((photo, i) => ({
+      params: {lang, id: photo.id},
+      props: {photo, prev: ordered[i - 1], next: ordered[i + 1]},
+    })),
+  );
+}
+
+interface Props {
+  photo: Photo;
+  prev?: Photo;
+  next?: Photo;
+}
+
+const lang = Astro.params.lang as Lang;
+const {photo, prev, next} = Astro.props;
+const t = ui(lang);
+const {taxonomy, site} = content();
+const title = localize(photo.title, lang);
+const description = localize(photo.description, lang);
+const country = photo.country ? taxonomyLabel(taxonomy, 'countries', photo.country, lang) : '';
+const place = [photo.region, country].filter(Boolean).join(', ');
+const settings = [photo.exif?.focalLength, photo.exif?.aperture, photo.exif?.shutter, photo.exif?.iso && `ISO ${photo.exif.iso}`].filter(Boolean).join(' · ');
+const galleries = resolvedGalleries(lang).filter((g) => g.photos.some((p) => p.id === photo.id));
+const landscape = photo.image.width >= photo.image.height;
+---
+
+<Base
+  lang={lang}
+  title={title}
+  description={description || [title, place].filter(Boolean).join(', ')}
+  image={photo}
+  jsonLd={{
+    '@context': 'https://schema.org',
+    '@type': 'Photograph',
+    name: title,
+    description: description || undefined,
+    contentUrl: new URL(fallbackUrl(photo.id, photo.image), Astro.site).toString(),
+    creator: {'@type': 'Person', name: photo.credit?.author ?? site.name},
+    license: photo.credit?.licenseUrl,
+    contentLocation: place || undefined,
+    dateCreated: photo.year ? String(photo.year) : undefined,
+    inLanguage: lang,
+  }}
+>
+  <div class="wrap page">
+    <p><a class="text-link" href={href(lang, '/photos/')}>← {t.photo.back}</a></p>
+    <article class="photo-view" style="margin-top: var(--spacing-5)">
+      <div class="photo-view__image">
+        <Picture
+          id={photo.id}
+          image={photo.image}
+          alt={title}
+          sizes={landscape ? '(min-width: 62em) calc(100vw - 26rem), 100vw' : '(min-width: 62em) 50vw, 100vw'}
+          maxWidth={2560}
+          saverMaxWidth={1280}
+          eager
+        />
+      </div>
+      <div class="photo-view__info">
+        <h1>{title}</h1>
+        {description && <p>{description}</p>}
+        <dl class="meta-list">
+          {place && (<><dt>{t.photo.location}</dt><dd>{place}</dd></>)}
+          {photo.year && (<><dt>{t.photo.year}</dt><dd>{photo.year}</dd></>)}
+          {photo.exif?.camera && (<><dt>{t.photo.camera}</dt><dd>{photo.exif.camera}</dd></>)}
+          {photo.exif?.lens && (<><dt>{t.photo.lens}</dt><dd>{photo.exif.lens}</dd></>)}
+          {settings && (<><dt>{t.photo.settings}</dt><dd>{settings}</dd></>)}
+        </dl>
+        <ul class="chip-list" aria-label={`${t.photo.type}, ${t.photo.tags}`}>
+          {photo.types.map((id) => (<li><a class="chip" href={`${href(lang, '/photos/')}?type=${id}`}>{taxonomyLabel(taxonomy, 'types', id, lang)}</a></li>))}
+          {photo.country && (<li><a class="chip" href={`${href(lang, '/photos/')}?country=${photo.country}`}>{country}</a></li>)}
+          {photo.tags.map((id) => (<li><a class="chip" href={`${href(lang, '/photos/')}?tag=${id}`}>{taxonomyLabel(taxonomy, 'tags', id, lang)}</a></li>))}
+        </ul>
+        {galleries.length > 0 && (
+          <p>
+            {t.photo.inGalleries}:{' '}
+            {galleries.map((g, i) => (<>{i > 0 && ', '}<a class="text-link" href={href(lang, `/galleries/${g.gallery.slug}/`)}>{localize(g.gallery.title, lang)}</a></>))}
+          </p>
+        )}
+        {photo.credit?.author && (
+          <p class="credit">
+            {t.photo.credit}: {photo.credit.author}
+            {photo.credit.license && (<>{' · '}{photo.credit.licenseUrl ? <a class="text-link" href={photo.credit.licenseUrl} rel="license noopener">{photo.credit.license}</a> : photo.credit.license}</>)}
+            {photo.credit.source && (<>{' · '}<a class="text-link" href={photo.credit.source} rel="noopener">{t.photo.source}</a></>)}
+          </p>
+        )}
+      </div>
+    </article>
+    <nav class="pager" aria-label={t.photos.pagination}>
+      {prev ? <a href={href(lang, `/photos/${prev.id}/`)} rel="prev">← <span class="visually-hidden">{t.photo.prev}: </span>{localize(prev.title, lang)}</a> : <span />}
+      {next ? <a href={href(lang, `/photos/${next.id}/`)} rel="next"><span class="visually-hidden">{t.photo.next}: </span>{localize(next.title, lang)} →</a> : <span />}
+    </nav>
+  </div>
+</Base>

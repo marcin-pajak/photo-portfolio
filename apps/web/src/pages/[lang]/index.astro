@@ -1,0 +1,139 @@
+---
+import {localize, type Lang} from '@portfolio/content/client';
+import Base from '../../layouts/Base.astro';
+import Picture from '../../components/Picture.astro';
+import HandwrittenQuote from '../../components/HandwrittenQuote.astro';
+import {content} from '../../lib/content';
+import {href, langPaths, ui} from '../../i18n/ui';
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const t = ui(lang);
+const {site, byId, photos, taxonomy} = content();
+const hero = (site.home.photo && byId.get(site.home.photo)) || photos.find((p) => p.favorite) || photos[0];
+const quote = localize(site.home.quote, lang);
+const heroTitle = hero ? localize(hero.title, lang) : '';
+const heroPlace = hero ? [hero.region, hero.country && localize(taxonomy.countries[hero.country], lang)].filter(Boolean).join(', ') : '';
+---
+
+<Base
+  lang={lang}
+  overlayHeader
+  image={hero}
+  jsonLd={{
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: site.name,
+    url: new URL(href(lang), Astro.site).toString(),
+    inLanguage: lang,
+    description: localize(site.tagline, lang),
+  }}
+>
+  <section class="hero" data-hero>
+    {
+      hero && (
+        <Picture id={hero.id} image={hero.image} alt={`${t.home.heroAlt}: ${heroTitle}`} sizes="100vw" maxWidth={2560} saverMaxWidth={1280} eager class="hero__pic" />
+      )
+    }
+    <canvas class="hero__canvas" data-hero-canvas aria-hidden="true"></canvas>
+    <div class="hero__shade" aria-hidden="true"></div>
+    <div class="wrap hero__content">
+      <h1 class="visually-hidden">{site.name}: {localize(site.tagline, lang)}</h1>
+      {quote && <HandwrittenQuote text={quote} author={site.home.quoteAuthor} lang={lang} />}
+      <div class="hero__foot">
+        <p class="hero__links">
+          <a class="arrow-link" href={href(lang, '/photos/')}>{t.home.viewPhotos}</a>
+          <a class="arrow-link" href={href(lang, '/galleries/')}>{t.home.viewGalleries}</a>
+        </p>
+        {
+          hero && (
+            <p class="hero__caption">
+              <a href={href(lang, `/photos/${hero.id}/`)}>{heroTitle}</a>
+              {heroPlace && <span>{heroPlace}</span>}
+            </p>
+          )
+        }
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import {initHero} from '../../components/hero-canvas';
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  if (hero) initHero(hero);
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    display: grid;
+    min-height: 100svh;
+    overflow: hidden;
+    background: #10140f;
+    color: #fff;
+    isolation: isolate;
+  }
+  .hero :global(.hero__pic),
+  .hero__canvas,
+  .hero__shade {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .hero :global(.hero__pic) {
+    z-index: -3;
+  }
+  .hero__canvas {
+    z-index: -2;
+    opacity: 0;
+    transition: opacity 500ms ease;
+  }
+  .hero__canvas[data-ready='true'] {
+    opacity: 1;
+  }
+  .hero__shade {
+    z-index: -1;
+    background: linear-gradient(to top, rgb(0 0 0 / 0.66) 0%, rgb(0 0 0 / 0.22) 38%, transparent 62%);
+  }
+  .hero__content {
+    align-self: end;
+    display: grid;
+    gap: clamp(1.25rem, 3vw, 2.5rem);
+    padding-block: calc(var(--site-header) + 2rem) clamp(1.5rem, 4vw, 3rem);
+  }
+  .hero__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--spacing-4) var(--spacing-8);
+  }
+  .hero__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-3) var(--spacing-8);
+    font-size: 1.0625rem;
+  }
+  .hero__caption {
+    display: grid;
+    justify-items: end;
+    margin-inline-start: auto;
+    font-size: 0.875rem;
+    text-align: end;
+  }
+  .hero__caption a {
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .hero__caption a:hover {
+    text-decoration: underline;
+  }
+  .hero__caption span {
+    opacity: 0.8;
+  }
+  .hero :focus-visible {
+    outline-color: #fff;
+  }
+</style>

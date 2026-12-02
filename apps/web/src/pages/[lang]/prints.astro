@@ -1,0 +1,22 @@
+---
+import type {Lang} from '@portfolio/content/client';
+import Base from '../../layouts/Base.astro';
+import {href, langPaths, ui} from '../../i18n/ui';
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const t = ui(lang);
+---
+
+<Base lang={lang} title={t.prints.title} description={t.prints.intro}>
+  <div class="wrap page">
+    <header class="page-head">
+      <h1>{t.prints.title}</h1>
+      <p class="lede">{t.prints.intro}</p>
+    </header>
+    <div class="prose">
+      <p>{t.prints.body}</p>
+      <p><a class="arrow-link" href={href(lang, '/photos/')}>{t.home.viewPhotos}</a></p>
+    </div>
+  </div>
+</Base>

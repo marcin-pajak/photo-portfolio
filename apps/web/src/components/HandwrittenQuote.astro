@@ -1,0 +1,99 @@
+---
+/**
+ * A quote that writes itself. The real text sits in a <blockquote> for
+ * screen readers and search engines; the animated SVG is decorative.
+ */
+import {handwriting} from '../lib/handwriting';
+
+interface Props {
+  text: string;
+  author?: string;
+  lang: string;
+}
+
+const {text, author, lang} = Astro.props;
+const quote = handwriting(text, {maxChars: 26});
+const STEP = 55; // ms between glyphs
+const total = (quote.glyphs.at(-1)?.order ?? 0) * STEP;
+---
+
+<figure class="quote" style={`--quote-total:${total}ms`}>
+  <blockquote class="visually-hidden" lang={lang}>{text}</blockquote>
+  <svg
+    class="quote__svg"
+    viewBox={`0 0 ${quote.width} ${quote.height}`}
+    style={`aspect-ratio:${quote.width}/${quote.height}`}
+    aria-hidden="true"
+    focusable="false"
+  >
+    {quote.glyphs.map((g) => <path d={g.d} pathLength="1" style={`--d:${g.order * STEP}ms`} />)}
+  </svg>
+  {author && <figcaption class="quote__author">{author}</figcaption>}
+</figure>
+
+<style>
+  .quote {
+    margin: 0;
+    color: #fff;
+  }
+  .quote__svg {
+    width: min(100%, 44rem);
+    height: auto;
+    overflow: visible;
+    filter: drop-shadow(0 1px 12px rgb(0 0 0 / 0.35));
+  }
+  .quote__svg path {
+    fill: currentColor;
+    stroke: currentColor;
+    stroke-width: 1.1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+    /* Each glyph: trace the outline, then let the ink fill in. */
+    animation:
+      quote-trace 700ms cubic-bezier(0.4, 0, 0.2, 1) both,
+      quote-ink 500ms ease-out both;
+    animation-delay: calc(900ms + var(--d)), calc(1250ms + var(--d));
+  }
+  .quote__author {
+    margin-top: var(--spacing-2);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    opacity: 0.85;
+    animation: quote-fade 900ms ease-out both;
+    animation-delay: calc(1500ms + var(--quote-total));
+  }
+  .quote__author::before {
+    content: '— ';
+  }
+  @keyframes quote-trace {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes quote-ink {
+    from {
+      fill-opacity: 0;
+    }
+    to {
+      fill-opacity: 1;
+    }
+  }
+  @keyframes quote-fade {
+    from {
+      opacity: 0;
+      transform: translateY(0.4rem);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .quote__svg path,
+    .quote__author {
+      animation: none;
+    }
+  }
+</style>

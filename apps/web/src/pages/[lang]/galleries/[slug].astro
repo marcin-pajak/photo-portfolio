@@ -1,0 +1,38 @@
+---
+import {LANGS, hasFacets, localize, toQueryString, type Lang} from '@portfolio/content/client';
+import Base from '../../../layouts/Base.astro';
+import GalleryGrid from '../../../islands/GalleryGrid';
+import {content, resolvedGalleries, type ResolvedGallery} from '../../../lib/content';
+import {href, ui} from '../../../i18n/ui';
+
+export function getStaticPaths() {
+  return LANGS.flatMap((lang) => resolvedGalleries(lang).map((g) => ({params: {lang, slug: g.gallery.slug}, props: {g}})));
+}
+
+interface Props {
+  g: ResolvedGallery;
+}
+
+const lang = Astro.params.lang as Lang;
+const {gallery, photos, cover} = Astro.props.g;
+const t = ui(lang);
+const {taxonomy} = content();
+const title = localize(gallery.title, lang);
+const description = localize(gallery.description, lang);
+// Galleries built purely from a saved filter can be opened in the explorer.
+const pureFilter = hasFacets(gallery.filter) && gallery.include.length === 0 && gallery.exclude.length === 0;
+const exploreHref = pureFilter ? `${href(lang, '/photos/')}${toQueryString({...gallery.filter, sort: gallery.sort, page: 1})}` : undefined;
+---
+
+<Base lang={lang} title={title} description={description || `${title}: ${t.galleries.count(photos.length)}`} image={cover}>
+  <div class="wrap page">
+    <p><a class="text-link" href={href(lang, '/galleries/')}>← {t.galleries.back}</a></p>
+    <header class="page-head" style="margin-top: var(--spacing-5)">
+      <p class="eyebrow">{t.galleries.count(photos.length)}</p>
+      <h1>{title}</h1>
+      {description && <p class="lede">{description}</p>}
+      {exploreHref && <p><a class="arrow-link" href={exploreHref}>{t.galleries.explore}</a></p>}
+    </header>
+    <GalleryGrid client:load photos={photos} lang={lang} taxonomy={taxonomy} label={title} />
+  </div>
+</Base>

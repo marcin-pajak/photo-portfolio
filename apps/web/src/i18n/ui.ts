@@ -1,0 +1,186 @@
+/**
+ * Interface strings. Content (titles, descriptions, labels of categories)
+ * is translated in the back panel; this file only holds the fixed UI copy.
+ */
+import {LANGS, type Lang} from '@portfolio/content/client';
+
+const en = {
+  langName: 'English',
+  skip: 'Skip to content',
+  nav: {home: 'Home', photos: 'Photos', galleries: 'Galleries', prints: 'Prints', about: 'About', label: 'Main', menu: 'Menu'},
+  language: 'Language',
+  switchTo: 'Polski',
+  switchToLabel: 'Przełącz na polski',
+  dataSaver: {
+    label: 'Data saver',
+    on: 'Data saver is on: smaller images are loaded',
+    off: 'Data saver is off: full-quality images are loaded',
+    hint: 'Loads smaller images. Good for mobile data plans.',
+  },
+  home: {viewPhotos: 'View photos', viewGalleries: 'Browse galleries', heroAlt: 'Featured photograph'},
+  photos: {
+    title: 'Photos',
+    intro: 'Browse the archive by subject, place, colour and year. Filters can be combined freely.',
+    favorites: 'Favourites',
+    all: 'All photos',
+    show: 'Show',
+    filters: 'Filters',
+    type: 'Type',
+    country: 'Country',
+    color: 'Colour',
+    year: 'Year',
+    tags: 'Tags',
+    any: 'Any',
+    colorOnly: 'Colour',
+    bw: 'Black & white',
+    sort: 'Sort',
+    sorts: {newest: 'Newest first', oldest: 'Oldest first', 'year-desc': 'Year, newest', 'year-asc': 'Year, oldest', title: 'Title A–Z'},
+    clear: 'Clear filters',
+    remove: 'Remove filter',
+    results: (n: number) => (n === 1 ? '1 photo' : `${n} photos`),
+    none: 'No photos match these filters.',
+    noneHint: 'Try removing a filter or two.',
+    pagination: 'Pages',
+    open: 'Open photo',
+    details: 'Photo details',
+    active: 'Active filters',
+    noscript: 'Filtering needs JavaScript. Without it you can still browse the galleries.',
+  },
+  photo: {
+    back: 'All photos',
+    location: 'Location',
+    year: 'Year',
+    type: 'Type',
+    tags: 'Tags',
+    camera: 'Camera',
+    lens: 'Lens',
+    settings: 'Settings',
+    credit: 'Photo',
+    license: 'Licence',
+    source: 'Source',
+    prev: 'Previous photo',
+    next: 'Next photo',
+    inGalleries: 'In galleries',
+  },
+  galleries: {
+    title: 'Galleries',
+    intro: 'Curated sets by place and theme.',
+    count: (n: number) => (n === 1 ? '1 photo' : `${n} photos`),
+    back: 'All galleries',
+    explore: 'Open in Photos with filters',
+  },
+  prints: {
+    title: 'Prints',
+    intro: 'Fine-art prints are in preparation.',
+    body: 'A small selection of photographs will be available as signed, limited-edition prints. Check back soon.',
+  },
+  about: {title: 'About', contact: 'Contact'},
+  notFound: {title: 'Page not found', body: 'The page you are looking for does not exist or has moved.', home: 'Back to home'},
+  footer: {rights: 'All rights reserved.', sample: 'Sample photographs are credited on their own pages.'},
+};
+
+type Dict = typeof en;
+
+const pl: Dict = {
+  langName: 'Polski',
+  skip: 'Przejdź do treści',
+  nav: {home: 'Start', photos: 'Zdjęcia', galleries: 'Galerie', prints: 'Wydruki', about: 'O mnie', label: 'Główna', menu: 'Menu'},
+  language: 'Język',
+  switchTo: 'English',
+  switchToLabel: 'Switch to English',
+  dataSaver: {
+    label: 'Oszczędzanie danych',
+    on: 'Oszczędzanie danych włączone: ładowane są mniejsze obrazy',
+    off: 'Oszczędzanie danych wyłączone: ładowane są obrazy w pełnej jakości',
+    hint: 'Ładuje mniejsze obrazy. Przydatne przy limitowanym internecie mobilnym.',
+  },
+  home: {viewPhotos: 'Zobacz zdjęcia', viewGalleries: 'Przeglądaj galerie', heroAlt: 'Wyróżnione zdjęcie'},
+  photos: {
+    title: 'Zdjęcia',
+    intro: 'Przeglądaj archiwum według tematu, miejsca, koloru i roku. Filtry można dowolnie łączyć.',
+    favorites: 'Ulubione',
+    all: 'Wszystkie zdjęcia',
+    show: 'Pokaż',
+    filters: 'Filtry',
+    type: 'Rodzaj',
+    country: 'Kraj',
+    color: 'Kolor',
+    year: 'Rok',
+    tags: 'Tagi',
+    any: 'Dowolny',
+    colorOnly: 'Kolorowe',
+    bw: 'Czarno-białe',
+    sort: 'Sortowanie',
+    sorts: {newest: 'Od najnowszych', oldest: 'Od najstarszych', 'year-desc': 'Rok, od najnowszych', 'year-asc': 'Rok, od najstarszych', title: 'Tytuł A–Z'},
+    clear: 'Wyczyść filtry',
+    remove: 'Usuń filtr',
+    results: (n: number) => {
+      if (n === 1) return '1 zdjęcie';
+      const d = n % 10;
+      const h = n % 100;
+      return d >= 2 && d <= 4 && !(h >= 12 && h <= 14) ? `${n} zdjęcia` : `${n} zdjęć`;
+    },
+    none: 'Żadne zdjęcie nie pasuje do tych filtrów.',
+    noneHint: 'Spróbuj usunąć jeden lub dwa filtry.',
+    pagination: 'Strony',
+    open: 'Otwórz zdjęcie',
+    details: 'Szczegóły zdjęcia',
+    active: 'Aktywne filtry',
+    noscript: 'Filtrowanie wymaga JavaScriptu. Bez niego nadal możesz przeglądać galerie.',
+  },
+  photo: {
+    back: 'Wszystkie zdjęcia',
+    location: 'Miejsce',
+    year: 'Rok',
+    type: 'Rodzaj',
+    tags: 'Tagi',
+    camera: 'Aparat',
+    lens: 'Obiektyw',
+    settings: 'Ustawienia',
+    credit: 'Zdjęcie',
+    license: 'Licencja',
+    source: 'Źródło',
+    prev: 'Poprzednie zdjęcie',
+    next: 'Następne zdjęcie',
+    inGalleries: 'W galeriach',
+  },
+  galleries: {
+    title: 'Galerie',
+    intro: 'Wybrane zestawy według miejsc i tematów.',
+    count: (n: number) => pl.photos.results(n),
+    back: 'Wszystkie galerie',
+    explore: 'Otwórz w Zdjęciach z filtrami',
+  },
+  prints: {
+    title: 'Wydruki',
+    intro: 'Wydruki kolekcjonerskie są w przygotowaniu.',
+    body: 'Niewielki wybór zdjęć będzie dostępny jako sygnowane odbitki w limitowanych edycjach. Zajrzyj tu wkrótce.',
+  },
+  about: {title: 'O mnie', contact: 'Kontakt'},
+  notFound: {title: 'Nie znaleziono strony', body: 'Strona, której szukasz, nie istnieje lub została przeniesiona.', home: 'Wróć na stronę główną'},
+  footer: {rights: 'Wszelkie prawa zastrzeżone.', sample: 'Autorzy przykładowych zdjęć są podani na ich stronach.'},
+};
+
+const dicts: Record<Lang, Dict> = {en, pl};
+export type UI = Dict;
+
+export function ui(lang: Lang): Dict {
+  return dicts[lang];
+}
+
+export function isLang(value: string | undefined): value is Lang {
+  return LANGS.includes(value as Lang);
+}
+
+/** Builds a localised path: href('pl', '/photos/') → '/pl/photos/'. */
+export function href(lang: Lang, path = '/'): string {
+  return `/${lang}${path.startsWith('/') ? path : `/${path}`}`;
+}
+
+/** The same page in the other language. */
+export function swapLang(pathname: string, to: Lang): string {
+  return pathname.replace(/^\/(en|pl)(?=\/|$)/, `/${to}`);
+}
+
+export const OG_LOCALE: Record<Lang, string> = {en: 'en_GB', pl: 'pl_PL'};
+export const langPaths = () => LANGS.map((lang) => ({params: {lang}}));

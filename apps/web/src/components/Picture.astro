@@ -1,0 +1,41 @@
+---
+/**
+ * Responsive photo: AVIF → WebP → JPEG, with the blurred preview painted as
+ * the background until the real image arrives, and intrinsic dimensions so
+ * the layout never shifts.
+ *
+ * Data-saver: every source also carries a capped srcset in data-saver-srcset;
+ * the inline head script swaps it in when the visitor has data saving on.
+ */
+import {fallbackUrl, srcset, type ImageMeta} from '@portfolio/content/client';
+
+interface Props {
+  id: string;
+  image: ImageMeta;
+  alt: string;
+  /** The CSS `sizes` hint: how wide the image is laid out. */
+  sizes: string;
+  /** Largest rendition to offer normally / in data-saver mode. */
+  maxWidth?: number;
+  saverMaxWidth?: number;
+  eager?: boolean;
+  class?: string;
+}
+
+const {id, image, alt, sizes, maxWidth = 2560, saverMaxWidth = 800, eager = false, class: className} = Astro.props;
+const set = (format: 'avif' | 'webp', cap: number) => srcset(id, image, format, {maxWidth: cap});
+---
+
+<picture class:list={['pic', className]} style={`--dom:${image.dominant};background-image:url(${image.lqip})`}>
+  <source type="image/avif" srcset={set('avif', maxWidth)} data-saver-srcset={set('avif', saverMaxWidth)} sizes={sizes} />
+  <source type="image/webp" srcset={set('webp', maxWidth)} data-saver-srcset={set('webp', saverMaxWidth)} sizes={sizes} />
+  <img
+    src={fallbackUrl(id, image)}
+    alt={alt}
+    width={image.width}
+    height={image.height}
+    loading={eager ? 'eager' : 'lazy'}
+    decoding={eager ? 'sync' : 'async'}
+    fetchpriority={eager ? 'high' : undefined}
+  />
+</picture>

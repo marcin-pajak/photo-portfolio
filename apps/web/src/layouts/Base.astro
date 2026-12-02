@@ -1,0 +1,141 @@
+---
+/**
+ * Page shell: SEO head, header with navigation, language switch and
+ * data-saver toggle, footer. Ships no framework JavaScript by itself.
+ */
+import '@fontsource-variable/figtree';
+import '@fontsource-variable/fraunces';
+import '@portfolio/theme/tokens.css';
+import '@portfolio/theme/theme.css';
+import '../styles/site.css';
+import {LANGS, fallbackUrl, type Lang, type PhotoCard} from '@portfolio/content/client';
+import {content} from '../lib/content';
+import {OG_LOCALE, href, swapLang, ui} from '../i18n/ui';
+import saverScript from '../lib/saver-inline.js?raw';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+  /** Photo used for the social sharing card. */
+  image?: PhotoCard;
+  /** Header floats over a full-bleed hero (home page). */
+  overlayHeader?: boolean;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>;
+}
+
+const {lang, title, description, image, overlayHeader = false, noindex = false, jsonLd} = Astro.props;
+const {site, byId} = content();
+const t = ui(lang);
+const other: Lang = lang === 'en' ? 'pl' : 'en';
+const pathname = Astro.url.pathname;
+const base = (Astro.site?.toString() ?? site.url).replace(/\/$/, '');
+const abs = (p: string) => `${base}${p}`;
+const pageTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.tagline[lang] || site.tagline.en}`;
+const pageDescription = description || site.tagline[lang] || site.tagline.en;
+const card = image ?? (site.home.photo ? byId.get(site.home.photo) : undefined);
+const nav = [
+  {key: 'photos', path: '/photos/'},
+  {key: 'galleries', path: '/galleries/'},
+  {key: 'prints', path: '/prints/'},
+  {key: 'about', path: '/about/'},
+] as const;
+const isCurrent = (path: string) => pathname.startsWith(href(lang, path));
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={abs(pathname)} />
+    {LANGS.map((l) => <link rel="alternate" hreflang={l} href={abs(swapLang(pathname, l))} />)}
+    <link rel="alternate" hreflang="x-default" href={abs(swapLang(pathname, 'en'))} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={abs(pathname)} />
+    <meta property="og:locale" content={OG_LOCALE[lang]} />
+    <meta property="og:locale:alternate" content={OG_LOCALE[other]} />
+    {card && <meta property="og:image" content={abs(fallbackUrl(card.id, card.image))} />}
+    <meta name="twitter:card" content={card ? 'summary_large_image' : 'summary'} />
+    <meta name="theme-color" content="#F5F5F1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <script is:inline set:html={saverScript} />
+    {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    <slot name="head" />
+  </head>
+  <body data-astryx-theme="portfolio" data-theme="light">
+    <a class="skip-link" href="#main">{t.skip}</a>
+    <header class:list={['site-header', overlayHeader && 'site-header--overlay']}>
+      <div class="wrap site-header__inner">
+        <a class="wordmark" href={href(lang)} aria-current={pathname === href(lang) ? 'page' : undefined}>{site.name}</a>
+        <nav class="site-nav" aria-label={t.nav.label}>
+          <ul>
+            {
+              nav.map((item) => (
+                <li>
+                  <a href={href(lang, item.path)} aria-current={isCurrent(item.path) ? 'page' : undefined}>
+                    {t.nav[item.key]}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+        <div class="site-tools">
+          <button
+            class="tool"
+            type="button"
+            data-saver-toggle
+            aria-pressed="false"
+            title={t.dataSaver.hint}
+            data-label-on={t.dataSaver.on}
+            data-label-off={t.dataSaver.off}
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+              <path class="saver-bolt" d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z"></path>
+            </svg>
+            <span class="visually-hidden">{t.dataSaver.label}</span>
+          </button>
+          <a class="tool" href={swapLang(pathname, other)} hreflang={other} lang={other} aria-label={t.switchToLabel}>
+            {other.toUpperCase()}
+          </a>
+        </div>
+      </div>
+    </header>
+    <p class="visually-hidden" role="status" aria-live="polite" data-saver-status></p>
+
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap site-footer__inner">
+        <p>© {new Date().getFullYear()} {site.name}. {t.footer.rights}</p>
+        <p>{t.footer.sample}</p>
+      </div>
+    </footer>
+
+    <script>
+      // Data-saver toggle: reflects and flips the state owned by the head script.
+      const saver = (window as any).__dataSaver as {on: boolean; toggle(): boolean} | undefined;
+      const status = document.querySelector<HTMLElement>('[data-saver-status]');
+      for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-saver-toggle]')) {
+        btn.setAttribute('aria-pressed', String(!!saver?.on));
+        btn.addEventListener('click', () => {
+          if (!saver) return;
+          const on = saver.toggle();
+          btn.setAttribute('aria-pressed', String(on));
+          if (status) status.textContent = (on ? btn.dataset.labelOn : btn.dataset.labelOff) ?? '';
+        });
+      }
+    </script>
+  </body>
+</html>

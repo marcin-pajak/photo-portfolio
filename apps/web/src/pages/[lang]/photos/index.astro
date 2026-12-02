@@ -1,0 +1,27 @@
+---
+import type {Lang} from '@portfolio/content/client';
+import Base from '../../../layouts/Base.astro';
+import PhotoExplorer from '../../../islands/PhotoExplorer';
+import {content} from '../../../lib/content';
+import {langPaths, ui} from '../../../i18n/ui';
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const t = ui(lang);
+const {cards, taxonomy} = content();
+---
+
+<Base lang={lang} title={t.photos.title} description={t.photos.intro}>
+  <!-- Filtered URLs: hide the prerendered default view until filters apply. -->
+  <script is:inline slot="head">
+    if (location.search.length > 1) document.documentElement.dataset.pendingQuery = '';
+  </script>
+  <div class="wrap page">
+    <header class="page-head">
+      <h1>{t.photos.title}</h1>
+      <p class="lede">{t.photos.intro}</p>
+    </header>
+    <noscript><p class="lede">{t.photos.noscript}</p></noscript>
+    <PhotoExplorer client:load photos={cards} taxonomy={taxonomy} lang={lang} />
+  </div>
+</Base>

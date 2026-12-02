@@ -1,0 +1,27 @@
+---
+/**
+ * Root URL: forwards to the visitor's language. English is the default and
+ * the canonical target for crawlers; Polish browsers are sent to /pl/.
+ */
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Marcin Pajak</title>
+    <link rel="canonical" href="/en/" />
+    <meta name="robots" content="noindex" />
+    <script is:inline>
+      (function () {
+        var langs = navigator.languages || [navigator.language || 'en'];
+        var pl = langs.some(function (l) { return /^pl\b/i.test(l); });
+        location.replace(pl ? '/pl/' : '/en/');
+      })();
+    </script>
+    <noscript><meta http-equiv="refresh" content="0; url=/en/" /></noscript>
+  </head>
+  <body>
+    <p><a href="/en/">English</a> · <a href="/pl/" lang="pl">Polski</a></p>
+  </body>
+</html>
