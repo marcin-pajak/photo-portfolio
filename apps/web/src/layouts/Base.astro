@@ -8,6 +8,7 @@ import '@fontsource-variable/fraunces';
 import '@portfolio/theme/tokens.css';
 import '@portfolio/theme/theme.css';
 import '../styles/site.css';
+import OrganicRule from '../components/OrganicRule.astro';
 import {LANGS, fallbackUrl, type Lang, type PhotoCard} from '@portfolio/content/client';
 import {content} from '../lib/content';
 import {OG_LOCALE, href, swapLang, ui} from '../i18n/ui';
@@ -133,6 +134,7 @@ const isCurrent = (path: string) => pathname.startsWith(href(lang, path));
     </main>
 
     <footer class="site-footer">
+      <OrganicRule class="site-footer__edge" />
       <div class="wrap site-footer__inner">
         <p>© {new Date().getFullYear()} {site.name}. {t.footer.rights}</p>
         <p>{t.footer.sample}</p>

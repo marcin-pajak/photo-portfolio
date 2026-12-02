@@ -125,3 +125,28 @@ test('keyboard: a focused photo tile shows the accent ring instead of a boxed ou
   await expect.poll(() => opacity(0)).toBeCloseTo(0.85, 2);
   await expect.poll(() => opacity(1)).toBe(1);
 });
+
+test('footer: paper-coloured text on brand green meets WCAG AA contrast', async ({page}) => {
+  await page.goto('/en/about/');
+  const ratio = await page.locator('.site-footer p').first().evaluate((el) => {
+    const parse = (v: string) => v.match(/[\d.]+/g)!.slice(0, 3).map(Number);
+    const luminance = (rgb: number[]) => {
+      const [r, g, b] = rgb.map((c) => {
+        const s = c / 255;
+        return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+      });
+      return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+    };
+    const text = luminance(parse(getComputedStyle(el).color));
+    const back = luminance(parse(getComputedStyle(el.closest('.site-footer')!).backgroundColor));
+    return (Math.max(text, back) + 0.05) / (Math.min(text, back) + 0.05);
+  });
+  test.info().annotations.push({type: 'contrast ratio', description: ratio.toFixed(2)});
+  expect(ratio).toBeGreaterThanOrEqual(4.5);
+  // The text is the page's own background colour.
+  const colours = await page.evaluate(() => ({
+    text: getComputedStyle(document.querySelector('.site-footer p')!).color,
+    page: getComputedStyle(document.body).backgroundColor,
+  }));
+  expect(colours.text).toBe(colours.page);
+});
