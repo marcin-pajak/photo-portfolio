@@ -1,0 +1,189 @@
+/*
+ * Photo dialog. Light and earthy like the rest of the site: the photograph
+ * sits on paper, not on black.
+ */
+.viewer {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: var(--color-background-body);
+  color: var(--color-text-primary);
+  /* Fallback origin: the middle of the screen. */
+  --x: 50vw;
+  --y: 50vh;
+}
+.viewer[open] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 22rem;
+}
+/* No backdrop: while the blob grows, the page stays visible around it. */
+.viewer::backdrop {
+  background: transparent;
+}
+
+/*
+ * Organic opening: the dialog is revealed through a blob that grows from the
+ * photo that was clicked until it covers the screen. Size and position are
+ * animated together so the blob stays centred on that point.
+ */
+.viewer[open]:not(.is-settled) {
+  --blob: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M46 0C78 0 100 14 100 42C100 76 86 100 58 100C24 100 0 88 0 60C0 26 18 0 46 0Z'/%3E%3C/svg%3E");
+  -webkit-mask: var(--blob) no-repeat;
+  mask: var(--blob) no-repeat;
+  /* Quick to appear, slowing as it takes over the screen. */
+  animation: viewer-reveal 900ms cubic-bezier(0.2, 0.55, 0.3, 1) both;
+}
+@keyframes viewer-reveal {
+  from {
+    -webkit-mask-size: 0 0;
+    mask-size: 0 0;
+    -webkit-mask-position: var(--x) var(--y);
+    mask-position: var(--x) var(--y);
+  }
+  to {
+    /* Large enough to cover the screen from any corner. */
+    -webkit-mask-size: 440vmax 440vmax;
+    mask-size: 440vmax 440vmax;
+    -webkit-mask-position: calc(var(--x) - 220vmax) calc(var(--y) - 220vmax);
+    mask-position: calc(var(--x) - 220vmax) calc(var(--y) - 220vmax);
+  }
+}
+
+/* ── Stage ──────────────────────────────────────────────────────────── */
+
+.viewer__stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  padding: clamp(0.75rem, 2.5vw, 2.5rem);
+  /* The photo is sized against this box: see .viewer__pic. */
+  container-type: size;
+  touch-action: pan-y;
+}
+/* Fit the whole photograph inside the stage, never cropped. */
+.viewer__pic {
+  width: min(100cqw, 100cqh * var(--ratio));
+  aspect-ratio: var(--ratio);
+  border-radius: var(--radius-inner);
+  box-shadow: var(--shadow-med);
+  animation: viewer-photo 450ms ease-out both;
+}
+.viewer__pic img {
+  object-fit: contain;
+}
+@keyframes viewer-photo {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+}
+
+.viewer__nav,
+.viewer__close {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--color-border-emphasized);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-background-surface) 88%, transparent);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  transition:
+    border-color var(--duration-fast),
+    background-color var(--duration-fast),
+    opacity var(--duration-fast);
+}
+.viewer__nav:hover:not(:disabled),
+.viewer__close:hover {
+  border-color: var(--color-text-primary);
+  background: var(--color-background-surface);
+}
+.viewer__nav {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  backdrop-filter: blur(6px);
+}
+.viewer__nav--prev {
+  left: clamp(0.5rem, 1.5vw, 1.25rem);
+}
+.viewer__nav--next {
+  right: clamp(0.5rem, 1.5vw, 1.25rem);
+}
+.viewer__nav:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+/* ── Sidebar ────────────────────────────────────────────────────────── */
+
+.viewer__side {
+  display: grid;
+  align-content: start;
+  gap: var(--spacing-5);
+  padding: var(--spacing-5) var(--spacing-6) var(--spacing-8);
+  overflow-y: auto;
+  border-inline-start: 1px solid var(--color-border);
+  background: var(--color-background-surface);
+}
+.viewer__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.viewer__count {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.viewer__side .photo-view__info h2 {
+  font-size: var(--display-3);
+}
+
+/* ── Small screens: photo on top, details below, the dialog scrolls ─── */
+
+@media (max-width: 61.99em) {
+  .viewer {
+    overflow-y: auto;
+  }
+  .viewer[open] {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: min(62dvh, 100vw * 1.1) auto;
+  }
+  .viewer__side {
+    overflow: visible;
+    border-inline-start: 0;
+    border-top: 1px solid var(--color-border);
+  }
+  /* Keep the close button reachable above the photo. */
+  .viewer__close {
+    position: fixed;
+    top: var(--spacing-3);
+    right: var(--spacing-3);
+    z-index: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .viewer[open]:not(.is-settled) {
+    -webkit-mask: none;
+    mask: none;
+    animation: none;
+  }
+  .viewer__pic {
+    animation: none;
+  }
+}

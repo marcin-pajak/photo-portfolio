@@ -10,7 +10,6 @@
 import '@astryxdesign/core/reset.css';
 import '@astryxdesign/core/astryx.css';
 import type {ReactNode} from 'react';
-import {useSyncExternalStore} from 'react';
 import {InternationalizationProvider} from '@astryxdesign/core/i18n';
 import plPL from '@astryxdesign/core/locales/pl-PL.generated.js';
 import type {Lang} from '@portfolio/content/client';
@@ -22,23 +21,5 @@ export function Island({lang, children}: {lang: Lang; children: ReactNode}) {
     <InternationalizationProvider locale={LOCALE[lang]} messages={{'pl-PL': plPL}}>
       {children}
     </InternationalizationProvider>
-  );
-}
-
-interface SaverApi {
-  on: boolean;
-}
-
-const subscribeSaver = (cb: () => void) => {
-  window.addEventListener('datasaverchange', cb);
-  return () => window.removeEventListener('datasaverchange', cb);
-};
-
-/** Follows the data-saver switch owned by the inline head script. */
-export function useDataSaver(): boolean {
-  return useSyncExternalStore(
-    subscribeSaver,
-    () => !!(window as unknown as {__dataSaver?: SaverApi}).__dataSaver?.on,
-    () => false,
   );
 }
