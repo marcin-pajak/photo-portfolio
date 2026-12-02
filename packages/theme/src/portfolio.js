@@ -220,10 +220,12 @@ export const portfolioTheme = {
     "--focus-outline-color": "light-dark(#e74536, #e74536)"
   },
   localTokens: {
-    "--astryx-theme-neutral-color-status-fill-accent": "light-dark(#0074e2, #6d9cfe)"
+    "--astryx-theme-neutral-color-status-fill-accent": "light-dark(#0074e2, #6d9cfe)",
+    "--color-brand-green": "#4B624B"
   },
   __localTokenOwners: {
-    "--astryx-theme-neutral-color-status-fill-accent": "neutral"
+    "--astryx-theme-neutral-color-status-fill-accent": "neutral",
+    "--color-brand-green": "portfolio"
   },
   __localTokenLineage: ["neutral","portfolio"],
   components: {
