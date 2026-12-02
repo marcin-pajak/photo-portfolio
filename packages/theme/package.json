@@ -1,0 +1,27 @@
+{
+  "name": "@portfolio/theme",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/portfolio.js",
+    "./theme.css": "./src/portfolio.css",
+    "./tokens.css": "./src/tokens.css",
+    "./source": "./src/portfolio.ts"
+  },
+  "scripts": {
+    "build": "astryx theme build ./src/portfolio.ts && node scripts/extract-tokens.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@astryxdesign/core": "^0.7.17",
+    "@astryxdesign/theme-neutral": "^0.7.17",
+    "@stylexjs/stylex": "^0.19.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@astryxdesign/cli": "^0.7.17",
+    "typescript": "^7.0.2"
+  }
+}
