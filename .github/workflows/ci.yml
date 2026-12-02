@@ -12,7 +12,7 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -27,16 +27,46 @@ jobs:
       - name: Unit and API tests
         run: pnpm test
 
-      # Renditions are a build product of the originals: cache them by content.
-      - uses: actions/cache@v4
+      # Renditions are a build product of the originals, so they are cached by
+      # content. Restore and save are separate steps: the cache is written as
+      # soon as the images exist, even if a later step fails.
+      - name: Restore resized images
+        id: media
+        uses: actions/cache/restore@v4
         with:
           path: apps/web/public/media
           key: media-${{ hashFiles('content/originals/**', 'packages/content/src/media.ts', 'packages/content/src/node/images.ts') }}
+      # The pipeline skips files newer than their original. A fresh checkout
+      # makes every original look new, so mark the restored files as current;
+      # the cache key already guarantees they match the originals.
+      - name: Mark restored images as current
+        if: steps.media.outputs.cache-hit == 'true'
+        run: find apps/web/public/media -type f -exec touch {} +
+      - name: Resize images
+        run: pnpm images
+      - name: Save resized images
+        if: steps.media.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: apps/web/public/media
+          key: ${{ steps.media.outputs.cache-primary-key }}
       - name: Build site
-        run: pnpm build
+        run: pnpm --filter @portfolio/web build
 
+      # The browser download is cached by Playwright version. Only the headless
+      # shell is needed, and the runner image already has its system libraries.
+      - name: Playwright version
+        id: pw
+        run: echo "version=$(pnpm --filter @portfolio/e2e exec playwright --version | tr -dc '0-9.')" >> "$GITHUB_OUTPUT"
+      - name: Restore browser
+        id: browser
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.pw.outputs.version }}
       - name: Install browser
-        run: pnpm --filter @portfolio/e2e exec playwright install --with-deps chromium
+        if: steps.browser.outputs.cache-hit != 'true'
+        run: pnpm --filter @portfolio/e2e exec playwright install --only-shell chromium
       - name: Browser and accessibility tests
         run: pnpm e2e
       - uses: actions/upload-artifact@v4
