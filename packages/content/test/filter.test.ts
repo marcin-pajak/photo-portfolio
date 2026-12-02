@@ -1,6 +1,6 @@
 import {describe, expect, it} from 'vitest';
 import {
-  DEFAULT_QUERY, EMPTY_FACETS, Gallery, facetCounts, filterPhotos, paginate, parseQuery, resolveGallery,
+  Credit, DEFAULT_QUERY, EMPTY_FACETS, Gallery, Id, facetCounts, filterPhotos, paginate, parseQuery, resolveGallery,
   runQuery, slugify, sortPhotos, srcset, toQueryString, widthsFor, type PhotoCard, type Query,
 } from '../src/index.ts';
 
@@ -103,6 +103,18 @@ describe('helpers', () => {
   it('slugifies Polish and other diacritics', () => {
     expect(slugify('Łódź & Kraków')).toBe('lodz-krakow');
     expect(slugify('  Jökulsárlón  ')).toBe('jokulsarlon');
+    expect(slugify('Þingvellir Ærø')).toBe('thingvellir-aero');
+  });
+  it('never ends a truncated slug on a dash', () => {
+    const slug = slugify(`${'a'.repeat(79)} b`);
+    expect(slug).toBe('a'.repeat(79));
+    expect(Id.safeParse(slug).success).toBe(true);
+  });
+  it('accepts web links only where a link is stored', () => {
+    expect(Credit.safeParse({source: 'https://commons.wikimedia.org/x'}).success).toBe(true);
+    expect(Credit.safeParse({source: ''}).success).toBe(true);
+    expect(Credit.safeParse({source: 'javascript:alert(1)'}).success).toBe(false);
+    expect(Credit.safeParse({licenseUrl: 'data:text/html,x'}).success).toBe(false);
   });
   it('never offers widths above the original', () => {
     expect(widthsFor({width: 1500})).toEqual([400, 800, 1280]);

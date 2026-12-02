@@ -1,4 +1,4 @@
-import {existsSync, readFileSync, readdirSync, rmSync} from 'node:fs';
+import {chmodSync, existsSync, readFileSync, readdirSync, rmSync} from 'node:fs';
 import {join} from 'node:path';
 import {afterAll, beforeAll, describe, expect, it} from 'vitest';
 import type {Hono} from 'hono';
@@ -172,6 +172,34 @@ describe('galleries, categories, site', () => {
     expect(read('galleries', 'tatra-mountains.json').cover).toBeUndefined();
     expect(read('site.json').home.photo).toBeUndefined();
     expect((await get('/api/photos/morning-light-zakopane')).status).toBe(404);
+  });
+
+  it('refuses the reserved gallery address "new"', async () => {
+    const res = await json('/api/galleries', 'POST', {slug: 'new', title: {en: 'New'}});
+    expect(res.status).toBe(409);
+    expect((await res.json()).issues[0].path).toBe('slug');
+    expect(existsSync(join(temp.content, 'galleries', 'new.json'))).toBe(false);
+  });
+
+  it('refuses links that are not web links', async () => {
+    const [first] = await (await get('/api/photos')).json();
+    const res = await json(`/api/photos/${first.id}`, 'PUT', {...first, credit: {source: 'javascript:alert(1)'}});
+    expect(res.status).toBe(422);
+    expect((await res.json()).issues[0].path).toBe('credit.source');
+  });
+
+  it('a failed upload leaves no entry, original or renditions behind', async () => {
+    const before = {photos: readdirSync(join(temp.content, 'photos')), originals: readdirSync(join(temp.content, 'originals'))};
+    chmodSync(temp.media, 0o555); // renditions cannot be written
+    try {
+      const res = await upload('/api/photos', 'unlucky.jpg', await fixtureImage());
+      expect(res.status).toBe(500);
+    } finally {
+      chmodSync(temp.media, 0o755);
+    }
+    expect(readdirSync(join(temp.content, 'photos'))).toEqual(before.photos);
+    expect(readdirSync(join(temp.content, 'originals'))).toEqual(before.originals);
+    expect(existsSync(join(temp.media, 'unlucky'))).toBe(false);
   });
 
   it('answers unknown endpoints with 404 JSON', async () => {

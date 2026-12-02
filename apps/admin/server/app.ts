@@ -39,6 +39,12 @@ function safeName(name: string): string {
   return name;
 }
 
+/** Addresses the panel's own routes use, which a gallery therefore cannot take. */
+const RESERVED_SLUGS = new Set(['new']);
+function assertSlugAllowed(slug: string): void {
+  if (RESERVED_SLUGS.has(slug)) throw new HttpError(409, `"${slug}" is reserved. Choose a different link address.`, 'slug');
+}
+
 function uniqueId(wanted: string): string {
   const base = slugify(wanted) || 'photo';
   let id = base;
@@ -153,11 +159,16 @@ export function createApp(): Hono {
   app.post('/api/photos', async (c) => {
     const {file, name} = await storeUpload(c);
     const original = join(paths.originals, file);
+    let created: string | undefined;
     try {
       const [image, {exif, year}] = await Promise.all([analyse(original), readExif(original)]);
       const title = humanize(slugify(name) || 'untitled');
+      const id = uniqueId(name);
+      created = id;
+      // Render before saving: an entry must never exist without its files.
+      await renderPhoto({id, file, image});
       const photo = savePhoto({
-        id: uniqueId(name),
+        id,
         file,
         title: {en: title},
         // New uploads stay hidden until their details are filled in.
@@ -167,10 +178,10 @@ export function createApp(): Hono {
         ...(exif ? {exif} : {}),
         ...(year ? {year} : {}),
       });
-      await renderPhoto(photo);
       return c.json(photo, 201);
     } catch (err) {
       rmSync(original, {force: true});
+      if (created) rmSync(join(paths.media, created), {recursive: true, force: true});
       throw err;
     }
   });
@@ -203,12 +214,15 @@ export function createApp(): Hono {
     try {
       const [image, {exif}] = await Promise.all([analyse(original), readExif(original)]);
       const {exif: _old, ...rest} = current;
+      // Render the new image first; the entry switches over only on success.
+      await renderPhoto({id, file, image}, {force: true});
       const photo = savePhoto({...rest, file, image, ...(exif ? {exif} : {})});
-      await renderPhoto(photo, {force: true});
       if (current.file !== file) rmSync(join(paths.originals, current.file), {force: true});
       return c.json(photo);
     } catch (err) {
       rmSync(original, {force: true});
+      // The entry still points at the old image: put its renditions back.
+      await renderPhoto(current, {force: true}).catch(() => {});
       throw err;
     }
   });
@@ -231,6 +245,7 @@ export function createApp(): Hono {
 
   app.post('/api/galleries', async (c) => {
     const gallery = Gallery.parse(await c.req.json());
+    assertSlugAllowed(gallery.slug);
     if (getGallery(gallery.slug)) throw new HttpError(409, `A gallery with the address "${gallery.slug}" already exists.`, 'slug');
     return c.json(saveGallery(gallery), 201);
   });
@@ -240,6 +255,7 @@ export function createApp(): Hono {
     if (!getGallery(slug)) throw new HttpError(404, 'Gallery not found');
     const gallery = Gallery.parse(await c.req.json());
     if (gallery.slug !== slug) {
+      assertSlugAllowed(gallery.slug);
       if (getGallery(gallery.slug)) throw new HttpError(409, `A gallery with the address "${gallery.slug}" already exists.`, 'slug');
       saveGallery(gallery);
       deleteGallery(slug);

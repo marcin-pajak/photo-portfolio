@@ -75,3 +75,23 @@ Git LFS.
 - Automated accessibility checks pass, but a manual screen-reader pass has not been done.
 - Prints is a placeholder page.
 - Photo page neighbours follow global newest-first order, not the gallery you came from.
+
+## 10. Open findings from the independent review
+
+Fixed in the baseline: script injection through JSON-LD, non-web links in credits,
+uploads leaving entries without files, the reserved gallery address `new`, the
+public address setting not reaching the build, and slugs for long or Nordic names.
+
+Still open, each a candidate for a small pull request:
+
+- Back panel: a category named like a built-in object property (`constructor`) breaks label lookups.
+- Back panel: text typed while "Replace image" is running is overwritten when it finishes.
+- Back panel: the local-only guard accepts any local port as origin; tighten it to the panel's own.
+- Back panel: a partial update resets omitted fields to their defaults (the panel always sends everything).
+- Back panel: ids in URLs are matched case-insensitively on macOS, which skips reference clean-up.
+- Content: `file` in a photo entry is not validated against path tricks (only reachable by hand-editing).
+- Site: an Instagram address entered as a full link renders a broken link.
+- Site: the browser's Back button with the viewer open leaves the page instead of closing the viewer.
+- Accessibility: the hero animation has no pause control; English fallback text on Polish pages is not
+  marked as English; after changing page, focus stays on the pagination control; a photo without
+  categories renders an empty labelled list.

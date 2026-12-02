@@ -52,15 +52,19 @@ export function localize(text: {en?: string; pl?: string} | undefined, lang: Lan
 
 /** Turns free text ("Zakopane, Poland") into an id ("zakopane-poland"). */
 export function slugify(input: string): string {
-  const map: Record<string, string> = {ł: 'l', Ł: 'l', ø: 'o', Ø: 'o', đ: 'd', ß: 'ss', æ: 'ae', þ: 'th', ð: 'd'};
-  return input
-    .replace(/[łŁøØđßæþð]/g, (c) => map[c] ?? c)
-    .normalize('NFKD')
-    .replace(/[̀-ͯ]/g, '')
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '')
-    .slice(0, 80);
+  // Letters that do not decompose into a base letter plus an accent.
+  const map: Record<string, string> = {ł: 'l', ø: 'o', đ: 'd', ß: 'ss', æ: 'ae', œ: 'oe', þ: 'th', ð: 'd'};
+  return (
+    input
+      .toLowerCase()
+      .replace(/[łøđßæœþð]/g, (c) => map[c] ?? c)
+      .normalize('NFKD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9]+/g, '-')
+      .slice(0, 80)
+      // Trim last: cutting at 80 characters can leave a dash at the end.
+      .replace(/^-+|-+$/g, '')
+  );
 }
 
 /** "black-and-white" → "Black and white": label for ids without a translation. */

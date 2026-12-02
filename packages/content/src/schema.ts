@@ -33,11 +33,17 @@ export type OptionalLocalized = z.infer<typeof OptionalLocalized>;
 export const ColorMode = z.enum(['color', 'bw']);
 export type ColorMode = z.infer<typeof ColorMode>;
 
+/** A web link. Anything else (javascript:, data:) is refused, since it ends up in an href. */
+export const WebUrl = z
+  .string()
+  .trim()
+  .refine((v) => v === '' || /^https?:\/\/\S+$/i.test(v), 'Use a link starting with http:// or https://');
+
 export const Credit = z.object({
   author: z.string().optional(),
   license: z.string().optional(),
-  licenseUrl: z.string().optional(),
-  source: z.string().optional(),
+  licenseUrl: WebUrl.optional(),
+  source: WebUrl.optional(),
 });
 
 export const Exif = z.object({
@@ -140,7 +146,7 @@ export const Site = z.object({
   name: z.string().trim().min(1),
   tagline: OptionalLocalized.default({en: ''}),
   /** Public URL, used for canonical links and the sitemap. */
-  url: z.string().default('http://localhost:4321'),
+  url: WebUrl.default('http://localhost:4321'),
   home: z.object({
     photo: Id.optional(),
     quote: OptionalLocalized.default({en: ''}),

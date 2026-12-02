@@ -110,7 +110,10 @@ test.describe('SEO', () => {
 
   test('photo pages expose structured data', async ({page}) => {
     await page.goto(`/en/photos/${photos[0]!.id}/`);
-    const json = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!);
+    const raw = (await page.locator('script[type="application/ld+json"]').textContent())!;
+    // Content must never be able to close the script element.
+    expect(raw).not.toContain('<');
+    const json = JSON.parse(raw);
     expect(json['@type']).toBe('Photograph');
     expect(json.name).toBe(photos[0]!.title.en);
   });
