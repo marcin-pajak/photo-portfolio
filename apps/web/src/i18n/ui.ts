@@ -79,7 +79,7 @@ const en = {
   },
   about: {title: 'About', bio: 'Bio', contact: 'Contact', email: 'Email'},
   notFound: {title: 'Page not found', body: 'The page you are looking for does not exist or has moved.', home: 'Back to home'},
-  footer: {rights: 'All rights reserved.', sample: 'Sample photographs are credited on their own pages.'},
+  footer: {rights: 'All rights reserved.', ownWork: 'All photographs are my own.'},
 };
 
 type Dict = typeof en;
@@ -164,7 +164,7 @@ const pl: Dict = {
   },
   about: {title: 'O mnie', bio: 'Bio', contact: 'Kontakt', email: 'E-mail'},
   notFound: {title: 'Nie znaleziono strony', body: 'Strona, której szukasz, nie istnieje lub została przeniesiona.', home: 'Wróć na stronę główną'},
-  footer: {rights: 'Wszelkie prawa zastrzeżone.', sample: 'Autorzy przykładowych zdjęć są podani na ich stronach.'},
+  footer: {rights: 'Wszelkie prawa zastrzeżone.', ownWork: 'Wszystkie zdjęcia są mojego autorstwa.'},
 };
 
 const dicts: Record<Lang, Dict> = {en, pl};
