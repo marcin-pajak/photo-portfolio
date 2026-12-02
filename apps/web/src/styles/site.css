@@ -719,6 +719,36 @@ main {
     --cols: 4;
   }
 }
+/*
+ * Gallery variant: small curated sets. Larger photos, tighter gaps, a wide
+ * lead image, and corners softened unevenly so the grid looks placed by
+ * hand rather than ruled. The gap stays at 8px or more: the hover ring
+ * lives in it.
+ */
+.masonry--gallery {
+  --gap: clamp(0.5rem, 0.8vw, 0.625rem);
+}
+@container (min-width: 72em) {
+  .masonry--gallery .masonry__grid {
+    --cols: 3;
+  }
+}
+.masonry__item--lead {
+  grid-column: span 2;
+}
+.masonry--gallery .masonry__link {
+  border-radius: var(--tile-rest);
+}
+.masonry--gallery .masonry__item {
+  --tile-rest: 0.5rem 0.2rem 0.55rem 0.25rem / 0.25rem 0.5rem 0.2rem 0.5rem;
+}
+.masonry--gallery .masonry__item:nth-child(3n + 2) {
+  --tile-rest: 0.25rem 0.55rem 0.2rem 0.5rem / 0.5rem 0.25rem 0.55rem 0.2rem;
+}
+.masonry--gallery .masonry__item:nth-child(3n) {
+  --tile-rest: 0.45rem 0.3rem 0.6rem 0.2rem / 0.2rem 0.55rem 0.3rem 0.45rem;
+}
+
 .masonry__item {
   /* How far the ring sits outside the photo; it lives in the gap between tiles. */
   --ring: 2px;
@@ -790,6 +820,25 @@ main {
 }
 .masonry__link:focus-visible {
   outline: none;
+}
+/*
+ * While one photo is hovered or keyboard-focused, the others step back a
+ * little: they fade towards the paper rather than darkening. Only while a
+ * tile is actually active, so empty space in the grid changes nothing.
+ */
+.masonry__link {
+  transition:
+    border-radius 500ms var(--ease-move, ease),
+    opacity 350ms ease;
+}
+/* (:has() cannot be nested, so the grid is matched on the focused link directly.) */
+.masonry__grid:has(.masonry__link:focus-visible) .masonry__item:not(:has(:focus-visible)) .masonry__link {
+  opacity: 0.85;
+}
+@media (hover: hover) {
+  .masonry__grid:has(.masonry__item:hover) .masonry__item:not(:hover) .masonry__link {
+    opacity: 0.85;
+  }
 }
 .masonry__link .pic {
   height: 100%;

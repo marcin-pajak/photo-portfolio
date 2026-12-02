@@ -104,6 +104,40 @@ test.describe('pages', () => {
     await expect(page).toHaveURL(/\/en\/galleries\/$/);
   });
 
+  test('gallery grids use at most three columns and lead with a wide first photo when it is a landscape', async ({page}) => {
+    await page.goto('/en/galleries/');
+    const slugs = await page.locator('.gallery-card a').evaluateAll((as) => as.map((a) => a.getAttribute('href')!));
+    let sawLead = false;
+    for (const href of slugs) {
+      await page.goto(href);
+      await expect(page.locator('.masonry--gallery[data-ready]')).toBeVisible();
+      const boxes = await page.locator('.masonry__item').evaluateAll((els) => els.map((e) => ({x: Math.round(e.getBoundingClientRect().left), w: e.getBoundingClientRect().width, lead: e.classList.contains('masonry__item--lead')})));
+      expect(new Set(boxes.map((b) => b.x)).size, `${href} columns`).toBeLessThanOrEqual(3);
+      // Only the first tile may be wide, and then it is two columns wide.
+      expect(boxes.slice(1).some((b) => b.lead)).toBe(false);
+      if (boxes[0]!.lead && boxes.length > 1) {
+        sawLead = true;
+        expect(boxes[0]!.w / boxes[1]!.w).toBeCloseTo(2, 1);
+        const ratio = await page.locator('.masonry__item--lead img').evaluate((img: HTMLImageElement) => Number(img.getAttribute('width')) / Number(img.getAttribute('height')));
+        expect(ratio).toBeGreaterThanOrEqual(1.2);
+      }
+    }
+    test.info().annotations.push({type: 'lead image seen', description: String(sawLead)});
+
+    // Hovering one photo lets the others step back slightly; leaving restores them.
+    const links = page.locator('.masonry__link');
+    const opacity = (i: number) => links.nth(i).evaluate((el) => Number(getComputedStyle(el).opacity));
+    await links.nth(0).hover();
+    await expect.poll(() => opacity(1)).toBeCloseTo(0.85, 2);
+    expect(await opacity(0)).toBe(1);
+    await page.mouse.move(2, 2);
+    await expect.poll(() => opacity(1)).toBe(1);
+    // The Photos archive keeps the regular grid.
+    await page.goto('/en/photos/');
+    await expect(page.locator('.masonry[data-ready]')).toBeVisible();
+    await expect(page.locator('.masonry--gallery, .masonry__item--lead')).toHaveCount(0);
+  });
+
   test('a photo page shows its details, credit and neighbours', async ({page}) => {
     const p = photos.find((x) => x.country && x.tags.length > 0)!;
     await page.goto(`/en/photos/${p.id}/`);
