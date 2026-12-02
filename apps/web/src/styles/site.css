@@ -266,59 +266,84 @@ main {
 /* ── Header ─────────────────────────────────────────────────────────── */
 
 .site-header {
+  --dip: 16px; /* how far the edge can sag */
   position: sticky;
   top: 0;
   z-index: 50;
   background: color-mix(in srgb, var(--color-background-body) 88%, transparent);
   backdrop-filter: saturate(1.4) blur(14px);
-  /* The bottom line is drawn in two halves, leaving a gap in the middle for the dip. */
-  background-image:
-    linear-gradient(var(--color-border), var(--color-border)), linear-gradient(var(--color-border), var(--color-border));
-  background-size: calc(50% - 140px) 1px;
-  background-position:
-    left bottom,
-    right bottom;
-  background-repeat: no-repeat;
+  border-bottom: var(--border-width, 1px) solid var(--color-border);
 }
 
 /*
- * The dip: a short stretch in the middle where the header sags below its
- * straight edge, under the name. The filled shape carries the header's
- * colour down into the sag (and hides the straight border behind it); the
- * line redraws the border along the curve. Its two ends meet the straight
- * border on either side.
+ * The dip: in the middle, under the name, the header's bottom edge sags in
+ * a short, slightly lopsided curve.
+ *
+ * The header is one piece. It is made taller by the depth of the sag and
+ * then cut to shape, so the sag has the header's own background and blur
+ * and there is no seam when photos scroll beneath it. Where shape() is not
+ * supported the header simply keeps its straight border.
  */
+@supports (clip-path: shape(from 0% 0%, line to 100% 0%, close)) {
+  .site-header {
+    --edge: calc(100% - var(--dip)); /* the straight part of the bottom edge */
+    --mid: calc(50% - 140px); /* left end of the 280px sag */
+    border-bottom: 0;
+    padding-bottom: var(--dip);
+    /* The extra height must not push the page down. */
+    margin-bottom: calc(var(--dip) * -1);
+    clip-path: shape(
+      from 0% 0%,
+      hline to 100%,
+      vline to var(--edge),
+      hline to calc(var(--mid) + 280px),
+      curve to calc(var(--mid) + 190px) calc(var(--edge) + 8.4px) with calc(var(--mid) + 240px) var(--edge) / calc(var(--mid) + 218px) calc(var(--edge) + 5px),
+      curve to calc(var(--mid) + 104px) calc(var(--edge) + 6.5px) with calc(var(--mid) + 160px) calc(var(--edge) + 12px) / calc(var(--mid) + 132px) calc(var(--edge) + 10.6px),
+      curve to var(--mid) var(--edge) with calc(var(--mid) + 70px) calc(var(--edge) + 1.5px) / calc(var(--mid) + 46px) var(--edge),
+      hline to 0%,
+      close
+    );
+    /* The straight line, in two halves that stop where the sag begins. */
+    background-image:
+      linear-gradient(var(--color-border), var(--color-border)), linear-gradient(var(--color-border), var(--color-border));
+    background-size: calc(50% - 140px) 1px;
+    background-position:
+      left 0 bottom var(--dip),
+      right 0 bottom var(--dip);
+    background-repeat: no-repeat;
+  }
+  /* The line along the sag, drawn just inside the cut edge. */
+  .site-header__dip {
+    display: block;
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    /* Half a pixel up: the stroke then fills the same row as the straight halves. */
+    translate: -50% -0.5px;
+    width: 280px;
+    height: var(--dip);
+    overflow: visible;
+    fill: none;
+    stroke: var(--color-border);
+    stroke-width: 1;
+    pointer-events: none;
+  }
+}
+/* Without shape() there is no sag, so no line for it either. */
 .site-header__dip {
-  position: absolute;
-  /* One pixel up, so its line starts on the same row as the straight halves. */
-  top: calc(100% - 1px);
-  left: 50%;
-  translate: -50% 0;
-  width: 280px;
-  height: 16px;
-  pointer-events: none;
+  display: none;
 }
-/* Same frosted paper as the header itself, cut to the shape of the sag. */
-.site-header__dip-fill {
-  position: absolute;
-  inset: 0;
-  background: color-mix(in srgb, var(--color-background-body) 88%, transparent);
-  backdrop-filter: saturate(1.4) blur(14px);
-  clip-path: path('M0 0C46 0 70 1.5 104 6.5C132 10.6 160 12 190 8.4C218 5 240 0 280 0Z');
-}
-.site-header__dip svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-.site-header__dip-line {
-  fill: none;
-  stroke: var(--color-border);
-  stroke-width: 1;
+@supports (clip-path: shape(from 0% 0%, line to 100% 0%, close)) {
+  .site-header__dip {
+    display: block;
+  }
 }
 /* Over the home hero the header has no edge at all. */
+.site-header.site-header--overlay {
+  clip-path: none;
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
 .site-header--overlay .site-header__dip {
   display: none;
 }
