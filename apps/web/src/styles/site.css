@@ -386,11 +386,23 @@ main {
 
 /* ── Footer ─────────────────────────────────────────────────────────── */
 
+/*
+ * Brand green, with text in the page's own paper colour: about 6.1:1,
+ * above the 4.5:1 WCAG AA needs for text this size.
+ */
 .site-footer {
-  border-top: var(--border-width, 1px) solid var(--color-border);
   padding-block: var(--spacing-8);
   font-size: 0.875rem;
-  color: var(--color-text-secondary);
+  background: var(--color-brand-green);
+  color: var(--color-background-body);
+}
+/* The accent ring is too close to green to see: use the paper colour here. */
+.site-footer :focus-visible {
+  outline-color: var(--color-background-body);
+}
+.site-footer ::selection {
+  background: var(--color-background-body);
+  color: var(--color-brand-green);
 }
 .site-footer__inner {
   display: flex;
