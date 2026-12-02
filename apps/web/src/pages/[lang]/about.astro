@@ -47,14 +47,14 @@ const emailParts = {
       <div class="about__text">
         <h1>{heading}</h1>
         <section class="about__section" aria-labelledby="bio-heading">
-          <h2 id="bio-heading">{t.about.bio}</h2>
+          <h2 id="bio-heading" class="pebble-heading">{t.about.bio}</h2>
           <div class="prose">{paragraphs.map((p) => <p>{p}</p>)}</div>
         </section>
         {
           hasContact && (
             <section class="about__section" aria-labelledby="contact-heading">
               <OrganicRule short />
-              <h2 id="contact-heading">{t.about.contact}</h2>
+              <h2 id="contact-heading" class="pebble-heading">{t.about.contact}</h2>
               <ul class="about__contact">
                 {site.contact.email && (
                   <li>
