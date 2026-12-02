@@ -398,17 +398,17 @@ main {
   color: var(--color-background-body);
 }
 /*
- * A darker brush stroke along the seam where the page meets the footer,
- * instead of a ruled border. It straddles the edge, edge to edge.
+ * The footer's top edge is a hand-drawn curve rather than a straight line:
+ * the brush-stroke rule, in the footer's own green, straddles the seam so
+ * it reads as the edge itself, not as a border drawn on top of it.
  */
-/* (svg in the selector: it has to outrank the rule component's own colour.) */
 .site-footer svg.site-footer__edge {
   position: absolute;
   inset-inline: 0;
   top: 0;
   translate: 0 -50%;
   height: clamp(1.25rem, 2vw, 1.75rem);
-  fill: var(--color-text-secondary);
+  fill: var(--color-brand-green);
 }
 /* The accent ring is too close to green to see: use the paper colour here. */
 .site-footer :focus-visible {
