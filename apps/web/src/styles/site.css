@@ -422,7 +422,7 @@ main {
 }
 
 /*
- * Organic frame: a photo inside a thin green ring, with a breath of paper
+ * Organic frame: a photo inside a green ring, with a breath of paper
  * between the two. Three nested layers share one outline:
  *
  *   .organic        the ring (its background is the ring colour)
@@ -434,7 +434,7 @@ main {
  * a soft oval whose four sides each bulge differently.
  */
 .organic {
-  --ring: 2px;
+  --ring: 3px;
   --gap: 0.4rem;
   --round: 2rem;
   /* Where on the ring the accent starts growing from. */
@@ -552,7 +552,7 @@ main {
 }
 /* Keyboard focus also thickens the ring, so the state does not rely on colour alone. */
 .gallery-card:has(:focus-visible) .organic {
-  --ring: 4px;
+  --ring: 5px;
 }
 .gallery-card:has(:focus-visible) .organic__gap {
   --gap: calc(0.4rem - 2px);
@@ -566,6 +566,14 @@ main {
 }
 .gallery-card a {
   text-decoration: none;
+  /* The title's underline grows from its centre, in step with the ring. */
+  padding-bottom: 0.12em;
+  background: linear-gradient(var(--color-accent), var(--color-accent)) center bottom / 0% 2px no-repeat;
+  transition: background-size 900ms cubic-bezier(0.5, 0, 0.2, 1);
+}
+.gallery-card:hover a,
+.gallery-card a:focus-visible {
+  background-size: 100% 2px;
 }
 /* The whole card is the link target, with one focusable element. */
 .gallery-card a::after {
@@ -577,16 +585,8 @@ main {
   outline-offset: 2px;
 }
 .gallery-card__meta {
-  display: grid;
-  justify-items: center;
-  gap: var(--spacing-1);
   text-align: center;
 }
-.gallery-card__count {
-  font-size: 0.8125rem;
-  color: var(--color-text-secondary);
-}
-
 /* ── Static masonry (gallery pages, no JS needed) ───────────────────── */
 
 .masonry {

@@ -45,7 +45,7 @@ reposition after load.
 ## 4a. Organic frames on gallery covers
 
 Covers are clipped to hand-drawn blobs with the CSS `shape()` function and sit inside
-a thin brand-green ring with a gap. The ring, the gap and the photo are three nested
+a 3px brand-green ring with a gap. The ring, the gap and the photo are three nested
 layers clipped to the same outline. On hover and focus an accent arc grows around the
 ring from one point (a conic gradient whose angle is an animated registered property).
 **Fallbacks:** without `shape()` the frame has plain rounded corners; without

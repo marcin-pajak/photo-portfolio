@@ -19,7 +19,7 @@ const galleries = resolvedGalleries(lang);
     </header>
     <ul class="card-grid">
       {
-        galleries.map(({gallery, photos, cover}, i) => (
+        galleries.map(({gallery, cover}, i) => (
           <li class="gallery-card">
             <div class="organic">
               <div class="organic__gap">
@@ -30,7 +30,6 @@ const galleries = resolvedGalleries(lang);
             </div>
             <div class="gallery-card__meta">
               <h2><a href={href(lang, `/galleries/${gallery.slug}/`)}>{localize(gallery.title, lang)}</a></h2>
-              <span class="gallery-card__count">{t.galleries.count(photos.length)}</span>
             </div>
           </li>
         ))
