@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "test": "playwright test",
-    "demo": "playwright test --config playwright.demo.config.ts"
+    "demo": "node demo/record.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

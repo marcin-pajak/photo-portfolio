@@ -77,7 +77,7 @@ test.describe('photos explorer', () => {
 
   test('sorting changes the order and the URL', async ({page}) => {
     await page.goto('/en/photos/?show=all');
-    await page.getByLabel('Sort', {exact: true}).click();
+    await page.getByRole('combobox', {name: 'Sort'}).click();
     await page.getByRole('option', {name: 'Oldest first'}).click();
     await expect(page).toHaveURL(/sort=oldest/);
     await expect(tiles(page).first().locator('img')).toHaveAttribute('alt', newest.at(-1)!.title.en);
