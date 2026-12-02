@@ -91,6 +91,32 @@ a {
   border-radius: var(--radius-inner);
 }
 
+/*
+ * Organic focus ring. Browsers draw the outline along the element's corner
+ * radius, so an uneven radius (each corner different, and different across
+ * than down) gives a ring that looks drawn by hand rather than by a ruler.
+ * Three variants rotate so neighbouring links do not share a shape.
+ *
+ * Only for links and header buttons that have no shape of their own: photo
+ * tiles, chips and design-system controls keep theirs. Older browsers that
+ * ignore the radius simply show the usual rectangular ring.
+ */
+:where(a, .tool):focus-visible:not(.masonry__link, .chip, .skip-link) {
+  outline-offset: 5px;
+  border-radius: 1.1em 0.55em 0.95em 0.6em / 0.6em 1em 0.55em 1.05em;
+}
+/* Header items already have generous padding: keep the ring inside the bar. */
+.site-nav a:focus-visible,
+.tool:focus-visible {
+  outline-offset: -2px;
+}
+:where(li:nth-child(3n + 2)) > :where(a, .tool):focus-visible:not(.masonry__link, .chip, .skip-link) {
+  border-radius: 0.6em 1.15em 0.55em 1em / 1em 0.6em 1.1em 0.55em;
+}
+:where(li:nth-child(3n)) > :where(a, .tool):focus-visible:not(.masonry__link, .chip, .skip-link) {
+  border-radius: 0.9em 0.7em 1.2em 0.5em / 0.5em 1.15em 0.65em 0.95em;
+}
+
 ::selection {
   background: var(--color-accent);
   color: var(--color-on-accent);
