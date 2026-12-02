@@ -289,8 +289,8 @@ main {
   background: var(--color-accent);
 }
 .wordmark::before {
-  width: 0.44em;
-  height: 0.36em;
+  width: 0.48em;
+  height: 0.33em;
 }
 .wordmark::after {
   width: 0.36em;
@@ -301,15 +301,15 @@ main {
   .wordmark::after {
     border-radius: 0;
   }
-  /* Wide and low, heavier towards the lower left. */
+  /* A smooth oval lying on its side, slightly fuller at one end, like an egg. */
   .wordmark::before {
-    rotate: -12deg;
+    rotate: -10deg;
     clip-path: shape(
-      from 38% 0%,
-      curve to 100% 40% with 74% 0% / 100% 8%,
-      curve to 62% 100% with 100% 80% / 90% 100%,
-      curve to 0% 62% with 20% 100% / 0% 94%,
-      curve to 38% 0% with 0% 26% / 10% 0%,
+      from 46% 0%,
+      curve to 100% 48% with 76% 0% / 100% 20%,
+      curve to 50% 100% with 100% 78% / 78% 100%,
+      curve to 0% 52% with 22% 100% / 0% 80%,
+      curve to 46% 0% with 0% 24% / 20% 0%,
       close
     );
   }
