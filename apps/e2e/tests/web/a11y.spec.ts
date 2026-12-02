@@ -129,9 +129,14 @@ test('keyboard: skip link, then tab order reaches navigation and content', async
   await expect(page.getByRole('link', {name: 'Skip to content'})).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page.locator('#main')).toBeFocused();
+  // The link past the filters takes up no space on screen until it is focused.
+  const skip = page.getByRole('link', {name: 'Skip filters, go to photos'});
+  const size = async () => (await skip.boundingBox())!;
+  expect((await size()).width).toBeLessThanOrEqual(1);
+  expect((await size()).height).toBeLessThanOrEqual(1);
   // The first stop in the content offers a way past the filters.
   await page.keyboard.press('Tab');
-  const skip = page.getByRole('link', {name: 'Skip filters, go to photos'});
+  expect((await size()).width).toBeGreaterThan(100);
   await expect(skip).toBeFocused();
   await expect(skip).toBeInViewport();
   await page.keyboard.press('Enter');
@@ -139,6 +144,8 @@ test('keyboard: skip link, then tab order reaches navigation and content', async
   // From there the next stop is the first photo, not a filter.
   await page.keyboard.press('Tab');
   await expect(page.locator('.masonry__link').first()).toBeFocused();
+  // And the link is out of sight again.
+  expect((await size()).width).toBeLessThanOrEqual(1);
 });
 
 test('keyboard: without the skip link, the first control is the Favourites tab', async ({page, isMobile}) => {

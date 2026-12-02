@@ -17,7 +17,23 @@
 }
 .explorer__skip {
   inset-inline-start: 0;
-  top: calc(var(--spacing-8) * -1);
+  /* Just above the tabs, clear of them. */
+  top: auto;
+  bottom: calc(100% + var(--spacing-1));
+  transform: none;
+}
+/*
+ * Hidden until it has keyboard focus. The page-level skip link hides by
+ * sliding above the window, which does not work for a link in mid-page, so
+ * this one is clipped to nothing instead (still reachable by Tab).
+ */
+.explorer__skip:not(:focus) {
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 /* The results take focus from the skip link; they need no ring of their own. */
 .explorer__results:focus {
