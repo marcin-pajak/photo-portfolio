@@ -4,6 +4,31 @@
  * the only site-level additions are layout measures and the display type scale.
  */
 
+/*
+ * Stand-ins for the web fonts while they load. Each is a local font resized
+ * to the web font's measured width and vertical metrics, so when the real
+ * font arrives the text keeps its place instead of jumping.
+ *
+ *   Figtree  ≈ Arial   × 1.007   (the system UI font is about 8% narrower)
+ *   Fraunces ≈ Georgia × 1.059
+ */
+@font-face {
+  font-family: 'Figtree Fallback';
+  src: local('Arial'), local('Helvetica Neue'), local('Liberation Sans'), local('Roboto');
+  size-adjust: 100.7%;
+  ascent-override: 94.3%;
+  descent-override: 24.8%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Fraunces Fallback';
+  src: local('Georgia'), local('Times New Roman');
+  size-adjust: 105.9%;
+  ascent-override: 92.6%;
+  descent-override: 24.6%;
+  line-gap-override: 0%;
+}
+
 :root {
   --site-max: 96rem;
   --site-gutter: clamp(1rem, 4vw, 3.5rem);
@@ -11,7 +36,10 @@
   --display-1: clamp(2.5rem, 1.6rem + 4vw, 5rem);
   --display-2: clamp(2rem, 1.5rem + 2.2vw, 3.25rem);
   --display-3: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
-  --measure: 62ch;
+  /* About 62 characters of body text. In em, not ch: a ch is the width of "0"
+     in whichever font is showing, so ch-based columns resize when the web
+     font replaces its fallback. */
+  --measure: 39.7em;
   color-scheme: light;
 }
 
@@ -174,7 +202,10 @@ main {
 }
 
 .lede {
-  max-width: var(--measure);
+  /* A little wider than body text: intros are one or two lines, and the
+     Polish Photos intro otherwise fits its line with under a pixel to spare,
+     which made it re-wrap whenever the font changed. */
+  max-width: 43em;
   font-size: 1.125rem;
   color: var(--color-text-secondary);
 }
@@ -1185,7 +1216,7 @@ main {
 }
 /* A narrower column than the site's usual measure: shorter lines, more air. */
 .about__section .prose {
-  max-width: 46ch;
+  max-width: 29.5em; /* about 46 characters */
 }
 
 /* A heading introduced by a green pebble, the same mark as in dot lists. */

@@ -13,6 +13,12 @@ import {LANGS, fallbackUrl, type Lang, type PhotoCard} from '@portfolio/content/
 import {content} from '../lib/content';
 import {OG_LOCALE, href, swapLang, ui} from '../i18n/ui';
 import saverScript from '../lib/saver-inline.js?raw';
+// The exact font files the stylesheets reference, so they can be preloaded
+// and are usually ready before the first paint.
+import figtreeLatin from '@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url';
+import figtreeLatinExt from '@fontsource-variable/figtree/files/figtree-latin-ext-wght-normal.woff2?url';
+import frauncesLatin from '@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2?url';
+import frauncesLatinExt from '@fontsource-variable/fraunces/files/fraunces-latin-ext-wght-normal.woff2?url';
 
 interface Props {
   lang: Lang;
@@ -42,6 +48,8 @@ const nav = [
   {key: 'prints', path: '/prints/'},
   {key: 'about', path: '/about/'},
 ] as const;
+// Polish needs the extended Latin files as well (ą, ę, ł, ż …).
+const preloadFonts = lang === 'pl' ? [frauncesLatin, frauncesLatinExt, figtreeLatin, figtreeLatinExt] : [frauncesLatin, figtreeLatin];
 const isCurrent = (path: string) => pathname.startsWith(href(lang, path));
 ---
 
@@ -66,6 +74,7 @@ const isCurrent = (path: string) => pathname.startsWith(href(lang, path));
     {card && <meta property="og:image" content={abs(fallbackUrl(card.id, card.image))} />}
     <meta name="twitter:card" content={card ? 'summary_large_image' : 'summary'} />
     <meta name="theme-color" content="#F5F5F1" />
+    {preloadFonts.map((font) => <link rel="preload" as="font" type="font/woff2" href={font} crossorigin />)}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <script is:inline set:html={saverScript} />

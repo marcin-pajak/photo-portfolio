@@ -248,6 +248,52 @@ test.describe('SEO', () => {
   });
 });
 
+test.describe('fonts', () => {
+  test('the font files are preloaded, and the ones preloaded are the ones used', async ({page}) => {
+    await page.goto('/pl/about/');
+    const preloads = await page.locator('link[rel="preload"][as="font"]').evaluateAll((els) => els.map((el) => (el as HTMLLinkElement).href));
+    expect(preloads.length).toBe(4); // Polish needs the extended Latin files too
+    await page.evaluate(() => document.fonts.ready);
+    const fetched = await page.evaluate(() => performance.getEntriesByType('resource').map((e) => e.name).filter((n) => n.endsWith('.woff2')));
+    for (const url of preloads) expect(fetched).toContain(url);
+    await page.goto('/en/about/');
+    await expect(page.locator('link[rel="preload"][as="font"]')).toHaveCount(2);
+  });
+
+  for (const path of ['/pl/about/', '/pl/photos/', '/en/galleries/']) {
+    test(`text does not jump when the web fonts arrive late on ${path}`, async ({page}) => {
+      // Worst case: hold the fonts back so the fallback is painted first.
+      await page.route('**/*.woff2', async (route) => {
+        await new Promise((r) => setTimeout(r, 1200));
+        await route.continue();
+      });
+      await page.addInitScript(() => {
+        (window as any).__cls = 0;
+        new PerformanceObserver((list) => {
+          for (const e of list.getEntries() as any[]) if (!e.hadRecentInput) (window as any).__cls += e.value;
+        }).observe({type: 'layout-shift', buffered: true});
+      });
+      await page.goto(path, {waitUntil: 'domcontentloaded'});
+      const width = (selector: string) =>
+        page.locator(selector).first().evaluate((el) => {
+          const r = document.createRange();
+          r.selectNodeContents(el);
+          return r.getBoundingClientRect().width;
+        });
+      await page.waitForTimeout(500);
+      const before = {name: await width('.wordmark'), h1: await width('h1')};
+      await page.evaluate(() => document.fonts.ready);
+      await page.waitForTimeout(1500);
+      const after = {name: await width('.wordmark'), h1: await width('h1')};
+      // The stand-in fonts are within 2% of the real ones.
+      expect(Math.abs(after.name - before.name) / before.name).toBeLessThan(0.02);
+      expect(Math.abs(after.h1 - before.h1) / before.h1).toBeLessThan(0.02);
+      // And nothing on the page moves in a way a visitor would notice.
+      expect(await page.evaluate(() => (window as any).__cls)).toBeLessThan(0.005);
+    });
+  }
+});
+
 test.describe('data saver', () => {
   test('swaps to small images, announces it and remembers the choice', async ({page}) => {
     await page.goto('/en/galleries/');

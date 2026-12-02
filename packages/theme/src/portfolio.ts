@@ -32,8 +32,11 @@ export const portfolioTheme = defineTheme({
   }),
   typography: {
     scale: {base: 16, ratio: 1.25},
-    body: {family: 'Figtree Variable', fallbacks: 'system-ui, -apple-system, "Segoe UI", sans-serif'},
-    heading: {family: 'Fraunces Variable', fallbacks: 'Georgia, "Times New Roman", serif'},
+    // The "… Fallback" faces are local fonts resized to the web fonts' metrics
+    // (defined in the site's stylesheet), so text does not move when the web
+    // font arrives. Where they are not defined, the next name is used.
+    body: {family: 'Figtree Variable', fallbacks: '"Figtree Fallback", system-ui, -apple-system, "Segoe UI", sans-serif'},
+    heading: {family: 'Fraunces Variable', fallbacks: '"Fraunces Fallback", Georgia, "Times New Roman", serif'},
   },
   radius: {base: 2, multiplier: 1},
   // Brand green as a decorative colour (frames, rules). Text and UI neutrals
