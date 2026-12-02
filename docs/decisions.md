@@ -1,0 +1,77 @@
+# Decisions and trade-offs
+
+Short records of the choices that shaped phase 1, with what was given up.
+
+## 1. Astro, prerendered
+
+**Chosen** over Next.js and SvelteKit. Content changes only when the owner
+publishes, so every page can be HTML at build time: fastest possible first paint,
+best for search engines, hosting is any static file server.
+**Cost:** filtering happens in the browser, and publishing means a rebuild.
+**Exit:** Astro can render on demand per route; phase 2 can move the Photos page
+to server rendering without changing the rest.
+
+## 2. Astryx as the design system, with limits on the public site
+
+**Chosen:** the back panel uses Astryx fully; the public site uses the same theme
+and Astryx components inside its interactive islands.
+**Finding:** Astryx is a React library with a large baseline. Its component
+stylesheet is about 48 KB compressed and the shared runtime about 115 KB.
+**Mitigations applied:** static pages load only the tokens; the theme is applied
+through the document (`data-astryx-theme` plus the prebuilt stylesheet) rather than
+the runtime provider; the lightbox loads on demand; the schema library is kept out
+of browser bundles. The Photos page went from about 400 KB to 278 KB of JavaScript.
+**Still open:** 278 KB is more than a bespoke implementation would need (a
+hand-written explorer would be roughly 80 KB including React). If Photos-page
+weight becomes a priority, replace the island's controls with small components on
+the same tokens and keep Astryx for the back panel.
+**Risk:** Astryx is in beta (0.7). The theme and component APIs may change.
+
+## 3. Colours
+
+Pantone uncoated inks have no exact screen value. The theme uses these approximations:
+2347 U `#E74536` (accent), 2411 U `#4B624B` (neutral seed), P 179-1 U `#F5F5F1` (paper).
+The accent on paper has a contrast ratio of about 3.6:1, enough for graphics and
+large text but not for body text, so links use a darker accent (`#B1150D`, 6.5:1).
+
+## 4. Pure-CSS masonry
+
+Each tile spans `round(100 × height ÷ width)` grid rows, and the row unit is derived
+from the container width. The server-rendered HTML is already the final layout, so
+nothing moves on load, and DOM order matches reading order (important for
+keyboard and screen-reader users). JavaScript masonry libraries reorder or
+reposition after load.
+
+## 5. Handwritten quote without a font download
+
+The quote is converted to glyph outlines at build time and animated with CSS. The
+page ships SVG paths (a few KB) instead of a font, works without JavaScript and is
+skipped for reduced-motion users. The real text stays in a `<blockquote>`.
+**Limit:** outlines are traced and then filled, which reads as handwriting for a
+thin script face but is not a true single-stroke pen path.
+
+## 6. Data saver
+
+A manual switch plus the browser's Save-Data preference. Implemented by swapping
+`srcset` lists before images load.
+**Limit:** on the very first visit an eagerly loaded hero image may already be in
+flight when the switch is read.
+
+## 7. Back panel is local only
+
+No login, no hosting, no attack surface. The price is that publishing needs a
+commit and deploy from this machine. Phase 2 revisits this together with the database.
+
+## 8. Originals are committed
+
+`content/originals` (about 120 MB for the sample set) is in git so the repository
+is self-contained. Past a few hundred photos, move originals to object storage or
+Git LFS.
+
+## 9. Known gaps
+
+- Astryx's multi-select list has a scroll container that is not itself focusable
+  (flagged by axe; keyboard use is not blocked). Excluded in one test, with a note.
+- Automated accessibility checks pass, but a manual screen-reader pass has not been done.
+- Prints is a placeholder page.
+- Photo page neighbours follow global newest-first order, not the gallery you came from.

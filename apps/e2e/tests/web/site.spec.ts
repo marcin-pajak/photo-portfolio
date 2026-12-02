@@ -1,0 +1,165 @@
+import {expect, test} from '@playwright/test';
+import {galleries, photos, site} from './content';
+
+test.describe('home', () => {
+  test('shows the hero photo, the quote and the main navigation', async ({page}) => {
+    await page.goto('/en/');
+    await expect(page).toHaveTitle(new RegExp(site.name));
+    await expect(page.getByRole('heading', {level: 1})).toContainText(site.name);
+    const hero = page.locator('.hero img');
+    await expect(hero).toBeVisible();
+    await expect.poll(() => hero.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
+    await expect(page.locator('.quote blockquote')).toHaveText(site.home.quote.en);
+    const nav = page.getByRole('navigation', {name: 'Main'});
+    for (const name of ['Photos', 'Galleries', 'Prints', 'About']) await expect(nav.getByRole('link', {name})).toBeVisible();
+  });
+
+  test('starts the canvas effect on top of the image', async ({page}) => {
+    await page.goto('/en/');
+    await expect(page.locator('canvas[data-hero-canvas]')).toHaveAttribute('data-ready', 'true', {timeout: 15_000});
+  });
+
+  test('leaves the plain image when the visitor prefers reduced motion', async ({page}) => {
+    await page.emulateMedia({reducedMotion: 'reduce'});
+    await page.goto('/en/');
+    await expect(page.locator('.hero img')).toBeVisible();
+    await page.waitForTimeout(800);
+    await expect(page.locator('canvas[data-hero-canvas]')).not.toHaveAttribute('data-ready', 'true');
+  });
+});
+
+test.describe('languages', () => {
+  test('root forwards English browsers to /en/', async ({page}) => {
+    await page.goto('/');
+    await expect(page).toHaveURL(/\/en\/$/);
+  });
+
+  test('root forwards Polish browsers to /pl/', async ({browser}) => {
+    const context = await browser.newContext({locale: 'pl-PL'});
+    const page = await context.newPage();
+    await page.goto('/');
+    await expect(page).toHaveURL(/\/pl\/$/);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'pl');
+    await context.close();
+  });
+
+  test('the switch keeps you on the same page in the other language', async ({page}) => {
+    await page.goto('/en/galleries/');
+    await page.getByRole('link', {name: 'Przełącz na polski'}).click();
+    await expect(page).toHaveURL(/\/pl\/galleries\/$/);
+    await expect(page.getByRole('heading', {level: 1})).toHaveText('Galerie');
+    await page.getByRole('link', {name: 'Switch to English'}).click();
+    await expect(page).toHaveURL(/\/en\/galleries\/$/);
+  });
+
+  test('content falls back to English when Polish is missing, and uses Polish when present', async ({page}) => {
+    const withPl = photos.find((p) => p.title.pl && p.title.pl !== p.title.en)!;
+    await page.goto(`/pl/photos/${withPl.id}/`);
+    await expect(page.getByRole('heading', {level: 1})).toHaveText(withPl.title.pl!);
+  });
+});
+
+test.describe('pages', () => {
+  test('galleries list every published gallery that has photos', async ({page}) => {
+    await page.goto('/en/galleries/');
+    await expect(page.locator('.gallery-card')).toHaveCount(galleries.length);
+    await page.getByRole('link', {name: galleries[0].title.en, exact: true}).click();
+    await expect(page.getByRole('heading', {level: 1})).toHaveText(galleries[0].title.en);
+    await expect(page.locator('.masonry__item').first()).toBeVisible();
+  });
+
+  test('a photo page shows its details, credit and neighbours', async ({page}) => {
+    const p = photos.find((x) => x.country && x.tags.length > 0)!;
+    await page.goto(`/en/photos/${p.id}/`);
+    await expect(page.getByRole('heading', {level: 1})).toHaveText(p.title.en);
+    await expect(page.locator('.photo-view img')).toHaveAttribute('alt', p.title.en);
+    await expect(page.locator('.chip').first()).toBeVisible();
+    await expect(page.locator('.credit')).toContainText('Photo:');
+  });
+
+  test('prints and about render', async ({page}) => {
+    await page.goto('/en/prints/');
+    await expect(page.getByRole('heading', {level: 1})).toHaveText('Prints');
+    await page.goto('/pl/about/');
+    await expect(page.getByRole('heading', {level: 1})).toHaveText(site.about.heading.pl);
+  });
+
+  test('unknown URLs get the 404 page', async ({page}) => {
+    const res = await page.goto('/en/nope/');
+    expect(res?.status()).toBe(404);
+    await expect(page.getByRole('heading', {level: 1})).toHaveText('Page not found');
+  });
+});
+
+test.describe('SEO', () => {
+  test('pages carry canonical, hreflang and social metadata', async ({page}) => {
+    await page.goto('/en/photos/');
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/en\/photos\/$/);
+    await expect(page.locator('link[rel="alternate"][hreflang="pl"]')).toHaveAttribute('href', /\/pl\/photos\/$/);
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /\/media\/.+\.jpg$/);
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /.{20,}/);
+  });
+
+  test('the sitemap lists every photo in both languages', async ({request}) => {
+    const index = await (await request.get('/sitemap-index.xml')).text();
+    const first = /<loc>([^<]+)<\/loc>/.exec(index)![1]!;
+    const xml = await (await request.get(new URL(first).pathname)).text();
+    for (const lang of ['en', 'pl']) expect(xml).toContain(`/${lang}/photos/${photos[0]!.id}/`);
+    expect(xml.match(/<url>/g)!.length).toBeGreaterThanOrEqual(photos.length * 2);
+  });
+
+  test('photo pages expose structured data', async ({page}) => {
+    await page.goto(`/en/photos/${photos[0]!.id}/`);
+    const json = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!);
+    expect(json['@type']).toBe('Photograph');
+    expect(json.name).toBe(photos[0]!.title.en);
+  });
+});
+
+test.describe('data saver', () => {
+  test('swaps to small images, announces it and remembers the choice', async ({page}) => {
+    await page.goto('/en/galleries/');
+    const source = page.locator('.gallery-card source[type="image/avif"]').first();
+    const full = await source.getAttribute('srcset');
+    expect(full).toContain('1280.avif');
+    await page.getByRole('button', {name: 'Data saver'}).click();
+    await expect(page.getByRole('button', {name: 'Data saver'})).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('[data-saver-status]')).toContainText('Data saver is on');
+    await expect(source).not.toHaveAttribute('srcset', /1280\.avif/);
+    await expect(source).toHaveAttribute('srcset', /400\.avif/);
+
+    // Still on after a reload, and applied before images are requested.
+    const requested: string[] = [];
+    page.on('request', (r) => r.url().includes('/media/') && requested.push(r.url()));
+    await page.reload();
+    await expect(page.locator('html')).toHaveAttribute('data-saver', 'on');
+    await page.waitForLoadState('load');
+    expect(requested.length).toBeGreaterThan(0);
+    expect(requested.filter((u) => /\/(1280|1920|2560)\./.test(u))).toEqual([]);
+
+    await page.getByRole('button', {name: 'Data saver'}).click();
+    await expect(source).toHaveAttribute('srcset', full!);
+  });
+
+  test('honours the browser-level Save-Data preference by default', async ({browser}) => {
+    const context = await browser.newContext();
+    await context.addInitScript(() => Object.defineProperty(navigator, 'connection', {value: {saveData: true}, configurable: true}));
+    const page = await context.newPage();
+    await page.goto('/en/galleries/');
+    await expect(page.locator('html')).toHaveAttribute('data-saver', 'on');
+    await context.close();
+  });
+});
+
+test.describe('without JavaScript', () => {
+  test.use({javaScriptEnabled: false});
+
+  test('photos are still listed and link to their own pages', async ({page}) => {
+    await page.goto('/en/photos/');
+    const first = page.locator('.masonry__link').first();
+    await expect(first).toBeVisible();
+    await first.click();
+    await expect(page).toHaveURL(/\/en\/photos\/[a-z0-9-]+\/$/);
+    await expect(page.locator('.photo-view img')).toBeVisible();
+  });
+});

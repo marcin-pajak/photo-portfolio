@@ -1,0 +1,220 @@
+---
+/**
+ * Living reference for the design system as used on the public site:
+ * the brand colours, the token roles derived from them, type, spacing and
+ * the site's own building blocks. Not linked from the navigation.
+ */
+import type {Lang} from '@portfolio/content/client';
+import Base from '../../layouts/Base.astro';
+import {langPaths} from '../../i18n/ui';
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+
+const brand = [
+  {name: 'Accent', pantone: 'PANTONE 2347 U', hex: '#E74536', note: 'Primary accent: active states, focus ring, primary buttons. Used for graphics and large shapes, not for small text.'},
+  {name: 'Green', pantone: 'PANTONE 2411 U', hex: '#4B624B', note: 'Seed for every neutral: secondary text, borders, muted surfaces.'},
+  {name: 'Paper', pantone: 'PANTONE P 179-1 U', hex: '#F5F5F1', note: 'Default page background.'},
+];
+const roles = [
+  ['--color-background-body', 'Page background'],
+  ['--color-background-surface', 'Raised surface (filter panel, cards)'],
+  ['--color-background-muted', 'Muted surface (hover, tracks)'],
+  ['--color-text-primary', 'Primary text (ink)'],
+  ['--color-text-secondary', 'Secondary text'],
+  ['--color-text-accent', 'Accent text and links (darkened for contrast)'],
+  ['--color-accent', 'Accent fill'],
+  ['--color-border-emphasized', 'Emphasised border'],
+];
+const spacing = ['1', '2', '3', '4', '5', '6', '8', '10', '12'];
+const radii = ['--radius-inner', '--radius-element', '--radius-container', '--radius-full'];
+---
+
+<Base lang={lang} title="Design system" description="Colour, type, spacing and components of this site." noindex>
+  <div class="wrap page ds">
+    <header class="page-head">
+      <p class="eyebrow">Reference</p>
+      <h1>Design system</h1>
+      <p class="lede">
+        One theme, built on Astryx, drives both this site and the back panel. Everything below is read live from the
+        theme's tokens: change the theme and this page changes with it.
+      </p>
+    </header>
+
+    <section aria-labelledby="ds-brand">
+      <h2 id="ds-brand">Brand colours</h2>
+      <ul class="ds-swatches">
+        {
+          brand.map((c) => (
+            <li>
+              <span class="ds-swatch" style={`background:${c.hex}`} />
+              <strong>{c.name}</strong>
+              <span>{c.pantone}</span>
+              <code>{c.hex}</code>
+              <p>{c.note}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="ds-note">Pantone inks are print references; the hex values are screen approximations of the uncoated swatches.</p>
+    </section>
+
+    <section aria-labelledby="ds-roles">
+      <h2 id="ds-roles">Colour roles</h2>
+      <ul class="ds-roles">
+        {
+          roles.map(([token, use]) => (
+            <li>
+              <span class="ds-swatch ds-swatch--sm" style={`background:var(${token})`} />
+              <code>{token}</code>
+              <span>{use}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section aria-labelledby="ds-type">
+      <h2 id="ds-type">Typography</h2>
+      <div class="ds-type">
+        <p class="ds-label">Display 1 · Fraunces</p>
+        <p style="font: 400 var(--display-1)/1.08 var(--font-family-heading); letter-spacing:-0.015em">Quiet landscapes</p>
+        <p class="ds-label">Display 2</p>
+        <p style="font: 400 var(--display-2)/1.08 var(--font-family-heading); letter-spacing:-0.015em">Ciche krajobrazy, żółć i gęś</p>
+        <p class="ds-label">Display 3</p>
+        <p style="font: 400 var(--display-3)/1.1 var(--font-family-heading)">Gallery and section titles</p>
+        <p class="ds-label">Lede · Figtree</p>
+        <p class="lede">Browse the archive by subject, place, colour and year.</p>
+        <p class="ds-label">Body</p>
+        <p>Body text is set in Figtree at 16px with a 1.6 line height and a 62-character measure.</p>
+        <p class="ds-label">Eyebrow</p>
+        <p class="eyebrow">Eight photos</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="ds-space">
+      <h2 id="ds-space">Spacing and radius</h2>
+      <ul class="ds-space">
+        {spacing.map((s) => (<li><span style={`width:var(--spacing-${s})`} /><code>--spacing-{s}</code></li>))}
+      </ul>
+      <ul class="ds-radii">
+        {radii.map((r) => (<li><span style={`border-radius:var(${r})`} /><code>{r}</code></li>))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="ds-parts">
+      <h2 id="ds-parts">Building blocks</h2>
+      <div class="ds-parts">
+        <p><a class="arrow-link" href="#ds-parts">Arrow link</a></p>
+        <p><a class="text-link" href="#ds-parts">Text link</a></p>
+        <ul class="chip-list">
+          <li><a class="chip" href="#ds-parts">Landscape</a></li>
+          <li><a class="chip" href="#ds-parts">Mountains</a></li>
+        </ul>
+        <dl class="meta-list"><dt>Location</dt><dd>Dolomites, Italy</dd><dt>Year</dt><dd>2025</dd></dl>
+      </div>
+      <p class="ds-note">
+        Interactive controls (selectors, segmented control, tokens, pagination, lightbox) are Astryx components; see them
+        in use on the Photos page. The back panel uses the full component set.
+      </p>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .ds section {
+    display: grid;
+    gap: var(--spacing-5);
+    padding-block: var(--spacing-8);
+    border-top: 1px solid var(--color-border);
+  }
+  .ds h2 {
+    font-size: var(--display-3);
+  }
+  .ds ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .ds code {
+    font-size: 0.8125rem;
+    color: var(--color-text-secondary);
+  }
+  .ds-note,
+  .ds-label {
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+    max-width: var(--measure);
+  }
+  .ds-label {
+    margin-top: var(--spacing-3);
+  }
+  .ds-swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: var(--spacing-6);
+  }
+  .ds-swatches li {
+    display: grid;
+    align-content: start;
+    gap: var(--spacing-1);
+  }
+  .ds-swatches p {
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+  }
+  .ds-swatch {
+    display: block;
+    height: 7rem;
+    border-radius: var(--radius-element);
+    border: 1px solid var(--color-border-emphasized);
+  }
+  .ds-swatch--sm {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+  .ds-roles {
+    display: grid;
+    gap: var(--spacing-3);
+  }
+  .ds-roles li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 18rem) 1fr;
+    align-items: center;
+    gap: var(--spacing-4);
+  }
+  .ds-space li,
+  .ds-radii li {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-4);
+    margin-bottom: var(--spacing-2);
+  }
+  .ds-space span {
+    height: 1rem;
+    background: var(--color-accent);
+  }
+  .ds-radii {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-6);
+  }
+  .ds-radii span {
+    width: 4rem;
+    height: 4rem;
+    border: 2px solid var(--color-text-primary);
+  }
+  .ds-parts {
+    display: grid;
+    gap: var(--spacing-4);
+    justify-items: start;
+  }
+  @media (max-width: 40em) {
+    .ds-roles li {
+      grid-template-columns: auto 1fr;
+    }
+    .ds-roles li span:last-child {
+      grid-column: 2;
+    }
+  }
+</style>

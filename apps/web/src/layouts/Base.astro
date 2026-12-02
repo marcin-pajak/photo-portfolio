@@ -104,8 +104,8 @@ const isCurrent = (path: string) => pathname.startsWith(href(lang, path));
             </svg>
             <span class="visually-hidden">{t.dataSaver.label}</span>
           </button>
-          <a class="tool" href={swapLang(pathname, other)} hreflang={other} lang={other} aria-label={t.switchToLabel}>
-            {other.toUpperCase()}
+          <a class="tool" href={swapLang(pathname, other)} hreflang={other} lang={other}>
+            {other.toUpperCase()}<span class="visually-hidden">: {t.switchToLabel}</span>
           </a>
         </div>
       </div>

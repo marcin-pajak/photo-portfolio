@@ -140,7 +140,9 @@ const galleries = [
 for (const g of galleries) saveGallery({...g, order: order++});
 
 const hero = photos.find((p) => p.favorite && p.image.width > p.image.height * 1.3 && p.types.includes('landscape')) ?? photos[0];
-const portrait = photos.find((p) => p.types.includes('portrait'));
+// The About image is a landscape, never a person: sample portraits show
+// real people who are not the site owner.
+const aboutPhoto = photos.find((p) => p.favorite && p.image.height > p.image.width * 1.2 && !p.types.includes('portrait') && !p.tags.includes('people'));
 saveSite({
   name: 'Marcin Pajak',
   tagline: {en: 'Landscape and travel photography', pl: 'Fotografia krajobrazowa i podróżnicza'},
@@ -151,7 +153,7 @@ saveSite({
     quoteAuthor: 'Ansel Adams',
   },
   about: {
-    photo: portrait?.id,
+    photo: aboutPhoto?.id,
     heading: {en: 'About', pl: 'O mnie'},
     body: {
       en: 'I am a photographer drawn to quiet landscapes: mountain ridges before sunrise, empty coasts, and the geometry of places shaped by water and wind.\n\nThis portfolio gathers work from Iceland, the Dolomites, Poland, the Netherlands and further afield. Each photograph is available to browse by place, subject and mood.\n\nThis text is a placeholder. Replace it in the back panel under Site.',

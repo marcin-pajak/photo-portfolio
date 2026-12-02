@@ -1,0 +1,79 @@
+/**
+ * Automated accessibility checks (axe-core, WCAG 2.1 A and AA rules) on every
+ * page type, in both languages, plus the interactive states. Automated checks
+ * catch roughly a third of real issues; keyboard and screen-reader passes are
+ * still needed for a full audit.
+ */
+import AxeBuilder from '@axe-core/playwright';
+import {expect, test, type Page} from '@playwright/test';
+import {galleries, photos} from './content';
+
+const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'];
+
+async function scan(page: Page, disable: string[] = []) {
+  const results = await new AxeBuilder({page}).withTags(TAGS).disableRules(disable).analyze();
+  const summary = results.violations.map((v) => `${v.impact} ${v.id}: ${v.help} (${v.nodes.length}) e.g. ${v.nodes[0]?.html.slice(0, 160)}`);
+  expect(summary, summary.join('\n')).toEqual([]);
+}
+
+const pages = (lang: string) => [
+  `/${lang}/`,
+  `/${lang}/photos/`,
+  `/${lang}/photos/?show=all`,
+  `/${lang}/photos/${photos[0]!.id}/`,
+  `/${lang}/galleries/`,
+  `/${lang}/galleries/${galleries[0].slug}/`,
+  `/${lang}/prints/`,
+  `/${lang}/about/`,
+];
+
+for (const lang of ['en', 'pl']) {
+  for (const path of pages(lang)) {
+    test(`no accessibility violations on ${path}`, async ({page}) => {
+      await page.goto(path);
+      await page.waitForLoadState('load');
+      await scan(page);
+    });
+  }
+}
+
+test('no violations with the lightbox open', async ({page}) => {
+  await page.goto('/en/photos/');
+  await page.locator('.masonry__link').first().click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await scan(page);
+});
+
+test('no violations with a filter list open and filters applied', async ({page}) => {
+  await page.goto('/en/photos/?show=all&color=bw');
+  await page.getByRole('group', {name: 'Filters'}).getByLabel('Country', {exact: true}).click();
+  await expect(page.getByRole('listbox')).toBeVisible();
+  // Known library limitation (Astryx MultiSelector 0.7): the option list's
+  // scroll container is not itself focusable. Keyboard users are not blocked:
+  // focus stays in the search box and arrow keys move through the options,
+  // which scroll into view. Revisit when upgrading the design system.
+  await scan(page, ['scrollable-region-focusable']);
+});
+
+test('keyboard: skip link, then tab order reaches navigation and content', async ({page, isMobile}) => {
+  test.skip(isMobile, 'hardware keyboard flow');
+  await page.goto('/en/photos/');
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('link', {name: 'Skip to content'})).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#main')).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('radio', {name: /Favourites/})).toBeFocused();
+});
+
+test('keyboard: a tile opens the viewer with Enter and focus returns on close', async ({page, isMobile}) => {
+  test.skip(isMobile, 'hardware keyboard flow');
+  await page.goto('/en/photos/');
+  const first = page.locator('.masonry__link').first();
+  await first.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).toBeHidden();
+  await expect(first).toBeFocused();
+});
