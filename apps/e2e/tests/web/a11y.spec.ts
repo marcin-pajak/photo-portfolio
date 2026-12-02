@@ -37,15 +37,34 @@ for (const lang of ['en', 'pl']) {
   }
 }
 
-test('no violations with the lightbox open', async ({page}) => {
+test('no violations with the photo dialog open', async ({page}) => {
   await page.goto('/en/photos/');
+  await expect(page.locator('.masonry[data-ready]')).toBeVisible();
   await page.locator('.masonry__link').first().click();
   await expect(page.getByRole('dialog')).toBeVisible();
+  // Let the reveal finish: mid-animation colours are not what visitors read.
+  await expect(page.locator('dialog.is-settled')).toBeVisible();
   await scan(page);
+});
+
+test('keyboard: the dialog traps focus, starts on Close and names itself after the photo', async ({page, isMobile}) => {
+  test.skip(isMobile, 'hardware keyboard flow');
+  await page.goto('/en/photos/');
+  await expect(page.locator('.masonry[data-ready]')).toBeVisible();
+  await page.locator('.masonry__link').first().focus();
+  await page.keyboard.press('Enter');
+  const dialog = page.getByRole('dialog');
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole('button', {name: 'Close'})).toBeFocused();
+  await expect(dialog).toHaveAccessibleName(/.+/);
+  // Tab many times: focus never escapes to the page behind.
+  for (let i = 0; i < 25; i++) await page.keyboard.press('Tab');
+  expect(await page.evaluate(() => !!document.activeElement?.closest('dialog'))).toBe(true);
 });
 
 test('no violations with a filter list open and filters applied', async ({page}) => {
   await page.goto('/en/photos/?show=all&color=bw');
+  await expect(page.locator('.masonry[data-ready]')).toBeVisible();
   await page.getByRole('group', {name: 'Filters'}).getByLabel('Country', {exact: true}).click();
   await expect(page.getByRole('listbox')).toBeVisible();
   // Known library limitation (Astryx MultiSelector 0.7): the option list's
@@ -69,6 +88,7 @@ test('keyboard: skip link, then tab order reaches navigation and content', async
 test('keyboard: a tile opens the viewer with Enter and focus returns on close', async ({page, isMobile}) => {
   test.skip(isMobile, 'hardware keyboard flow');
   await page.goto('/en/photos/');
+  await expect(page.locator('.masonry[data-ready]')).toBeVisible();
   const first = page.locator('.masonry__link').first();
   await first.focus();
   await page.keyboard.press('Enter');

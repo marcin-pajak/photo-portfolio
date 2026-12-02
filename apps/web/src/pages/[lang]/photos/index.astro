@@ -2,7 +2,7 @@
 import type {Lang} from '@portfolio/content/client';
 import Base from '../../../layouts/Base.astro';
 import PhotoExplorer from '../../../islands/PhotoExplorer';
-import {content} from '../../../lib/content';
+import {content, membership} from '../../../lib/content';
 import {langPaths, ui} from '../../../i18n/ui';
 
 export const getStaticPaths = langPaths;
@@ -22,6 +22,6 @@ const {cards, taxonomy} = content();
       <p class="lede">{t.photos.intro}</p>
     </header>
     <noscript><p class="lede">{t.photos.noscript}</p></noscript>
-    <PhotoExplorer client:load photos={cards} taxonomy={taxonomy} lang={lang} />
+    <PhotoExplorer client:load photos={cards} taxonomy={taxonomy} lang={lang} membership={membership(lang)} />
   </div>
 </Base>

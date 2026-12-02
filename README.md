@@ -79,9 +79,11 @@ More detail: [docs/architecture.md](docs/architecture.md) · decisions and trade
 - **Photos**: favourites by default; free combination of type, country, colour or
   black & white, year and tags; sorting; pagination. The whole state lives in the URL,
   so any view can be shared and the back button steps through filter changes.
-- **Masonry grid and lightbox**: pure-CSS masonry (no layout shift, DOM order equals
-  reading order); the lightbox supports keyboard, swipe and zoom, and the open photo
-  is tracked in the URL.
+- **Masonry grid and photo dialog**: pure-CSS masonry (no layout shift, DOM order equals
+  reading order). Clicking a photo opens its page as a full-size dialog: the photo
+  large, its details in a sidebar, revealed through a blob that grows from the tile.
+  The address bar shows the photo's own URL, arrows and swipes step through the set,
+  and Back closes it. Without JavaScript the same link simply opens the page.
 - **Galleries**: their own entity. A gallery is a saved filter (stays up to date
   automatically), plus hand-picked additions, exclusions, pinned order and a cover.
 - **Images**: AVIF and WebP at 400 / 800 / 1280 / 1920 / 2560 px, a JPEG fallback, a

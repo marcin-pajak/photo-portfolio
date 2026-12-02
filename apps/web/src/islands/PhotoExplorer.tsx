@@ -21,7 +21,7 @@ import {
   type FacetOption, type Lang, type PhotoCard, type Query, type Sort, type Taxonomy,
 } from '@portfolio/content/client';
 import {ui} from '../i18n/ui';
-import PhotoGrid from './PhotoGrid';
+import PhotoGrid, {type PhotoGridProps} from './PhotoGrid';
 import {Island} from './shared';
 import './explorer.css';
 
@@ -29,20 +29,26 @@ interface Props {
   photos: PhotoCard[];
   taxonomy: Taxonomy;
   lang: Lang;
+  membership?: PhotoGridProps['membership'];
 }
 
 function readQuery(): Query {
   return parseQuery(new URLSearchParams(window.location.search));
 }
 
-export default function PhotoExplorer({photos, taxonomy, lang}: Props) {
+export default function PhotoExplorer({photos, taxonomy, lang, membership}: Props) {
   const t = ui(lang).photos;
   const [query, setQuery] = useState<Query>(DEFAULT_QUERY);
   const top = useRef<HTMLDivElement>(null);
 
   // URL → state: on load and on back/forward.
   useEffect(() => {
-    const sync = () => setQuery(readQuery());
+    // While the photo dialog is open the address is the photo's own page;
+    // only read filters when the address is this page's.
+    const home = window.location.pathname;
+    const sync = () => {
+      if (window.location.pathname === home) setQuery(readQuery());
+    };
     sync();
     delete document.documentElement.dataset.pendingQuery;
     window.addEventListener('popstate', sync);
@@ -182,6 +188,7 @@ export default function PhotoExplorer({photos, taxonomy, lang}: Props) {
               viewerOffset={(page.page - 1) * PAGE_SIZE}
               lang={lang}
               taxonomy={taxonomy}
+              membership={membership}
               label={t.title}
               onViewerClose={(index) => {
                 // Land on the page of the photo that was last viewed.
