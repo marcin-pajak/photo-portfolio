@@ -821,6 +821,24 @@ main {
 .masonry__link:focus-visible {
   outline: none;
 }
+/*
+ * While one photo is hovered or keyboard-focused, the others step back a
+ * little: they fade towards the paper rather than darkening. Only while a
+ * tile is actually active, so empty space in the grid changes nothing.
+ */
+.masonry__link {
+  transition:
+    border-radius 500ms var(--ease-move, ease),
+    opacity 350ms ease;
+}
+.masonry__grid:has(.masonry__item:has(:focus-visible)) .masonry__item:not(:has(:focus-visible)) .masonry__link {
+  opacity: 0.85;
+}
+@media (hover: hover) {
+  .masonry__grid:has(.masonry__item:hover) .masonry__item:not(:hover) .masonry__link {
+    opacity: 0.85;
+  }
+}
 .masonry__link .pic {
   height: 100%;
 }

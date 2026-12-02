@@ -123,6 +123,15 @@ test.describe('pages', () => {
       }
     }
     test.info().annotations.push({type: 'lead image seen', description: String(sawLead)});
+
+    // Hovering one photo lets the others step back slightly; leaving restores them.
+    const links = page.locator('.masonry__link');
+    const opacity = (i: number) => links.nth(i).evaluate((el) => Number(getComputedStyle(el).opacity));
+    await links.nth(0).hover();
+    await expect.poll(() => opacity(1)).toBeCloseTo(0.85, 2);
+    expect(await opacity(0)).toBe(1);
+    await page.mouse.move(2, 2);
+    await expect.poll(() => opacity(1)).toBe(1);
     // The Photos archive keeps the regular grid.
     await page.goto('/en/photos/');
     await expect(page.locator('.masonry[data-ready]')).toBeVisible();
