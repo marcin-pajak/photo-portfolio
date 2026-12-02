@@ -248,12 +248,12 @@ main {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  column-gap: clamp(1rem, 3vw, 2.75rem);
+  column-gap: 2.1rem;
 }
 .site-nav__list {
   display: flex;
   align-items: center;
-  gap: clamp(0.25rem, 1.4vw, 1.25rem);
+  gap: clamp(0.25rem, 0.9vw, 0.75rem);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -324,6 +324,41 @@ main {
       curve to 62% 0% with 0% 10% / 28% 0%,
       close
     );
+  }
+}
+
+/*
+ * A tiny green pebble between neighbouring links, so the whole row reads as
+ * one line of items: green marks between links, accent marks round the name.
+ */
+.site-nav__list li {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.25rem, 0.9vw, 0.75rem);
+}
+.site-nav__list li + li::before {
+  content: '';
+  flex: none;
+  width: 0.4rem;
+  height: 0.35rem;
+  border-radius: 50%;
+  background: var(--color-brand-green);
+}
+@supports (clip-path: shape(from 0% 0%, line to 100% 0%, close)) {
+  .site-nav__list li + li::before {
+    border-radius: 0;
+    clip-path: shape(
+      from 44% 0%,
+      curve to 100% 46% with 80% 0% / 100% 14%,
+      curve to 56% 100% with 100% 82% / 86% 100%,
+      curve to 0% 58% with 22% 100% / 0% 88%,
+      curve to 44% 0% with 0% 22% / 14% 0%,
+      close
+    );
+  }
+  /* The second pair's pebble is turned, so the two are not copies either. */
+  .site-nav__list--end li + li::before {
+    rotate: 150deg;
   }
 }
 
@@ -426,6 +461,18 @@ main {
     gap: var(--spacing-2);
     margin-inline: 0;
   }
+  .site-nav__list li {
+    gap: var(--spacing-2);
+  }
+  /* Here the four links form one row, so the gap in the middle gets a pebble too. */
+  .site-nav__list--end li:first-child::before {
+    content: '';
+    flex: none;
+    width: 0.4rem;
+    height: 0.35rem;
+    border-radius: 50%;
+    background: var(--color-brand-green);
+  }
   .site-tools {
     inset-inline: calc(var(--site-gutter) - var(--spacing-2));
     /* Level with the name's row. */
@@ -460,6 +507,10 @@ main {
 }
 .site-header--overlay .tool:hover {
   background: rgb(255 255 255 / 0.16);
+}
+/* Green would vanish against the photograph: use a soft white there. */
+.site-header--overlay .site-nav__list li::before {
+  background: rgb(255 255 255 / 0.7);
 }
 .site-header--overlay .tool[aria-pressed='true'] {
   color: #fff;

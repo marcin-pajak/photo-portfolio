@@ -26,6 +26,9 @@ test.describe('home', () => {
     const right = (await nav.getByRole('link', {name: 'Prints'}).boundingBox())!;
     expect(left.x + left.width).toBeLessThan(name.x);
     expect(right.x).toBeGreaterThan(name.x + name.width);
+    // A pebble separates neighbouring links, but never precedes the first of a pair.
+    const marks = await nav.locator('.site-nav__list li').evaluateAll((els) => els.map((el) => getComputedStyle(el, '::before').content !== 'none'));
+    expect(marks).toEqual([false, true, false, true]);
   });
 
   test('starts the canvas effect on top of the image', async ({page}) => {
