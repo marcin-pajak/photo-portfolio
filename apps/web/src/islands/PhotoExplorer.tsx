@@ -9,20 +9,14 @@
  * the URL carries filters, they are applied right after hydration.
  */
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
-import {Button} from '@astryxdesign/core/Button';
-import {MultiSelector} from '@astryxdesign/core/MultiSelector';
-import {Pagination} from '@astryxdesign/core/Pagination';
-import {SegmentedControl, SegmentedControlItem} from '@astryxdesign/core/SegmentedControl';
-import {Selector} from '@astryxdesign/core/Selector';
-import {Token} from '@astryxdesign/core/Token';
 import {
   DEFAULT_QUERY, PAGE_SIZE, SORTS, facetCounts, filterPhotos, hasFacets, paginate, parseQuery, sortPhotos,
   taxonomyLabel, toQueryString,
   type FacetOption, type Lang, type PhotoCard, type Query, type Sort, type Taxonomy,
 } from '@portfolio/content/client';
 import {ui} from '../i18n/ui';
+import FilterMenu, {type FilterOption as MenuOption} from './FilterMenu';
 import PhotoGrid, {type PhotoGridProps} from './PhotoGrid';
-import {Island} from './shared';
 import './explorer.css';
 
 interface Props {
@@ -63,18 +57,31 @@ export default function PhotoExplorer({photos, taxonomy, lang, membership}: Prop
       if (url !== `${window.location.pathname}${window.location.search}`) history.pushState(null, '', url);
       return next;
     });
-    if (opts.scroll) top.current?.scrollIntoView({block: 'start', behavior: 'smooth'});
+    if (opts.scroll) {
+      const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      top.current?.scrollIntoView({block: 'start', behavior: calm ? 'auto' : 'smooth'});
+    }
   }, []);
+
+  // Page links are real links (shareable, middle-clickable); plain clicks stay on the page.
+  const goTo = (e: React.MouseEvent, p: number) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    update({page: p}, {scroll: true});
+  };
 
   const sorted = useMemo(() => sortPhotos(filterPhotos(photos, query), query.sort, lang), [photos, query, lang]);
   const page = useMemo(() => paginate(sorted, query.page), [sorted, query.page]);
   const facets = useMemo(() => facetCounts(photos, query), [photos, query]);
 
-  const options = <V extends string | number>(list: FacetOption<V>[], label: (v: V) => string) =>
-    list
-      .map((o) => ({value: String(o.value), label: `${label(o.value)} (${o.count})`, disabled: o.count === 0 && !o.selected, text: label(o.value)}))
-      .sort((a, b) => (typeof list[0]?.value === 'number' ? 0 : a.text.localeCompare(b.text, lang)))
-      .map(({text: _text, ...o}) => o);
+  // Facet options for a menu: labelled, counted, and sorted by label (years stay newest first).
+  const options = <V extends string | number>(list: FacetOption<V>[], label: (v: V) => string, sort = true): MenuOption[] => {
+    const out = list.map((o) => ({value: String(o.value), label: label(o.value), count: o.count, disabled: o.count === 0 && !o.selected}));
+    return sort ? out.sort((a, b) => a.label.localeCompare(b.label, lang)) : out;
+  };
+  const menu = {anyLabel: t.any, clearLabel: t.clearOne, countLabel: t.selected};
+  const clearAll = () => update({...DEFAULT_QUERY, favorites: query.favorites, sort: query.sort});
+  const pageHref = (p: number) => toQueryString({...query, page: p}) || '?';
 
   const typeLabel = (id: string) => taxonomyLabel(taxonomy, 'types', id, lang);
   const countryLabel = (id: string) => taxonomyLabel(taxonomy, 'countries', id, lang);
@@ -90,127 +97,136 @@ export default function PhotoExplorer({photos, taxonomy, lang, membership}: Prop
   ];
 
   return (
-    <Island lang={lang}>
-      <div className="explorer" ref={top}>
-        <div className="explorer__bar">
-          <SegmentedControl label={t.show} value={query.favorites ? 'favorites' : 'all'} onChange={(v) => update({favorites: v === 'favorites'})}>
-            <SegmentedControlItem value="favorites" label={`${t.favorites} (${facets.favorites})`} />
-            <SegmentedControlItem value="all" label={`${t.all} (${facets.all})`} />
-          </SegmentedControl>
-          <div className="explorer__sort">
-            <Selector
-              label={t.sort}
-              isLabelHidden
-              variant="ghost"
-              value={query.sort}
-              options={SORTS.map((s) => ({value: s, label: t.sorts[s]}))}
-              onChange={(v) => v && update({sort: v as Sort})}
-            />
-          </div>
+    <div className="explorer" ref={top}>
+      {/* Tabs open into the green line that separates the controls from the photos. */}
+      <div className="explorer__bar">
+        <div className="explorer__tabs" role="radiogroup" aria-label={t.show}>
+          {(
+            [
+              ['favorites', `${t.favorites} (${facets.favorites})`],
+              ['all', `${t.all} (${facets.all})`],
+            ] as const
+          ).map(([value, text]) => (
+            <label key={value} className="explorer__tab">
+              <input
+                type="radio"
+                name="show"
+                value={value}
+                checked={(value === 'favorites') === query.favorites}
+                onChange={() => update({favorites: value === 'favorites'})}
+              />
+              <span>{text}</span>
+            </label>
+          ))}
         </div>
+        <label className="explorer__sort">
+          <span className="visually-hidden">{t.sort}</span>
+          <select value={query.sort} onChange={(e) => update({sort: e.target.value as Sort})}>
+            {SORTS.map((s) => (
+              <option key={s} value={s}>
+                {t.sorts[s]}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
 
-        <div className="explorer__filters" role="group" aria-label={t.filters}>
-          <MultiSelector
-            label={t.type}
-            placeholder={t.any}
-            value={query.types}
-            options={options(facets.types, typeLabel)}
-            onChange={(types) => update({types})}
-            hasClear
-          />
-          <MultiSelector
-            label={t.country}
-            placeholder={t.any}
-            value={query.countries}
-            options={options(facets.countries, countryLabel)}
-            onChange={(countries) => update({countries})}
-            hasSearch
-            hasClear
-          />
-          <Selector
-            label={t.color}
-            placeholder={t.any}
-            value={query.color}
-            options={options(facets.color, colorLabel)}
-            onChange={(v) => update({color: v === 'color' || v === 'bw' ? v : null})}
-            hasClear
-          />
-          <MultiSelector
-            label={t.year}
-            placeholder={t.any}
-            value={query.years.map(String)}
-            options={options(facets.years, String)}
-            onChange={(years) => update({years: years.map(Number)})}
-            hasClear
-          />
-          <MultiSelector
-            label={t.tags}
-            placeholder={t.any}
-            value={query.tags}
-            options={options(facets.tags, tagLabel)}
-            onChange={(tags) => update({tags})}
-            hasSearch
-            hasClear
-          />
-        </div>
+      <div className="explorer__filters" role="group" aria-label={t.filters}>
+        <FilterMenu {...menu} label={t.type} options={options(facets.types, typeLabel)} selected={query.types} onChange={(types) => update({types})} />
+        <FilterMenu {...menu} label={t.country} options={options(facets.countries, countryLabel)} selected={query.countries} onChange={(countries) => update({countries})} />
+        <FilterMenu
+          {...menu}
+          single
+          label={t.color}
+          options={options(facets.color, colorLabel, false)}
+          selected={query.color ? [query.color] : []}
+          onChange={([v]) => update({color: v === 'color' || v === 'bw' ? v : null})}
+        />
+        <FilterMenu {...menu} label={t.year} options={options(facets.years, String, false)} selected={query.years.map(String)} onChange={(years) => update({years: years.map(Number)})} />
+        <FilterMenu {...menu} label={t.tags} options={options(facets.tags, tagLabel)} selected={query.tags} onChange={(tags) => update({tags})} />
+      </div>
 
-        <div className="explorer__status">
-          <p className="explorer__count" role="status" aria-live="polite">
-            {t.results(page.total)}
-          </p>
-          {active.length > 0 && (
-            <ul className="explorer__active" aria-label={t.active}>
-              {active.map((a) => (
-                <li key={a.key}>
-                  <Token label={a.label} size="sm" onRemove={a.remove} />
-                </li>
-              ))}
-              <li>
-                <Button label={t.clear} variant="ghost" size="sm" onClick={() => update({...DEFAULT_QUERY, favorites: query.favorites, sort: query.sort})} />
+      <div className="explorer__status">
+        <p className="explorer__count" role="status" aria-live="polite">
+          {t.results(page.total)}
+        </p>
+        {active.length > 0 && (
+          <ul className="explorer__active" aria-label={t.active}>
+            {active.map((a) => (
+              <li key={a.key} className="explorer__chip">
+                <span>{a.label}</span>
+                <button type="button" onClick={a.remove} aria-label={`${t.remove}: ${a.label}`}>
+                  <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+                    <path d="M6 6l12 12M18 6L6 18" />
+                  </svg>
+                </button>
               </li>
-            </ul>
-          )}
-        </div>
-
-        <div className="explorer__results">
-          {page.total === 0 ? (
-            <div className="explorer__empty">
-              <p>{t.none}</p>
-              <p>{t.noneHint}</p>
-              {hasFacets(query) && (
-                <Button label={t.clear} variant="secondary" onClick={() => update({...DEFAULT_QUERY, favorites: query.favorites, sort: query.sort})} />
-              )}
-            </div>
-          ) : (
-            <PhotoGrid
-              photos={page.items}
-              viewerPhotos={sorted}
-              viewerOffset={(page.page - 1) * PAGE_SIZE}
-              lang={lang}
-              taxonomy={taxonomy}
-              membership={membership}
-              label={t.title}
-              onViewerClose={(index) => {
-                // Land on the page of the photo that was last viewed.
-                const target = Math.floor(index / PAGE_SIZE) + 1;
-                if (target !== page.page) update({page: target});
-              }}
-            />
-          )}
-        </div>
-
-        {page.pages > 1 && (
-          <div className="explorer__pages">
-            <Pagination
-              label={t.pagination}
-              page={page.page}
-              totalPages={page.pages}
-              onChange={(p) => update({page: p}, {scroll: true})}
-              getPageHref={(p) => `${toQueryString({...query, page: p}) || '?'}`}
-            />
-          </div>
+            ))}
+            <li>
+              <button type="button" className="explorer__clear" onClick={clearAll}>
+                {t.clear}
+              </button>
+            </li>
+          </ul>
         )}
       </div>
-    </Island>
+
+      <div className="explorer__results">
+        {page.total === 0 ? (
+          <div className="explorer__empty">
+            <p>{t.none}</p>
+            <p>{t.noneHint}</p>
+            {hasFacets(query) && (
+              <button type="button" className="explorer__button" onClick={clearAll}>
+                {t.clear}
+              </button>
+            )}
+          </div>
+        ) : (
+          <PhotoGrid
+            photos={page.items}
+            viewerPhotos={sorted}
+            viewerOffset={(page.page - 1) * PAGE_SIZE}
+            lang={lang}
+            taxonomy={taxonomy}
+            membership={membership}
+            label={t.title}
+            onViewerClose={(index) => {
+              // Land on the page of the photo that was last viewed.
+              const target = Math.floor(index / PAGE_SIZE) + 1;
+              if (target !== page.page) update({page: target});
+            }}
+          />
+        )}
+      </div>
+
+      {page.pages > 1 && (
+        <nav className="explorer__pages" aria-label={t.pagination}>
+          <ul>
+            {page.page > 1 && (
+              <li>
+                <a href={pageHref(page.page - 1)} rel="prev" aria-label={t.prevPage} onClick={(e) => goTo(e, page.page - 1)}>
+                  ←
+                </a>
+              </li>
+            )}
+            {Array.from({length: page.pages}, (_, i) => i + 1).map((p) => (
+              <li key={p}>
+                <a href={pageHref(p)} aria-label={t.page(p)} aria-current={p === page.page ? 'page' : undefined} onClick={(e) => goTo(e, p)}>
+                  {p}
+                </a>
+              </li>
+            ))}
+            {page.page < page.pages && (
+              <li>
+                <a href={pageHref(page.page + 1)} rel="next" aria-label={t.nextPage} onClick={(e) => goTo(e, page.page + 1)}>
+                  →
+                </a>
+              </li>
+            )}
+          </ul>
+        </nav>
+      )}
+    </div>
   );
 }

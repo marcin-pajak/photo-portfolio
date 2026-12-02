@@ -44,6 +44,11 @@ const en = {
     open: 'Open photo',
     details: 'Photo details',
     active: 'Active filters',
+    selected: (n: number) => `${n} selected`,
+    clearOne: 'Clear',
+    prevPage: 'Previous page',
+    nextPage: 'Next page',
+    page: (n: number) => `Page ${n}`,
     noscript: 'Filtering needs JavaScript. Without it you can still browse the galleries.',
   },
   photo: {
@@ -129,6 +134,16 @@ const pl: Dict = {
     open: 'Otwórz zdjęcie',
     details: 'Szczegóły zdjęcia',
     active: 'Aktywne filtry',
+    selected: (n: number) => {
+      const d = n % 10;
+      const h = n % 100;
+      if (n === 1) return '1 wybrany';
+      return d >= 2 && d <= 4 && !(h >= 12 && h <= 14) ? `${n} wybrane` : `${n} wybranych`;
+    },
+    clearOne: 'Wyczyść',
+    prevPage: 'Poprzednia strona',
+    nextPage: 'Następna strona',
+    page: (n: number) => `Strona ${n}`,
     noscript: 'Filtrowanie wymaga JavaScriptu. Bez niego nadal możesz przeglądać galerie.',
   },
   photo: {

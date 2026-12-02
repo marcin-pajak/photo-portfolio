@@ -6,9 +6,9 @@ public site is prerendered to static HTML.
 
 | | |
 |---|---|
-| Public site | Astro 7, prerendered, React islands only where interaction is needed |
+| Public site | Astro 7, prerendered, React islands only where interaction is needed; its own small components on the shared theme tokens |
 | Back panel | Local-only Hono API + React UI, writes the content files |
-| Design system | [Astryx](https://astryx.atmeta.com/) with one custom theme shared by both apps |
+| Design system | One [Astryx](https://astryx.atmeta.com/) theme shared by both apps: full component set in the back panel, tokens only on the public site |
 | Content | JSON files validated with zod; images resized with sharp |
 | Tests | Vitest (unit, API) and Playwright (browser, accessibility) |
 

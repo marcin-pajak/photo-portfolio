@@ -76,20 +76,21 @@ Each `<source>` also carries a capped list for data-saver mode; an inline script
 
 - `src/layouts/Base.astro`: head (SEO), header, footer. No framework JS.
 - `src/pages/[lang]/…`: one file per page type, generated for `en` and `pl`.
-- `src/islands/`: React islands (`PhotoExplorer`, `GalleryGrid`, `PhotoGrid`, `PhotoViewer`).
+- `src/islands/`: React islands (`PhotoExplorer`, `FilterMenu`, `GalleryGrid`, `PhotoGrid`, `PhotoViewer`).
 - `src/components/PhotoDetails.tsx`: a photo's details, rendered statically on the photo page and live in the dialog.
 - `src/components/hero-canvas.ts`: the WebGL effect, plain TypeScript.
 - `src/lib/handwriting.ts`: converts the quote to SVG glyph outlines at build time.
 
 Static pages load only the design tokens (about 13 KB of CSS). Pages with islands
-load React; only the Photos explorer also loads the Astryx component stylesheet and
-runtime. The photo dialog is loaded on demand (on hover, focus or first open).
+load React and the site's own island code. The public site ships no Astryx
+components or runtime, only the shared theme's tokens. The photo dialog is loaded on
+demand (on hover, focus or first open).
 
 | Page | HTML | CSS | JS | Fonts | Images (first view) |
 |---|---|---|---|---|---|
 | Home | 22 KB | 13 KB | 3 KB | 65 KB | 186 KB |
 | About | 3 KB | 13 KB | 0 | 65 KB | 50 KB |
-| Photos (desktop) | 30 KB | 60 KB | 269 KB | 65 KB | 248 KB |
+| Photos (desktop) | 33 KB | 19 KB | 76 KB | 65 KB | 248 KB |
 | Gallery | 11 KB | 13 KB | 72 KB | 65 KB | varies |
 
 Compressed sizes, measured on the production build.

@@ -10,10 +10,10 @@ async function visit(page: Page, url: string) {
 const tiles = (page: Page) => page.locator('.masonry__item');
 const plural = (n: number) => (n === 1 ? '1 photo' : `${n} photos`);
 
-/** Opens a filter dropdown and ticks the option whose label starts with `text`. */
+/** Opens a filter menu, ticks the choice matching `text`, and closes the menu. */
 async function choose(page: Page, filter: string, text: RegExp) {
-  await page.getByRole('group', {name: 'Filters'}).getByLabel(filter, {exact: true}).click();
-  await page.getByRole('option', {name: text}).click();
+  await page.getByRole('group', {name: 'Filters'}).getByRole('button', {name: new RegExp(`^${filter}`)}).click();
+  await page.getByRole('group', {name: filter, exact: true}).getByRole('checkbox', {name: text}).check();
   await page.keyboard.press('Escape');
 }
 
@@ -47,8 +47,9 @@ test.describe('photos explorer', () => {
 
     const bw = photos.filter((p) => p.country === topCountry.id && p.color === 'bw').length;
     const colour = topCountry.count - bw;
-    await page.getByRole('combobox', {name: 'Colour'}).click();
-    await page.getByRole('option', {name: /^Colour/}).click();
+    await page.getByRole('group', {name: 'Filters'}).getByRole('button', {name: /^Colour/}).click();
+    await page.getByRole('group', {name: 'Colour', exact: true}).getByRole('radio', {name: /^Colour/}).check();
+    await page.keyboard.press('Escape');
     await expect(page).toHaveURL(/color=color/);
     await expect(count(page)).toHaveText(plural(colour));
 
@@ -57,6 +58,22 @@ test.describe('photos explorer', () => {
     await active.getByRole('button', {name: 'Clear filters'}).click();
     await expect(page).toHaveURL(/\?show=all$/);
     await expect(count(page)).toHaveText(plural(photos.length));
+  });
+
+  test('a choice that is off looks empty, and one that is on looks filled', async ({page}) => {
+    await visit(page, '/en/photos/?show=all');
+    await page.getByRole('group', {name: 'Filters'}).getByRole('button', {name: /^Type/}).click();
+    const group = page.getByRole('group', {name: 'Type', exact: true});
+    const first = group.getByRole('checkbox').first();
+    const mark = group.locator('.filter__mark').first();
+    const look = () => mark.evaluate((el) => ({fill: getComputedStyle(el).backgroundColor, tick: getComputedStyle(el, '::after').content}));
+    const paper = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+    await expect(first).not.toBeChecked();
+    expect(await look()).toEqual({fill: paper, tick: 'none'});
+    await first.check();
+    const on = await look();
+    expect(on.fill).not.toBe(paper);
+    expect(on.tick).not.toBe('none');
   });
 
   test('a shared filter link opens with the same results', async ({page}) => {
@@ -82,8 +99,7 @@ test.describe('photos explorer', () => {
 
   test('sorting changes the order and the URL', async ({page}) => {
     await visit(page, '/en/photos/?show=all');
-    await page.getByRole('combobox', {name: 'Sort'}).click();
-    await page.getByRole('option', {name: 'Oldest first'}).click();
+    await page.getByRole('combobox', {name: 'Sort'}).selectOption({label: 'Oldest first'});
     await expect(page).toHaveURL(/sort=oldest/);
     await expect(tiles(page).first().locator('img')).toHaveAttribute('alt', newest.at(-1)!.title.en);
   });
@@ -98,7 +114,16 @@ test.describe('photos explorer', () => {
   test('filter labels and counts are translated in Polish', async ({page}) => {
     await visit(page, '/pl/photos/');
     await expect(page.getByRole('radio', {name: /Ulubione/})).toBeChecked();
-    await expect(page.getByRole('group', {name: 'Filtry'}).getByLabel('Kraj', {exact: true})).toBeVisible();
+    const filters = page.getByRole('group', {name: 'Filtry'});
+    await expect(filters.getByRole('button', {name: /^Kraj/})).toBeVisible();
+    // Every label the controls show is in Polish, including the generated ones.
+    await page.getByRole('radio', {name: /Wszystkie/}).check();
+    await filters.getByRole('button', {name: /^Tagi/}).click();
+    const tags = page.getByRole('group', {name: 'Tagi', exact: true}).getByRole('checkbox');
+    for (const i of [0, 1, 2]) await tags.nth(i).check({force: true});
+    await expect(filters.getByRole('button', {name: /^Tagi/})).toContainText('3 wybrane');
+    await expect(page.getByRole('group', {name: 'Tagi', exact: true}).getByRole('button', {name: 'Wyczyść'})).toBeVisible();
+    await expect(page.locator('.explorer')).not.toContainText(/selected|Clear|Any\b/);
     await expect(count(page)).toHaveText(/zdję(cie|cia|ć)$/);
   });
 });

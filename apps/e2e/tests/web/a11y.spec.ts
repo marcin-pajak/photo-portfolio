@@ -62,16 +62,31 @@ test('keyboard: the dialog traps focus, starts on Close and names itself after t
   expect(await page.evaluate(() => !!document.activeElement?.closest('dialog'))).toBe(true);
 });
 
-test('no violations with a filter list open and filters applied', async ({page}) => {
+test('no violations with a filter menu open and filters applied', async ({page}) => {
   await page.goto('/en/photos/?show=all&color=bw');
   await expect(page.locator('.masonry[data-ready]')).toBeVisible();
-  await page.getByRole('group', {name: 'Filters'}).getByLabel('Country', {exact: true}).click();
-  await expect(page.getByRole('listbox')).toBeVisible();
-  // Known library limitation (Astryx MultiSelector 0.7): the option list's
-  // scroll container is not itself focusable. Keyboard users are not blocked:
-  // focus stays in the search box and arrow keys move through the options,
-  // which scroll into view. Revisit when upgrading the design system.
-  await scan(page, ['scrollable-region-focusable']);
+  await page.getByRole('group', {name: 'Filters'}).getByRole('button', {name: /^Country/}).click();
+  await expect(page.getByRole('group', {name: 'Country', exact: true})).toBeVisible();
+  await scan(page);
+});
+
+test('keyboard: a filter menu opens, toggles with Space, and Escape returns focus to its button', async ({page, isMobile}) => {
+  test.skip(isMobile, 'hardware keyboard flow');
+  await page.goto('/en/photos/?show=all');
+  await expect(page.locator('.masonry[data-ready]')).toBeVisible();
+  const button = page.getByRole('group', {name: 'Filters'}).getByRole('button', {name: /^Type/});
+  await button.focus();
+  await page.keyboard.press('Enter');
+  await expect(button).toHaveAttribute('aria-expanded', 'true');
+  await page.keyboard.press('Tab');
+  const first = page.getByRole('group', {name: 'Type', exact: true}).getByRole('checkbox').first();
+  await expect(first).toBeFocused();
+  await page.keyboard.press('Space');
+  await expect(first).toBeChecked();
+  await expect(page).toHaveURL(/type=/);
+  await page.keyboard.press('Escape');
+  await expect(button).toHaveAttribute('aria-expanded', 'false');
+  await expect(button).toBeFocused();
 });
 
 test('keyboard: skip link, then tab order reaches navigation and content', async ({page, isMobile}) => {
