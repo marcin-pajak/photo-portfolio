@@ -1,0 +1,46 @@
+{
+  "id": "tuscan-landscape-square",
+  "file": "tuscan-landscape-square.jpg",
+  "title": {
+    "en": "Tuscan countryside after the harvest",
+    "pl": "Toskański krajobraz po żniwach"
+  },
+  "description": {
+    "en": "A wide sky of clouds over harvested wheat fields in Tuscany.",
+    "pl": "Rozległe, pełne chmur niebo nad ścierniskami w Toskanii."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "italy",
+  "region": "Tuscany",
+  "year": 2013,
+  "color": "color",
+  "tags": [
+    "countryside",
+    "minimal"
+  ],
+  "favorite": false,
+  "published": true,
+  "createdAt": "2026-10-25T00:00:00.000Z",
+  "image": {
+    "width": 2800,
+    "height": 2800,
+    "lqip": "data:image/webp;base64,UklGRswAAABXRUJQVlA4IMAAAAAwBQCdASoYABgAPu1mqk2ppaQiMAgBMB2JZACsMoACnHTYWacQ8ADmO+po9W8i60nbgAD+WhAj+8a+rwgQiV+LuZd04ZHxkHMieqDirk7Ak0v1O8xJWHY7Bft2N3uTvlLBoCZorif73UkdFKmZhyt8l6cfaPUQBd2+NEt/wLJVig4xmDh5Pww7YLzAYww4xksDY05Eb2WYH7UHj+ON4L2VgnU8WHbDqUYNfAG8EK+yVHQDEkx4PImxizISSIRnIAA=",
+    "dominant": "#8898a8"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS 5D Mark III",
+    "lens": "EF24-105mm f/4L IS USM",
+    "focalLength": "35 mm",
+    "aperture": "f/8",
+    "shutter": "1/320 s",
+    "iso": 320
+  },
+  "credit": {
+    "author": "Martin Falbisoner",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tuscan_Landscape_7.JPG"
+  }
+}

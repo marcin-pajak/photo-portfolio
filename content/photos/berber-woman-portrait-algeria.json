@@ -1,0 +1,37 @@
+{
+  "id": "berber-woman-portrait-algeria",
+  "file": "berber-woman-portrait-algeria.jpg",
+  "title": {
+    "en": "Woman in traditional Berber dress",
+    "pl": "Kobieta w tradycyjnym stroju berberyjskim"
+  },
+  "description": {
+    "en": "A young woman wearing a turban and traditional silver jewellery.",
+    "pl": "Młoda kobieta w turbanie i tradycyjnej srebrnej biżuterii."
+  },
+  "types": [
+    "portrait"
+  ],
+  "country": "algeria",
+  "year": 2013,
+  "color": "bw",
+  "tags": [
+    "people",
+    "minimal"
+  ],
+  "favorite": false,
+  "published": true,
+  "createdAt": "2026-12-13T12:00:00.000Z",
+  "image": {
+    "width": 1920,
+    "height": 2880,
+    "lqip": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAABQBACdASoQABgAPu1iqU2ppaQiMAgBMB2JaQAD4wH3+CUkrhthXDPqZDHAAP7s2T0ywoAig4KzGShoWnrOn85DGCARGe7KAtf0bsCaWv1dppmv/8cWIjZhx46I/RFqmGLV1PeTQpPZU5U/mBuF+HrlF2D243ophqRWLCovbF/7wCYkl4G/3Fko9bm3HiS3eVJnmCszG4AAAA==",
+    "dominant": "#080808"
+  },
+  "credit": {
+    "author": "Samia Dib Benkaci",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Portrait_de_femme_en_tenue_traditionnelle_de_Berb%C3%A8re_Alg%C3%A9rien.jpg"
+  }
+}

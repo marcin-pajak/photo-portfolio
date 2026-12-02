@@ -1,0 +1,38 @@
+{
+  "id": "khairdeen-portrait-punjab",
+  "file": "khairdeen-portrait-punjab.jpg",
+  "title": {
+    "en": "Khairdeen, village watchman",
+    "pl": "Khairdeen, wiejski stróż"
+  },
+  "description": {
+    "en": "Khairdeen, also known as Pritam, watchman of the village of Jandali for over 70 years.",
+    "pl": "Khairdeen, zwany też Pritamem, od ponad 70 lat stróż we wsi Jandali."
+  },
+  "types": [
+    "portrait"
+  ],
+  "country": "india",
+  "region": "Punjab",
+  "year": 2018,
+  "color": "bw",
+  "tags": [
+    "people",
+    "minimal"
+  ],
+  "favorite": true,
+  "published": true,
+  "createdAt": "2026-12-12T00:00:00.000Z",
+  "image": {
+    "width": 2800,
+    "height": 1867,
+    "lqip": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAADwAwCdASoYABAAPu1iqk4ppaQiMAgBMB2JaQAAWnUbEb1yOfOffsrAAP7yqpO914n3SS/Xnxhc5uk5+aLb20LRtZwEXCzwWiuTFHA4DQfgt0z+zI7x+EZo8QSfCG3nYLhCK397S1C9ygAA",
+    "dominant": "#181818"
+  },
+  "credit": {
+    "author": "Satdeep Gill",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Khairdeen_urf_Pritam,_Black_and_White.jpg"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "id": "rome-motorcycles",
+  "file": "rome-motorcycles.jpg",
+  "title": {
+    "en": "Scooters in Rome",
+    "pl": "Skutery w Rzymie"
+  },
+  "description": {
+    "en": "A row of parked scooters fills a narrow Roman street.",
+    "pl": "Rząd zaparkowanych skuterów wypełnia wąską rzymską uliczkę."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "italy",
+  "region": "Rome",
+  "year": 2013,
+  "color": "bw",
+  "tags": [
+    "street",
+    "cities"
+  ],
+  "favorite": false,
+  "published": true,
+  "createdAt": "2026-10-26T12:00:00.000Z",
+  "image": {
+    "width": 1920,
+    "height": 2880,
+    "lqip": "data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAAAQBACdASoQABgAPu1iqU2ppaOiMAgBMB2JaQAD5PkzW9/NlHiP/u/QqAD+psrLPeSTMKFloga7gdSZUjlRL0NxG8RPO2z9+pU9uKVGBIX4T8BJmbluU4JLRo7QFLKhX58WbowmEMd5vXPWLATevPHv7r9/f2pzQy8++3hk6Is/cPnATN4shxjYYmOng4VpiAuzA+epOg7qbedUMROvvTznl36YP2gyawKSucEZkgAAAA==",
+    "dominant": "#080808"
+  },
+  "credit": {
+    "author": "Dietmar Rabich",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rome_(Italy),_Motorcycles_(black_and_white)_--_2013_--_4425_(bw).jpg"
+  }
+}

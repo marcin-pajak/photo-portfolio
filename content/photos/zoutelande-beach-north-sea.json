@@ -1,0 +1,39 @@
+{
+  "id": "zoutelande-beach-north-sea",
+  "file": "zoutelande-beach-north-sea.jpg",
+  "title": {
+    "en": "Sailboat at sunset off Zoutelande",
+    "pl": "Żaglówka o zachodzie słońca u brzegów Zoutelande"
+  },
+  "description": {
+    "en": "A lone sailboat crosses the golden water off the beach of Zoutelande at sunset.",
+    "pl": "Samotna żaglówka przecina złotą wodę u brzegów plaży w Zoutelande o zachodzie słońca."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "netherlands",
+  "region": "Zeeland",
+  "year": 2022,
+  "color": "color",
+  "tags": [
+    "seascape",
+    "sunset",
+    "minimal"
+  ],
+  "favorite": false,
+  "published": true,
+  "createdAt": "2026-11-13T12:00:00.000Z",
+  "image": {
+    "width": 2800,
+    "height": 2100,
+    "lqip": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAABQBQCdASoYABIAPu1cq02ppKQiMBgMATAdiWIAnTKAAadDBENDgYzO2aJyEDsWYAHiaiAA/si9z9wfs1enFiv/Vag84sJQotCr/2s2EU1DglKAUvl8VTohLBk/4oBSPqGbojCYxpKSBermKIdxBL608yJ8pnstHz6v04t1GsXk7AAA",
+    "dominant": "#f8b848"
+  },
+  "credit": {
+    "author": "Dietmar Rabich",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Zoutelande_(NL),_Strand,_Blick_auf_die_Nordsee_--_2022_--_4984.jpg"
+  }
+}

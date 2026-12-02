@@ -1,0 +1,47 @@
+{
+  "id": "calcada-aerial-lisbon",
+  "file": "calcada-aerial-lisbon.jpg",
+  "title": {
+    "en": "Calçada pavement from above",
+    "pl": "Portugalski bruk z lotu ptaka"
+  },
+  "description": {
+    "en": "Long shadows fall across the patterned Portuguese pavement, seen from directly above.",
+    "pl": "Długie cienie kładą się na wzorzystym portugalskim bruku widzianym dokładnie z góry."
+  },
+  "types": [
+    "abstract"
+  ],
+  "country": "portugal",
+  "region": "Lisbon",
+  "year": 2017,
+  "color": "color",
+  "tags": [
+    "aerial",
+    "minimal",
+    "people"
+  ],
+  "favorite": false,
+  "published": true,
+  "createdAt": "2026-11-27T00:00:00.000Z",
+  "image": {
+    "width": 3201,
+    "height": 1905,
+    "lqip": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAACQBACdASoYAA4APu1iqU2ppaOiMAgBMB2JQBdmUAS04xUfGEqrZrb0YUSMcAAA/dE/gKH3r3zUwP9uBBIioARbgZ0vomU4q4KJCmQfb86cH8jfmVF/AxFNpM8rg37qXD91npPAzYkucIAykLUxkUqV7mHAHk/cMX0AAA==",
+    "dominant": "#b8b8a8"
+  },
+  "exif": {
+    "camera": "DJI FC220",
+    "lens": "4.7 mm f/2.8",
+    "focalLength": "5 mm",
+    "aperture": "f/2.8",
+    "shutter": "1/750 s",
+    "iso": 100
+  },
+  "credit": {
+    "author": "Jules Verne Times Two",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Portuguese_cal%C3%A7ada,_Instituto_Superior_T%C3%A9cnico,_Lisbon,_Portugal_julesvernex2.jpg"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "id": "damrak-canal-houses-amsterdam",
+  "file": "damrak-canal-houses-amsterdam.jpg",
+  "title": {
+    "en": "Canal houses on the Damrak",
+    "pl": "Kamienice nad Damrakiem"
+  },
+  "description": {
+    "en": "Canal houses standing directly in the water catch golden light under a stormy sky.",
+    "pl": "Kamienice stojące wprost w wodzie kanału łapią złote światło pod burzowym niebem."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "netherlands",
+  "region": "Amsterdam",
+  "year": 2024,
+  "color": "color",
+  "tags": [
+    "cities",
+    "architecture"
+  ],
+  "favorite": false,
+  "published": true,
+  "createdAt": "2026-11-09T00:00:00.000Z",
+  "image": {
+    "width": 2800,
+    "height": 1866,
+    "lqip": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAADwAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JQBOgA4U6LTdJqT6HT3jAAP4eUqUkhu3SYSzWNRul2zD6oPum5J4Qfau+cULUalLu4EDyHp/P2dsunyM7CQo0gIYJymX+EGX0p2eLcPY05aGmgYFgR2mvl9883Ra2FDNygAAA",
+    "dominant": "#685848"
+  },
+  "credit": {
+    "author": "Basile Morin",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Colorful_canal_houses_at_golden_hour_in_Damrak_avenue_Amsterdam_the_Netherlands.jpg"
+  }
+}

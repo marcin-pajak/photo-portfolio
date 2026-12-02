@@ -1,0 +1,27 @@
+{
+  "slug": "poland",
+  "title": {
+    "en": "Poland",
+    "pl": "Polska"
+  },
+  "description": {
+    "en": "From the Tatra ridges to the Baltic shore.",
+    "pl": "Od tatrzańskich grani po bałtycki brzeg."
+  },
+  "filter": {
+    "types": [],
+    "countries": [
+      "poland"
+    ],
+    "tags": [],
+    "years": [],
+    "color": null,
+    "favorites": false
+  },
+  "include": [],
+  "exclude": [],
+  "sort": "newest",
+  "pinned": [],
+  "order": 2,
+  "published": true
+}

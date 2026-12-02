@@ -1,0 +1,40 @@
+{
+  "id": "langweerderwielen-winter-sunrise",
+  "file": "langweerderwielen-winter-sunrise.jpg",
+  "title": {
+    "en": "Frosty sunrise at Langweerderwielen",
+    "pl": "Mroźny wschód słońca nad Langweerderwielen"
+  },
+  "description": {
+    "en": "A frost-covered bench faces the lake in the orange light of a winter sunrise.",
+    "pl": "Oszroniona ławka stoi nad jeziorem w pomarańczowym świetle zimowego wschodu słońca."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "netherlands",
+  "region": "Friesland",
+  "year": 2016,
+  "color": "color",
+  "tags": [
+    "lake",
+    "winter",
+    "sunrise",
+    "minimal"
+  ],
+  "favorite": false,
+  "published": true,
+  "createdAt": "2026-11-16T12:00:00.000Z",
+  "image": {
+    "width": 2800,
+    "height": 1575,
+    "lqip": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAADwAwCdASoYAA0APu1kqk4ppaQiMAgBMB2JYgCdEf/gPIp3FK6NfzhAAP7TFsmJHi7UoiOvIbRRtRx0LTSCLSyszGueSeaEIzi2GNayeKQwbtglpyrAq19SEaawl6TjvvhVBqoxf5AbnwAA",
+    "dominant": "#585858"
+  },
+  "credit": {
+    "author": "Dominicus Johannes Bergsma",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Zon_komt_op_boven_een_winters_landschap._Locatie,_Langweerderwielen_(Langwarder_Wielen)_en_omgeving.jpg"
+  }
+}

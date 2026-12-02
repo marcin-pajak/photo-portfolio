@@ -1,0 +1,162 @@
+{
+  "types": {
+    "abstract": {
+      "en": "Abstract",
+      "pl": "Abstrakcja"
+    },
+    "landscape": {
+      "en": "Landscape",
+      "pl": "Krajobraz"
+    },
+    "portrait": {
+      "en": "Portrait",
+      "pl": "Portret"
+    },
+    "travel": {
+      "en": "Travel",
+      "pl": "Podróże"
+    }
+  },
+  "countries": {
+    "algeria": {
+      "en": "Algeria"
+    },
+    "canada": {
+      "en": "Canada",
+      "pl": "Kanada"
+    },
+    "germany": {
+      "en": "Germany",
+      "pl": "Niemcy"
+    },
+    "greece": {
+      "en": "Greece",
+      "pl": "Grecja"
+    },
+    "iceland": {
+      "en": "Iceland",
+      "pl": "Islandia"
+    },
+    "india": {
+      "en": "India",
+      "pl": "Indie"
+    },
+    "italy": {
+      "en": "Italy",
+      "pl": "Włochy"
+    },
+    "japan": {
+      "en": "Japan",
+      "pl": "Japonia"
+    },
+    "morocco": {
+      "en": "Morocco",
+      "pl": "Maroko"
+    },
+    "netherlands": {
+      "en": "Netherlands",
+      "pl": "Holandia"
+    },
+    "norway": {
+      "en": "Norway",
+      "pl": "Norwegia"
+    },
+    "poland": {
+      "en": "Poland",
+      "pl": "Polska"
+    },
+    "portugal": {
+      "en": "Portugal",
+      "pl": "Portugalia"
+    },
+    "slovenia": {
+      "en": "Slovenia",
+      "pl": "Słowenia"
+    },
+    "united-kingdom": {
+      "en": "United kingdom",
+      "pl": "Wielka Brytania"
+    }
+  },
+  "tags": {
+    "aerial": {
+      "en": "Aerial",
+      "pl": "Z lotu ptaka"
+    },
+    "architecture": {
+      "en": "Architecture",
+      "pl": "Architektura"
+    },
+    "cities": {
+      "en": "Cities",
+      "pl": "Miasta"
+    },
+    "coast": {
+      "en": "Coast",
+      "pl": "Wybrzeże"
+    },
+    "countryside": {
+      "en": "Countryside"
+    },
+    "desert": {
+      "en": "Desert",
+      "pl": "Pustynia"
+    },
+    "fog": {
+      "en": "Fog",
+      "pl": "Mgła"
+    },
+    "forest": {
+      "en": "Forest",
+      "pl": "Las"
+    },
+    "glacier": {
+      "en": "Glacier",
+      "pl": "Lodowiec"
+    },
+    "lake": {
+      "en": "Lake",
+      "pl": "Jezioro"
+    },
+    "minimal": {
+      "en": "Minimal",
+      "pl": "Minimalizm"
+    },
+    "mountains": {
+      "en": "Mountains",
+      "pl": "Góry"
+    },
+    "night": {
+      "en": "Night",
+      "pl": "Noc"
+    },
+    "people": {
+      "en": "People",
+      "pl": "Ludzie"
+    },
+    "seascape": {
+      "en": "Seascape",
+      "pl": "Morze"
+    },
+    "street": {
+      "en": "Street",
+      "pl": "Ulica"
+    },
+    "sunrise": {
+      "en": "Sunrise",
+      "pl": "Wschód słońca"
+    },
+    "sunset": {
+      "en": "Sunset",
+      "pl": "Zachód słońca"
+    },
+    "waterfall": {
+      "en": "Waterfall",
+      "pl": "Wodospad"
+    },
+    "winter": {
+      "en": "Winter",
+      "pl": "Zima"
+    }
+  }
+}

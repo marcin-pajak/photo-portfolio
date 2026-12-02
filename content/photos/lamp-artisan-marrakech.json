@@ -1,0 +1,39 @@
+{
+  "id": "lamp-artisan-marrakech",
+  "file": "lamp-artisan-marrakech.jpg",
+  "title": {
+    "en": "Lamp maker in the Marrakech medina",
+    "pl": "Rzemieślnik malujący lampę w medynie Marrakeszu"
+  },
+  "description": {
+    "en": "An artisan paints an openwork metal lantern in his workshop.",
+    "pl": "Rzemieślnik maluje ażurową metalową latarnię w swoim warsztacie."
+  },
+  "types": [
+    "portrait",
+    "travel"
+  ],
+  "country": "morocco",
+  "region": "Marrakech",
+  "year": 2024,
+  "color": "color",
+  "tags": [
+    "people",
+    "cities"
+  ],
+  "favorite": false,
+  "published": true,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "image": {
+    "width": 2800,
+    "height": 2047,
+    "lqip": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAABQBACdASoYABEAPu1wsFIppiSzKAgCYB2JYwAAHpfPfR0nGs6Lnwl8Mor4AP6psev7Y9yc5/LWBd/Lz+j1vQ09iK6kxXhpx0VRJVr06MaINXFs9koJOIzfe3YhJafv+iSygE3Pt743mCBSsAcdyEa/mu6xSP9IjfELhelHcBR3g32w4wAAAA==",
+    "dominant": "#080808"
+  },
+  "credit": {
+    "author": "Petar Milošević",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Artisan_coloring_a_lamp,_Medina_Marrakesh_(Morocco).jpg"
+  }
+}

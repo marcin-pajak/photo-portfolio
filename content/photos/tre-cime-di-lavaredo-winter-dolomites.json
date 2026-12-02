@@ -1,0 +1,39 @@
+{
+  "id": "tre-cime-di-lavaredo-winter-dolomites",
+  "file": "tre-cime-di-lavaredo-winter-dolomites.jpg",
+  "title": {
+    "en": "Tre Cime di Lavaredo above the clouds",
+    "pl": "Tre Cime di Lavaredo ponad chmurami"
+  },
+  "description": {
+    "en": "The north faces of the Tre Cime di Lavaredo rise out of winter clouds, photographed from the air.",
+    "pl": "Północne ściany Tre Cime di Lavaredo wyłaniają się z zimowych chmur, sfotografowane z powietrza."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "italy",
+  "region": "Dolomites",
+  "year": 2018,
+  "color": "color",
+  "tags": [
+    "mountains",
+    "winter",
+    "aerial"
+  ],
+  "favorite": true,
+  "published": true,
+  "createdAt": "2026-10-14T12:00:00.000Z",
+  "image": {
+    "width": 2800,
+    "height": 1866,
+    "lqip": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAADQAwCdASoYABAAPu1iqk4ppaQiMAgBMB2JZACdACKTXyonhJtcYsIA/iJB10v7ylkz20UvoiX4qcfu/wBgoLDdk2yaWF8C8YWKy7z0iMuETIDdRF65PlRb3qSu6MR4C5Z4Xpa+QsAUPBCdw+gAAA==",
+    "dominant": "#888898"
+  },
+  "credit": {
+    "author": "Wolfgang Moroder",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Drei_Zinnen_Tre_Cime_di_Lavaredo_Dolomites.jpg"
+  }
+}

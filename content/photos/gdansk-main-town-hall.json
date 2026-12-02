@@ -1,0 +1,40 @@
+{
+  "id": "gdansk-main-town-hall",
+  "file": "gdansk-main-town-hall.jpg",
+  "title": {
+    "en": "Długa Street and the Main Town Hall, Gdańsk",
+    "pl": "Ulica Długa i Ratusz Głównego Miasta w Gdańsku"
+  },
+  "description": {
+    "en": "Colourful townhouses on Długa Street lead towards the tower of the Main Town Hall.",
+    "pl": "Kolorowe kamienice ulicy Długiej prowadzą ku wieży Ratusza Głównego Miasta."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "poland",
+  "region": "Gdańsk",
+  "year": 2013,
+  "color": "color",
+  "tags": [
+    "cities",
+    "street",
+    "architecture",
+    "people"
+  ],
+  "favorite": false,
+  "published": true,
+  "createdAt": "2026-11-07T12:00:00.000Z",
+  "image": {
+    "width": 2800,
+    "height": 2410,
+    "lqip": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAABQBQCdASoYABUAPu1irE+ppSQiMBgIATAdiWYAuzNVwO4pT9z78oaSq2rKacUpalGyYUAA/Ysn0vLn3MI/mFGTU0KEl4E6LVWMBM/6gHxul6zrjaM60t+f8hu3ERbrpEmFB2BOVoTCm1z219/hmWzPX0Sx7l71nm8djL3q3S9xtVGaNeivUuhf2KgCTx9e2IuwycScBwOf7eKu/WNW34DKMmBqZoAA",
+    "dominant": "#887878"
+  },
+  "credit": {
+    "author": "Diego Delso",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ayuntamiento_Principal,_Gdansk,_Polonia,_2013-05-20,_DD_01.jpg"
+  }
+}

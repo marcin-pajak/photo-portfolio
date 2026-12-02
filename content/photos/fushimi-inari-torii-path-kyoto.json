@@ -1,0 +1,38 @@
+{
+  "id": "fushimi-inari-torii-path-kyoto",
+  "file": "fushimi-inari-torii-path-kyoto.jpg",
+  "title": {
+    "en": "Torii path at Fushimi Inari",
+    "pl": "Ścieżka wśród bram torii w Fushimi Inari"
+  },
+  "description": {
+    "en": "A stone path curves through rows of vermilion torii gates beneath a hanging lantern.",
+    "pl": "Kamienna ścieżka zakręca wśród rzędów cynobrowych bram torii pod wiszącą latarnią."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "japan",
+  "region": "Kyoto",
+  "year": 2019,
+  "color": "color",
+  "tags": [
+    "architecture",
+    "cities"
+  ],
+  "favorite": false,
+  "published": true,
+  "createdAt": "2026-11-21T00:00:00.000Z",
+  "image": {
+    "width": 2800,
+    "height": 1866,
+    "lqip": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAAAwBQCdASoYABAAPu1iqk2ppaQiMAgBMB2JbACdMoRwN6AfgABP58oqpMSSBgBFSwRRQAD10bfRWH/qeCG85RyUXCleopz93EAAnCsr66WIGy3M+SVN7PaBRL8IYBEsyykI892ue9o82PIsSZuPzlC37SvROupz7KVjqZtyNhvbXqJubYb3QV7Y2lkBWo/lA1qN7AAA",
+    "dominant": "#a84828"
+  },
+  "credit": {
+    "author": "Basile Morin",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Torii_path_with_lantern_at_Fushimi_Inari_Taisha_Shrine,_Kyoto,_Japan.jpg"
+  }
+}

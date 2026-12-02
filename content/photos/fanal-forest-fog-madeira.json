@@ -1,0 +1,38 @@
+{
+  "id": "fanal-forest-fog-madeira",
+  "file": "fanal-forest-fog-madeira.jpg",
+  "title": {
+    "en": "Fanal forest in fog",
+    "pl": "Las Fanal we mgle"
+  },
+  "description": {
+    "en": "Moss-covered laurel trees fade into fog in the Fanal forest.",
+    "pl": "Omszałe drzewa laurowe nikną we mgle w lesie Fanal."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "portugal",
+  "region": "Madeira",
+  "year": 2023,
+  "color": "color",
+  "tags": [
+    "forest",
+    "fog"
+  ],
+  "favorite": false,
+  "published": true,
+  "createdAt": "2026-11-25T12:00:00.000Z",
+  "image": {
+    "width": 2800,
+    "height": 1866,
+    "lqip": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAABQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JYwC7ABjyYKceN4KOJ8ZeS9gAAP6ojkdxu5fnl0ZmLIVpgLptZ7quesS3yiYujFnstfIPQmMk1rI/KaWpXbS1RkGDz2IL6351xawA5RardjHzWEAAAA==",
+    "dominant": "#485848"
+  },
+  "credit": {
+    "author": "Simo Räsänen (Ximonic)",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Foggy_Fanal_forest_in_Seixal,_Porto_Moniz,_Madeira,_2023_May.jpg"
+  }
+}

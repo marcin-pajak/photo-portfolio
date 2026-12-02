@@ -1,0 +1,39 @@
+{
+  "id": "barbican-before-sunrise",
+  "file": "barbican-before-sunrise.jpg",
+  "title": {
+    "en": "Kraków Barbican before sunrise",
+    "pl": "Krakowski Barbakan przed wschodem słońca"
+  },
+  "description": {
+    "en": "The brick Barbican and light trails of passing traffic just before sunrise.",
+    "pl": "Ceglany Barbakan i smugi świateł przejeżdżających pojazdów tuż przed wschodem słońca."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "poland",
+  "region": "Kraków",
+  "year": 2020,
+  "color": "color",
+  "tags": [
+    "cities",
+    "architecture",
+    "sunrise"
+  ],
+  "favorite": false,
+  "published": true,
+  "createdAt": "2026-11-04T12:00:00.000Z",
+  "image": {
+    "width": 2800,
+    "height": 1869,
+    "lqip": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAAAQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JagCdL1yBou9l2+TDcNn0FAD+gn11ig10m9RbnsMzNET5+sXQ50FIuxzKxdYRM98T6e4LGH2maWwW7o/aKRTVrc1zxO99LsTPcF1jh1KLUgMVxzPiXcatOA0gz1uExN0bfYeAAAA=",
+    "dominant": "#584838"
+  },
+  "credit": {
+    "author": "Gswito",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Barbakan_przed_wschodem_s%C5%82o%C5%84ca.jpg"
+  }
+}

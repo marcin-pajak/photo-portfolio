@@ -1,0 +1,38 @@
+{
+  "id": "venice-awakes",
+  "file": "venice-awakes.jpg",
+  "title": {
+    "en": "Venice awakes",
+    "pl": "Wenecja się budzi"
+  },
+  "description": {
+    "en": "The sun rises over covered gondolas moored on the Grand Canal.",
+    "pl": "Słońce wschodzi nad przykrytymi gondolami zacumowanymi na Canal Grande."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "italy",
+  "region": "Venice",
+  "year": 2015,
+  "color": "color",
+  "tags": [
+    "cities",
+    "sunrise"
+  ],
+  "favorite": false,
+  "published": true,
+  "createdAt": "2026-10-22T00:00:00.000Z",
+  "image": {
+    "width": 1920,
+    "height": 2880,
+    "lqip": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAACQBACdASoQABgAPu1iqU2ppaOiMAgBMB2JaACdL1AVfg4EHo9LlDl3loFC8IAA/VCFFvhV9z4EgWzjI/qNVnal1X7ROgJsSzfUeZywkjzOb4Jv4nl+IMrQTKhuF8Dj8jUf9Id79k9O5MMCP4jobNn9WkR9RwiRrjoDjFbGbz7XN1O5AfHSKONV+65JHe4bUWzAAA==",
+    "dominant": "#080808"
+  },
+  "credit": {
+    "author": "Benh LIEU SONG",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Venice_awakes_(20618763815).jpg"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "slug": "black-and-white",
+  "title": {
+    "en": "Black & White",
+    "pl": "Czerń i biel"
+  },
+  "description": {
+    "en": "Form and light, without colour.",
+    "pl": "Forma i światło, bez koloru."
+  },
+  "filter": {
+    "types": [],
+    "countries": [],
+    "tags": [],
+    "years": [],
+    "color": "bw",
+    "favorites": false
+  },
+  "include": [],
+  "exclude": [],
+  "sort": "year-desc",
+  "pinned": [],
+  "order": 4,
+  "published": true
+}

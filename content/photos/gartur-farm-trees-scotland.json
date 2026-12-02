@@ -1,0 +1,38 @@
+{
+  "id": "gartur-farm-trees-scotland",
+  "file": "gartur-farm-trees-scotland.jpg",
+  "title": {
+    "en": "Trees at Gartur Stitch Farm",
+    "pl": "Drzewa przy farmie Gartur Stitch"
+  },
+  "description": {
+    "en": "A row of bare trees beside a white farmhouse shortly after sunrise.",
+    "pl": "Rząd bezlistnych drzew obok białego domu farmy tuż po wschodzie słońca."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "united-kingdom",
+  "region": "Scotland",
+  "year": 2018,
+  "color": "bw",
+  "tags": [
+    "countryside",
+    "minimal"
+  ],
+  "favorite": true,
+  "published": true,
+  "createdAt": "2026-12-03T00:00:00.000Z",
+  "image": {
+    "width": 3000,
+    "height": 1029,
+    "lqip": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAACQAwCdASoYAAgAPu1iqk2ppaQiMAgBMB2JaQAAUrlersYUbkAAAP5gKJfPAopDu5pYbKhRZcabnCPsXIpxW3X3VWZCvsW9am+vV5sU0Wg2bERdr6pg2je8UpEAAA==",
+    "dominant": "#787878"
+  },
+  "credit": {
+    "author": "Michal Klajban",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Gartur_Stitch_Farm_with_trees_along_a_paddock_(B%26W),_Scotland_01.jpg"
+  }
+}

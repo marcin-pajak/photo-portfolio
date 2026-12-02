@@ -1,0 +1,38 @@
+{
+  "id": "val-di-funes-autumn-dolomites",
+  "file": "val-di-funes-autumn-dolomites.jpg",
+  "title": {
+    "en": "Autumn in Val di Funes",
+    "pl": "Jesień w Val di Funes"
+  },
+  "description": {
+    "en": "Autumn colours in Val di Funes with the Odle peaks rising above a band of cloud.",
+    "pl": "Jesienne barwy w Val di Funes i szczyty Odle wznoszące się ponad pasmem chmur."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "italy",
+  "region": "Dolomites",
+  "year": 2013,
+  "color": "color",
+  "tags": [
+    "mountains",
+    "forest"
+  ],
+  "favorite": true,
+  "published": true,
+  "createdAt": "2026-10-19T00:00:00.000Z",
+  "image": {
+    "width": 2800,
+    "height": 2166,
+    "lqip": "data:image/webp;base64,UklGRtoAAABXRUJQVlA4IM4AAADwBQCdASoYABMAPu1qrFEppaQiqAqpMB2JaACdMoPLEz7ngAzYPL24vUvsc3nQ/CWblfV1pCqIAAD+06wcojT/bIDW/sTejff36uABh8YdVo6rYczukwNdmvnfD0Uc/3H5TdgkISml+9bDcxfAp5XZgVGBIhlVnY/w+DNdN+3pOtPMB+wyU52qPvlH/DzQZNya2fPaos/OCYgSVWO7m4c5NuMmFHjum1AwFV84hJOJrUOo61aDxKc+bLMGQVhaNV03A4NcwjY2ObDDdgAAAA==",
+    "dominant": "#c8d8e8"
+  },
+  "credit": {
+    "author": "Wolfgang Moroder",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Val_de_Funes_cun_la_Odles_d%27auton_S%C3%BCdtirol.jpg"
+  }
+}

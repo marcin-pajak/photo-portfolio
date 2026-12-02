@@ -1,0 +1,39 @@
+{
+  "id": "vlychada-beach-santorini",
+  "file": "vlychada-beach-santorini.jpg",
+  "title": {
+    "en": "Rocks at Vlychada Beach",
+    "pl": "Skały na plaży Vlychada"
+  },
+  "description": {
+    "en": "A long exposure smooths the sea around dark boulders at Vlychada Beach.",
+    "pl": "Długi czas naświetlania wygładza morze wokół ciemnych głazów na plaży Vlychada."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "greece",
+  "region": "Santorini",
+  "year": 2017,
+  "color": "bw",
+  "tags": [
+    "seascape",
+    "coast",
+    "minimal"
+  ],
+  "favorite": false,
+  "published": true,
+  "createdAt": "2026-12-15T00:00:00.000Z",
+  "image": {
+    "width": 2800,
+    "height": 1866,
+    "lqip": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAAAQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JaQAD5Jobm3LeY9IPdhOGAAD+m1NJa4u0Dz7WE3url9fboa5XIRjiY7SJO7pkRANzNf2mWkYx8wj6S92/YRBagNOyb3KgtL09X8i5PI/0qwKyTgUznXCD9Aw2PEzvG86PvmmJzBmULXZa28e91l+Z5R5YNjUAAAA=",
+    "dominant": "#f8f8f8"
+  },
+  "credit": {
+    "author": "Dietmar Rabich",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Santorin_(GR),_Exomytis,_Vlychada_Beach_--_2017_--_2999_(bw).jpg"
+  }
+}

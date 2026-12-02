@@ -1,0 +1,39 @@
+{
+  "id": "seceda-odle-morning-fog-dolomites",
+  "file": "seceda-odle-morning-fog-dolomites.jpg",
+  "title": {
+    "en": "Morning mist below the Odle peaks",
+    "pl": "Poranna mgła pod szczytami Odle"
+  },
+  "description": {
+    "en": "Early-morning mist wraps the Odle peaks, seen from Seceda above Val Gardena.",
+    "pl": "Poranna mgła otula szczyty Odle widziane z Secedy nad Val Gardeną."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "italy",
+  "region": "Dolomites",
+  "year": 2016,
+  "color": "color",
+  "tags": [
+    "mountains",
+    "fog",
+    "winter"
+  ],
+  "favorite": false,
+  "published": true,
+  "createdAt": "2026-10-13T00:00:00.000Z",
+  "image": {
+    "width": 2800,
+    "height": 1869,
+    "lqip": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAAAwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JYgCo9CLJYV+XWK4xlOQXS4AA+m/N+qZ2KKoAMEu1JZfqxgfWfpVBigfVy9Um4WHWmN+nNGSBarZzZ/muVNl0jG2UE7zplXOjtmFFpByJ3PBB/72xuVUyRkIZxhKo5pVAAA==",
+    "dominant": "#c8c8c8"
+  },
+  "credit": {
+    "author": "Wolfgang Moroder",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Odles_da_Seceda_da_duman_tl_nibl_Gherd%C3%ABina.jpg"
+  }
+}

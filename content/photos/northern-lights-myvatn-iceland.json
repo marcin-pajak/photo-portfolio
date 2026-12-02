@@ -1,0 +1,38 @@
+{
+  "id": "northern-lights-myvatn-iceland",
+  "file": "northern-lights-myvatn-iceland.jpg",
+  "title": {
+    "en": "Northern lights over Mývatn",
+    "pl": "Zorza polarna nad Mývatn"
+  },
+  "description": {
+    "en": "Green aurora ripples across the night sky above lake Mývatn.",
+    "pl": "Zielona zorza faluje na nocnym niebie nad jeziorem Mývatn."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "iceland",
+  "region": "Mývatn",
+  "year": 2022,
+  "color": "color",
+  "tags": [
+    "night",
+    "lake"
+  ],
+  "favorite": true,
+  "published": true,
+  "createdAt": "2026-10-05T12:00:00.000Z",
+  "image": {
+    "width": 2800,
+    "height": 1867,
+    "lqip": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAABQBACdASoYABAAPu1qrU8ppiQiMAgBMB2JbACdMoR4GClZw5tuwXYy5gsgAP7crW2vUyn1ERg0jhF2POEzrfDAVd9DvAiG24WfLsLZiSBQvnoRuk513VSQc1D7KoubAAA=",
+    "dominant": "#084868"
+  },
+  "credit": {
+    "author": "Giles Laurent",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:039_Northern_lights_over_M%C3%BDvatn_(Iceland)_Photo_by_Giles_Laurent.jpg"
+  }
+}

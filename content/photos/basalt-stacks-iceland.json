@@ -1,0 +1,38 @@
+{
+  "id": "basalt-stacks-iceland",
+  "file": "basalt-stacks-iceland.jpg",
+  "title": {
+    "en": "Basalt columns on a black beach",
+    "pl": "Bazaltowe kolumny na czarnej plaży"
+  },
+  "description": {
+    "en": "A wall of basalt columns rises from dark sand under an empty sky.",
+    "pl": "Ściana bazaltowych kolumn wyrasta z ciemnego piasku pod pustym niebem."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "iceland",
+  "region": "Reynisfjara",
+  "year": 2021,
+  "color": "bw",
+  "tags": [
+    "coast",
+    "minimal"
+  ],
+  "favorite": true,
+  "published": true,
+  "createdAt": "2026-10-10T00:00:00.000Z",
+  "image": {
+    "width": 2800,
+    "height": 1866,
+    "lqip": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAAAQBACdASoYABAAPu1kqk4ppaQiMAgBMB2JaQAAXKfypo9LLg2rghTSYAD5OFn3dTh/RetaH3r6cfttNoCijxvBG14vP/3o9dC2PO/FXFoVUL/YeCv8HmNOTNGAg2e38jPfSQugpRUbkgd52zGbIAAA",
+    "dominant": "#383838"
+  },
+  "credit": {
+    "author": "Eric Kilby",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Basalt_Stacks.jpg"
+  }
+}

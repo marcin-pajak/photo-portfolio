@@ -1,0 +1,38 @@
+{
+  "id": "gullfoss-canyon-iceland",
+  "file": "gullfoss-canyon-iceland.jpg",
+  "title": {
+    "en": "Gullfoss canyon in early spring",
+    "pl": "Kanion Gullfoss wczesną wiosną"
+  },
+  "description": {
+    "en": "The Gullfoss waterfall plunges into its canyon while patches of snow still cling to the rim.",
+    "pl": "Wodospad Gullfoss spada do kanionu, na którego krawędziach leżą jeszcze płaty śniegu."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "iceland",
+  "region": "Gullfoss",
+  "year": 2023,
+  "color": "color",
+  "tags": [
+    "waterfall",
+    "winter"
+  ],
+  "favorite": true,
+  "published": true,
+  "createdAt": "2026-10-01T00:00:00.000Z",
+  "image": {
+    "width": 1920,
+    "height": 2876,
+    "lqip": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAADwAwCdASoQABgAPu1mq04ppaQiMAgBMB2JYgCdMoADTatGEm29LjoAAP7q04JvfGAknQnAmWCsjAOvH0NsDGe2noqe5vywbuPnsd+KLLvfSg5A0VsnAFbKzvV5nAfA4q3MtMJd6TvRww4z5YLgh0hSi9Y1ZHg/pZgbx7weWKKhj6f5DSahJ8HOdPEfBbO3kjAAAA==",
+    "dominant": "#e8f8f8"
+  },
+  "credit": {
+    "author": "Jakub Hałun",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Gullfoss,_Iceland,_20230501_0949_3809.jpg"
+  }
+}

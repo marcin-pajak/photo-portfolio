@@ -1,0 +1,32 @@
+{
+  "slug": "dolomites",
+  "title": {
+    "en": "Dolomites",
+    "pl": "Dolomity"
+  },
+  "description": {
+    "en": "A hand-picked set from the pale mountains.",
+    "pl": "Ręcznie wybrany zestaw z bladych gór."
+  },
+  "filter": {
+    "types": [],
+    "countries": [],
+    "tags": [],
+    "years": [],
+    "color": null,
+    "favorites": false
+  },
+  "include": [
+    "seceda-odle-morning-fog-dolomites",
+    "tre-cime-di-lavaredo-winter-dolomites",
+    "lago-di-braies-dolomites",
+    "lago-di-carezza-latemar-dolomites",
+    "val-di-funes-autumn-dolomites",
+    "sassolungo-cloud-dolomites"
+  ],
+  "exclude": [],
+  "sort": "newest",
+  "pinned": [],
+  "order": 1,
+  "published": true
+}

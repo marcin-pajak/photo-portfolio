@@ -1,0 +1,27 @@
+{
+  "slug": "iceland",
+  "title": {
+    "en": "Iceland",
+    "pl": "Islandia"
+  },
+  "description": {
+    "en": "Ice, basalt and open sky.",
+    "pl": "Lód, bazalt i otwarte niebo."
+  },
+  "filter": {
+    "types": [],
+    "countries": [
+      "iceland"
+    ],
+    "tags": [],
+    "years": [],
+    "color": null,
+    "favorites": false
+  },
+  "include": [],
+  "exclude": [],
+  "sort": "newest",
+  "pinned": [],
+  "order": 0,
+  "published": true
+}

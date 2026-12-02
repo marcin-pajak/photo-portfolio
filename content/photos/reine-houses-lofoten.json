@@ -1,0 +1,39 @@
+{
+  "id": "reine-houses-lofoten",
+  "file": "reine-houses-lofoten.jpg",
+  "title": {
+    "en": "Reine on a summer night",
+    "pl": "Reine w letnią noc"
+  },
+  "description": {
+    "en": "Red and white houses of the fishing village of Reine below steep peaks on a bright summer night.",
+    "pl": "Czerwone i białe domy rybackiej wioski Reine u stóp stromych szczytów w jasną letnią noc."
+  },
+  "types": [
+    "landscape",
+    "travel"
+  ],
+  "country": "norway",
+  "region": "Lofoten",
+  "year": 2022,
+  "color": "color",
+  "tags": [
+    "mountains",
+    "coast"
+  ],
+  "favorite": true,
+  "published": true,
+  "createdAt": "2026-11-19T12:00:00.000Z",
+  "image": {
+    "width": 2800,
+    "height": 1867,
+    "lqip": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAAAwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JYgCsACKyXW2/JbzkX6hRWAAA/sHFHHNRRStqxgZukWT89kIXqYJrfwmyIP/li9Qlylr6gNs9BRCLkZz+ZEU2ajOB4IxRcRPleM/mbDs8hnvIfEk7inrsfSFqh6ychD8/OPu0A7oJEyAVdlJQEFoOv3UvVy+66KHyH2+TTQAAAA==",
+    "dominant": "#a88868"
+  },
+  "credit": {
+    "author": "Simo Räsänen (Ximonic)",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Houses_of_Reine_by_Gravdalsbukta,_Moskenes,_Nordland,_Norway,_2022_June.jpg"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "window-shadows-lisbon",
+  "file": "window-shadows-lisbon.jpg",
+  "title": {
+    "en": "Shadow of window bars, Lisbon",
+    "pl": "Cień okiennej kraty, Lizbona"
+  },
+  "description": {
+    "en": "A woman in a blue dress walks across the shadow cast by a barred window.",
+    "pl": "Kobieta w niebieskiej sukience przechodzi przez cień rzucany przez zakratowane okno."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "portugal",
+  "region": "Lisbon",
+  "year": 2022,
+  "color": "color",
+  "tags": [
+    "street",
+    "people",
+    "architecture",
+    "cities"
+  ],
+  "favorite": false,
+  "published": true,
+  "createdAt": "2026-11-30T00:00:00.000Z",
+  "image": {
+    "width": 2265,
+    "height": 2800,
+    "lqip": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAADwBQCdASoTABgAPu1mq08ppaOiKA1RMB2JQBkcv/wDiBxOBQQfTLlkZOUTA2d2A4zJbjIXpGMkAAD8eJS0dlBl0V/+PdsV+bDB89tmB32Pu6WCYUm0k8BhPzC9wEH3z97PYuXkevoivgZPVkqd5x6ki4slgDiCRHCw4DKwI3pz451Jfxz0u6hX/u4L16Uykf8UHv3wHHa0NGwVrDJweGzprPDFbAAA",
+    "dominant": "#b8a8a8"
+  },
+  "credit": {
+    "author": "Jules Verne Times Two",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Jules_passing_over_a_shadow_cast_of_window_bars,_Biblioteca_das_Galveias,_Lisbon,_Portugal_julesvernex2.jpg"
+  }
+}

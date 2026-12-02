@@ -1,0 +1,38 @@
+{
+  "id": "sassolungo-cloud-dolomites",
+  "file": "sassolungo-cloud-dolomites.jpg",
+  "title": {
+    "en": "North face of Sassolungo",
+    "pl": "Północna ściana Sassolungo"
+  },
+  "description": {
+    "en": "The north face of Sassolungo catches warm light above a snowy valley.",
+    "pl": "Północna ściana Sassolungo w ciepłym świetle ponad zaśnieżoną doliną."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "italy",
+  "region": "Dolomites",
+  "year": 2015,
+  "color": "color",
+  "tags": [
+    "mountains",
+    "winter"
+  ],
+  "favorite": false,
+  "published": true,
+  "createdAt": "2026-10-20T12:00:00.000Z",
+  "image": {
+    "width": 2800,
+    "height": 2585,
+    "lqip": "data:image/webp;base64,UklGRs4AAABXRUJQVlA4IMIAAADQBQCdASoYABYAPu1oqU+ppaOiKA1RMB2JQBOl8CcAApOF6IYLHFDQ4jt2Hf90oHFsZFayjMXAAP6MNg7MWD/61+N2tfqkPUkHJePI92jIzRfsc8lsvnxI0upEoE7VkdWo4pauMtBEvXrNwBVAG8PO4u1e3Wnk1LGifsLMdm5FH49+OTJ/al8/9Nb5FpYLpcUdDMhpDzWyhrSqRv3wriIU7Sq4zqMGFcl9Ck5anyf4eGwIEcVVFwFcjcJMD7aclVXYAA==",
+    "dominant": "#98b8d8"
+  },
+  "credit": {
+    "author": "Wolfgang Moroder",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Saslonch_cun_legrima.jpg"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "id": "cypress-alley-asciano-tuscany",
+  "file": "cypress-alley-asciano-tuscany.jpg",
+  "title": {
+    "en": "Cypress alley at sunset near Asciano",
+    "pl": "Aleja cyprysów o zachodzie słońca pod Asciano"
+  },
+  "description": {
+    "en": "A winding road lined with cypresses crosses the Tuscan hills at sunset.",
+    "pl": "Kręta droga obsadzona cyprysami biegnie przez toskańskie wzgórza o zachodzie słońca."
+  },
+  "types": [
+    "landscape",
+    "travel"
+  ],
+  "country": "italy",
+  "region": "Tuscany",
+  "year": 2022,
+  "color": "color",
+  "tags": [
+    "countryside",
+    "sunset"
+  ],
+  "favorite": true,
+  "published": true,
+  "createdAt": "2026-10-23T12:00:00.000Z",
+  "image": {
+    "width": 2800,
+    "height": 1866,
+    "lqip": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAADwAwCdASoYABAAPu1iqU2ppaQiMAgBMB2JYgCdACHoUozJtYYtT3QAAP5SyANQ8bCBWf2W5dL93JQND8Dwhzf1Ng0Zj/Ooo6pA2+MNeQO8zf2dH1IgFMZWmDHvG4yj6MB7KpAdFxBQpDs9K0Mzb4QIAAA=",
+    "dominant": "#b8a898"
+  },
+  "credit": {
+    "author": "Eric Kilby",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cypress_tree_alley_at_sunset_in_Asciano,_Tuscany.jpg"
+  }
+}

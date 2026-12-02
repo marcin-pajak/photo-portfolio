@@ -1,0 +1,39 @@
+{
+  "id": "road-into-the-westfjords-iceland",
+  "file": "road-into-the-westfjords-iceland.jpg",
+  "title": {
+    "en": "Road into the Westfjords",
+    "pl": "Droga w głąb Fiordów Zachodnich"
+  },
+  "description": {
+    "en": "A lone road winds along the shore between table mountains of the Westfjords.",
+    "pl": "Samotna droga wije się wzdłuż brzegu między płaskimi szczytami Fiordów Zachodnich."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "iceland",
+  "region": "Westfjords",
+  "year": 2023,
+  "color": "bw",
+  "tags": [
+    "coast",
+    "mountains",
+    "minimal"
+  ],
+  "favorite": false,
+  "published": true,
+  "createdAt": "2026-10-08T12:00:00.000Z",
+  "image": {
+    "width": 2800,
+    "height": 1866,
+    "lqip": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAAAQBACdASoYABAAPu1iqk2ppaQiMAgBMB2JaQAHB9n5nTJbRNh8HlzcAAD+xFBYQ4F47eRdc5GVzqiX/nH7ssdNtGPPfyd55e+K15Nr+c4u+QA4o0OKztS8Cof92llnUjFPQnxfd5qnRwAA",
+    "dominant": "#b8b8b8"
+  },
+  "credit": {
+    "author": "Eric Kilby",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Road_Into_the_Westfjords.jpg"
+  }
+}

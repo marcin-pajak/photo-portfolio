@@ -1,0 +1,27 @@
+{
+  "slug": "mountains",
+  "title": {
+    "en": "Mountains",
+    "pl": "Góry"
+  },
+  "description": {
+    "en": "Every photograph tagged mountains, from any country.",
+    "pl": "Wszystkie zdjęcia z tagiem góry, z każdego kraju."
+  },
+  "filter": {
+    "types": [],
+    "countries": [],
+    "tags": [
+      "mountains"
+    ],
+    "years": [],
+    "color": null,
+    "favorites": false
+  },
+  "include": [],
+  "exclude": [],
+  "sort": "newest",
+  "pinned": [],
+  "order": 5,
+  "published": true
+}

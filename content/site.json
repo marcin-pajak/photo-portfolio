@@ -1,0 +1,28 @@
+{
+  "name": "Marcin Pajak",
+  "tagline": {
+    "en": "Landscape and travel photography",
+    "pl": "Fotografia krajobrazowa i podróżnicza"
+  },
+  "url": "http://localhost:4321",
+  "home": {
+    "photo": "northern-lights-myvatn-iceland",
+    "quote": {
+      "en": "You don’t take a photograph, you make it.",
+      "pl": "Fotografii się nie robi, fotografię się tworzy."
+    },
+    "quoteAuthor": "Ansel Adams"
+  },
+  "about": {
+    "photo": "moroccan-berber-portrait",
+    "heading": {
+      "en": "About",
+      "pl": "O mnie"
+    },
+    "body": {
+      "en": "I am a photographer drawn to quiet landscapes: mountain ridges before sunrise, empty coasts, and the geometry of places shaped by water and wind.\n\nThis portfolio gathers work from Iceland, the Dolomites, Poland, the Netherlands and further afield. Each photograph is available to browse by place, subject and mood.\n\nThis text is a placeholder. Replace it in the back panel under Site.",
+      "pl": "Jestem fotografem, którego przyciągają ciche krajobrazy: górskie granie przed wschodem słońca, puste wybrzeża i geometria miejsc ukształtowanych przez wodę i wiatr.\n\nTo portfolio zbiera prace z Islandii, Dolomitów, Polski, Holandii i dalszych stron. Każde zdjęcie można przeglądać według miejsca, tematu i nastroju.\n\nTen tekst jest przykładowy. Zmień go w panelu, w sekcji Strona."
+    }
+  },
+  "contact": {}
+}

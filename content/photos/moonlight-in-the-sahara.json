@@ -1,0 +1,38 @@
+{
+  "id": "moonlight-in-the-sahara",
+  "file": "moonlight-in-the-sahara.jpg",
+  "title": {
+    "en": "Moonlight in the Sahara",
+    "pl": "Sahara w świetle księżyca"
+  },
+  "description": {
+    "en": "Moonlit dunes glow orange beneath a starry sky.",
+    "pl": "Oświetlone księżycem wydmy żarzą się pomarańczowo pod rozgwieżdżonym niebem."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "morocco",
+  "region": "Sahara",
+  "year": 2013,
+  "color": "color",
+  "tags": [
+    "desert",
+    "night"
+  ],
+  "favorite": false,
+  "published": true,
+  "createdAt": "2026-12-04T12:00:00.000Z",
+  "image": {
+    "width": 2800,
+    "height": 1869,
+    "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAAAQBACdASoYABAAPu1kqk4ppaQiMAgBMB2JZgBTBA/4Dx+8ZUBvYfeYgAD+7tSo2em6sGWTqQiGOLpVIP4Jrz/+cQFTuNxYkZ49EXOmd8QIqAa04l19mFIViVK6rswkX1einyVJ/5LnEMavYAA=",
+    "dominant": "#181838"
+  },
+  "credit": {
+    "author": "Sergey Pesterev",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Moonlight_in_the_Sahara.jpg"
+  }
+}
