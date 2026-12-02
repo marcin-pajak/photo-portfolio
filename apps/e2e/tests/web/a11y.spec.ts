@@ -222,3 +222,22 @@ test('footer: paper-coloured text on brand green meets WCAG AA contrast', async 
   }));
   expect(colours.text).toBe(colours.page);
 });
+
+test('zoom: the header sticks at normal size but scrolls away when zoomed far in', async ({page, isMobile}) => {
+  test.skip(isMobile, 'desktop zoom check');
+  const header = page.locator('.site-header');
+  const top = async () => (await header.boundingBox())!.y;
+
+  await page.setViewportSize({width: 1280, height: 1024});
+  await page.goto('/en/galleries/');
+  await page.evaluate(() => window.scrollTo(0, 600));
+  expect(await top()).toBe(0); // pinned
+
+  // 400% zoom of that window: 320 x 256 CSS pixels (WCAG 1.4.10 reflow).
+  await page.setViewportSize({width: 320, height: 256});
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.evaluate(() => window.scrollTo(0, 600));
+  expect(await top()).toBeLessThan(-100); // scrolled out of the way
+  // And the page still fits its width: no sideways scrolling.
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+});

@@ -266,12 +266,99 @@ main {
 /* ── Header ─────────────────────────────────────────────────────────── */
 
 .site-header {
+  --dip: 16px; /* how far the edge can sag */
   position: sticky;
   top: 0;
   z-index: 50;
   background: color-mix(in srgb, var(--color-background-body) 88%, transparent);
   backdrop-filter: saturate(1.4) blur(14px);
   border-bottom: var(--border-width, 1px) solid var(--color-border);
+}
+
+/*
+ * The dip: in the middle, under the name, the header's bottom edge sags in
+ * a short, slightly lopsided curve.
+ *
+ * The header is one piece. It is made taller by the depth of the sag and
+ * then cut to shape, so the sag has the header's own background and blur
+ * and there is no seam when photos scroll beneath it. Where shape() is not
+ * supported the header simply keeps its straight border.
+ */
+@supports (clip-path: shape(from 0% 0%, line to 100% 0%, close)) {
+  .site-header {
+    --edge: calc(100% - var(--dip)); /* the straight part of the bottom edge */
+    --mid: calc(50% - 140px); /* left end of the 280px sag */
+    border-bottom: 0;
+    padding-bottom: var(--dip);
+    /* The extra height must not push the page down. */
+    margin-bottom: calc(var(--dip) * -1);
+    clip-path: shape(
+      from 0% 0%,
+      hline to 100%,
+      vline to var(--edge),
+      hline to calc(var(--mid) + 280px),
+      curve to calc(var(--mid) + 190px) calc(var(--edge) + 8.4px) with calc(var(--mid) + 240px) var(--edge) / calc(var(--mid) + 218px) calc(var(--edge) + 5px),
+      curve to calc(var(--mid) + 104px) calc(var(--edge) + 6.5px) with calc(var(--mid) + 160px) calc(var(--edge) + 12px) / calc(var(--mid) + 132px) calc(var(--edge) + 10.6px),
+      curve to var(--mid) var(--edge) with calc(var(--mid) + 70px) calc(var(--edge) + 1.5px) / calc(var(--mid) + 46px) var(--edge),
+      hline to 0%,
+      close
+    );
+    /* The straight line, in two halves that stop where the sag begins. */
+    background-image:
+      linear-gradient(var(--color-border), var(--color-border)), linear-gradient(var(--color-border), var(--color-border));
+    background-size: calc(50% - 140px) 1px;
+    background-position:
+      left 0 bottom var(--dip),
+      right 0 bottom var(--dip);
+    background-repeat: no-repeat;
+  }
+  /* The line along the sag, drawn just inside the cut edge. */
+  .site-header__dip {
+    display: block;
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    /* Half a pixel up: the stroke then fills the same row as the straight halves. */
+    translate: -50% -0.5px;
+    width: 280px;
+    height: var(--dip);
+    overflow: visible;
+    fill: none;
+    stroke: var(--color-border);
+    stroke-width: 1;
+    pointer-events: none;
+  }
+}
+/* Without shape() there is no sag, so no line for it either. */
+.site-header__dip {
+  display: none;
+}
+@supports (clip-path: shape(from 0% 0%, line to 100% 0%, close)) {
+  .site-header__dip {
+    display: block;
+  }
+}
+/*
+ * Zoomed far in (or on a very short window) the viewport is only a few
+ * lines tall, and a header pinned to the top would cover much of it. Below
+ * 40em of height it scrolls away with the page instead. The query is in em,
+ * so it responds to browser zoom and to enlarged text alike: at 400% zoom a
+ * 1280 x 1024 window is 320 x 256 CSS pixels.
+ */
+@media (max-height: 40em) {
+  .site-header {
+    position: relative;
+  }
+}
+
+/* Over the home hero the header has no edge at all. */
+.site-header.site-header--overlay {
+  clip-path: none;
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+.site-header--overlay .site-header__dip {
+  display: none;
 }
 
 .site-header__inner {

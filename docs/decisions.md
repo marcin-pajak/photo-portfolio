@@ -140,6 +140,24 @@ kept on the page only. A choice
 that is off is an empty outlined box; on is filled green with a tick. There is no
 search inside the lists: the longest has about twenty entries. Sort is a native select.
 
+## 4i. The header's edge dips under the name
+
+The header's bottom line is straight except for a short, slightly lopsided sag in
+the middle, under the name. The header is one shape: it is made taller by the depth of
+the sag and cut with `shape()`, so the sag shares the header's background and blur
+and there is no seam when photos scroll beneath it (a first version used a separate
+piece, and the join showed). The straight line is drawn as two halves that stop where
+the sag begins. Without `shape()` the header keeps a plain straight border. It is hidden over the home
+hero, where the header has no edge.
+
+## 4j. The header stops sticking when zoomed far in
+
+Below 40em of viewport height the header scrolls away with the page instead of
+staying pinned. At 400% zoom a 1280 x 1024 window is only 256 CSS pixels tall, and a
+pinned header would cover a large share of it. The threshold is in em, so it
+responds to browser zoom and to enlarged text. Phones in landscape get the same
+behaviour, which suits their short screens.
+
 ## 5. Handwritten quote without a font download
 
 The quote is converted to glyph outlines at build time and animated with CSS. The
