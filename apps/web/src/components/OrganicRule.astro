@@ -8,14 +8,24 @@
  */
 interface Props {
   class?: string;
+  /** A short stroke that separates sections of text, instead of a full-width rule. */
+  short?: boolean;
 }
-const {class: className} = Astro.props;
+const {class: className, short = false} = Astro.props;
+// The short stroke is its own drawing: one swell, not the long line squeezed.
+const d = short
+  ? 'M0 6.6C14 4.4 34 2.4 56 3.2C76 3.9 90 5.2 100 5.9C90 7.4 76 8.3 56 9.4C34 10.4 14 8.4 0 6.6Z'
+  : 'M0 6.4C40 4.2 120 2.6 230 4.1C360 5.9 430 8.6 560 7.2C690 5.8 760 2.9 880 3.6C940 4 980 5 1000 5.6C980 6.6 942 6.4 880 6.1C762 5.6 694 8.8 562 10C430 11.2 356 8.9 228 7.3C120 6 42 7.4 0 6.4Z';
 ---
 
-<svg class:list={['organic-rule', className]} viewBox="0 0 1000 12" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-  <path
-    d="M0 6.4C40 4.2 120 2.6 230 4.1C360 5.9 430 8.6 560 7.2C690 5.8 760 2.9 880 3.6C940 4 980 5 1000 5.6C980 6.6 942 6.4 880 6.1C762 5.6 694 8.8 562 10C430 11.2 356 8.9 228 7.3C120 6 42 7.4 0 6.4Z"
-  ></path>
+<svg
+  class:list={['organic-rule', short && 'organic-rule--short', className]}
+  viewBox={short ? '0 0 100 12' : '0 0 1000 12'}
+  preserveAspectRatio="none"
+  aria-hidden="true"
+  focusable="false"
+>
+  <path d={d}></path>
 </svg>
 
 <style>
@@ -24,5 +34,9 @@ const {class: className} = Astro.props;
     width: 100%;
     height: clamp(0.75rem, 1.2vw, 1.125rem);
     fill: var(--color-brand-green);
+  }
+  .organic-rule--short {
+    width: 4.5rem;
+    height: 0.625rem;
   }
 </style>

@@ -89,6 +89,17 @@ chosen with the gallery's pinned order.
 **Limit:** the gap cannot go below 8px, because the hover and focus ring is drawn in it.
 The Photos archive keeps the regular four-column grid.
 
+## 4e. About page
+
+The photo sits in the same organic frame as the gallery covers (upright), and the
+text is split into sections, Bio and Contact, separated by a short green stroke.
+Contact appears only when an email or Instagram is set in the back panel; the
+Instagram field accepts a handle or a full profile link.
+**Email harvesting:** the address is not written whole in the HTML. The page carries a
+readable "name [at] domain" form and the two halves reversed; a small script builds
+the real link in the browser. That defeats simple harvesters, not ones that run
+scripts. A contact form or a replaceable alias address is the stronger option.
+
 ## 5. Handwritten quote without a font download
 
 The quote is converted to glyph outlines at build time and animated with CSS. The
@@ -137,7 +148,6 @@ Still open, each a candidate for a small pull request:
 - Back panel: a partial update resets omitted fields to their defaults (the panel always sends everything).
 - Back panel: ids in URLs are matched case-insensitively on macOS, which skips reference clean-up.
 - Content: `file` in a photo entry is not validated against path tricks (only reachable by hand-editing).
-- Site: an Instagram address entered as a full link renders a broken link.
 - Accessibility: the hero animation has no pause control; English fallback text on Polish pages is not
   marked as English; after changing page, focus stays on the pagination control; a photo without
   categories renders an empty labelled list.

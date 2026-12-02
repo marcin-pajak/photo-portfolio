@@ -986,13 +986,47 @@ main {
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
   }
 }
-.about .pic {
-  border-radius: var(--radius-element);
+/* The portrait sits in the same organic frame as the gallery covers, upright. */
+.about__photo {
+  --gap: 0.5rem;
+}
+.about__photo .pic {
   aspect-ratio: 4 / 5;
 }
 .about__text {
   display: grid;
-  gap: var(--spacing-6);
+  gap: clamp(1.5rem, 3vw, 2.25rem);
+}
+/* Sections of text, each after the first introduced by a short green stroke. */
+.about__section {
+  display: grid;
+  gap: var(--spacing-4);
+}
+.about__section h2 {
+  font-size: var(--display-3);
+}
+.about__section .organic-rule {
+  margin-bottom: var(--spacing-2);
+}
+.about__contact {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--spacing-2) var(--spacing-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 1.0625rem;
+}
+.about__contact li {
+  display: contents;
+}
+.about__contact span {
+  color: var(--color-text-secondary);
+}
+.about__contact a,
+.about__contact .about__email {
+  justify-self: start;
+  color: var(--color-text-primary);
 }
 
 /* ── Motion preferences ─────────────────────────────────────────────── */
