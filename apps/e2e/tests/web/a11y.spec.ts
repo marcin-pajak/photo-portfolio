@@ -97,3 +97,20 @@ test('keyboard: a tile opens the viewer with Enter and focus returns on close', 
   await expect(page.getByRole('dialog')).toBeHidden();
   await expect(first).toBeFocused();
 });
+
+test('keyboard: a focused photo tile shows the accent ring instead of a boxed outline', async ({page, isMobile}) => {
+  test.skip(isMobile, 'hardware keyboard flow');
+  await page.goto('/en/galleries/');
+  await page.locator('.gallery-card a').first().click();
+  const tile = page.locator('.masonry__item').first();
+  const sweep = () => tile.evaluate((el) => getComputedStyle(el).getPropertyValue('--frame-sweep').trim());
+  expect(await sweep()).toBe('0deg');
+  // Reach the tile with the keyboard, so the browser treats focus as visible.
+  await tile.getByRole('link').focus();
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Shift+Tab');
+  await expect(tile.getByRole('link')).toBeFocused();
+  await expect.poll(sweep).toBe('360deg');
+  expect(await tile.getByRole('link').evaluate((el) => getComputedStyle(el).outlineStyle)).toBe('none');
+  expect(await tile.evaluate((el) => getComputedStyle(el, '::before').paddingTop)).toBe('3px');
+});

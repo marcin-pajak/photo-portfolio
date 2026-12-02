@@ -91,6 +91,32 @@ a {
   border-radius: var(--radius-inner);
 }
 
+/*
+ * Organic focus ring. Browsers draw the outline along the element's corner
+ * radius, so an uneven radius (each corner different, and different across
+ * than down) gives a ring that looks drawn by hand rather than by a ruler.
+ * Three variants rotate so neighbouring links do not share a shape.
+ *
+ * Only for links and header buttons that have no shape of their own: photo
+ * tiles, chips and design-system controls keep theirs. Older browsers that
+ * ignore the radius simply show the usual rectangular ring.
+ */
+:where(a, .tool):focus-visible:not(.masonry__link, .chip, .skip-link) {
+  outline-offset: 5px;
+  border-radius: 1.1em 0.55em 0.95em 0.6em / 0.6em 1em 0.55em 1.05em;
+}
+/* Header items already have generous padding: keep the ring inside the bar. */
+.site-nav a:focus-visible,
+.tool:focus-visible {
+  outline-offset: -2px;
+}
+:where(li:nth-child(3n + 2)) > :where(a, .tool):focus-visible:not(.masonry__link, .chip, .skip-link) {
+  border-radius: 0.6em 1.15em 0.55em 1em / 1em 0.6em 1.1em 0.55em;
+}
+:where(li:nth-child(3n)) > :where(a, .tool):focus-visible:not(.masonry__link, .chip, .skip-link) {
+  border-radius: 0.9em 0.7em 1.2em 0.5em / 0.5em 1.15em 0.65em 0.95em;
+}
+
 ::selection {
   background: var(--color-accent);
   color: var(--color-on-accent);
@@ -623,9 +649,58 @@ main {
   }
 }
 .masonry__item {
+  /* How far the ring sits outside the photo; it lives in the gap between tiles. */
+  --ring: 2px;
+  --ring-gap: 2px;
+  --tile-shape: 0.9rem 0.45rem 1rem 0.5rem / 0.5rem 0.95rem 0.45rem 0.9rem;
+  --frame-from: 215deg;
+  position: relative;
   grid-row: span var(--span);
   padding: calc(var(--gap) / 2);
   min-width: 0;
+}
+.masonry__item:nth-child(3n + 2) {
+  --tile-shape: 0.5rem 1rem 0.45rem 0.9rem / 0.95rem 0.5rem 1rem 0.45rem;
+  --frame-from: 40deg;
+}
+.masonry__item:nth-child(3n) {
+  --tile-shape: 0.8rem 0.6rem 1.1rem 0.4rem / 0.4rem 1.05rem 0.55rem 0.85rem;
+  --frame-from: 300deg;
+}
+/*
+ * Accent ring, hidden at rest. On hover and keyboard focus an arc grows
+ * around the photo from one point until it closes, like the gallery covers.
+ * The ring is a conic gradient masked down to its own border.
+ */
+.masonry__item::before {
+  content: '';
+  position: absolute;
+  inset: calc(var(--gap) / 2 - var(--ring) - var(--ring-gap));
+  padding: var(--ring);
+  border-radius: var(--tile-shape);
+  background: conic-gradient(
+    from calc(var(--frame-from) - var(--frame-sweep, 0deg) / 2),
+    var(--color-accent) var(--frame-sweep, 0deg),
+    transparent 0
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  pointer-events: none;
+  transition: --frame-sweep 700ms cubic-bezier(0.5, 0, 0.2, 1);
+}
+.masonry__item:hover,
+.masonry__item:has(:focus-visible) {
+  --frame-sweep: 360deg;
+}
+/* Keyboard focus: a thicker ring, in place of the boxed outline. */
+.masonry__item:has(:focus-visible) {
+  --ring: 3px;
+  --ring-gap: 1px;
 }
 .masonry__link {
   position: relative;
@@ -635,6 +710,15 @@ main {
   overflow: hidden;
   text-decoration: none;
   color: #fff;
+  transition: border-radius 500ms var(--ease-move, ease);
+}
+/* The photo's corners soften into the same uneven shape as its ring. */
+.masonry__item:hover .masonry__link,
+.masonry__link:focus-visible {
+  border-radius: var(--tile-shape);
+}
+.masonry__link:focus-visible {
+  outline: none;
 }
 .masonry__link .pic {
   height: 100%;
