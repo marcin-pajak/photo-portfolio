@@ -271,7 +271,56 @@ main {
   z-index: 50;
   background: color-mix(in srgb, var(--color-background-body) 88%, transparent);
   backdrop-filter: saturate(1.4) blur(14px);
-  border-bottom: var(--border-width, 1px) solid var(--color-border);
+  /* The bottom line is drawn in two halves, leaving a gap in the middle for the dip. */
+  background-image:
+    linear-gradient(var(--color-border), var(--color-border)), linear-gradient(var(--color-border), var(--color-border));
+  background-size: calc(50% - 140px) 1px;
+  background-position:
+    left bottom,
+    right bottom;
+  background-repeat: no-repeat;
+}
+
+/*
+ * The dip: a short stretch in the middle where the header sags below its
+ * straight edge, under the name. The filled shape carries the header's
+ * colour down into the sag (and hides the straight border behind it); the
+ * line redraws the border along the curve. Its two ends meet the straight
+ * border on either side.
+ */
+.site-header__dip {
+  position: absolute;
+  /* One pixel up, so its line starts on the same row as the straight halves. */
+  top: calc(100% - 1px);
+  left: 50%;
+  translate: -50% 0;
+  width: 280px;
+  height: 16px;
+  pointer-events: none;
+}
+/* Same frosted paper as the header itself, cut to the shape of the sag. */
+.site-header__dip-fill {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--color-background-body) 88%, transparent);
+  backdrop-filter: saturate(1.4) blur(14px);
+  clip-path: path('M0 0C46 0 70 1.5 104 6.5C132 10.6 160 12 190 8.4C218 5 240 0 280 0Z');
+}
+.site-header__dip svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.site-header__dip-line {
+  fill: none;
+  stroke: var(--color-border);
+  stroke-width: 1;
+}
+/* Over the home hero the header has no edge at all. */
+.site-header--overlay .site-header__dip {
+  display: none;
 }
 
 .site-header__inner {

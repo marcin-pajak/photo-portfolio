@@ -126,6 +126,14 @@ whichever font is showing, so columns resized by about 25% on the swap. They are
 now in `em`. A test holds the fonts back and asserts that text widths stay within
 2% and that the page records no layout shift.
 
+## 4i. The header's edge dips under the name
+
+The header's bottom line is straight except for a short, slightly lopsided sag in
+the middle, under the name. The sag is a clipped shape with the header's own frosted
+background, so it behaves the same when photos scroll beneath it; the straight line
+is drawn as two halves that stop where the sag begins. It is hidden over the home
+hero, where the header has no edge.
+
 ## 5. Handwritten quote without a font download
 
 The quote is converted to glyph outlines at build time and animated with CSS. The

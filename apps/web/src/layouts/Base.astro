@@ -88,6 +88,13 @@ const isCurrent = (path: string) => pathname.startsWith(href(lang, path));
   <body data-astryx-theme="portfolio" data-theme="light">
     <a class="skip-link" href="#main">{t.skip}</a>
     <header class:list={['site-header', overlayHeader && 'site-header--overlay']}>
+      {/* The header's bottom line dips under the name: a hand-drawn sag, not a ruled edge. */}
+      <div class="site-header__dip" aria-hidden="true">
+        <span class="site-header__dip-fill"></span>
+        <svg viewBox="0 0 280 16" focusable="false">
+          <path class="site-header__dip-line" d="M0 0.5C46 0.5 70 2 104 7C132 11.1 160 12.5 190 8.9C218 5.5 240 0.5 280 0.5"></path>
+        </svg>
+      </div>
       <div class="wrap site-header__inner">
         {/* Links, name, links: the reading and tab order matches what is on screen. */}
         <nav class="site-nav" aria-label={t.nav.label}>
