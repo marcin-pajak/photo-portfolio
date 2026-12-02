@@ -36,7 +36,7 @@ export const portfolioTheme = defineTheme({
     // (defined in the site's stylesheet), so text does not move when the web
     // font arrives. Where they are not defined, the next name is used.
     body: {family: 'Figtree Variable', fallbacks: '"Figtree Fallback", system-ui, -apple-system, "Segoe UI", sans-serif'},
-    heading: {family: 'Fraunces Variable', fallbacks: '"Fraunces Fallback", Georgia, "Times New Roman", serif'},
+    heading: {family: 'Fraunces Variable', fallbacks: '"Fraunces Fallback", "Fraunces Fallback Times", Georgia, "Times New Roman", serif'},
   },
   radius: {base: 2, multiplier: 1},
   // Brand green as a decorative colour (frames, rules). Text and UI neutrals

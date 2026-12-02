@@ -93,7 +93,7 @@ export const portfolioTheme = {
     "--_astryx-pre-tempo-duration-slow-max": "935ms",
     "--_astryx-motion-tempo": "1",
     "--font-family-body": "\"Figtree Variable\", \"Figtree Fallback\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
-    "--font-family-heading": "\"Fraunces Variable\", \"Fraunces Fallback\", Georgia, \"Times New Roman\", serif",
+    "--font-family-heading": "\"Fraunces Variable\", \"Fraunces Fallback\", \"Fraunces Fallback Times\", Georgia, \"Times New Roman\", serif",
     "--font-family-code": "ui-monospace, \"SF Mono\", Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace",
     "--color-syntax-keyword": "light-dark(#6b187c, #efa8ff)",
     "--color-syntax-string": "light-dark(#0b5615, #a4d6a3)",
@@ -613,7 +613,7 @@ export const portfolioTheme = {
       },
       "heading": {
         "family": "Fraunces Variable",
-        "fallbacks": "\"Fraunces Fallback\", Georgia, \"Times New Roman\", serif"
+        "fallbacks": "\"Fraunces Fallback\", \"Fraunces Fallback Times\", Georgia, \"Times New Roman\", serif"
       },
       "code": {
         "family": "ui-monospace",

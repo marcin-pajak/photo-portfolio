@@ -262,6 +262,26 @@ test.describe('fonts', () => {
 
   for (const path of ['/pl/about/', '/pl/photos/', '/en/galleries/']) {
     test(`text does not jump when the web fonts arrive late on ${path}`, async ({page}) => {
+      // This measures against locally installed fonts, so it only means something
+      // where the stand-ins exist (Arial and Georgia: macOS and Windows, not the
+      // Linux CI image). Elsewhere it is skipped rather than failing on the machine.
+      // Probed on a blank page, so the site's fonts are not fetched (and cached) early.
+      await page.setContent('<p>probe</p>');
+      const installed = await page.evaluate(() => {
+        const width = (family: string) => {
+          const s = document.createElement('span');
+          s.style.cssText = `position:absolute;visibility:hidden;white-space:nowrap;font:400 72px ${family}`;
+          s.textContent = 'Marcin Pajak mmmmiiii';
+          document.body.append(s);
+          const w = s.getBoundingClientRect().width;
+          s.remove();
+          return w;
+        };
+        // A named font that is missing renders in the generic one, at the same width.
+        return width('Arial, monospace') !== width('monospace') && width('Georgia, monospace') !== width('monospace');
+      });
+      test.skip(!installed, 'Arial or Georgia is not installed on this machine');
+
       // Worst case: hold the fonts back so the fallback is painted first.
       await page.route('**/*.woff2', async (route) => {
         await new Promise((r) => setTimeout(r, 1200));
@@ -281,6 +301,8 @@ test.describe('fonts', () => {
           return r.getBoundingClientRect().width;
         });
       await page.waitForTimeout(500);
+      // Guard the test itself: the web fonts must still be on their way here.
+      expect(await page.evaluate(() => document.fonts.check('16px "Fraunces Variable"'))).toBe(false);
       const before = {name: await width('.wordmark'), h1: await width('h1')};
       await page.evaluate(() => document.fonts.ready);
       await page.waitForTimeout(1500);

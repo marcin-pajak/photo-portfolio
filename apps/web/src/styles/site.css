@@ -10,7 +10,10 @@
  * font arrives the text keeps its place instead of jumping.
  *
  *   Figtree  ≈ Arial   × 1.007   (the system UI font is about 8% narrower)
- *   Fraunces ≈ Georgia × 1.059
+ *   Fraunces ≈ Georgia × 1.059, or Times New Roman × 1.163
+ *
+ * On a system with none of these fonts the next font in the stack is used
+ * unadjusted, and a late web font can still nudge the text.
  */
 @font-face {
   font-family: 'Figtree Fallback';
@@ -22,10 +25,20 @@
 }
 @font-face {
   font-family: 'Fraunces Fallback';
-  src: local('Georgia'), local('Times New Roman');
+  src: local('Georgia');
   size-adjust: 105.9%;
   ascent-override: 92.6%;
   descent-override: 24.6%;
+  line-gap-override: 0%;
+}
+/* Where Georgia is missing (many Linux systems): Times and its metric
+   twins are narrower still, so they need a larger adjustment (× 1.163). */
+@font-face {
+  font-family: 'Fraunces Fallback Times';
+  src: local('Times New Roman'), local('Liberation Serif'), local('Tinos');
+  size-adjust: 116.3%;
+  ascent-override: 84.3%;
+  descent-override: 22.4%;
   line-gap-override: 0%;
 }
 
