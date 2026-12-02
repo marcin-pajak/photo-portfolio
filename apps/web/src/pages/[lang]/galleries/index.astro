@@ -21,14 +21,17 @@ const galleries = resolvedGalleries(lang);
       {
         galleries.map(({gallery, photos, cover}, i) => (
           <li class="gallery-card">
-            {cover && (
-              <Picture id={cover.id} image={cover.image} alt="" sizes="(min-width: 72em) 30vw, (min-width: 46em) 46vw, 100vw" maxWidth={1280} saverMaxWidth={400} eager={i < 2} />
-            )}
+            <div class="organic">
+              <div class="organic__gap">
+                {cover && (
+                  <Picture id={cover.id} image={cover.image} alt="" sizes="(min-width: 96em) 30rem, (min-width: 64em) 31vw, (min-width: 40em) 47vw, 100vw" maxWidth={1280} saverMaxWidth={400} eager={i < 3} />
+                )}
+              </div>
+            </div>
             <div class="gallery-card__meta">
               <h2><a href={href(lang, `/galleries/${gallery.slug}/`)}>{localize(gallery.title, lang)}</a></h2>
               <span class="gallery-card__count">{t.galleries.count(photos.length)}</span>
             </div>
-            {localize(gallery.description, lang) && <p>{localize(gallery.description, lang)}</p>}
           </li>
         ))
       }

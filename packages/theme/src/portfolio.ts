@@ -36,6 +36,11 @@ export const portfolioTheme = defineTheme({
     heading: {family: 'Fraunces Variable', fallbacks: 'Georgia, "Times New Roman", serif'},
   },
   radius: {base: 2, multiplier: 1},
+  // Brand green as a decorative colour (frames, rules). Text and UI neutrals
+  // use the generated palette instead.
+  localTokens: {
+    '--color-brand-green': brand.green,
+  },
   tokens: {
     '--color-background-body': brand.paper,
     // Ink is a very dark green rather than pure black: softer on the paper tone.

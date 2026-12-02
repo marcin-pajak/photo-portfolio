@@ -390,29 +390,175 @@ main {
 
 /* ── Gallery cards ──────────────────────────────────────────────────── */
 
+/*
+ * Angle of the accent arc on a frame. Registered so it can be animated;
+ * where @property is unsupported the frame simply switches colour.
+ */
+@property --frame-sweep {
+  syntax: '<angle>';
+  inherits: true;
+  initial-value: 0deg;
+}
+
 .card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
-  gap: clamp(1.25rem, 3vw, 2.5rem);
+  /* One, two, then at most three large covers per row. */
+  grid-template-columns: 1fr;
+  gap: clamp(1.25rem, 2.5vw, 2.25rem) clamp(0.5rem, 1.2vw, 1rem);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+@media (min-width: 40em) {
+  .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 64em) {
+  .card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/*
+ * Organic frame: a photo inside a thin green ring, with a breath of paper
+ * between the two. Three nested layers share one outline:
+ *
+ *   .organic        the ring (its background is the ring colour)
+ *   .organic__gap   paper, inset by the ring width
+ *   .pic            the photo, inset by the gap
+ *
+ * Baseline outline: rounded corners. Where the CSS shape() function is
+ * available, each layer is clipped to the same hand-drawn blob instead:
+ * a soft oval whose four sides each bulge differently.
+ */
+.organic {
+  --ring: 2px;
+  --gap: 0.4rem;
+  --round: 2rem;
+  /* Where on the ring the accent starts growing from. */
+  --frame-from: 215deg;
+  padding: var(--ring);
+  border-radius: var(--round);
+  /* The accent grows both ways from one point until it closes the ring. */
+  background: conic-gradient(
+    from calc(var(--frame-from) - var(--frame-sweep) / 2),
+    var(--color-accent) var(--frame-sweep),
+    var(--color-brand-green) 0
+  );
+  transition:
+    --frame-sweep 900ms cubic-bezier(0.5, 0, 0.2, 1),
+    padding var(--duration-medium, 300ms) ease;
+}
+.organic__gap {
+  height: 100%;
+  padding: var(--gap);
+  border-radius: calc(var(--round) - var(--ring));
+  background: var(--color-background-body);
+  transition: padding var(--duration-medium, 300ms) ease;
+}
+.organic .pic {
+  aspect-ratio: 6 / 5;
+  border-radius: calc(var(--round) - var(--ring) - var(--gap));
+}
+
+@supports (clip-path: shape(from 0% 0%, line to 100% 0%, close)) {
+  .organic,
+  .organic__gap,
+  .organic .pic {
+    border-radius: 0;
+    clip-path: var(--blob);
+  }
+  /*
+   * Each blob touches its box once per side; the touch points and the pull
+   * of the curves between them differ, so no two sides share a radius.
+   * Five outlines cycle through the grid, so with three covers per row the
+   * same shape never lines up in a column.
+   */
+  .organic {
+    /* Leaning right, heavy lower left. */
+    --blob: shape(
+      from 42% 0%,
+      curve to 100% 40% with 76% 0% / 100% 10%,
+      curve to 62% 100% with 100% 78% / 90% 100%,
+      curve to 0% 64% with 22% 100% / 0% 94%,
+      curve to 42% 0% with 0% 24% / 14% 0%,
+      close
+    );
+  }
+  .gallery-card:nth-child(5n + 2) .organic {
+    /* Pebble: flat top, full right side, tucked lower left. */
+    --frame-from: 35deg;
+    --blob: shape(
+      from 64% 0%,
+      curve to 100% 60% with 92% 0% / 100% 28%,
+      curve to 40% 100% with 100% 90% / 70% 100%,
+      curve to 0% 38% with 8% 100% / 0% 70%,
+      curve to 64% 0% with 0% 8% / 30% 0%,
+      close
+    );
+  }
+  .gallery-card:nth-child(5n + 3) .organic {
+    /* Egg on its side: narrow left, wide right. */
+    --frame-from: 300deg;
+    --blob: shape(
+      from 34% 0%,
+      curve to 100% 54% with 72% 0% / 100% 18%,
+      curve to 68% 100% with 100% 84% / 92% 100%,
+      curve to 0% 46% with 34% 100% / 0% 76%,
+      curve to 34% 0% with 0% 22% / 10% 0%,
+      close
+    );
+  }
+  .gallery-card:nth-child(5n + 4) .organic {
+    /* Leaf: pulled towards the upper right and lower left. */
+    --frame-from: 130deg;
+    --blob: shape(
+      from 58% 0%,
+      curve to 100% 32% with 90% 0% / 100% 6%,
+      curve to 46% 100% with 100% 66% / 78% 100%,
+      curve to 0% 70% with 14% 100% / 0% 96%,
+      curve to 58% 0% with 0% 34% / 22% 0%,
+      close
+    );
+  }
+  .gallery-card:nth-child(5n + 5) .organic {
+    /* River stone: soft all round, slightly sunk on the right. */
+    --frame-from: 250deg;
+    --blob: shape(
+      from 50% 0%,
+      curve to 100% 62% with 80% 0% / 100% 30%,
+      curve to 54% 100% with 100% 88% / 80% 100%,
+      curve to 0% 50% with 26% 100% / 0% 80%,
+      curve to 50% 0% with 0% 14% / 20% 0%,
+      close
+    );
+  }
+}
+
 .gallery-card {
   position: relative;
   display: grid;
-  gap: var(--spacing-3);
-}
-.gallery-card .pic {
-  aspect-ratio: 4 / 3;
-  border-radius: var(--radius-element);
+  gap: var(--spacing-2);
+  align-content: start;
 }
 .gallery-card .pic img {
   transition: transform 900ms var(--ease-move, ease);
 }
+.gallery-card:hover .organic,
+.gallery-card:focus-within .organic {
+  --frame-sweep: 360deg;
+}
+/* Keyboard focus also thickens the ring, so the state does not rely on colour alone. */
+.gallery-card:has(:focus-visible) .organic {
+  --ring: 4px;
+}
+.gallery-card:has(:focus-visible) .organic__gap {
+  --gap: calc(0.4rem - 2px);
+}
 .gallery-card:hover .pic img {
-  transform: scale(1.035);
+  transform: scale(1.04);
 }
 .gallery-card h2,
 .gallery-card h3 {
@@ -427,18 +573,17 @@ main {
   position: absolute;
   inset: 0;
 }
+.gallery-card a:focus-visible {
+  outline-offset: 2px;
+}
 .gallery-card__meta {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: var(--spacing-4);
+  display: grid;
+  justify-items: center;
+  gap: var(--spacing-1);
+  text-align: center;
 }
 .gallery-card__count {
-  font-size: 0.875rem;
-  color: var(--color-text-secondary);
-  white-space: nowrap;
-}
-.gallery-card p {
+  font-size: 0.8125rem;
   color: var(--color-text-secondary);
 }
 
