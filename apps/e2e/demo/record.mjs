@@ -165,7 +165,7 @@ async function siteTour({page, pause, click, scroll}) {
   await click(page.getByRole('navigation').getByRole('link', {name: 'Zdjęcia'}), 2200);
   await click(page.getByRole('navigation').getByRole('link', {name: 'O mnie'}), 2200);
   await click(page.getByRole('navigation').getByRole('link', {name: 'Wydruki'}), 1800);
-  await click(page.getByRole('link', {name: 'Marcin Pajak'}), 6000);
+  await click(page.getByRole('link', {name: 'Marcin Pająk'}), 6000);
 }
 
 async function adminTour({page, pause, click, type, scroll}) {

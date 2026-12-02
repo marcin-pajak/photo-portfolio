@@ -257,7 +257,12 @@ test.describe('fonts', () => {
     const fetched = await page.evaluate(() => performance.getEntriesByType('resource').map((e) => e.name).filter((n) => n.endsWith('.woff2')));
     for (const url of preloads) expect(fetched).toContain(url);
     await page.goto('/en/about/');
-    await expect(page.locator('link[rel="preload"][as="font"]')).toHaveCount(2);
+    // English pages: body Latin, heading Latin, and heading extended Latin for the "ą" in the name.
+    await expect(page.locator('link[rel="preload"][as="font"]')).toHaveCount(3);
+    await page.evaluate(() => document.fonts.ready);
+    const used = await page.evaluate(() => performance.getEntriesByType('resource').map((e) => e.name).filter((n) => n.endsWith('.woff2')));
+    const preloaded = await page.locator('link[rel="preload"][as="font"]').evaluateAll((els) => els.map((el) => (el as HTMLLinkElement).href));
+    for (const url of preloaded) expect(used).toContain(url);
   });
 
   for (const path of ['/pl/about/', '/pl/photos/', '/en/galleries/']) {

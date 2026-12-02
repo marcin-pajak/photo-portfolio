@@ -1,4 +1,4 @@
-# Marcin Pajak · photography portfolio
+# Marcin Pająk · photography portfolio
 
 A fast, bilingual (English / Polish) photography portfolio with a local back panel.
 Phase 1 is file-based: content is JSON plus image files in this repository, and the

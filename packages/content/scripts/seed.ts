@@ -144,7 +144,7 @@ const hero = photos.find((p) => p.favorite && p.image.width > p.image.height * 1
 // real people who are not the site owner.
 const aboutPhoto = photos.find((p) => p.favorite && p.image.height > p.image.width * 1.2 && !p.types.includes('portrait') && !p.tags.includes('people'));
 saveSite({
-  name: 'Marcin Pajak',
+  name: 'Marcin Pająk',
   tagline: {en: 'Landscape and travel photography', pl: 'Fotografia krajobrazowa i podróżnicza'},
   url: 'http://localhost:4321',
   home: {

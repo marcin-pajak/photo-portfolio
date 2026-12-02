@@ -171,13 +171,13 @@ test('edits a category label', async () => {
 
 test('changes site settings', async () => {
   await page.goto('/#/site');
-  await page.getByRole('textbox', {name: 'Site name'}).fill('Marcin Pajak');
+  await page.getByRole('textbox', {name: 'Site name'}).fill('Marcin Pająk');
   await page.getByRole('textbox', {name: 'Quote (English)'}).fill('Wherever there is light, one can photograph.');
   await page.getByRole('textbox', {name: 'Quote author'}).fill('Alfred Stieglitz');
   await page.getByRole('button', {name: 'Save settings'}).click();
   await expect(toast('Site settings saved.')).toBeVisible();
   expect(readJson('site.json')).toMatchObject({
-    name: 'Marcin Pajak',
+    name: 'Marcin Pająk',
     home: {quote: {en: 'Wherever there is light, one can photograph.'}, quoteAuthor: 'Alfred Stieglitz'},
   });
 });
