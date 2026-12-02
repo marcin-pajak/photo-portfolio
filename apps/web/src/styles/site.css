@@ -338,6 +338,19 @@ main {
     display: block;
   }
 }
+/*
+ * Zoomed far in (or on a very short window) the viewport is only a few
+ * lines tall, and a header pinned to the top would cover much of it. Below
+ * 40em of height it scrolls away with the page instead. The query is in em,
+ * so it responds to browser zoom and to enlarged text alike: at 400% zoom a
+ * 1280 x 1024 window is 320 x 256 CSS pixels.
+ */
+@media (max-height: 40em) {
+  .site-header {
+    position: relative;
+  }
+}
+
 /* Over the home hero the header has no edge at all. */
 .site-header.site-header--overlay {
   clip-path: none;
