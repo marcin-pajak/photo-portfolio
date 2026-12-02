@@ -89,6 +89,21 @@ test.describe('pages', () => {
     }
   });
 
+  test('a gallery page gathers back link, count and explore link on one line above the title', async ({page}) => {
+    // A gallery defined purely by a saved filter can be opened in the explorer.
+    const filtered = galleries.find((g) => g.include.length === 0 && g.exclude.length === 0 && g.filter.countries.length > 0)!;
+    await page.goto(`/en/galleries/${filtered.slug}/`);
+    const meta = page.locator('.gallery-head__meta');
+    await expect(meta.getByRole('listitem')).toHaveCount(3);
+    await expect(meta.getByRole('listitem').nth(1)).toHaveText(/^\d+ photos?$/);
+    await expect(page.getByRole('heading', {level: 1})).toHaveText(filtered.title.en);
+    await meta.getByRole('link', {name: 'Open in Photos with filters'}).click();
+    await expect(page).toHaveURL(new RegExp(`/en/photos/\\?country=${filtered.filter.countries[0]}`));
+    await page.goBack();
+    await meta.getByRole('link', {name: 'All galleries'}).click();
+    await expect(page).toHaveURL(/\/en\/galleries\/$/);
+  });
+
   test('a photo page shows its details, credit and neighbours', async ({page}) => {
     const p = photos.find((x) => x.country && x.tags.length > 0)!;
     await page.goto(`/en/photos/${p.id}/`);

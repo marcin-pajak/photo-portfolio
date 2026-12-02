@@ -71,6 +71,13 @@ longer be shared with a photo open in it, only the list or the photo.
 dialog, browsers treat Back as a move within one document. The photo page
 therefore reloads when the address changes under it.
 
+## 4c. Gallery page header
+
+The header was five stacked lines. The back link, photo count and "open in Photos"
+link now share one line above the title, separated by small green pebbles, and a
+hand-drawn green rule closes the header. The rule is a filled SVG shape rather than
+a stroked line, so its thickness can swell and thin like a brush stroke.
+
 ## 5. Handwritten quote without a font download
 
 The quote is converted to glyph outlines at build time and animated with CSS. The

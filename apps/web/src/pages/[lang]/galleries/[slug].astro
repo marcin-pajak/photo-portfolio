@@ -1,6 +1,7 @@
 ---
 import {LANGS, hasFacets, localize, toQueryString, type Lang} from '@portfolio/content/client';
 import Base from '../../../layouts/Base.astro';
+import OrganicRule from '../../../components/OrganicRule.astro';
 import GalleryGrid from '../../../islands/GalleryGrid';
 import {content, membership, resolvedGalleries, type ResolvedGallery} from '../../../lib/content';
 import {href, ui} from '../../../i18n/ui';
@@ -26,12 +27,16 @@ const exploreHref = pureFilter ? `${href(lang, '/photos/')}${toQueryString({...g
 
 <Base lang={lang} title={title} description={description || `${title}: ${t.galleries.count(photos.length)}`} image={cover}>
   <div class="wrap page">
-    <p><a class="text-link" href={href(lang, '/galleries/')}>← {t.galleries.back}</a></p>
-    <header class="page-head" style="margin-top: var(--spacing-5)">
-      <p class="eyebrow">{t.galleries.count(photos.length)}</p>
+    <header class="gallery-head">
+      <!-- Where you are, how much there is, and where else to look: one line. -->
+      <ul class="dot-list gallery-head__meta">
+        <li><a class="quiet-link" href={href(lang, '/galleries/')}><span aria-hidden="true">← </span>{t.galleries.back}</a></li>
+        <li>{t.galleries.count(photos.length)}</li>
+        {exploreHref && <li><a class="quiet-link" href={exploreHref}>{t.galleries.explore}</a></li>}
+      </ul>
       <h1>{title}</h1>
       {description && <p class="lede">{description}</p>}
-      {exploreHref && <p><a class="arrow-link" href={exploreHref}>{t.galleries.explore}</a></p>}
+      <OrganicRule class="gallery-head__rule" />
     </header>
     <GalleryGrid client:load photos={photos} lang={lang} taxonomy={taxonomy} membership={membership(lang)} label={title} />
   </div>

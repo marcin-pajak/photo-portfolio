@@ -1,0 +1,28 @@
+---
+/**
+ * A hand-drawn rule in brand green: a brush stroke that swells and thins
+ * along its length, instead of a ruler-straight border. Decorative only.
+ *
+ * It is a filled shape, not a stroked line, so its thickness can vary; the
+ * drawing stretches to the available width while its height stays fixed.
+ */
+interface Props {
+  class?: string;
+}
+const {class: className} = Astro.props;
+---
+
+<svg class:list={['organic-rule', className]} viewBox="0 0 1000 12" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+  <path
+    d="M0 6.4C40 4.2 120 2.6 230 4.1C360 5.9 430 8.6 560 7.2C690 5.8 760 2.9 880 3.6C940 4 980 5 1000 5.6C980 6.6 942 6.4 880 6.1C762 5.6 694 8.8 562 10C430 11.2 356 8.9 228 7.3C120 6 42 7.4 0 6.4Z"
+  ></path>
+</svg>
+
+<style>
+  .organic-rule {
+    display: block;
+    width: 100%;
+    height: clamp(0.75rem, 1.2vw, 1.125rem);
+    fill: var(--color-brand-green);
+  }
+</style>

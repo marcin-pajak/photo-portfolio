@@ -414,6 +414,77 @@ main {
   object-fit: cover;
 }
 
+/* ── Gallery page header ────────────────────────────────────────────── */
+
+.gallery-head {
+  display: grid;
+  gap: var(--spacing-3);
+  margin-bottom: clamp(1.25rem, 3vw, 2.25rem);
+}
+.gallery-head h1 {
+  margin-top: var(--spacing-2);
+}
+.gallery-head__rule {
+  margin-top: clamp(0.75rem, 2vw, 1.5rem);
+}
+
+/* A row of short items separated by small green pebbles instead of bullets. */
+.dot-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-1) 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9375rem;
+  color: var(--color-text-secondary);
+}
+.dot-list li {
+  display: flex;
+  align-items: center;
+}
+/* The pebble follows its item, so a wrapped line never starts with one. */
+.dot-list li:not(:last-child)::after {
+  content: '';
+  flex: none;
+  width: 0.5em;
+  height: 0.45em;
+  margin-inline: 0.85em;
+  border-radius: 50%;
+  background: var(--color-brand-green);
+}
+@supports (clip-path: shape(from 0% 0%, line to 100% 0%, close)) {
+  .dot-list li:not(:last-child)::after {
+    border-radius: 0;
+    clip-path: shape(
+      from 44% 0%,
+      curve to 100% 46% with 80% 0% / 100% 14%,
+      curve to 56% 100% with 100% 82% / 86% 100%,
+      curve to 0% 58% with 22% 100% / 0% 88%,
+      curve to 44% 0% with 0% 22% / 14% 0%,
+      close
+    );
+  }
+  /* Turn every other pebble so they do not look stamped. */
+  .dot-list li:nth-child(even)::after {
+    rotate: 140deg;
+  }
+}
+
+/* A link that reads as text until hovered: underline grows in the accent. */
+.quiet-link {
+  color: var(--color-text-primary);
+  text-decoration: none;
+  padding-bottom: 0.1em;
+  background: linear-gradient(var(--color-accent), var(--color-accent)) left bottom / 0% 1.5px no-repeat;
+  transition: background-size var(--duration-medium, 300ms) var(--ease-move, ease);
+}
+.quiet-link:hover,
+.quiet-link:focus-visible {
+  background-size: 100% 1.5px;
+}
+
 /* ── Gallery cards ──────────────────────────────────────────────────── */
 
 /*
