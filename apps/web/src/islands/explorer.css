@@ -14,27 +14,44 @@
 /* ── Tabs and sort ──────────────────────────────────────────────────── */
 
 /*
- * The green line under this row is the divider between the controls and
- * everything below. The active tab stands on it and opens into it.
+ * The hand-drawn green stroke under this row divides the controls from
+ * everything below. The active tab stands on it and opens into it: its
+ * sides run down into the stroke, and its paper background hides the part
+ * of the stroke beneath it.
  */
 .explorer__bar {
+  --rule: 0.75rem; /* height of the stroke's box; the stroke runs through its middle */
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
   gap: var(--spacing-2) var(--spacing-6);
-  border-bottom: var(--line) solid var(--green);
-  padding-inline: var(--spacing-2);
+  /* Start the tabs a little way in: the stroke tapers to a point at each end. */
+  padding-inline: var(--spacing-6) var(--spacing-2);
+  padding-bottom: calc(var(--rule) / 2);
+}
+.explorer__rule {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  width: 100%;
+  height: var(--rule);
+  fill: var(--green);
+  pointer-events: none;
 }
 .explorer__tabs {
+  position: relative;
+  z-index: 1; /* above the stroke, so the active tab can paper over it */
   display: flex;
   align-items: flex-end;
   gap: var(--spacing-1);
-  margin-bottom: calc(var(--line) * -1);
+  /* The tabs' sides end in the middle of the stroke, where it runs. */
+  margin-bottom: -1px;
 }
 .explorer__tab {
   position: relative;
-  padding: var(--spacing-2) var(--spacing-5) calc(var(--spacing-2) + 1px);
+  padding: var(--spacing-2) var(--spacing-5) calc(var(--spacing-2) + 2px);
   border: var(--line) solid transparent;
   border-bottom: 0;
   /* Hand-drawn shoulders: each top corner curves differently. */
@@ -63,11 +80,18 @@
 }
 .explorer__tab:has(:checked) {
   border-color: var(--green);
-  /* Paper over the line beneath, so the tab opens into the page. */
   background: var(--color-background-body);
-  box-shadow: 0 var(--line) 0 var(--color-background-body);
   color: var(--color-text-primary);
   font-weight: 600;
+}
+/* Paper over the rest of the stroke between the tab's sides, so it opens into the page. */
+.explorer__tab:has(:checked)::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: 100%;
+  height: calc(var(--rule) / 2 + 1px);
+  background: var(--color-background-body);
 }
 .explorer__tab:has(:focus-visible) {
   outline: var(--focus-outline-width) solid var(--focus-outline-color);
@@ -75,6 +99,8 @@
 }
 
 .explorer__sort {
+  position: relative;
+  z-index: 1;
   padding-bottom: var(--spacing-1);
 }
 .explorer__sort select {

@@ -15,6 +15,7 @@ import {
   type FacetOption, type Lang, type PhotoCard, type Query, type Sort, type Taxonomy,
 } from '@portfolio/content/client';
 import {ui} from '../i18n/ui';
+import {RULE_PATH, RULE_VIEWBOX} from '../lib/organic';
 import FilterMenu, {type FilterOption as MenuOption} from './FilterMenu';
 import PhotoGrid, {type PhotoGridProps} from './PhotoGrid';
 import './explorer.css';
@@ -129,6 +130,10 @@ export default function PhotoExplorer({photos, taxonomy, lang, membership}: Prop
             ))}
           </select>
         </label>
+        {/* The same brush stroke as on gallery pages; the tabs stand on it. */}
+        <svg className="explorer__rule" viewBox={RULE_VIEWBOX} preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path d={RULE_PATH} />
+        </svg>
       </div>
 
       <div className="explorer__filters" role="group" aria-label={t.filters}>
