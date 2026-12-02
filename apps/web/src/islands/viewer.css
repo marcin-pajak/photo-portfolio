@@ -87,33 +87,99 @@
   }
 }
 
+/*
+ * Controls: small pebbles. The button's own background is the outline and a
+ * paper-coloured layer sits inside it, so both can be clipped to one blob
+ * (a real border would be cut off by the clip). Circles where shape() is
+ * not supported.
+ */
 .viewer__nav,
 .viewer__close {
+  --edge: var(--color-border-emphasized);
+  --edge-width: 1.5px;
+  position: relative;
   display: grid;
   place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: 3rem;
+  height: 3rem;
   padding: 0;
-  border: 1px solid var(--color-border-emphasized);
+  border: 0;
   border-radius: 50%;
-  background: color-mix(in srgb, var(--color-background-surface) 88%, transparent);
+  background: var(--edge);
   color: var(--color-text-primary);
   cursor: pointer;
+  isolation: isolate;
   transition:
-    border-color var(--duration-fast),
     background-color var(--duration-fast),
-    opacity var(--duration-fast);
+    opacity var(--duration-fast),
+    scale var(--duration-fast);
+}
+.viewer__nav::before,
+.viewer__close::before {
+  content: '';
+  position: absolute;
+  inset: var(--edge-width);
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--color-background-surface);
 }
 .viewer__nav:hover:not(:disabled),
 .viewer__close:hover {
-  border-color: var(--color-text-primary);
-  background: var(--color-background-surface);
+  --edge: var(--color-text-primary);
+  scale: 1.06;
+}
+/* The clip would cut off an outline, so focus thickens and colours the edge. */
+.viewer__nav:focus-visible,
+.viewer__close:focus-visible {
+  outline: none;
+  --edge: var(--color-accent);
+  --edge-width: 3px;
+}
+@supports (clip-path: shape(from 0% 0%, line to 100% 0%, close)) {
+  .viewer__nav,
+  .viewer__close,
+  .viewer__nav::before,
+  .viewer__close::before {
+    border-radius: 0;
+    clip-path: var(--pebble);
+  }
+  .viewer__close {
+    --pebble: shape(
+      from 44% 0%,
+      curve to 100% 46% with 80% 0% / 100% 14%,
+      curve to 56% 100% with 100% 82% / 86% 100%,
+      curve to 0% 58% with 22% 100% / 0% 88%,
+      curve to 44% 0% with 0% 22% / 14% 0%,
+      close
+    );
+  }
+  .viewer__nav--next {
+    /* Fuller towards the direction of travel. */
+    --pebble: shape(
+      from 40% 0%,
+      curve to 100% 52% with 76% 0% / 100% 20%,
+      curve to 46% 100% with 100% 86% / 78% 100%,
+      curve to 0% 46% with 16% 100% / 0% 78%,
+      curve to 40% 0% with 0% 18% / 12% 0%,
+      close
+    );
+  }
+  .viewer__nav--prev {
+    /* The same pebble, mirrored. */
+    --pebble: shape(
+      from 60% 0%,
+      curve to 100% 46% with 88% 0% / 100% 18%,
+      curve to 54% 100% with 100% 78% / 84% 100%,
+      curve to 0% 52% with 22% 100% / 0% 86%,
+      curve to 60% 0% with 0% 20% / 24% 0%,
+      close
+    );
+  }
 }
 .viewer__nav {
   position: absolute;
   top: 50%;
   translate: 0 -50%;
-  backdrop-filter: blur(6px);
 }
 .viewer__nav--prev {
   left: clamp(0.5rem, 1.5vw, 1.25rem);
