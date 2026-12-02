@@ -103,3 +103,6 @@ More detail: [docs/architecture.md](docs/architecture.md) · decisions and trade
 The 54 photographs are freely licensed files from Wikimedia Commons, used as
 development data. Author, licence and source are stored with each photo and shown on
 its page. Replace them with your own in the back panel. The About text is a placeholder.
+
+**Before publishing:** the footer states that all photographs are the site owner's own.
+That is only true once the samples have been replaced.
