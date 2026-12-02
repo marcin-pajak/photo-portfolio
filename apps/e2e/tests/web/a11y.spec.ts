@@ -113,4 +113,15 @@ test('keyboard: a focused photo tile shows the accent ring instead of a boxed ou
   await expect.poll(sweep).toBe('360deg');
   expect(await tile.getByRole('link').evaluate((el) => getComputedStyle(el).outlineStyle)).toBe('none');
   expect(await tile.evaluate((el) => getComputedStyle(el, '::before').paddingTop)).toBe('3px');
+
+  // The other photos step back for keyboard focus exactly as they do for hover.
+  const links = page.locator('.masonry__link');
+  const opacity = (i: number) => links.nth(i).evaluate((el) => Number(getComputedStyle(el).opacity));
+  await expect.poll(() => opacity(1)).toBeCloseTo(0.85, 2);
+  expect(await opacity(0)).toBe(1);
+  // Moving on with Tab moves the emphasis with it.
+  await page.keyboard.press('Tab');
+  await expect(links.nth(1)).toBeFocused();
+  await expect.poll(() => opacity(0)).toBeCloseTo(0.85, 2);
+  await expect.poll(() => opacity(1)).toBe(1);
 });

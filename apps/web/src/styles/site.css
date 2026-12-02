@@ -831,7 +831,8 @@ main {
     border-radius 500ms var(--ease-move, ease),
     opacity 350ms ease;
 }
-.masonry__grid:has(.masonry__item:has(:focus-visible)) .masonry__item:not(:has(:focus-visible)) .masonry__link {
+/* (:has() cannot be nested, so the grid is matched on the focused link directly.) */
+.masonry__grid:has(.masonry__link:focus-visible) .masonry__item:not(:has(:focus-visible)) .masonry__link {
   opacity: 0.85;
 }
 @media (hover: hover) {
