@@ -49,8 +49,9 @@ a 3px brand-green ring with a gap. The ring, the gap and the photo are three nes
 layers clipped to the same outline. On hover and focus an accent arc grows around the
 ring from one point (a conic gradient whose angle is an animated registered property).
 **Fallbacks:** without `shape()` the frame has plain rounded corners; without
-`@property` the ring changes colour at once. Keyboard focus also thickens the ring,
-because green to orange alone is too weak a difference to signal focus.
+`@property` the ring changes colour at once. Keyboard focus shows the same ring and underline as hover, without the boxed outline:
+the underline is a new mark (3.6:1 against the page) and the ring thickens, because
+green to orange alone is too weak a difference to signal focus.
 
 ## 5. Handwritten quote without a font download
 

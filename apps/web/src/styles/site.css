@@ -567,6 +567,7 @@ main {
 .gallery-card a {
   text-decoration: none;
   /* The title's underline grows from its centre, in step with the ring. */
+  display: inline-block;
   padding-bottom: 0.12em;
   background: linear-gradient(var(--color-accent), var(--color-accent)) center bottom / 0% 2px no-repeat;
   transition: background-size 900ms cubic-bezier(0.5, 0, 0.2, 1);
@@ -581,8 +582,13 @@ main {
   position: absolute;
   inset: 0;
 }
+/*
+ * Focus uses the same growing ring and underline as hover instead of the
+ * boxed outline: the underline is a new mark at 3.6:1 against the page, and
+ * the ring thickens, so the state never depends on colour alone.
+ */
 .gallery-card a:focus-visible {
-  outline-offset: 2px;
+  outline: none;
 }
 .gallery-card__meta {
   text-align: center;
