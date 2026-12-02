@@ -159,9 +159,9 @@ describe('galleries, categories, site', () => {
   });
 
   it('saves site settings and validates them', async () => {
-    const res = await json('/api/site', 'PUT', {name: 'Marcin Pajak', home: {photo: 'morning-light-zakopane', quote: {en: 'Light is everything.'}}, about: {}});
+    const res = await json('/api/site', 'PUT', {name: 'Marcin Pająk', home: {photo: 'morning-light-zakopane', quote: {en: 'Light is everything.'}}, about: {}});
     expect(res.status).toBe(200);
-    expect(read('site.json')).toMatchObject({name: 'Marcin Pajak', home: {photo: 'morning-light-zakopane'}});
+    expect(read('site.json')).toMatchObject({name: 'Marcin Pająk', home: {photo: 'morning-light-zakopane'}});
     expect((await json('/api/site', 'PUT', {name: '', home: {}, about: {}})).status).toBe(422);
   });
 
