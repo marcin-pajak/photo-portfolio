@@ -18,3 +18,25 @@ test('mobile: the grid uses two columns and the navigation is reachable', async 
   await page.getByRole('navigation', {name: 'Main'}).getByRole('link', {name: 'About'}).click();
   await expect(page).toHaveURL(/\/en\/about\/$/);
 });
+
+test('mobile: the name is centred with one header button on each side, and nothing overlaps', async ({page, isMobile}) => {
+  test.skip(!isMobile, 'mobile layout check');
+  await page.goto('/pl/photos/');
+  const box = async (sel: string) => (await page.locator(sel).boundingBox())!;
+  const name = await box('.wordmark');
+  const saver = await box('[data-saver-toggle]');
+  const lang = await box('.site-tools a.tool');
+  const width = page.viewportSize()!.width;
+  expect(Math.abs(name.x + name.width / 2 - width / 2)).toBeLessThanOrEqual(1);
+  const text = await page.locator('.wordmark').evaluate((el) => {
+    const r = document.createRange();
+    r.selectNodeContents(el);
+    const b = r.getBoundingClientRect();
+    return {left: b.left, right: b.right};
+  });
+  expect(saver.x + saver.width).toBeLessThanOrEqual(text.left);
+  expect(lang.x).toBeGreaterThanOrEqual(text.right);
+  // Both buttons still work where the name's row overlaps them.
+  await page.locator('[data-saver-toggle]').click();
+  await expect(page.locator('[data-saver-toggle]')).toHaveAttribute('aria-pressed', 'true');
+});

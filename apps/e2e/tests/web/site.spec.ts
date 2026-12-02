@@ -14,6 +14,20 @@ test.describe('home', () => {
     for (const name of ['Photos', 'Galleries', 'Prints', 'About']) await expect(nav.getByRole('link', {name})).toBeVisible();
   });
 
+  test('the name sits in the centre of the header, between the two halves of the navigation', async ({page}) => {
+    await page.goto('/en/galleries/');
+    const nav = page.getByRole('navigation', {name: 'Main'});
+    // Reading order matches the screen: links, name, links.
+    expect(await nav.getByRole('link').allInnerTexts()).toEqual(['Photos', 'Galleries', site.name, 'Prints', 'About']);
+    const name = (await nav.getByRole('link', {name: site.name}).boundingBox())!;
+    const viewport = page.viewportSize()!;
+    expect(Math.abs(name.x + name.width / 2 - viewport.width / 2)).toBeLessThanOrEqual(1);
+    const left = (await nav.getByRole('link', {name: 'Galleries'}).boundingBox())!;
+    const right = (await nav.getByRole('link', {name: 'Prints'}).boundingBox())!;
+    expect(left.x + left.width).toBeLessThan(name.x);
+    expect(right.x).toBeGreaterThan(name.x + name.width);
+  });
+
   test('starts the canvas effect on top of the image', async ({page}) => {
     await page.goto('/en/');
     await expect(page.locator('canvas[data-hero-canvas]')).toHaveAttribute('data-ready', 'true', {timeout: 15_000});

@@ -100,6 +100,16 @@ readable "name [at] domain" form and the two halves reversed; a small script bui
 the real link in the browser. That defeats simple harvesters, not ones that run
 scripts. A contact form or a replaceable alias address is the stronger option.
 
+## 4f. Header: one navigation line with the name in the middle
+
+The name sits in the exact centre with an accent pebble on each side; the links
+hug it from both sides (two before, two after), so the row reads as a single
+navigation rather than two groups at the edges. The two header buttons sit alone at
+the far end. In the markup the order is links, name, links, which is also the
+reading and tab order.
+Below 60em the single line would run into the buttons, so the name takes its own
+row with one button on each side and the links sit centred beneath it.
+
 ## 5. Handwritten quote without a font download
 
 The quote is converted to glyph outlines at build time and animated with CSS. The
