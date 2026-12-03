@@ -364,7 +364,7 @@ test.describe('pages', () => {
     await expect(page.locator('.about__photo.organic img')).toBeVisible();
     await expect(page.getByRole('heading', {level: 2, name: 'Bio'})).toBeVisible();
     await expect(page.locator('.about__section .prose p').first()).toContainText(site.about.body.en.split('\n')[0]!.slice(0, 40));
-    const hasContact = !!(site.contact?.email || site.contact?.instagram);
+    const hasContact = !!(site.contact?.email || site.contact?.instagram || site.contact?.fivehundredpx);
     await expect(page.getByRole('heading', {level: 2, name: 'Contact'})).toHaveCount(hasContact ? 1 : 0);
     // The short stroke only appears between sections, never above the first.
     await expect(page.locator('.about__section .organic-rule--short')).toHaveCount(hasContact ? 1 : 0);
@@ -376,6 +376,13 @@ test.describe('pages', () => {
       const html = await (await page.request.get('/en/about/')).text();
       expect(html).not.toContain(email);
       await expect(page.locator(`.about__contact a[href="mailto:${email}"]`)).toHaveText(email);
+    }
+
+    // The 500px field takes a user name or a full profile link; either way the page links to the profile.
+    const px: string | undefined = site.contact?.fivehundredpx;
+    if (px) {
+      const name = px.replace(/^https?:\/\/(www\.)?500px\.com\/(p\/)?/i, '').replace(/^@/, '').replace(/[/?#].*$/, '');
+      await expect(page.locator(`.about__contact a[href="https://500px.com/p/${name}"]`)).toHaveText(name);
     }
   });
 

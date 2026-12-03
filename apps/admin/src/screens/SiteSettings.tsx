@@ -60,7 +60,7 @@ export function SiteSettings() {
   const set = (change: Partial<Site>) => setDraft({...draft, ...change});
   const setHome = (change: Partial<Site['home']>) => set({home: {...draft.home, ...change}});
   const setAbout = (change: Partial<Site['about']>) => set({about: {...draft.about, ...change}});
-  const setContact = (key: 'email' | 'instagram', value: string) => set({contact: {...draft.contact, [key]: value || undefined}});
+  const setContact = (key: 'email' | 'instagram' | 'fivehundredpx', value: string) => set({contact: {...draft.contact, [key]: value || undefined}});
 
   return (
     <Page
@@ -110,6 +110,7 @@ export function SiteSettings() {
           <Grid columns={{minWidth: 240}} gap={3}>
             <TextInput label="Email" type="email" isOptional value={draft.contact.email ?? ''} onChange={(v) => setContact('email', v)} htmlName="contact.email" />
             <TextInput label="Instagram" isOptional placeholder="@handle or link" value={draft.contact.instagram ?? ''} onChange={(v) => setContact('instagram', v)} htmlName="contact.instagram" />
+            <TextInput label="500px" isOptional placeholder="user name or link" value={draft.contact.fivehundredpx ?? ''} onChange={(v) => setContact('fivehundredpx', v)} htmlName="contact.fivehundredpx" />
           </Grid>
         </VStack>
       </Card>

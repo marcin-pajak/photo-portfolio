@@ -119,8 +119,8 @@ The photo sits in the same organic frame as the gallery covers (upright), and th
 text is split into sections, Bio and Contact, separated by a short green stroke.
 On a phone the order is title, bio, photo, contact, which is also the source order;
 on wide screens the photo moves to its own column.
-Contact appears only when an email or Instagram is set in the back panel; the
-Instagram field accepts a handle or a full profile link.
+Contact appears only when an email, Instagram or 500px is set in the back panel; the
+Instagram and 500px fields accept a handle or a full profile link.
 **Email harvesting:** the address is not written whole in the HTML. The page carries a
 readable "name [at] domain" form and the two halves reversed; a small script builds
 the real link in the browser. That defeats simple harvesters, not ones that run

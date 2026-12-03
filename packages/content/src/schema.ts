@@ -179,6 +179,8 @@ export const Site = z.object({
     .object({
       email: z.string().optional(),
       instagram: z.string().optional(),
+      /** 500px profile: a user name or a full profile link. */
+      fivehundredpx: z.string().optional(),
     })
     .default({}),
 });
