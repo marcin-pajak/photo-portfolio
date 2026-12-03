@@ -1,6 +1,6 @@
 import {describe, expect, it} from 'vitest';
 import {
-  Credit, DEFAULT_QUERY, EMPTY_FACETS, Gallery, Id, Photo, toCard, facetCounts, filterPhotos, paginate, parseQuery, resolveGallery,
+  Credit, DEFAULT_QUERY, EMPTY_FACETS, Gallery, Id, Photo, toCard, facetCounts, filterPhotos, paginate, parseQuery, placeInGallery, resolveGallery,
   runQuery, slugify, sortPhotos, srcset, toQueryString, widthsFor, type PhotoCard, type Query,
 } from '../src/index.ts';
 
@@ -123,6 +123,23 @@ describe('galleries', () => {
   it('is hand-picked only when no filter is set', () => expect(ids(resolveGallery(gallery({include: ['d', 'b']}), photos))).toBe('bd'));
   it('puts pinned photos first, in order', () => {
     expect(ids(resolveGallery(gallery({filter: {types: ['landscape', 'travel']}, pinned: ['c', 'b']}), photos))).toBe('cba');
+  });
+  it('placing a photo by hand pins only as much of the order as the move needs', () => {
+    const order = ['a', 'b', 'c', 'd', 'e'];
+    expect(placeInGallery(order, [], 'd', 0)).toEqual(['d']); // to the front: one pin, the rest stay sorted
+    expect(placeInGallery(order, [], 'a', 2)).toEqual(['b', 'c', 'a']); // later: everything up to it
+    expect(placeInGallery(order, ['a', 'b', 'c'], 'c', 0)).toEqual(['c', 'a', 'b']); // within the pinned part
+    expect(placeInGallery(order, ['a', 'b'], 'e', 0)).toEqual(['e', 'a', 'b']); // earlier pins are kept
+    expect(placeInGallery(order, ['a'], 'c', 2)).toEqual(['a']); // dropped where it was: nothing changes
+    expect(placeInGallery(order, ['a'], 'x', 1)).toEqual(['a']); // not in the gallery
+    expect(placeInGallery(order, [], 'a', 99)).toEqual(['b', 'c', 'd', 'e', 'a']); // past the end
+  });
+  it('a hand-placed order is what the gallery then resolves to', () => {
+    const g = gallery({filter: {types: ['landscape', 'travel']}});
+    const order = resolveGallery(g, photos).map((p) => p.id);
+    const moved = order.at(-1)!;
+    const pinned = placeInGallery(order, [], moved, 0);
+    expect(resolveGallery(gallery({filter: {types: ['landscape', 'travel']}, pinned}), photos).map((p) => p.id)).toEqual([moved, ...order.slice(0, -1)]);
   });
 });
 

@@ -160,6 +160,49 @@ test('creates a gallery from a saved filter with a live preview', async () => {
   await expect(page.getByRole('link', {name: `Edit gallery Italy ${run}`})).toBeVisible();
 });
 
+test('arranges the photos of a gallery by hand, and goes back to the sort order', async () => {
+  const slug = `italy-${run}`;
+  await page.goto(`/#/galleries/${slug}`);
+  const list = page.getByRole('list', {name: 'Photos in this gallery, first to last'});
+  const rows = list.getByRole('listitem');
+  await expect(rows).toHaveCount(2);
+  const names = async () => (await rows.locator('img').evaluateAll((imgs) => imgs.map((i) => (i as HTMLImageElement).alt)));
+  const [first, second] = await names();
+
+  // Keyboard: the handle switches reorder mode on, arrows move the row, Escape ends it.
+  const handle = page.getByRole('button', {name: `Reorder 2. ${second}`});
+  await handle.focus();
+  await handle.press('Enter');
+  await page.keyboard.press('ArrowUp');
+  await page.keyboard.press('Escape');
+  await expect.poll(names).toEqual([second, first]);
+  await expect(rows.first()).toContainText('Placed by hand');
+  await expect(rows.nth(1)).toContainText('By sort order');
+  // The preview beside it shows the same order.
+  await expect(page.getByRole('list', {name: 'Gallery preview'}).getByRole('listitem').first()).toHaveAttribute('title', second!);
+
+  await page.getByRole('button', {name: 'Save', exact: true}).click();
+  await expect(toast(/Saved gallery/)).toBeVisible();
+  const pinned: string[] = readJson('galleries', `${slug}.json`).pinned;
+  expect(pinned).toHaveLength(1); // only the photo that was moved; the rest still follow the sort order
+
+  // Mouse: drag the first row's handle below the second row.
+  await rows.nth(1).scrollIntoViewIfNeeded();
+  const from = (await page.getByRole('button', {name: `Reorder 1. ${second}`}).boundingBox())!;
+  const below = (await rows.nth(1).boundingBox())!;
+  await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2 + 6, {steps: 3});
+  await page.mouse.move(from.x + from.width / 2, below.y + below.height - 6, {steps: 12});
+  await page.mouse.up();
+  await expect.poll(names).toEqual([first, second]);
+
+  await page.getByRole('button', {name: 'Back to sort order'}).click();
+  await expect(rows.first()).toContainText('By sort order');
+  await page.getByRole('button', {name: 'Save', exact: true}).click();
+  await expect.poll(() => readJson('galleries', `${slug}.json`).pinned).toEqual([]);
+});
+
 test('edits a category label', async () => {
   await page.goto('/#/categories');
   await page.getByRole('radio', {name: /^Countries/}).click();

@@ -209,6 +209,27 @@ export function resolveGallery<T extends PhotoCard>(gallery: Gallery, photos: re
   return [...pinned, ...sorted.filter((p) => !rank.has(p.id))];
 }
 
+/**
+ * A photo moved by hand to a new place in a gallery: returns the new `pinned`
+ * list. Only as much of the order as the move needs is pinned (everything up
+ * to the moved photo, and whatever was pinned before); the photos after that
+ * keep following the gallery's sort order, as will photos added later.
+ *
+ * `order` is the gallery as it is shown now (see resolveGallery).
+ */
+export function placeInGallery(order: readonly string[], pinned: readonly string[], id: string, to: number): string[] {
+  const from = order.indexOf(id);
+  if (from < 0) return [...pinned];
+  const next = order.filter((x) => x !== id);
+  const at = Math.max(0, Math.min(to, next.length));
+  next.splice(at, 0, id);
+  if (at === from) return [...pinned];
+  // Keep everything up to the moved photo, and up to the last photo that was already pinned.
+  const wasPinned = new Set(pinned);
+  const lastPinned = next.reduce((last, x, i) => (wasPinned.has(x) ? i : last), -1);
+  return next.slice(0, Math.max(at, lastPinned) + 1);
+}
+
 export function galleryCover<T extends PhotoCard>(gallery: Gallery, resolved: readonly T[]): T | undefined {
   return resolved.find((p) => p.id === gallery.cover) ?? resolved[0];
 }
