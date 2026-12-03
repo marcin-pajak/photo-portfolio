@@ -34,7 +34,14 @@ const emailParts = {
 
 <Base lang={lang} title={t.about.title} description={paragraphs[0]} image={photo}>
   <div class="wrap page">
+    {/* Source order is the reading order on a phone: title, bio, photo, contact.
+        On wide screens the photo moves to its own column beside the text. */}
     <div class="about">
+      <h1 class="about__title">{heading}</h1>
+      <section class="about__section about__bio" aria-labelledby="bio-heading">
+        <h2 id="bio-heading" class="pebble-heading">{t.about.bio}</h2>
+        <div class="prose">{paragraphs.map((p) => <p>{p}</p>)}</div>
+      </section>
       {
         photo && (
           <div class="organic about__photo">
@@ -44,35 +51,28 @@ const emailParts = {
           </div>
         )
       }
-      <div class="about__text">
-        <h1>{heading}</h1>
-        <section class="about__section" aria-labelledby="bio-heading">
-          <h2 id="bio-heading" class="pebble-heading">{t.about.bio}</h2>
-          <div class="prose">{paragraphs.map((p) => <p>{p}</p>)}</div>
-        </section>
-        {
-          hasContact && (
-            <section class="about__section" aria-labelledby="contact-heading">
-              <OrganicRule short />
-              <h2 id="contact-heading" class="pebble-heading">{t.about.contact}</h2>
-              <ul class="about__contact">
-                {site.contact.email && (
-                  <li>
-                    <span>{t.about.email}</span>
-                    <span class="about__email" data-u={emailParts.user} data-d={emailParts.domain}>{emailParts.readable}</span>
-                  </li>
-                )}
-                {instagram && (
-                  <li>
-                    <span>Instagram</span>
-                    <a class="quiet-link" href={`https://www.instagram.com/${instagram}/`} rel="me noopener">@{instagram}</a>
-                  </li>
-                )}
-              </ul>
-            </section>
-          )
-        }
-      </div>
+      {
+        hasContact && (
+          <section class="about__section about__contact-section" aria-labelledby="contact-heading">
+            <OrganicRule short />
+            <h2 id="contact-heading" class="pebble-heading">{t.about.contact}</h2>
+            <ul class="about__contact">
+              {site.contact.email && (
+                <li>
+                  <span>{t.about.email}</span>
+                  <span class="about__email" data-u={emailParts.user} data-d={emailParts.domain}>{emailParts.readable}</span>
+                </li>
+              )}
+              {instagram && (
+                <li>
+                  <span>Instagram</span>
+                  <a class="quiet-link" href={`https://www.instagram.com/${instagram}/`} rel="me noopener">@{instagram}</a>
+                </li>
+              )}
+            </ul>
+          </section>
+        )
+      }
     </div>
   </div>
 </Base>

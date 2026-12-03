@@ -1287,12 +1287,39 @@ main {
 
 .about {
   display: grid;
-  gap: clamp(2rem, 5vw, 5rem);
+  row-gap: clamp(1.5rem, 3vw, 2.25rem);
+  column-gap: clamp(2rem, 5vw, 5rem);
   align-items: start;
 }
+/* Wide screens: the photo takes the left column, the text stacks on the right. */
 @media (min-width: 56em) {
   .about {
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-areas:
+      'photo title'
+      'photo bio'
+      'photo contact'
+      'photo .';
+    grid-template-rows: auto auto auto 1fr;
+  }
+  .about__title {
+    grid-area: title;
+  }
+  .about__bio {
+    grid-area: bio;
+  }
+  .about__photo {
+    grid-area: photo;
+  }
+  .about__contact-section {
+    grid-area: contact;
+  }
+}
+/* On a phone the photo sits between the bio and the contact details, a little narrower than the text. */
+@media (max-width: 55.99em) {
+  .about__photo {
+    width: min(100%, 24rem);
+    justify-self: center;
   }
 }
 /* The portrait sits in the same organic frame as the gallery covers, upright. */
@@ -1301,10 +1328,6 @@ main {
 }
 .about__photo .pic {
   aspect-ratio: 4 / 5;
-}
-.about__text {
-  display: grid;
-  gap: clamp(1.5rem, 3vw, 2.25rem);
 }
 /* Sections of text, each after the first introduced by a short green stroke. */
 .about__section {

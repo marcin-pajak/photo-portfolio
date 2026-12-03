@@ -40,3 +40,25 @@ test('mobile: the name is centred with one header button on each side, and nothi
   await page.locator('[data-saver-toggle]').click();
   await expect(page.locator('[data-saver-toggle]')).toHaveAttribute('aria-pressed', 'true');
 });
+
+test('mobile: About reads title, bio, photo, contact; Photos keeps sorting beside the count', async ({page, isMobile}) => {
+  test.skip(!isMobile, 'mobile layout check');
+  await page.goto('/en/about/');
+  const top = async (selector: string) => (await page.locator(selector).first().boundingBox())!.y;
+  const order = [await top('.about__title'), await top('.about__bio'), await top('.about__photo')];
+  if (await page.locator('.about__contact-section').count()) order.push(await top('.about__contact-section'));
+  expect(order).toEqual([...order].sort((a, b) => a - b));
+  expect(new Set(order).size).toBe(order.length);
+
+  await page.goto('/en/photos/?country=italy');
+  await expect(page.locator('.masonry[data-ready]')).toBeVisible();
+  const box = async (selector: string) => (await page.locator(selector).first().boundingBox())!;
+  const tabs = await box('.explorer__tabs');
+  const count = await box('.explorer__count');
+  const sort = await box('.explorer__sort');
+  const chips = await box('.explorer__active');
+  expect(sort.y).toBeGreaterThan(tabs.y + tabs.height); // no longer above the tabs
+  expect(Math.abs(sort.y + sort.height / 2 - (count.y + count.height / 2))).toBeLessThan(12); // same row as the count
+  expect(sort.x).toBeGreaterThan(count.x + count.width);
+  expect(chips.y).toBeGreaterThan(count.y + count.height - 1); // active filters on the next row
+});

@@ -97,6 +97,8 @@ The Photos archive keeps the regular four-column grid.
 
 The photo sits in the same organic frame as the gallery covers (upright), and the
 text is split into sections, Bio and Contact, separated by a short green stroke.
+On a phone the order is title, bio, photo, contact, which is also the source order;
+on wide screens the photo moves to its own column.
 Contact appears only when an email or Instagram is set in the back panel; the
 Instagram field accepts a handle or a full profile link.
 **Email harvesting:** the address is not written whole in the HTML. The page carries a
@@ -138,7 +140,8 @@ organic outline that opens a list of native checkboxes. Colour has two: ticking
 neither or both shows everything; the URL cannot express "both", so that state is
 kept on the page only. A choice
 that is off is an empty outlined box; on is filled green with a tick. There is no
-search inside the lists: the longest has about twenty entries. Sort is a native select.
+search inside the lists: the longest has about twenty entries. Sort is a native
+select at the end of the result row, beside the photo count, on every screen size.
 
 ## 4i. The header's edge dips under the name
 

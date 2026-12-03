@@ -138,16 +138,6 @@ export default function PhotoExplorer({photos, taxonomy, lang, membership}: Prop
             </label>
           ))}
         </div>
-        <label className="explorer__sort">
-          <span className="visually-hidden">{t.sort}</span>
-          <select value={query.sort} onChange={(e) => update({sort: e.target.value as Sort})}>
-            {SORTS.map((s) => (
-              <option key={s} value={s}>
-                {t.sorts[s]}
-              </option>
-            ))}
-          </select>
-        </label>
         {/* The same brush stroke as on gallery pages; the tabs stand on it. */}
         <svg className="explorer__rule" viewBox={RULE_VIEWBOX} preserveAspectRatio="none" aria-hidden="true" focusable="false">
           <path d={RULE_PATH} />
@@ -197,6 +187,17 @@ export default function PhotoExplorer({photos, taxonomy, lang, membership}: Prop
             </li>
           </ul>
         )}
+        {/* Sorting belongs with the results: it sits at the end of this row on every screen size. */}
+        <label className="explorer__sort">
+          <span className="visually-hidden">{t.sort}</span>
+          <select value={query.sort} onChange={(e) => update({sort: e.target.value as Sort})}>
+            {SORTS.map((s) => (
+              <option key={s} value={s}>
+                {t.sorts[s]}
+              </option>
+            ))}
+          </select>
+        </label>
       </div>
 
       <div className="explorer__results" id="photo-results" tabIndex={-1}>
