@@ -181,6 +181,19 @@ pinned header would cover a large share of it. The threshold is in em, so it
 responds to browser zoom and to enlarged text. Phones in landscape get the same
 behaviour, which suits their short screens.
 
+## 4k. Arranging a gallery by hand
+
+A gallery's photos follow its sort order until the owner places one. In the back
+panel's gallery editor the Order list can be dragged by its handles (mouse, touch, or
+the keyboard: the handle, then arrow keys). A move pins the moved photo and the ones
+before it, in that order, and no more: the photos after it keep following the sort
+order, and so do photos that join the gallery later through its filter. "Back to sort
+order" clears the pins. This reuses the existing `pinned` field, so the public site
+and the gallery files did not change; the separate "Pinned to the front" picker was
+replaced by the list.
+**Cost:** to move one photo into the middle of a long gallery, everything before it
+becomes fixed, so a photo added later that would sort among those lands after them.
+
 ## 5. Handwritten quote without a font download or JavaScript
 
 The quote is drawn at build time and animated by the SVG itself; the real text stays
