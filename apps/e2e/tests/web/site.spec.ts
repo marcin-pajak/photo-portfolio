@@ -259,6 +259,16 @@ test.describe('SEO', () => {
     expect(xml.match(/<url>/g)!.length).toBeGreaterThanOrEqual(photos.length * 2);
   });
 
+  test('robots.txt names the sitemap with an absolute URL that resolves', async ({request}) => {
+    const robots = await (await request.get('/robots.txt')).text();
+    const line = /^Sitemap: (\S+)$/m.exec(robots);
+    expect(line, robots).not.toBeNull();
+    const url = new URL(line![1]!); // throws unless absolute
+    expect(url.protocol).toMatch(/^https?:$/);
+    expect(url.pathname).toBe('/sitemap-index.xml');
+    expect((await request.get(url.pathname)).ok()).toBe(true);
+  });
+
   test('photo pages expose structured data', async ({page}) => {
     await page.goto(`/en/photos/${photos[0]!.id}/`);
     const raw = (await page.locator('script[type="application/ld+json"]').textContent())!;
