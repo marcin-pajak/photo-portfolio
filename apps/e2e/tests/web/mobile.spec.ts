@@ -135,9 +135,9 @@ test('mobile: on a photo page, swiping the photo loads the neighbouring page; a 
   await swipeTo('right', first);
   await page.waitForTimeout(1500); // settled, so the next swipe certainly reaches the photo
   await swipePhoto('right'); // the first photo has no previous one
-  await page.waitForTimeout(300);
-  await expect(page).toHaveURL(first);
   await expect(page.locator('dialog.photo-full')).toBeHidden(); // a swipe is not a tap
+  await page.waitForTimeout(500);
+  await expect(page).toHaveURL(first);
   await page.locator('.photo-view__image img').tap();
   await expect(page.locator('dialog.photo-full')).toBeVisible();
 });

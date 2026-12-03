@@ -206,7 +206,10 @@ const landscape = photo.image.width >= photo.image.height;
         const dy = e.clientY - start.y;
         start = null;
         if (Math.abs(dx) > Math.max(56, el.clientWidth * 0.2) && Math.abs(dx) > Math.abs(dy) * 1.5) {
-          swiped = true; // the click that follows must not also open or close full screen
+          // The click that follows must not also open or close full screen. Only
+          // that click: the mark is dropped right after, not left for the next touch to clear.
+          swiped = true;
+          setTimeout(() => (swiped = false), 350);
           go(dx < 0 ? 'next' : 'prev');
         }
       });
