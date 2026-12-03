@@ -108,6 +108,21 @@ test('mobile: swiping the photo turns the page; short swipes and the ends of the
   await expect.poll(() => page.locator('.viewer__slide').evaluate((el) => (el as HTMLElement).style.transform)).toBe('');
 });
 
+test('mobile: the two links on the home photo are stacked, with the photo title beside them', async ({page, isMobile}) => {
+  test.skip(!isMobile, 'mobile layout check');
+  for (const lang of ['en', 'pl']) {
+    await page.goto(`/${lang}/`);
+    const links = await page.locator('.hero__links a').evaluateAll((els) => els.map((e) => e.getBoundingClientRect().toJSON()));
+    expect(links).toHaveLength(2);
+    expect(links[1].top).toBeGreaterThanOrEqual(links[0].bottom); // one under the other
+    expect(Math.abs(links[1].left - links[0].left)).toBeLessThan(1);
+    const caption = (await page.locator('.hero__caption').boundingBox())!;
+    const group = (await page.locator('.hero__links').boundingBox())!;
+    expect(caption.x).toBeGreaterThanOrEqual(group.x + group.width); // beside the links, not overlapping
+    expect(caption.y + caption.height).toBeLessThanOrEqual(group.y + group.height + 1); // and not on a row below them
+  }
+});
+
 test('mobile: a tap on the photo goes full screen, and sideways the photo uses the whole height', async ({page, isMobile}) => {
   test.skip(!isMobile, 'touch layout check');
   await page.goto('/en/photos/');
