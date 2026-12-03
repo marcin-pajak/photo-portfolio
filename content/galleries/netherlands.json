@@ -1,0 +1,30 @@
+{
+  "slug": "netherlands",
+  "title": {
+    "en": "Netherlands",
+    "pl": "Holandia"
+  },
+  "description": {
+    "en": "Water, windmills and long exposures around Amsterdam.",
+    "pl": "Woda, wiatraki i długie naświetlania wokół Amsterdamu."
+  },
+  "cover": "windmills-before-dawn",
+  "filter": {
+    "types": [],
+    "countries": [
+      "netherlands"
+    ],
+    "tags": [],
+    "years": [],
+    "color": null,
+    "favorites": false
+  },
+  "include": [],
+  "exclude": [],
+  "sort": "newest",
+  "pinned": [
+    "windmills-before-dawn"
+  ],
+  "order": 4,
+  "published": true
+}
