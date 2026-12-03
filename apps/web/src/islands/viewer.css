@@ -296,6 +296,11 @@
   }
 }
 
+/* On the photo page the arrows are links to the neighbouring pages. */
+a.viewer__nav {
+  text-decoration: none;
+}
+
 /* The photo page's own full-screen view: just the stage, no details. */
 .photo-full .viewer__pic {
   width: min(100cqw, 100cqh * var(--ratio));

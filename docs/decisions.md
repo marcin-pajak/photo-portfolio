@@ -75,7 +75,9 @@ that works everywhere (iPhones have no full-screen mode for web pages); where th
 browser does offer one, it is switched on too. Escape leaves full screen first and
 closes the dialog on the next press.
 The photo's own page has the same full-screen view (a small script and a native
-dialog; that page uses no framework code).
+dialog; that page uses no framework code). Its arrows, the arrow keys and a swipe load
+the neighbouring photo's page with `#full` in the address, so full screen carries over
+from page to page and survives a reload; leaving full screen removes the marker.
 **Touch:** the photo follows the finger sideways and turns the page past a fifth of
 the screen's width, springing back otherwise and resisting at the ends of the set.
 A swipe may begin on the arrow buttons, which sit at the screen edges on a phone.
