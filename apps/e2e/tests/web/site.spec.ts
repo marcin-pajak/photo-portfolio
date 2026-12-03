@@ -1,5 +1,5 @@
 import {expect, test} from '@playwright/test';
-import {galleries, photos, site} from './content';
+import {galleries, photos, site, newest} from './content';
 
 test.describe('home', () => {
   test('shows the hero photo, the quote and the main navigation', async ({page}) => {
@@ -206,6 +206,63 @@ test.describe('pages', () => {
     await expect(page.locator('.photo-view img')).toHaveAttribute('alt', p.title.en);
     await expect(page.locator('.chip').first()).toBeVisible();
     await expect(page.locator('.credit')).toContainText('Photo:');
+  });
+
+  test('a photo page can show its photo full screen, from the button or the photo itself', async ({page}) => {
+    const p = photos[0]!;
+    await page.goto(`/en/photos/${p.id}/`);
+    const full = page.locator('dialog.photo-full');
+    await expect(full).toBeHidden();
+    const small = (await page.locator('.photo-view__image img').boundingBox())!;
+
+    await page.getByRole('button', {name: 'Full screen', exact: true}).click();
+    await expect(full).toBeVisible();
+    const img = full.locator('img');
+    await expect(img).toHaveAttribute('alt', p.title.en);
+    await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
+    const big = (await img.boundingBox())!;
+    const view = page.viewportSize()!;
+    expect(big.width * big.height).toBeGreaterThan(small.width * small.height);
+    expect(big.width >= view.width - 1 || big.height >= view.height - 1).toBe(true);
+    await expect(full.getByRole('button', {name: 'Exit full screen'})).toBeFocused();
+
+    await page.keyboard.press('Escape');
+    await expect(full).toBeHidden();
+    await expect(page.getByRole('button', {name: 'Full screen', exact: true})).toBeFocused();
+
+    // The photo itself opens it too, and a click on it closes it again.
+    await page.locator('.photo-view__image img').click();
+    await expect(full).toBeVisible();
+    await full.locator('.viewer__slide').click();
+    await expect(full).toBeHidden();
+  });
+
+  test('full screen on a photo page: arrows load the neighbouring page and stay full screen', async ({page}) => {
+    const [first, second] = newest; // photo pages are ordered newest first
+    await page.goto(`/en/photos/${first!.id}/`);
+    const full = page.locator('dialog.photo-full');
+    await page.getByRole('button', {name: 'Full screen', exact: true}).click();
+    await expect(full).toBeVisible();
+    await expect(page).toHaveURL(/#full$/);
+    // The first photo has no previous one.
+    await expect(full.locator('a[rel="prev"]')).toHaveCount(0);
+
+    await page.keyboard.press('ArrowRight');
+    await expect(page).toHaveURL(new RegExp(`/en/photos/${second!.id}/#full$`));
+    await expect(full).toBeVisible(); // still full screen on the new page
+    await expect(full.locator('img')).toHaveAttribute('alt', second!.title.en);
+    await expect(full.getByRole('button', {name: 'Exit full screen'})).toBeFocused();
+
+    await full.locator('a[rel="prev"]').click();
+    await expect(page).toHaveURL(new RegExp(`/en/photos/${first!.id}/#full$`));
+    await expect(full).toBeVisible();
+
+    // Leaving full screen clears the marker, so a reload shows the normal page.
+    await page.keyboard.press('Escape');
+    await expect(full).toBeHidden();
+    await expect(page).not.toHaveURL(/#full/);
+    await page.reload();
+    await expect(full).toBeHidden();
   });
 
   test('prints and about render', async ({page}) => {

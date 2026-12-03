@@ -250,6 +250,47 @@ test.describe('photo dialog', () => {
     await expect(page).toHaveURL(/\/en\/photos\/[a-z0-9-]+\/$/);
   });
 
+  test('full screen: the photo takes the whole dialog; Escape leaves it first, then closes', async ({page}) => {
+    await visit(page, '/en/photos/');
+    await tiles(page).first().getByRole('link').click();
+    const dialog = page.getByRole('dialog');
+    await expect(page.locator('dialog.is-settled')).toBeVisible();
+    const photo = dialog.locator('.viewer__pic');
+    const before = (await photo.boundingBox())!;
+
+    await dialog.getByRole('button', {name: 'Full screen'}).click();
+    await expect(page.locator('dialog')).toHaveAttribute('data-full', 'true');
+    await expect(dialog.locator('.viewer__side')).toBeHidden();
+    const after = (await photo.boundingBox())!;
+    expect(after.width * after.height).toBeGreaterThan(before.width * before.height);
+    const view = page.viewportSize()!;
+    // It touches two opposite edges of the window: nothing else takes space.
+    expect(after.width >= view.width - 1 || after.height >= view.height - 1).toBe(true);
+    await expect(dialog.getByRole('button', {name: 'Exit full screen'})).toBeFocused();
+
+    // Arrows still turn the page in full screen.
+    await page.keyboard.press('ArrowRight');
+    await expect(page).toHaveURL(new RegExp(`/en/photos/${favourites[1]!.id}/$`));
+    await expect(page.locator('dialog')).toHaveAttribute('data-full', 'true');
+
+    await page.keyboard.press('Escape');
+    await expect(page.locator('dialog')).not.toHaveAttribute('data-full', 'true');
+    await expect(dialog).toBeVisible();
+    await expect(dialog.locator('.viewer__side')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+  });
+
+  test('clicking the photo itself switches full screen on and off', async ({page}) => {
+    await visit(page, '/en/photos/');
+    await tiles(page).first().getByRole('link').click();
+    await expect(page.locator('dialog.is-settled')).toBeVisible();
+    await page.locator('.viewer__slide').click();
+    await expect(page.locator('dialog')).toHaveAttribute('data-full', 'true');
+    await page.locator('.viewer__slide').click();
+    await expect(page.locator('dialog')).not.toHaveAttribute('data-full', 'true');
+  });
+
   test('modified clicks keep working as ordinary links', async ({page, context}) => {
     await visit(page, '/en/photos/');
     const [popup] = await Promise.all([

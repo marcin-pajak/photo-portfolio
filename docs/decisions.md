@@ -69,6 +69,19 @@ While the dialog is open the address is the photo's own URL: opening pushes one
 history entry, arrows replace it, and closing goes back. Closing is always driven
 by the browser's history event, so the Close button, Escape and the Back button
 are one code path. Reloading or sharing the address gives the real page.
+**Full screen:** a button in the corner, or a tap or click on the photo, hides the
+details and gives the photo the whole screen on a dark ground. It is a layout change
+that works everywhere (iPhones have no full-screen mode for web pages); where the
+browser does offer one, it is switched on too. Escape leaves full screen first and
+closes the dialog on the next press.
+The photo's own page has the same full-screen view (a small script and a native
+dialog; that page uses no framework code). Its arrows, the arrow keys and a swipe load
+the neighbouring photo's page with `#full` in the address, so full screen carries over
+from page to page and survives a reload; leaving full screen removes the marker.
+**Touch:** the photo follows the finger sideways and turns the page past a fifth of
+the screen's width, springing back otherwise and resisting at the ends of the set.
+A swipe may begin on the arrow buttons, which sit at the screen edges on a phone.
+On a phone held sideways the photo gets the full height of the screen.
 **Costs:** no pinch-zoom (the previous lightbox had it); a filtered view can no
 longer be shared with a photo open in it, only the list or the photo.
 **Detail worth knowing:** after reloading a photo address that was opened as a

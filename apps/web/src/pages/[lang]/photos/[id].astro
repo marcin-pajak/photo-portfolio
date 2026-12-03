@@ -9,6 +9,8 @@ import Picture from '../../../components/Picture.astro';
 import PhotoDetails from '../../../components/PhotoDetails';
 import {content, membership} from '../../../lib/content';
 import {href, ui} from '../../../i18n/ui';
+// The full-screen view shares the dialog's look (dark ground, pebble buttons).
+import '../../../islands/viewer.css';
 
 export function getStaticPaths() {
   const ordered = sortPhotos(content().photos, 'newest');
@@ -59,7 +61,7 @@ const landscape = photo.image.width >= photo.image.height;
   <div class="wrap page">
     <p><a class="text-link" href={href(lang, '/photos/')}>← {t.photo.back}</a></p>
     <article class="photo-view" style="margin-top: var(--spacing-5)">
-      <div class="photo-view__image">
+      <div class="photo-view__image" data-full-open title={t.photo.fullscreen}>
         <Picture
           id={photo.id}
           image={photo.image}
@@ -69,9 +71,35 @@ const landscape = photo.image.width >= photo.image.height;
           saverMaxWidth={1280}
           eager
         />
+        <button type="button" class="viewer__nav viewer__full" data-full-open aria-label={t.photo.fullscreen}>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg>
+        </button>
       </div>
       <PhotoDetails photo={toCard(photo)} lang={lang} taxonomy={taxonomy} galleries={galleries} />
     </article>
+    {/* Full screen: the photo alone on a dark ground. A native dialog, so the page
+        behind is inert and Escape closes it. Its image only loads when it is opened. */}
+    <dialog class="viewer photo-full" data-full aria-label={`${title}: ${t.photo.fullscreen}`}>
+      <div class="viewer__stage">
+        <button type="button" class="viewer__nav viewer__full" data-full-close aria-label={t.photo.exitFullscreen}>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"></path></svg>
+        </button>
+        <div class="viewer__slide" data-full-close style={`--ratio:${photo.image.width / photo.image.height}`}>
+          <Picture id={photo.id} image={photo.image} alt={title} sizes="100vw" maxWidth={2560} saverMaxWidth={1280} class="viewer__pic" />
+        </div>
+        {/* The neighbouring photos' pages, opened straight into full screen (#full). */}
+        {prev && (
+          <a class="viewer__nav viewer__nav--prev" href={`${href(lang, `/photos/${prev.id}/`)}#full`} rel="prev" aria-label={`${t.photo.prev}: ${localize(prev.title, lang)}`}>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+          </a>
+        )}
+        {next && (
+          <a class="viewer__nav viewer__nav--next" href={`${href(lang, `/photos/${next.id}/`)}#full`} rel="next" aria-label={`${t.photo.next}: ${localize(next.title, lang)}`}>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+          </a>
+        )}
+      </div>
+    </dialog>
     <nav class="pager" aria-label={t.photos.pagination}>
       {prev ? <a href={href(lang, `/photos/${prev.id}/`)} rel="prev">← <span class="visually-hidden">{t.photo.prev}: </span>{localize(prev.title, lang)}</a> : <span />}
       {next ? <a href={href(lang, `/photos/${next.id}/`)} rel="next"><span class="visually-hidden">{t.photo.next}: </span>{localize(next.title, lang)} →</a> : <span />}
@@ -88,4 +116,63 @@ const landscape = photo.image.width >= photo.image.height;
   window.addEventListener('popstate', () => {
     if (window.location.pathname !== loaded) window.location.reload();
   });
+
+  // Full screen for the photo. The button, or a click on the photo, opens it;
+  // the button, a click on the photo, or Escape closes it.
+  const full = document.querySelector<HTMLDialogElement>('dialog.photo-full');
+  if (full) {
+    const opener = document.querySelector<HTMLButtonElement>('button[data-full-open]');
+    // "#full" in the address means "show this photo full screen". It lets the
+    // arrows carry full screen from one photo's page to the next, and survives a reload.
+    const setHash = (on: boolean) => history.replaceState(history.state, '', `${location.pathname}${location.search}${on ? '#full' : ''}`);
+    const open = (byUser = true) => {
+      if (full.open) return;
+      full.showModal();
+      full.querySelector<HTMLButtonElement>('button[data-full-close]')?.focus();
+      setHash(true);
+      // Real full screen too, where the browser has it (not on iPhone). Browsers
+      // only allow it in answer to a click or key press, so not when arriving by link.
+      if (byUser) full.requestFullscreen?.().catch(() => {});
+    };
+    const close = () => {
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      if (full.open) full.close();
+    };
+    const turn = (rel: 'prev' | 'next') => {
+      const link = full.querySelector<HTMLAnchorElement>(`a[rel="${rel}"]`);
+      if (link) location.href = link.href;
+    };
+    if (location.hash === '#full') open(false);
+    full.addEventListener('keydown', (e) => {
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.key === 'ArrowLeft') turn('prev');
+      else if (e.key === 'ArrowRight') turn('next');
+    });
+    // A sideways swipe turns the page as well.
+    let start: {x: number; y: number} | null = null;
+    full.addEventListener('pointerdown', (e) => {
+      start = e.pointerType === 'mouse' ? null : {x: e.clientX, y: e.clientY};
+    });
+    full.addEventListener('pointerup', (e) => {
+      if (!start) return;
+      const dx = e.clientX - start.x;
+      const dy = e.clientY - start.y;
+      start = null;
+      if (Math.abs(dx) > Math.max(56, innerWidth * 0.2) && Math.abs(dx) > Math.abs(dy) * 1.5) {
+        swiped = true;
+        turn(dx < 0 ? 'next' : 'prev');
+      }
+    });
+    let swiped = false;
+    for (const el of document.querySelectorAll('[data-full-open]')) el.addEventListener('click', () => open());
+    for (const el of full.querySelectorAll('[data-full-close]')) el.addEventListener('click', () => !swiped && close());
+    full.addEventListener('close', () => {
+      setHash(false);
+      opener?.focus();
+    });
+    // Leaving the browser's full screen (its own Escape) closes ours as well.
+    document.addEventListener('fullscreenchange', () => {
+      if (!document.fullscreenElement && full.open) full.close();
+    });
+  }
 </script>

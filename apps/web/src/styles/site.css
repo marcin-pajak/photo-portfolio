@@ -1206,6 +1206,11 @@ main {
     align-items: start;
   }
 }
+/* The photo is the way into full screen: the button sits in its corner. */
+.photo-view__image {
+  position: relative;
+  cursor: zoom-in;
+}
 .photo-view__image .pic {
   border-radius: var(--radius-inner);
   max-height: 86dvh;
