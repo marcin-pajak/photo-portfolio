@@ -1,0 +1,45 @@
+{
+  "id": "brooklyn-bridge",
+  "file": "brooklyn-bridge.jpg",
+  "title": {
+    "en": "Brooklyn Bridge",
+    "pl": "Most Brookliński"
+  },
+  "description": {
+    "en": "Cables and walkway lead towards the towers.",
+    "pl": "Liny i kładka prowadzą ku wieżom."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "united-states",
+  "region": "New York",
+  "year": 2016,
+  "takenAt": "2016-09-09T09:43:28",
+  "color": "bw",
+  "tags": [
+    "architecture",
+    "cities",
+    "people"
+  ],
+  "favorite": true,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:35:11.219Z",
+  "image": {
+    "width": 2400,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAADQBACdASoSABgAPu1ur1IppiQiqAgBMB2JaQAAKTJJuYU2j3U03SbAKdiHkKD8AAD8sKejsq0WyI0AGTUhijhfNSXq53A8YuFZomaInawZF5hYl8+scbDmoj8ZlKNy5oUXuEvssJLW0XihqBcAIdAjG+kQ4OPNZ0UPppN33K4VwHnu3k7JRAm0g6su8WjR+GMklmTLZUq12jENzNvVyLMbJy4ni0NN0gAAAA==",
+    "dominant": "#a8a8a8"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "12 mm",
+    "aperture": "f/10",
+    "shutter": "1/320 s",
+    "iso": 200
+  }
+}

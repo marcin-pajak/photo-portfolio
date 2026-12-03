@@ -1,0 +1,44 @@
+{
+  "id": "before-sunrise",
+  "file": "before-sunrise.jpg",
+  "title": {
+    "en": "Before sunrise",
+    "pl": "Przed wschodem słońca"
+  },
+  "description": {
+    "en": "Poplars and rocks reflected in the still water.",
+    "pl": "Topole i kamienie odbite w spokojnej wodzie."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "italy",
+  "region": "Lago di Chiusi",
+  "year": 2023,
+  "takenAt": "2023-05-11T06:33:25",
+  "color": "color",
+  "tags": [
+    "lake",
+    "sunrise"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:35:03.345Z",
+  "image": {
+    "width": 3200,
+    "height": 2247,
+    "lqip": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAAAQBACdASoYABEAPu1mqk2ppaQiMAgBMB2JZQC/OB6HLtJz3HKDJQsbIAD+6U6RncdLlpHY65I8ZJsJ12ItVhVtA9AtmafgDAdrjJoMTQyfP5OYWymQydyog2YL/7HnqPAChCOYdszFZpgA",
+    "dominant": "#180808"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "13 mm",
+    "aperture": "f/11",
+    "shutter": "8 s",
+    "iso": 200
+  }
+}

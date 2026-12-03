@@ -1,0 +1,44 @@
+{
+  "id": "slot-canyon",
+  "file": "slot-canyon.jpg",
+  "title": {
+    "en": "Slot canyon",
+    "pl": "Szczelinowy kanion"
+  },
+  "description": {
+    "en": "Layered sandstone walls narrow towards the light.",
+    "pl": "Warstwowe ściany piaskowca zwężają się ku światłu."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "united-states",
+  "region": "Utah",
+  "year": 2017,
+  "takenAt": "2017-06-18T23:21:01",
+  "color": "color",
+  "tags": [
+    "canyon",
+    "desert"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:35:07.057Z",
+  "image": {
+    "width": 2400,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAACwBQCdASoSABgAPu1urlKppiQiqAgBMB2JZAC7M47BtgLYF7zIIjRDT6n1zkaqiuFF9CwLA4AA/sI2LUcKm96IJG6fzLANgZx29ucUqYb9Z/Aa2CAjNUk6QWucZa8ZWxuszLBBbmGQ4ZnIy5wQi1g7Pb+D0nYruRyXyt1sBtTYdcRtLqWcGZ3GTKleDDyL9ztV2Bhzti7CkzCT3X8NxoM16ToWtzX9S3GKAv1M8IAEpCAA",
+    "dominant": "#180808"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "12 mm",
+    "aperture": "f/5.6",
+    "shutter": "1/80 s",
+    "iso": 200
+  }
+}

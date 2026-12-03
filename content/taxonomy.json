@@ -14,6 +14,14 @@
     }
   },
   "countries": {
+    "china": {
+      "en": "China",
+      "pl": "Chiny"
+    },
+    "finland": {
+      "en": "Finland",
+      "pl": "Finlandia"
+    },
     "greece": {
       "en": "Greece",
       "pl": "Grecja"
@@ -22,9 +30,17 @@
       "en": "Iceland",
       "pl": "Islandia"
     },
+    "indonesia": {
+      "en": "Indonesia",
+      "pl": "Indonezja"
+    },
     "italy": {
       "en": "Italy",
       "pl": "Włochy"
+    },
+    "japan": {
+      "en": "Japan",
+      "pl": "Japonia"
     },
     "netherlands": {
       "en": "Netherlands",
@@ -33,9 +49,25 @@
     "poland": {
       "en": "Poland",
       "pl": "Polska"
+    },
+    "portugal": {
+      "en": "Portugal",
+      "pl": "Portugalia"
+    },
+    "thailand": {
+      "en": "Thailand",
+      "pl": "Tajlandia"
+    },
+    "united-states": {
+      "en": "United states",
+      "pl": "Stany Zjednoczone"
     }
   },
   "tags": {
+    "aerial": {
+      "en": "Aerial",
+      "pl": "Z lotu ptaka"
+    },
     "architecture": {
       "en": "Architecture",
       "pl": "Architektura"
@@ -59,6 +91,10 @@
     "countryside": {
       "en": "Countryside",
       "pl": "Wieś"
+    },
+    "desert": {
+      "en": "Desert",
+      "pl": "Pustynia"
     },
     "fog": {
       "en": "Fog",
@@ -84,6 +120,10 @@
       "en": "Mountains",
       "pl": "Góry"
     },
+    "night": {
+      "en": "Night",
+      "pl": "Noc"
+    },
     "people": {
       "en": "People",
       "pl": "Ludzie"
@@ -91,6 +131,10 @@
     "seascape": {
       "en": "Seascape",
       "pl": "Morze"
+    },
+    "street": {
+      "en": "Street",
+      "pl": "Ulica"
     },
     "sunrise": {
       "en": "Sunrise",

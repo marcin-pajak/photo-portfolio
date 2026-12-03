@@ -1,0 +1,45 @@
+{
+  "id": "calm-and-fire-in-thailand",
+  "file": "calm-and-fire-in-thailand.jpg",
+  "title": {
+    "en": "Calm and Fire in Thailand",
+    "pl": "Spokój i ogień w Tajlandii"
+  },
+  "description": {
+    "en": "A longtail boat at anchor under a pink evening sky.",
+    "pl": "Łódź longtail na kotwicy pod różowym wieczornym niebem."
+  },
+  "types": [
+    "landscape",
+    "travel"
+  ],
+  "country": "thailand",
+  "year": 2025,
+  "takenAt": "2025-03-13T01:30:45",
+  "color": "color",
+  "tags": [
+    "coast",
+    "seascape",
+    "sunset"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:35:14.701Z",
+  "image": {
+    "width": 3200,
+    "height": 1800,
+    "lqip": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAACwAwCdASoYAA0APu1mq04ppaQiMAgBMB2JYwCdAB6uJy6D1+3S0AD+gxgZmq6mtdMnfLTQdsw1UXVpPPn1Tgc6VerUcw44gw7B2uIWl3tSpzL/9lJ4MxpG046Et4kAAAA=",
+    "dominant": "#a898a8"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS R5",
+    "lens": "RF14-35mm F4 L IS USM",
+    "focalLength": "27 mm",
+    "aperture": "f/9",
+    "shutter": "1/2 s",
+    "iso": 320
+  }
+}

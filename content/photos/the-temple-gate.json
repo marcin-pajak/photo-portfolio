@@ -1,0 +1,45 @@
+{
+  "id": "the-temple-gate",
+  "file": "the-temple-gate.jpg",
+  "title": {
+    "en": "The temple gate",
+    "pl": "Brama świątyni"
+  },
+  "description": {
+    "en": "A brick gate almost taken back by the garden.",
+    "pl": "Ceglana brama niemal odzyskana przez ogród."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "indonesia",
+  "region": "Bali",
+  "year": 2018,
+  "takenAt": "2018-06-21T12:30:21",
+  "color": "color",
+  "tags": [
+    "architecture",
+    "forest",
+    "people"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:35:08.518Z",
+  "image": {
+    "width": 2400,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRuYAAABXRUJQVlA4INoAAACQBQCdASoSABgAPu1sq1EppaOiqAqpMB2JQBb3MY2K6hWeCCe1m6MTkTsyxzV4Kfc9thPKAADiZLT9bQ8ixkDRQT7Cn4KIJUpCRBaESa9EXN9eUCHaexOgZtMbWwjIzniLpcVPFCX6Lcq6bVFNKqvxT4df559lNj69GFItZHXt6Uy/VFa4STV/e3mLXOHOPpCndOsvqVujSif1ZzoaA+RfIRpjzCMc3CE9jxv52r86GShwmTQdDEmdYxZlHzF3eqIbk1XjEG66p7k3Ap2YFzBC0uBloOD5gqJIAA==",
+    "dominant": "#f8f8f8"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "40 mm",
+    "aperture": "f/5",
+    "shutter": "1/250 s",
+    "iso": 320
+  }
+}

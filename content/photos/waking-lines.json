@@ -1,0 +1,44 @@
+{
+  "id": "waking-lines",
+  "file": "waking-lines.jpg",
+  "title": {
+    "en": "Waking Lines: When the Sea and Sky Awaken",
+    "pl": "Budzące się linie: gdy morze i niebo wstają"
+  },
+  "description": {
+    "en": "Ripples in the sand at low tide, under a sky on fire.",
+    "pl": "Zmarszczki na piasku podczas odpływu, pod płonącym niebem."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "thailand",
+  "year": 2025,
+  "takenAt": "2025-03-14T01:26:49",
+  "color": "color",
+  "tags": [
+    "coast",
+    "seascape",
+    "sunset"
+  ],
+  "favorite": true,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:35:15.327Z",
+  "image": {
+    "width": 3200,
+    "height": 1800,
+    "lqip": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAADwAwCdASoYAA0APu1iqk2ppaQiMAgBMB2JQBdgBDfecZlbmvAqYRMAAP7u2MNeLhn2r1fUmSblhqI7KB2LQlNwIGhj/BWoi7DG6kcZhMuEl7O8fegGBphX9+wEOM5XhB/7zb5F4INgr0wV+oAz9j5rB6HqwAeCQAA=",
+    "dominant": "#483848"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS R5",
+    "lens": "RF14-35mm F4 L IS USM",
+    "focalLength": "14 mm",
+    "aperture": "f/10",
+    "shutter": "1 s",
+    "iso": 50
+  }
+}

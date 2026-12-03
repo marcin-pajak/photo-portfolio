@@ -8,7 +8,7 @@
     "en": "Waterfalls, black sand and ice under the midnight sun.",
     "pl": "Wodospady, czarny piasek i lód w słońcu o północy."
   },
-  "cover": "haifoss-waterfall",
+  "cover": "haifoss-in-the-mist",
   "filter": {
     "types": [],
     "countries": [
@@ -23,7 +23,8 @@
   "exclude": [],
   "sort": "newest",
   "pinned": [
-    "haifoss-waterfall"
+    "haifoss-waterfall",
+    "haifoss-and-buttercups"
   ],
   "order": 1,
   "published": true

@@ -1,0 +1,44 @@
+{
+  "id": "lago-di-chiusi-on-a-stormy-morning",
+  "file": "lago-di-chiusi-on-a-stormy-morning.jpg",
+  "title": {
+    "en": "Lago di Chiusi on a stormy morning",
+    "pl": "Lago di Chiusi w burzowy poranek"
+  },
+  "description": {
+    "en": "Trees catch the sun against a dark sky.",
+    "pl": "Drzewa łapią słońce na tle ciemnego nieba."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "italy",
+  "region": "Lago di Chiusi",
+  "year": 2023,
+  "takenAt": "2023-05-11T06:15:46",
+  "color": "color",
+  "tags": [
+    "lake",
+    "sunrise"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:35:02.382Z",
+  "image": {
+    "width": 2400,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAABwBACdASoSABgAPu1orFCppaQiqAqpMB2JZgB3wAGpBmsJAutaBK5D9fFOgAD54yLnsGCbz6LKrxHhzZCS4wZVd2GymN9q8y15jDL5QqVpjvvTihOImo2C8qXjU/VaTVJ3/NqSUJD9pWF8hZi+Qwg54rImD37UK7D04njhQySAAAAA",
+    "dominant": "#181818"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "17 mm",
+    "aperture": "f/13",
+    "shutter": "1/10 s",
+    "iso": 200
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "id": "waiting-for-sunrise",
+  "file": "waiting-for-sunrise.jpg",
+  "title": {
+    "en": "Waiting for sunrise",
+    "pl": "W oczekiwaniu na wschód słońca"
+  },
+  "description": {
+    "en": "A heron stands on the pier as mist rises from the lake.",
+    "pl": "Czapla stoi na pomoście, gdy mgła unosi się znad jeziora."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "italy",
+  "region": "Lago di Chiusi",
+  "year": 2023,
+  "takenAt": "2023-05-11T06:21:49",
+  "color": "color",
+  "tags": [
+    "lake",
+    "sunrise",
+    "fog"
+  ],
+  "favorite": true,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:35:02.919Z",
+  "image": {
+    "width": 3200,
+    "height": 1738,
+    "lqip": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAAAwBACdASoYAA0APu1iqU2ppaQiMAgBMB2JQBOmUGQ/T/gPeBIXtJoEtMAA+6XxcCR67ShTCle0LeTMWAtKyeyeqBWE8H3RtHNfIRJR8O4yH3sg2r0jr81+ZeW2fZ77BLQluD6Y8duBXrHUbx8WCHpBMMrrghCU8tvAAA==",
+    "dominant": "#281818"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "40 mm",
+    "aperture": "f/10",
+    "shutter": "1/100 s",
+    "iso": 200
+  }
+}

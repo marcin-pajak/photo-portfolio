@@ -1,0 +1,44 @@
+{
+  "id": "a-fiery-summer-in-greece",
+  "file": "a-fiery-summer-in-greece.jpg",
+  "title": {
+    "en": "A fiery summer in Greece",
+    "pl": "Ogniste lato w Grecji"
+  },
+  "description": {
+    "en": "A chapel on its islet under a burning sky.",
+    "pl": "Kaplica na wysepce pod płonącym niebem."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "greece",
+  "region": "Kea island",
+  "year": 2024,
+  "takenAt": "2024-06-17T05:48:38",
+  "color": "color",
+  "tags": [
+    "seascape",
+    "sunrise"
+  ],
+  "favorite": true,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:35:06.446Z",
+  "image": {
+    "width": 3200,
+    "height": 2000,
+    "lqip": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAABQBACdASoYAA8APu1iqk2ppaQiMAgBMB2JaACdMoRwACrNa3mlBEgjhD2AAP1TA0Q6F/V3Y0/qCl/xsQcY89WQ0f0vM7rOetgO62kO1rOKqm80+YJgFyIbAI8xmGWxoK8AVqklgSLskAAA",
+    "dominant": "#784838"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "40 mm",
+    "aperture": "f/18",
+    "shutter": "50 s",
+    "iso": 200
+  }
+}

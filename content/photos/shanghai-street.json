@@ -1,0 +1,44 @@
+{
+  "id": "shanghai-street",
+  "file": "shanghai-street.jpg",
+  "title": {
+    "en": "Shanghai street",
+    "pl": "Ulica w Szanghaju"
+  },
+  "description": {
+    "en": "Shop signs and towers, with the Pearl Tower in the haze.",
+    "pl": "Szyldy i wieżowce, z Perłą Orientu we mgle."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "china",
+  "region": "Shanghai",
+  "year": 2018,
+  "takenAt": "2018-06-09T09:55:20",
+  "color": "color",
+  "tags": [
+    "street",
+    "cities"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:35:04.062Z",
+  "image": {
+    "width": 2400,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAABQBQCdASoSABgAPu1gpk6ppSMiMBgMATAdiWcAxvQMYtTXbyXCVPovas4XKuq0ivONUMAA/kf3krYF6VxB+h3X1IzVODI4eoY9uFx/FHxq9kjsrYNsTsR+uKCPMh3huAA+Hxt98C8sQzPHx+KY1HallUEJalx8CMGLIicyWhdJDb2o6yhXp6pKqaBxYLOWCjcQP6MTgqmIV/CpsOeCcAAA",
+    "dominant": "#181818"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "36 mm",
+    "aperture": "f/4.5",
+    "shutter": "1/160 s",
+    "iso": 500
+  }
+}

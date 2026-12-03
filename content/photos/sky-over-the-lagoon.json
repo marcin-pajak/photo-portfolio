@@ -7,7 +7,7 @@
   },
   "description": {
     "en": "Clouds sweep over the icebergs and a small boat.",
-    "pl": "Chmury suną nad górami lodowymi i małą łodzią."
+    "pl": "Chmury suną nad górami lodowymi i łodzią."
   },
   "types": [
     "landscape"
@@ -21,7 +21,7 @@
     "glacier",
     "lake"
   ],
-  "favorite": true,
+  "favorite": false,
   "published": true,
   "showCamera": true,
   "showSettings": false,

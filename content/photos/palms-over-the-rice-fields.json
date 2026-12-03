@@ -1,0 +1,45 @@
+{
+  "id": "palms-over-the-rice-fields",
+  "file": "palms-over-the-rice-fields.jpg",
+  "title": {
+    "en": "Palms over the rice fields",
+    "pl": "Palmy nad polami ryżowymi"
+  },
+  "description": {
+    "en": "Smoke drifts across the terraces below the palms.",
+    "pl": "Dym snuje się nad tarasami pod palmami."
+  },
+  "types": [
+    "landscape",
+    "travel"
+  ],
+  "country": "indonesia",
+  "region": "Bali",
+  "year": 2018,
+  "takenAt": "2018-06-17T11:24:15",
+  "color": "color",
+  "tags": [
+    "countryside",
+    "forest"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:35:06.000Z",
+  "image": {
+    "width": 2400,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRtwAAABXRUJQVlA4INAAAABwBQCdASoSABgAPu1qrlCppaQiqAqpMB2JQBibMZPOKyqoE5EQmQjN4HWv3pI7dbKliobCAP7TVTKsfbFerM0MWzIhY/BUjWaxiU9Wc5WpklFcVmuF+n9gzarEthmE5X7tYjg+aXBN1kKbnQD4mJc2qgeqRHWag+4mPa2ftjstGBmzMmDL4r+kAYbZsLbadlf97zB/8+N8kCy2GO3pCwTQxhzNGLHVIGgH151u+UsgHi9Ph5NYwv3GPIGEcYXuR0ii7KPrBMAAioAVDREOAAAA",
+    "dominant": "#c8c8c8"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "40 mm",
+    "aperture": "f/11",
+    "shutter": "1/80 s",
+    "iso": 200
+  }
+}

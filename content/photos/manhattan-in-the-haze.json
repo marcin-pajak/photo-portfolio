@@ -1,0 +1,45 @@
+{
+  "id": "manhattan-in-the-haze",
+  "file": "manhattan-in-the-haze.jpg",
+  "title": {
+    "en": "Manhattan in the haze",
+    "pl": "Manhattan we mgle"
+  },
+  "description": {
+    "en": "Midtown from above, under a heavy sky.",
+    "pl": "Midtown z góry, pod ciężkim niebem."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "united-states",
+  "region": "New York",
+  "year": 2016,
+  "takenAt": "2016-09-08T14:44:16",
+  "color": "bw",
+  "tags": [
+    "cities",
+    "architecture",
+    "aerial"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:35:09.833Z",
+  "image": {
+    "width": 3200,
+    "height": 2400,
+    "lqip": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAADQBACdASoYABIAPu1ur1KppiQiqAgBMB2JaQAAHpful+q03oW7yN43qQ+yKFqPQAD+vDUpdr/qlfQEazHWXL51gJdkmovDFpVYkHrVhhvm/452+CLyjUxB7E38Sqv4Hhm2X92RvroVG+i+VB9Fg7Qx3or2PizAhrpuhHkqAAAAAA==",
+    "dominant": "#d8d8d8"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "17 mm",
+    "aperture": "f/10",
+    "shutter": "1/320 s",
+    "iso": 200
+  }
+}

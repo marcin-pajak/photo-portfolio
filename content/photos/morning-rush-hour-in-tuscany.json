@@ -1,0 +1,45 @@
+{
+  "id": "morning-rush-hour-in-tuscany",
+  "file": "morning-rush-hour-in-tuscany.jpg",
+  "title": {
+    "en": "Morning rush hour in Tuscany",
+    "pl": "Poranny szczyt w Toskanii"
+  },
+  "description": {
+    "en": "A single boat on the lake in the early light.",
+    "pl": "Samotna łódź na jeziorze we wczesnym świetle."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "italy",
+  "region": "Lago di Chiusi",
+  "year": 2023,
+  "takenAt": "2023-05-05T07:23:34",
+  "color": "color",
+  "tags": [
+    "lake",
+    "sunrise",
+    "minimal"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:35:01.820Z",
+  "image": {
+    "width": 3200,
+    "height": 1800,
+    "lqip": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAABQAgCdASoYAA0AA4BaJZwCdAEVI/A5XxE4FwAA/urwJqjVz9r7UYsOPs0bf9s/Aa8Uh9fYpor4ho2gxt2YbuPm2Kttd286zhCOjXD77Yy4DpIjhIIAAA==",
+    "dominant": "#d8d8d8"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "40 mm",
+    "aperture": "f/10",
+    "shutter": "1/500 s",
+    "iso": 200
+  }
+}

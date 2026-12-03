@@ -1,0 +1,42 @@
+{
+  "id": "northern-lights-over-the-lake",
+  "file": "northern-lights-over-the-lake.jpg",
+  "title": {
+    "en": "Northern lights over the lake",
+    "pl": "Zorza polarna nad jeziorem"
+  },
+  "description": {
+    "en": "Someone watches the aurora from the jetty.",
+    "pl": "Ktoś ogląda zorzę z pomostu."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "finland",
+  "color": "color",
+  "tags": [
+    "night",
+    "lake",
+    "people"
+  ],
+  "favorite": true,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:34:57.401Z",
+  "image": {
+    "width": 3200,
+    "height": 2000,
+    "lqip": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAAAwBACdASoYAA8APu1kqU2ppaOiMAgBMB2JZgCdAB6JrBhtcplMP3LfVgAA/tCmda7wLSbFazFXPD2G0rjG50igRdBbQI0MrDlOjCi02lQBvCDCB8JE3110DALEVZIQAAA=",
+    "dominant": "#080808"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "12 mm",
+    "aperture": "f/2.8",
+    "shutter": "13 s",
+    "iso": 400
+  }
+}
