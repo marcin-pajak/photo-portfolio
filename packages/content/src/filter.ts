@@ -6,7 +6,7 @@
  *   - values inside one facet are OR-ed  (type = landscape OR travel)
  *   - facets are AND-ed with each other  (… AND country = Italy AND B&W)
  */
-import {EMPTY_FACETS, SORTS, localize, type Lang, type PhotoCard} from './model.ts';
+import {EMPTY_FACETS, SORTS, localize, takenKey, type Lang, type PhotoCard} from './model.ts';
 import type {Facets, Gallery, Sort} from './schema.ts';
 
 export const PAGE_SIZE = 24;
@@ -43,7 +43,8 @@ export function parseQuery(params: URLSearchParams): Query {
       .filter((n) => Number.isInteger(n)),
     color: color === 'color' || color === 'bw' ? color : null,
     favorites: false,
-    sort: sort && SORTS.includes(sort) ? sort : 'newest',
+    // The two year orders are now the same as newest and oldest; old links still work.
+    sort: sort && SORTS.includes(sort) ? (sort === 'year-desc' ? 'newest' : sort === 'year-asc' ? 'oldest' : sort) : 'newest',
     page: Number.isFinite(page) && page > 0 ? page : 1,
   };
   const show = params.get('show');
@@ -103,20 +104,31 @@ export function filterPhotos<T extends PhotoCard>(photos: readonly T[], f: Facet
   return photos.filter((p) => matches(p, f));
 }
 
+/**
+ * Orders photos. "Newest" and "oldest" mean when the photo was taken, never
+ * when it was uploaded: a 2019 photo added today sits among the 2019 work.
+ * Photos with no date at all come last in either direction. Ties (the same
+ * moment, or only a year known) fall back to upload order, then to the id,
+ * so the order is always the same.
+ */
 export function sortPhotos<T extends PhotoCard>(photos: readonly T[], sort: Sort, lang: Lang = 'en'): T[] {
-  const byNewest = (a: T, b: T) => b.createdAt.localeCompare(a.createdAt) || a.id.localeCompare(b.id);
+  const uploaded = (a: T, b: T) => b.createdAt.localeCompare(a.createdAt) || a.id.localeCompare(b.id);
+  const byTaken = (direction: 1 | -1) => (a: T, b: T) => {
+    const ka = takenKey(a);
+    const kb = takenKey(b);
+    if (!ka || !kb) return (ka ? -1 : 0) - (kb ? -1 : 0) || uploaded(a, b); // undated last
+    return direction * kb.localeCompare(ka) || uploaded(a, b);
+  };
   const out = [...photos];
   switch (sort) {
     case 'newest':
-      return out.sort(byNewest);
-    case 'oldest':
-      return out.sort((a, b) => -byNewest(a, b));
     case 'year-desc':
-      return out.sort((a, b) => (b.year ?? -Infinity) - (a.year ?? -Infinity) || byNewest(a, b));
+      return out.sort(byTaken(1));
+    case 'oldest':
     case 'year-asc':
-      return out.sort((a, b) => (a.year ?? Infinity) - (b.year ?? Infinity) || byNewest(a, b));
+      return out.sort(byTaken(-1));
     case 'title':
-      return out.sort((a, b) => localize(a.title, lang).localeCompare(localize(b.title, lang), lang) || byNewest(a, b));
+      return out.sort((a, b) => localize(a.title, lang).localeCompare(localize(b.title, lang), lang) || byTaken(1)(a, b));
   }
 }
 

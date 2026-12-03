@@ -23,7 +23,7 @@ export const EMPTY_FACETS: Facets = {
 /** The compact photo shape shipped to the browser for filtering. */
 export type PhotoCard = Pick<
   Photo,
-  'id' | 'title' | 'types' | 'country' | 'region' | 'year' | 'color' | 'tags' | 'favorite' | 'createdAt'
+  'id' | 'title' | 'types' | 'country' | 'region' | 'year' | 'takenAt' | 'color' | 'tags' | 'favorite' | 'createdAt'
 > & Partial<Pick<Photo, 'print'>> & {description?: OptionalLocalized; image: ImageMeta; exif?: Photo['exif']; credit?: Photo['credit']};
 
 export function toCard(p: Photo): PhotoCard {
@@ -34,6 +34,7 @@ export function toCard(p: Photo): PhotoCard {
     country: p.country,
     region: p.region,
     year: p.year,
+    takenAt: p.takenAt,
     color: p.color,
     tags: p.tags,
     favorite: p.favorite,
@@ -52,6 +53,19 @@ export function toCard(p: Photo): PhotoCard {
   if (p.print) card.print = true;
   if (p.credit?.author || p.credit?.source) card.credit = p.credit;
   return card;
+}
+
+/** The sort menu's choices. The two year orders still work in old links and saved galleries. */
+export const SORT_CHOICES = ['newest', 'oldest', 'title'] as const;
+
+/**
+ * When a photo was taken, as a sortable string, or '' when nothing is known.
+ * The full date if there is one, otherwise the start of its year. The time a
+ * photo was uploaded plays no part.
+ */
+export function takenKey(p: Pick<Photo, 'takenAt' | 'year'>): string {
+  if (p.takenAt) return p.takenAt;
+  return p.year ? `${String(p.year).padStart(4, '0')}-01-01` : '';
 }
 
 /** Picks the text for a language, falling back to English. */

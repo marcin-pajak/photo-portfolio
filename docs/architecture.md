@@ -18,7 +18,7 @@
 
 | Entity | File | Notes |
 |---|---|---|
-| Photo | `content/photos/<id>.json` | title and description (en, pl), types[], country, region, year, colour mode, tags[], favourite, published, show camera and lens, show exposure settings, available as print, credit, EXIF, image meta |
+| Photo | `content/photos/<id>.json` | title and description (en, pl), types[], country, region, year, date taken, colour mode, tags[], favourite, published, show camera and lens, show exposure settings, available as print, credit, EXIF, image meta |
 | Gallery | `content/galleries/<slug>.json` | saved filter + include[] + exclude[] + pinned[] + cover + sort |
 | Taxonomy | `content/taxonomy.json` | translated labels for type, country and tag ids |
 | Site | `content/site.json` | name, tagline, home photo and quote, about text and photo, contact |
@@ -40,6 +40,10 @@ chosen photos) and mixed ones, with one shareable URL each.
 `packages/content/src/filter.ts` is pure and shared by the site and the back panel.
 
 - Values inside one facet are OR-ed; facets are AND-ed.
+- "Newest first" and "oldest first" go by **when a photo was taken**, never by when it
+  was uploaded: the full date if known (read from the file on upload, editable in the
+  back panel), otherwise the start of its year. Photos with no date come last. Upload
+  time only breaks ties.
 - Counts for a facet ignore that facet's own selection, so each option shows what
   choosing it would return.
 - `parseQuery` / `toQueryString` map the state to the URL and back, omitting

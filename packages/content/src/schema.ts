@@ -80,6 +80,17 @@ export const Photo = z.object({
   /** Free-text finer location, e.g. "Dolomites". */
   region: z.string().trim().optional(),
   year: z.number().int().min(1800).max(2200).optional(),
+  /**
+   * When the photo was taken: "2024-06-18" or "2024-06-18T06:42:10". Read from
+   * the file on upload, editable afterwards. It decides the photo's place in
+   * "newest first"; when it is set, `year` follows it.
+   */
+  takenAt: z
+    .string()
+    .trim()
+    .regex(/^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?$/, 'Use a date like 2024-06-18')
+    .refine((v) => !Number.isNaN(Date.parse(v.length === 10 ? `${v}T00:00:00Z` : `${v}Z`)), 'That date does not exist')
+    .optional(),
   color: ColorMode.default('color'),
   tags: z.array(Id).default([]),
   favorite: z.boolean().default(false),

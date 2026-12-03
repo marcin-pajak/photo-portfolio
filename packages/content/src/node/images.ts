@@ -78,7 +78,7 @@ export async function renderPhoto(photo: Pick<Photo, 'id' | 'file' | 'image'>, o
 }
 
 /** Reads camera settings from EXIF when the file has them. */
-export async function readExif(original: string): Promise<{exif?: Photo['exif']; year?: number}> {
+export async function readExif(original: string): Promise<{exif?: Photo['exif']; year?: number; takenAt?: string}> {
   try {
     const {default: exifr} = await import('exifr');
     const d = await exifr.parse(original, ['Make', 'Model', 'LensModel', 'FocalLength', 'FNumber', 'ExposureTime', 'ISO', 'DateTimeOriginal']);
@@ -91,8 +91,13 @@ export async function readExif(original: string): Promise<{exif?: Photo['exif'];
     if (d.FNumber) exif.aperture = `f/${d.FNumber}`;
     if (d.ExposureTime) exif.shutter = d.ExposureTime >= 1 ? `${d.ExposureTime} s` : `1/${Math.round(1 / d.ExposureTime)} s`;
     if (d.ISO) exif.iso = Number(d.ISO);
-    const year = d.DateTimeOriginal instanceof Date ? d.DateTimeOriginal.getFullYear() : undefined;
-    return {exif: Object.keys(exif).length ? exif : undefined, year};
+    // The camera's clock has no time zone: keep its wall-clock reading as written.
+    const taken = d.DateTimeOriginal instanceof Date && !Number.isNaN(d.DateTimeOriginal.getTime()) ? d.DateTimeOriginal : undefined;
+    const two = (n: number) => String(n).padStart(2, '0');
+    const takenAt = taken
+      ? `${taken.getFullYear()}-${two(taken.getMonth() + 1)}-${two(taken.getDate())}T${two(taken.getHours())}:${two(taken.getMinutes())}:${two(taken.getSeconds())}`
+      : undefined;
+    return {exif: Object.keys(exif).length ? exif : undefined, year: taken?.getFullYear(), takenAt};
   } catch {
     return {};
   }

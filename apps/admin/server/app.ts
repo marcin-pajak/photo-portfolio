@@ -161,7 +161,7 @@ export function createApp(): Hono {
     const original = join(paths.originals, file);
     let created: string | undefined;
     try {
-      const [image, {exif, year}] = await Promise.all([analyse(original), readExif(original)]);
+      const [image, {exif, year, takenAt}] = await Promise.all([analyse(original), readExif(original)]);
       const title = humanize(slugify(name) || 'untitled');
       const id = uniqueId(name);
       created = id;
@@ -177,6 +177,7 @@ export function createApp(): Hono {
         image,
         ...(exif ? {exif} : {}),
         ...(year ? {year} : {}),
+        ...(takenAt ? {takenAt} : {}),
       });
       return c.json(photo, 201);
     } catch (err) {
@@ -191,6 +192,9 @@ export function createApp(): Hono {
     const current = getPhoto(id);
     if (!current) throw new HttpError(404, 'Photo not found');
     const body = (await c.req.json()) as Record<string, unknown>;
+    // An empty date means "not known"; a date decides the year.
+    if (body.takenAt === '' || body.takenAt === null) delete body.takenAt;
+    if (typeof body.takenAt === 'string' && /^\d{4}-/.test(body.takenAt)) body.year = Number(body.takenAt.slice(0, 4));
     // The file, its measurements and the id are owned by the server.
     const photo = savePhoto({...body, id, file: current.file, image: current.image, createdAt: current.createdAt, exif: current.exif});
     return c.json(photo);
