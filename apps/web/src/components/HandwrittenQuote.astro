@@ -46,7 +46,8 @@ const total = (quote.glyphs.at(-1)?.order ?? 0) * STEP;
 
 <style>
   .quote {
-    margin: 0;
+    /* Sit a little closer to the links below: the drawing has empty space under its baseline. */
+    margin: 0 0 -0.75rem;
     color: #fff;
   }
   /* Tegaki's SVG is injected as raw markup, so it needs :global. */
