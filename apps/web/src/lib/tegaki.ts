@@ -43,7 +43,8 @@ export function tegakiQuote(text: string, opts: {maxChars?: number} = {}): strin
           lines,
           '--mode', 'once',
           '--color', 'currentColor',
-          '--speed', '2.4',
+          // Longer quotes are written faster, so the whole thing still takes about six seconds.
+          '--speed', (2.4 * Math.max(1, lines.length / 36)).toFixed(2),
           // The font's own line height is 126% of its size: too airy for a two-line quote.
           '--line-height', '88',
           // Lightest settings that look the same at display size (19 KB instead of 46 KB compressed).

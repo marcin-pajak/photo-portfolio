@@ -149,7 +149,7 @@ saveSite({
   url: 'http://localhost:4321',
   home: {
     photo: hero?.id,
-    quote: {en: 'Photography makes you kind.', pl: 'Fotografia uczy dobroci.'},
+    quote: {en: 'Photography shows the view alongside a reflection of who is looking.', pl: 'Fotografia pokazuje widok razem z odbiciem tego, kto patrzy.'},
     quoteAuthor: '',
   },
   about: {

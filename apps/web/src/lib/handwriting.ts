@@ -73,9 +73,27 @@ export function wrapBalanced(text: string, maxChars: number): string[] {
   // Shrink the limit towards the average line length while the line count holds.
   for (let limit = Math.ceil(text.length / first.length); limit < maxChars; limit++) {
     const lines = wrap(text, limit);
-    if (lines.length === first.length) return lines;
+    if (lines.length === first.length) return tidyEnds(lines, maxChars);
   }
-  return first;
+  return tidyEnds(first, maxChars);
+}
+
+/**
+ * A line should not end on a one- or two-letter word ("of", "a", "z", "w"):
+ * it belongs with what follows. Such a word moves down to the next line
+ * when it fits there.
+ */
+function tidyEnds(lines: string[], maxChars: number): string[] {
+  const out = [...lines];
+  for (let i = 0; i < out.length - 1; i++) {
+    const words = out[i]!.split(' ');
+    const last = words.at(-1)!;
+    if (words.length < 2 || last.replace(/[^\p{L}]/gu, '').length > 2 || /[.,;:!?]$/.test(last)) continue;
+    if (`${last} ${out[i + 1]}`.length > maxChars) continue;
+    out[i] = words.slice(0, -1).join(' ');
+    out[i + 1] = `${last} ${out[i + 1]}`;
+  }
+  return out;
 }
 
 export function handwriting(text: string, opts: {size?: number; maxChars?: number; lineHeight?: number} = {}): Handwriting {
