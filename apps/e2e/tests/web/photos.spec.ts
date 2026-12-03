@@ -58,6 +58,23 @@ test.describe('photos explorer', () => {
     await expect(count(page)).toHaveText(plural(photos.length));
   });
 
+  test('a tap that leaves focus nowhere (Safari, iPhone) still ticks the choice', async ({page}) => {
+    await visit(page, '/en/photos/?show=all');
+    await page.getByRole('group', {name: 'Filters'}).getByRole('button', {name: /^Type/}).click();
+    const group = page.getByRole('group', {name: 'Type', exact: true});
+    const first = group.getByRole('checkbox').first();
+    await expect(first).toBeFocused();
+    // What Safari does on a tap: the focused choice loses focus and nothing gains it.
+    await page.evaluate(() => (document.activeElement as HTMLElement).blur());
+    await expect(group).toBeVisible();
+    await group.locator('.filter__option').first().click();
+    await expect(first).toBeChecked();
+    await expect(page).toHaveURL(/type=/);
+    // A click elsewhere on the page still closes the list.
+    await page.locator('h1').click();
+    await expect(group).toBeHidden();
+  });
+
   test('a choice that is off looks empty, and one that is on looks filled', async ({page}) => {
     await visit(page, '/en/photos/?show=all');
     await page.getByRole('group', {name: 'Filters'}).getByRole('button', {name: /^Type/}).click();
