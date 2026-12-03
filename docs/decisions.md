@@ -81,6 +81,8 @@ from page to page and survives a reload; leaving full screen removes the marker.
 **Touch:** the photo follows the finger sideways and turns the page past a fifth of
 the screen's width, springing back otherwise and resisting at the ends of the set.
 A swipe may begin on the arrow buttons, which sit at the screen edges on a phone.
+A mouse drag does the same as a finger. On the photo's own page the photo can be
+swiped too, in the page and in full screen; there the swipe loads the neighbouring page.
 On a phone held sideways the photo gets the full height of the screen.
 **Gallery context:** photo links on a gallery page carry `?gallery=<slug>`, in the
 dialog's address and in the plain links alike. The photo's own page reads the

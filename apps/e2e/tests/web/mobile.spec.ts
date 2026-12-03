@@ -123,6 +123,40 @@ test('mobile: on a photo page the previous and next links are stacked, not squee
   expect(Math.abs(next.x + next.width - (nav.x + nav.width))).toBeLessThan(2); // next at the right edge
 });
 
+test('mobile: on a photo page, swiping the photo loads the neighbouring page; a tap still opens full screen', async ({page, isMobile}) => {
+  test.skip(!isMobile, 'touch gesture check');
+  test.skip(newest.length < 2, 'needs two photos');
+  await page.goto(`/en/photos/${newest[0]!.id}/`);
+  const first = page.url();
+  // The page says which photo is next; a swipe must lead to the same place as that link.
+  const next = await page.locator('nav.pager a[data-turn="next"]').evaluate((a) => (a as HTMLAnchorElement).href);
+  expect(next).not.toBe(first);
+  const swipePhoto = async (direction: 'left' | 'right') => {
+    // The page's script marks the image as not draggable when it sets up swiping.
+    await expect(page.locator('.photo-view__image img')).toHaveAttribute('draggable', 'false');
+    const b = (await page.locator('.photo-view__image').boundingBox())!;
+    const [from, to] = direction === 'left' ? [b.x + b.width - 40, b.x + 40] : [b.x + 40, b.x + b.width - 40];
+    await swipe(page, from, to, b.y + b.height / 2);
+  };
+  // Right after a page load the browser may not route a synthetic touch to the
+  // photo yet, so a swipe is repeated until the page answers.
+  const swipeTo = (direction: 'left' | 'right', url: string) =>
+    expect(async () => {
+      if (page.url() !== url) await swipePhoto(direction);
+      await expect(page).toHaveURL(url, {timeout: 1000});
+    }).toPass({timeout: 10_000});
+
+  await swipeTo('left', next);
+  await swipeTo('right', first);
+  await page.waitForTimeout(1500); // settled, so the next swipe certainly reaches the photo
+  await swipePhoto('right'); // the first photo has no previous one
+  await expect(page.locator('dialog.photo-full')).toBeHidden(); // a swipe is not a tap
+  await page.waitForTimeout(500);
+  await expect(page).toHaveURL(first);
+  await page.locator('.photo-view__image img').tap();
+  await expect(page.locator('dialog.photo-full')).toBeVisible();
+});
+
 test('mobile: a tap on the photo goes full screen, and sideways the photo uses the whole height', async ({page, isMobile}) => {
   test.skip(!isMobile, 'touch layout check');
   await page.goto('/en/photos/');

@@ -77,6 +77,9 @@
   height: 100%;
   cursor: zoom-in;
   will-change: transform;
+  /* Dragging turns the page: it must not select text or lift the image. */
+  user-select: none;
+  -webkit-user-select: none;
 }
 .viewer[data-full] .viewer__slide {
   cursor: zoom-out;
