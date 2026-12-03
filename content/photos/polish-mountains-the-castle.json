@@ -1,6 +1,6 @@
 {
-  "id": "polish-mountains-castle",
-  "file": "polish-mountains-castle.jpg",
+  "id": "polish-mountains-the-castle",
+  "file": "polish-mountains-the-castle.jpg",
   "title": {
     "en": "Polish Mountains: the castle",
     "pl": "Polskie góry: zamek"
@@ -22,7 +22,7 @@
     "lake",
     "architecture"
   ],
-  "favorite": false,
+  "favorite": true,
   "published": true,
   "showCamera": true,
   "showSettings": false,

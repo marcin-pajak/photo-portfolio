@@ -1,6 +1,6 @@
 {
-  "id": "waking-lines",
-  "file": "waking-lines.jpg",
+  "id": "waking-lines-when-the-sea-and-sky-awaken",
+  "file": "waking-lines-when-the-sea-and-sky-awaken.jpg",
   "title": {
     "en": "Waking Lines: When the Sea and Sky Awaken",
     "pl": "Budzące się linie: gdy morze i niebo wstają"
@@ -21,7 +21,7 @@
     "seascape",
     "sunset"
   ],
-  "favorite": true,
+  "favorite": false,
   "published": true,
   "showCamera": true,
   "showSettings": false,

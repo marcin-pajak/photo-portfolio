@@ -19,7 +19,7 @@
     "lake",
     "people"
   ],
-  "favorite": true,
+  "favorite": false,
   "published": true,
   "showCamera": true,
   "showSettings": false,

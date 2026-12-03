@@ -1,13 +1,13 @@
 {
-  "id": "a-clear-sky-in-amsterdam",
-  "file": "a-clear-sky-in-amsterdam.jpg",
+  "id": "starry-night",
+  "file": "starry-night.jpg",
   "title": {
-    "en": "A clear sky in Amsterdam",
-    "pl": "Czyste niebo w Amsterdamie"
+    "en": "Starry Night",
+    "pl": "Gwieździsta noc"
   },
   "description": {
     "en": "Canal houses lit for the evening, with the moon above the gables.",
-    "pl": "Kamienice nad kanałem w wieczornym świetle, z księżycem nad szczytami."
+    "pl": "Kamienice nad kanałem w wieczornym świetle, z pełnią księżyca."
   },
   "types": [
     "landscape",
@@ -26,7 +26,7 @@
   "favorite": true,
   "published": true,
   "showCamera": true,
-  "showSettings": false,
+  "showSettings": true,
   "print": false,
   "createdAt": "2026-12-03T14:52:07.768Z",
   "image": {

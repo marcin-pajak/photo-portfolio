@@ -23,7 +23,7 @@
     "cities",
     "sunrise"
   ],
-  "favorite": false,
+  "favorite": true,
   "published": true,
   "showCamera": true,
   "showSettings": false,

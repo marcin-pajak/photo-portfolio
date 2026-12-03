@@ -1,6 +1,6 @@
 {
-  "id": "island-in-the-fog",
-  "file": "island-in-the-fog.jpg",
+  "id": "an-island-in-the-fog",
+  "file": "an-island-in-the-fog.jpg",
   "title": {
     "en": "An island in the fog",
     "pl": "Wyspa we mgle"
@@ -23,7 +23,7 @@
     "sunrise",
     "minimal"
   ],
-  "favorite": true,
+  "favorite": false,
   "published": true,
   "showCamera": true,
   "showSettings": false,

@@ -21,7 +21,7 @@
     "canyon",
     "desert"
   ],
-  "favorite": false,
+  "favorite": true,
   "published": true,
   "showCamera": true,
   "showSettings": false,
