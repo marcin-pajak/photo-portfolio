@@ -1,5 +1,5 @@
 import {expect, test, type Page} from '@playwright/test';
-import {favourites} from './content';
+import {favourites, newest} from './content';
 
 test('mobile: no horizontal scrolling on any main page', async ({page, isMobile}) => {
   test.skip(!isMobile, 'mobile layout check');
@@ -106,6 +106,21 @@ test('mobile: swiping the photo turns the page; short swipes and the ends of the
   await expect(page).toHaveURL(at(0));
   // The photo is back in place after a swipe that did not turn the page.
   await expect.poll(() => page.locator('.viewer__slide').evaluate((el) => (el as HTMLElement).style.transform)).toBe('');
+});
+
+test('mobile: on a photo page the previous and next links are stacked, not squeezed side by side', async ({page, isMobile}) => {
+  test.skip(!isMobile, 'mobile layout check');
+  test.skip(newest.length < 3, 'needs a photo with both neighbours');
+  await page.goto(`/en/photos/${newest[0]!.id}/`);
+  await page.locator('nav.pager a[rel="next"]').click();
+  const box = async (rel: string) => (await page.locator(`nav.pager a[rel="${rel}"]`).boundingBox())!;
+  await expect(page.locator('nav.pager a[rel="prev"]')).toBeVisible();
+  const prev = await box('prev');
+  const next = await box('next');
+  const nav = (await page.locator('nav.pager').boundingBox())!;
+  expect(next.y).toBeGreaterThanOrEqual(prev.y + prev.height - 1); // one under the other
+  expect(Math.abs(prev.x - nav.x)).toBeLessThan(2); // previous at the left edge
+  expect(Math.abs(next.x + next.width - (nav.x + nav.width))).toBeLessThan(2); // next at the right edge
 });
 
 test('mobile: a tap on the photo goes full screen, and sideways the photo uses the whole height', async ({page, isMobile}) => {
