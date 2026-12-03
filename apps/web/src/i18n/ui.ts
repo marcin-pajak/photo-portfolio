@@ -69,6 +69,8 @@ const en = {
     inGalleries: 'In galleries',
     viewer: 'Photo viewer',
     close: 'Close',
+    fullscreen: 'Full screen',
+    exitFullscreen: 'Exit full screen',
     position: (i: number, n: number) => `Photo ${i} of ${n}`,
   },
   galleries: {
@@ -165,6 +167,8 @@ const pl: Dict = {
     inGalleries: 'W galeriach',
     viewer: 'Przeglądarka zdjęć',
     close: 'Zamknij',
+    fullscreen: 'Pełny ekran',
+    exitFullscreen: 'Zamknij pełny ekran',
     position: (i: number, n: number) => `Zdjęcie ${i} z ${n}`,
   },
   galleries: {

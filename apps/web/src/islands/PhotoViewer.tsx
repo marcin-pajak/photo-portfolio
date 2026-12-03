@@ -6,7 +6,7 @@
  * The dialog does not own navigation state. It asks its parent to move or
  * close; the parent keeps the URL in step (see PhotoGrid).
  */
-import {useEffect, useRef} from 'react';
+import {useEffect, useRef, useState} from 'react';
 import {DATA_SAVER, FULL_QUALITY, fallbackUrl, localize, srcset, type Lang, type Localized, type PhotoCard, type Taxonomy} from '@portfolio/content/client';
 import PhotoDetails from '../components/PhotoDetails';
 import {ui} from '../i18n/ui';
@@ -25,6 +25,8 @@ export interface PhotoViewerProps {
 }
 
 const SIZES = '(min-width: 62em) calc(100vw - 24rem), 100vw';
+/** How far a swipe must travel to turn the page: a fifth of the width, at least 56px. */
+const swipeThreshold = (width: number) => Math.max(56, width * 0.2);
 
 const Icon = ({d}: {d: string}) => (
   <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -36,7 +38,14 @@ export default function PhotoViewer({photos, index, origin, lang, taxonomy, memb
   const t = ui(lang).photo;
   const dialog = useRef<HTMLDialogElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
-  const swipe = useRef<{x: number; y: number} | null>(null);
+  const fullButton = useRef<HTMLButtonElement>(null);
+  const slide = useRef<HTMLDivElement>(null);
+  // A touch in progress on the photo: where it started and which way it is going.
+  const touch = useRef<{id: number; x: number; y: number; dx: number; axis: 'x' | 'y' | null} | null>(null);
+  // True right after a swipe, so the click that may follow it is not taken as a tap.
+  const swiped = useRef(false);
+  // Full screen: the details are hidden and the photo fills the screen.
+  const [full, setFull] = useState(false);
   const photo = photos[index]!;
   const title = localize(photo.title, lang);
   const hasPrev = index > 0;
@@ -64,16 +73,58 @@ export default function PhotoViewer({photos, index, origin, lang, taxonomy, memb
     if (next >= 0 && next < photos.length) onNavigate(next);
   };
 
+  // A new photo always starts in place, whatever the last swipe left behind.
+  useEffect(() => {
+    const el = slide.current;
+    if (!el) return;
+    el.style.transition = 'none';
+    el.style.transform = '';
+  }, [index]);
+
+  const toggleFull = () => {
+    const next = !full;
+    setFull(next);
+    const el = dialog.current;
+    // Where the browser offers real full screen (not on iPhone), use it too,
+    // so its own toolbars get out of the way. The layout does not depend on it.
+    if (next) el?.requestFullscreen?.().catch(() => {});
+    else if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    // The Close button lives in the hidden details: keep focus on a visible control.
+    requestAnimationFrame(() => (next ? fullButton : closeButton).current?.focus());
+  };
+
+  // Leaving the browser's full screen (its own Escape) leaves ours as well.
+  useEffect(() => {
+    const sync = () => {
+      if (!document.fullscreenElement) setFull(false);
+    };
+    document.addEventListener('fullscreenchange', sync);
+    return () => {
+      document.removeEventListener('fullscreenchange', sync);
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    };
+  }, []);
+
+  const settle = (transform: string) => {
+    const el = slide.current;
+    if (!el) return;
+    el.style.transition = 'transform 220ms ease-out';
+    el.style.transform = transform;
+  };
+
   return (
     <dialog
       ref={dialog}
       className="viewer"
+      data-full={full || undefined}
       aria-labelledby="viewer-title"
       style={origin ? ({'--x': `${origin.x}px`, '--y': `${origin.y}px`} as React.CSSProperties) : undefined}
       // Escape: let the parent close us, so the URL is restored as well.
       onCancel={(e) => {
         e.preventDefault();
-        onClose();
+        // The first Escape leaves full screen; the next one closes the dialog.
+        if (full) toggleFull();
+        else onClose();
       }}
       onKeyDown={(e) => {
         if (e.altKey || e.metaKey || e.ctrlKey) return;
@@ -85,18 +136,65 @@ export default function PhotoViewer({photos, index, origin, lang, taxonomy, memb
     >
       <div
         className="viewer__stage"
+        // Touch: the photo follows the finger sideways; let go past the
+        // threshold to turn the page, otherwise it springs back.
         onPointerDown={(e) => {
-          if (e.pointerType !== 'mouse') swipe.current = {x: e.clientX, y: e.clientY};
+          swiped.current = false;
+          if (e.pointerType === 'mouse' || (e.target as Element).closest('button')) return;
+          touch.current = {id: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, axis: null};
+        }}
+        onPointerMove={(e) => {
+          const t0 = touch.current;
+          if (!t0 || t0.id !== e.pointerId) return;
+          const dx = e.clientX - t0.x;
+          const dy = e.clientY - t0.y;
+          if (!t0.axis && Math.hypot(dx, dy) > 8) t0.axis = Math.abs(dx) > Math.abs(dy) * 1.2 ? 'x' : 'y';
+          if (t0.axis !== 'x' || !slide.current) return;
+          // Resist at the ends of the set, where there is nothing to turn to.
+          const blocked = (dx > 0 && !hasPrev) || (dx < 0 && !hasNext);
+          t0.dx = dx;
+          slide.current.style.transition = 'none';
+          slide.current.style.transform = `translateX(${blocked ? dx * 0.25 : dx}px)`;
         }}
         onPointerUp={(e) => {
-          const start = swipe.current;
-          swipe.current = null;
-          if (!start) return;
-          const dx = e.clientX - start.x;
-          // A deliberate horizontal swipe, not a tap or a scroll.
-          if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(e.clientY - start.y) * 1.5) go(dx < 0 ? 1 : -1);
+          const t0 = touch.current;
+          touch.current = null;
+          if (!t0 || t0.id !== e.pointerId || t0.axis !== 'x') return;
+          swiped.current = true;
+          const width = e.currentTarget.clientWidth;
+          const step = t0.dx < 0 ? 1 : -1;
+          const can = step === 1 ? hasNext : hasPrev;
+          if (Math.abs(t0.dx) > swipeThreshold(width) && can) {
+            // Carry the photo off the edge, then show the next one.
+            settle(`translateX(${-step * width}px)`);
+            window.setTimeout(() => go(step), 180);
+          } else {
+            settle('');
+          }
+        }}
+        onPointerCancel={() => {
+          touch.current = null;
+          settle('');
         }}
       >
+        <button
+          type="button"
+          ref={fullButton}
+          className="viewer__nav viewer__full"
+          onClick={toggleFull}
+          aria-pressed={full}
+          aria-label={full ? t.exitFullscreen : t.fullscreen}
+        >
+          <Icon d={full ? 'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5' : 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'} />
+        </button>
+        {/* A tap or click on the photo switches full screen on and off. */}
+        <div
+          className="viewer__slide"
+          ref={slide}
+          onClick={() => {
+            if (!swiped.current) toggleFull();
+          }}
+        >
         <picture
           // A new element per photo, so each one fades in over its own preview.
           key={photo.id}
@@ -113,16 +211,17 @@ export default function PhotoViewer({photos, index, origin, lang, taxonomy, memb
             type="image/avif"
             srcSet={srcset(photo.id, photo.image, 'avif', {maxWidth: FULL_QUALITY.lightbox})}
             data-saver-srcset={srcset(photo.id, photo.image, 'avif', {maxWidth: DATA_SAVER.lightbox})}
-            sizes={SIZES}
+            sizes={full ? '100vw' : SIZES}
           />
           <source
             type="image/webp"
             srcSet={srcset(photo.id, photo.image, 'webp', {maxWidth: FULL_QUALITY.lightbox})}
             data-saver-srcset={srcset(photo.id, photo.image, 'webp', {maxWidth: DATA_SAVER.lightbox})}
-            sizes={SIZES}
+            sizes={full ? '100vw' : SIZES}
           />
           <img src={fallbackUrl(photo.id, photo.image)} alt={title} width={photo.image.width} height={photo.image.height} decoding="async" />
         </picture>
+        </div>
 
         <button type="button" className="viewer__nav viewer__nav--prev" onClick={() => go(-1)} disabled={!hasPrev} aria-label={t.prev}>
           <Icon d="M15 5l-7 7 7 7" />
