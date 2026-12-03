@@ -1,4 +1,5 @@
-import {expect, test} from '@playwright/test';
+import {expect, test, type Page} from '@playwright/test';
+import {favourites} from './content';
 
 test('mobile: no horizontal scrolling on any main page', async ({page, isMobile}) => {
   test.skip(!isMobile, 'mobile layout check');
@@ -61,4 +62,69 @@ test('mobile: About reads title, bio, photo, contact; Photos keeps sorting besid
   expect(Math.abs(sort.y + sort.height / 2 - (count.y + count.height / 2))).toBeLessThan(12); // same row as the count
   expect(sort.x).toBeGreaterThan(count.x + count.width);
   expect(chips.y).toBeGreaterThan(count.y + count.height - 1); // active filters on the next row
+});
+
+/** A real touch swipe (touch events, hence touch pointer events), not a mouse drag. */
+async function swipe(page: Page, fromX: number, toX: number, y: number) {
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send('Input.dispatchTouchEvent', {type: 'touchStart', touchPoints: [{x: fromX, y}]});
+  for (let i = 1; i <= 8; i++) {
+    await cdp.send('Input.dispatchTouchEvent', {type: 'touchMove', touchPoints: [{x: fromX + ((toX - fromX) * i) / 8, y}]});
+    await page.waitForTimeout(16);
+  }
+  await cdp.send('Input.dispatchTouchEvent', {type: 'touchEnd', touchPoints: []});
+  await cdp.detach();
+}
+
+test('mobile: swiping the photo turns the page; short swipes and the ends of the set do not', async ({page, isMobile}) => {
+  test.skip(!isMobile, 'touch gesture check');
+  test.skip(favourites.length < 2, 'needs two photos');
+  await page.goto('/en/photos/');
+  await expect(page.locator('.masonry[data-ready]')).toBeVisible();
+  await page.locator('.masonry__link').first().tap();
+  await expect(page.locator('dialog.is-settled')).toBeVisible();
+  const at = (i: number) => new RegExp(`/en/photos/${favourites[i]!.id}/$`);
+  const width = page.viewportSize()!.width;
+  const y = 220;
+
+  await swipe(page, width - 60, 50, y); // to the left: next
+  await expect(page).toHaveURL(at(1));
+  await swipe(page, 50, width - 60, y); // to the right: previous
+  await expect(page).toHaveURL(at(0));
+  await swipe(page, 50, width - 60, y); // already at the first photo
+  await expect(page).toHaveURL(at(0));
+  await swipe(page, 200, 172, y); // a nudge, not a swipe
+  await expect(page).toHaveURL(at(0));
+  // A swipe that begins on an arrow button still counts, and does not also press it.
+  const next = (await page.getByRole('button', {name: 'Next photo'}).boundingBox())!;
+  await swipe(page, next.x + next.width / 2, 40, next.y + next.height / 2);
+  await expect(page).toHaveURL(at(1));
+  await page.waitForTimeout(400);
+  await expect(page).toHaveURL(at(1)); // one step, not two
+  // And a plain tap on an arrow still works.
+  await page.getByRole('button', {name: 'Previous photo'}).tap();
+  await expect(page).toHaveURL(at(0));
+  // The photo is back in place after a swipe that did not turn the page.
+  await expect.poll(() => page.locator('.viewer__slide').evaluate((el) => (el as HTMLElement).style.transform)).toBe('');
+});
+
+test('mobile: a tap on the photo goes full screen, and sideways the photo uses the whole height', async ({page, isMobile}) => {
+  test.skip(!isMobile, 'touch layout check');
+  await page.goto('/en/photos/');
+  await expect(page.locator('.masonry[data-ready]')).toBeVisible();
+  await page.locator('.masonry__link').first().tap();
+  await expect(page.locator('dialog.is-settled')).toBeVisible();
+
+  await page.locator('.viewer__slide').tap();
+  await expect(page.locator('dialog')).toHaveAttribute('data-full', 'true');
+  await expect(page.locator('.viewer__side')).toBeHidden();
+  await page.locator('.viewer__slide').tap();
+  await expect(page.locator('dialog')).not.toHaveAttribute('data-full', 'true');
+
+  // A phone held sideways: before, the photo got at most 62% of a 390px-tall screen.
+  await page.setViewportSize({width: 844, height: 390});
+  const stage = (await page.locator('.viewer__stage').boundingBox())!;
+  expect(stage.height).toBeGreaterThanOrEqual(388);
+  const photo = (await page.locator('.viewer__pic').boundingBox())!;
+  expect(Math.max(photo.height / 390, photo.width / 844)).toBeGreaterThan(0.9);
 });

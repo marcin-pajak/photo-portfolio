@@ -296,6 +296,17 @@
   }
 }
 
+/* The photo page's own full-screen view: just the stage, no details. */
+.photo-full .viewer__pic {
+  width: min(100cqw, 100cqh * var(--ratio));
+  aspect-ratio: var(--ratio);
+  max-height: none;
+  animation: none;
+}
+.photo-full .viewer__pic img {
+  object-fit: contain;
+}
+
 /*
  * A phone held sideways: the screen is wide but very short, so the photo
  * gets the full height of the screen and the details follow on scrolling.

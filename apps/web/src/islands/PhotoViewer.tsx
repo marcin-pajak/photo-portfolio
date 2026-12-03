@@ -41,7 +41,7 @@ export default function PhotoViewer({photos, index, origin, lang, taxonomy, memb
   const fullButton = useRef<HTMLButtonElement>(null);
   const slide = useRef<HTMLDivElement>(null);
   // A touch in progress on the photo: where it started and which way it is going.
-  const touch = useRef<{id: number; x: number; y: number; dx: number; axis: 'x' | 'y' | null} | null>(null);
+  const touch = useRef<{id: number; x: number; y: number; dx: number; axis: 'x' | 'y' | null; onButton: boolean} | null>(null);
   // True right after a swipe, so the click that may follow it is not taken as a tap.
   const swiped = useRef(false);
   // Full screen: the details are hidden and the photo fills the screen.
@@ -140,8 +140,15 @@ export default function PhotoViewer({photos, index, origin, lang, taxonomy, memb
         // threshold to turn the page, otherwise it springs back.
         onPointerDown={(e) => {
           swiped.current = false;
-          if (e.pointerType === 'mouse' || (e.target as Element).closest('button')) return;
-          touch.current = {id: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, axis: null};
+          if (e.pointerType === 'mouse') return;
+          // A swipe may start anywhere, including on the arrows: on a phone they
+          // sit at the edges, right where a thumb begins.
+          const onButton = !!(e.target as Element).closest('button');
+          touch.current = {id: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, axis: null, onButton};
+          // Keep receiving this touch here even if the photo under the finger is
+          // swapped for the next one mid-gesture (a quick second swipe). Not for
+          // buttons: they must still get their own tap.
+          if (!onButton) e.currentTarget.setPointerCapture(e.pointerId);
         }}
         onPointerMove={(e) => {
           const t0 = touch.current;
@@ -159,8 +166,18 @@ export default function PhotoViewer({photos, index, origin, lang, taxonomy, memb
         onPointerUp={(e) => {
           const t0 = touch.current;
           touch.current = null;
-          if (!t0 || t0.id !== e.pointerId || t0.axis !== 'x') return;
+          if (!t0 || t0.id !== e.pointerId) return;
+          if (!t0.axis) {
+            // No movement to speak of: a tap. On a button it is the button's own
+            // business; on the photo it switches full screen.
+            if (t0.onButton) return;
+            swiped.current = true; // ignore the click the browser may send after it
+            toggleFull();
+            return;
+          }
+          // A swipe: whatever it started on must not also count as a press.
           swiped.current = true;
+          if (t0.axis !== 'x') return;
           const width = e.currentTarget.clientWidth;
           const step = t0.dx < 0 ? 1 : -1;
           const can = step === 1 ? hasNext : hasPrev;
@@ -181,13 +198,13 @@ export default function PhotoViewer({photos, index, origin, lang, taxonomy, memb
           type="button"
           ref={fullButton}
           className="viewer__nav viewer__full"
-          onClick={toggleFull}
+          onClick={() => !swiped.current && toggleFull()}
           aria-pressed={full}
           aria-label={full ? t.exitFullscreen : t.fullscreen}
         >
           <Icon d={full ? 'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5' : 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'} />
         </button>
-        {/* A tap or click on the photo switches full screen on and off. */}
+        {/* A click on the photo switches full screen on and off (taps are handled above). */}
         <div
           className="viewer__slide"
           ref={slide}
@@ -223,10 +240,10 @@ export default function PhotoViewer({photos, index, origin, lang, taxonomy, memb
         </picture>
         </div>
 
-        <button type="button" className="viewer__nav viewer__nav--prev" onClick={() => go(-1)} disabled={!hasPrev} aria-label={t.prev}>
+        <button type="button" className="viewer__nav viewer__nav--prev" onClick={() => !swiped.current && go(-1)} disabled={!hasPrev} aria-label={t.prev}>
           <Icon d="M15 5l-7 7 7 7" />
         </button>
-        <button type="button" className="viewer__nav viewer__nav--next" onClick={() => go(1)} disabled={!hasNext} aria-label={t.next}>
+        <button type="button" className="viewer__nav viewer__nav--next" onClick={() => !swiped.current && go(1)} disabled={!hasNext} aria-label={t.next}>
           <Icon d="M9 5l7 7-7 7" />
         </button>
       </div>
