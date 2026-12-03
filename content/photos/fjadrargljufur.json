@@ -1,0 +1,44 @@
+{
+  "id": "fjadrargljufur",
+  "file": "fjadrargljufur.jpg",
+  "title": {
+    "en": "Fjaðrárgljúfur",
+    "pl": "Fjaðrárgljúfur"
+  },
+  "description": {
+    "en": "The winding canyon in the last light of the day.",
+    "pl": "Kręty kanion w ostatnim świetle dnia."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "iceland",
+  "region": "Fjaðrárgljúfur",
+  "year": 2026,
+  "takenAt": "2026-07-27T00:14:18",
+  "color": "color",
+  "tags": [
+    "canyon",
+    "sunset"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:10:19.358Z",
+  "image": {
+    "width": 2340,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAAAwBACdASoSABgAPu1orVEppaQiqAqpMB2JZQDImAhN3fdQNd5HQTTz/AAA/qlcEE49AsyDtIKj3YHIIvRh8JILawE3MBkAXdYl8l1RZi2ZXNo61/XgScryD9bA8mWVoaGSmJvp6RTnH718L/csLKgyciYSSg/Lx8E00tMj+hm0EqgA",
+    "dominant": "#080808"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS R5",
+    "lens": "RF14-35mm F4 L IS USM",
+    "focalLength": "14 mm",
+    "aperture": "f/13",
+    "shutter": "1 s",
+    "iso": 100
+  }
+}

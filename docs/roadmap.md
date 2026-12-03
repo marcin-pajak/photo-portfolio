@@ -30,6 +30,6 @@ Goal: edit from anywhere, publish without a rebuild.
 ## Suggested next steps for phase 1
 
 - Choose hosting and set `SITE_URL`.
-- Replace sample photographs and the About text.
+- Replace the placeholder About text and contact details.
 - Manual accessibility pass with a screen reader.
 - Decide on the Photos page weight trade-off (see decision 2).

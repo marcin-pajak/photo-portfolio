@@ -1,0 +1,44 @@
+{
+  "id": "light-over-the-pastures",
+  "file": "light-over-the-pastures.jpg",
+  "title": {
+    "en": "Light over the pastures",
+    "pl": "Światło nad pastwiskami"
+  },
+  "description": {
+    "en": "A break in the storm clouds lights the meadows below the snow-covered Tatras.",
+    "pl": "Przerwa w burzowych chmurach oświetla łąki pod ośnieżonymi Tatrami."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "poland",
+  "region": "Podhale",
+  "year": 2025,
+  "takenAt": "2025-10-02T17:53:50",
+  "color": "color",
+  "tags": [
+    "mountains",
+    "countryside"
+  ],
+  "favorite": true,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:10:03.784Z",
+  "image": {
+    "width": 3200,
+    "height": 1973,
+    "lqip": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAAAwBACdASoYAA8APu1iqU2ppaOiMAgBMB2JagC7OUAA492L2Zx8BoOjBwAA/uxXmOW1MG8RVZjeyjcRLRRlx8UDviyzC+tuqeP8sALsAqg/jrdNHdbj9m0c6RsEFvr0cHQ7E9dxxDQcBLLLlHQQ/cf92ETM6BMFu27Yv8iHzhj3+pIa3ZQz129QAAA=",
+    "dominant": "#181818"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS R5",
+    "lens": "RF24-105mm F4 L IS USM",
+    "focalLength": "50 mm",
+    "aperture": "f/13",
+    "shutter": "1/4 s",
+    "iso": 100
+  }
+}

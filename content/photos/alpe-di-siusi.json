@@ -1,0 +1,45 @@
+{
+  "id": "alpe-di-siusi",
+  "file": "alpe-di-siusi.jpg",
+  "title": {
+    "en": "Alpe di Siusi",
+    "pl": "Alpe di Siusi"
+  },
+  "description": {
+    "en": "Frost on the meadows before sunrise, with Sassolungo in the clouds.",
+    "pl": "Szron na łąkach przed wschodem słońca, z Sassolungo w chmurach."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "italy",
+  "region": "Dolomites",
+  "year": 2026,
+  "takenAt": "2026-10-22T07:24:12",
+  "color": "color",
+  "tags": [
+    "mountains",
+    "winter",
+    "sunrise"
+  ],
+  "favorite": true,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:10:29.407Z",
+  "image": {
+    "width": 3200,
+    "height": 1659,
+    "lqip": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAADQAwCdASoYAAwAPu1iqU2ppaOiMAgBMB2JYwC06B+DP2Afr2O/OAAA/fBnE1hOF83qmUA4o3hlYAnzdxTRN8mU7JHnS1QGtxxCDejkQHKQMG35Dqdxdr3W7RNAKLB6NuftWEf2i/zRJQ3crWxdN/wA2KQXKP7YoUc3AAAA",
+    "dominant": "#585878"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS R5",
+    "lens": "RF24-105mm F4 L IS USM",
+    "focalLength": "24 mm",
+    "aperture": "f/10",
+    "shutter": "13 s",
+    "iso": 100
+  }
+}

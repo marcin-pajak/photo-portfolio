@@ -1,0 +1,46 @@
+{
+  "id": "island-in-the-fog",
+  "file": "island-in-the-fog.jpg",
+  "title": {
+    "en": "An island in the fog",
+    "pl": "Wyspa we mgle"
+  },
+  "description": {
+    "en": "A single hill rises out of the morning fog.",
+    "pl": "Samotne wzgórze wynurza się z porannej mgły."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "poland",
+  "region": "Pieniny",
+  "year": 2025,
+  "takenAt": "2025-10-03T07:21:01",
+  "color": "color",
+  "tags": [
+    "fog",
+    "mountains",
+    "sunrise",
+    "minimal"
+  ],
+  "favorite": true,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:10:04.485Z",
+  "image": {
+    "width": 3200,
+    "height": 2037,
+    "lqip": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAADQAwCdASoYAA8APu1iqk4ppaQiMAgBMB2JZwC+SB6GKtUwd5fCE+AA3VilICAyRicizgyZyAilK9eLWTtDVJfaePdErUjkY1+2dLfdXCSg2DAeHNqMJV9Alj1UF2N1FAge/k1XOoLvHhCOmhRAAA==",
+    "dominant": "#687888"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS R5",
+    "lens": "RF24-105mm F4 L IS USM",
+    "focalLength": "105 mm",
+    "aperture": "f/14",
+    "shutter": "1/20 s",
+    "iso": 100
+  }
+}

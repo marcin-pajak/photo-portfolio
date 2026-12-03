@@ -5,9 +5,10 @@
     "pl": "Islandia"
   },
   "description": {
-    "en": "Ice, basalt and open sky.",
-    "pl": "Lód, bazalt i otwarte niebo."
+    "en": "Waterfalls, black sand and ice under the midnight sun.",
+    "pl": "Wodospady, czarny piasek i lód w słońcu o północy."
   },
+  "cover": "haifoss-waterfall",
   "filter": {
     "types": [],
     "countries": [
@@ -21,7 +22,9 @@
   "include": [],
   "exclude": [],
   "sort": "newest",
-  "pinned": [],
-  "order": 0,
+  "pinned": [
+    "haifoss-waterfall"
+  ],
+  "order": 1,
   "published": true
 }

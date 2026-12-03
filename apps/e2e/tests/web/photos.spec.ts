@@ -162,7 +162,8 @@ test.describe('photo dialog', () => {
     await expect(dialog).toBeVisible();
     await expect(dialog.getByRole('img', {name: first.title.en})).toBeVisible();
     await expect(dialog.getByRole('heading', {level: 2})).toHaveText(first.title.en);
-    await expect(dialog.locator('.credit')).toContainText('Photo:');
+    // A credit line appears only for photos that name an author (the owner's own do not need one).
+    await expect(dialog.locator('.credit')).toHaveCount(first.credit?.author ? 1 : 0);
     await expect(dialog.locator('.viewer__count')).toContainText(`Photo 1 of ${favourites.length}`);
     // The address is the photo's own page, so the link can be shared as is.
     await expect(page).toHaveURL(photoUrl(first.id));

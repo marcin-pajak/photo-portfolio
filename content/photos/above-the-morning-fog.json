@@ -1,0 +1,45 @@
+{
+  "id": "above-the-morning-fog",
+  "file": "above-the-morning-fog.jpg",
+  "title": {
+    "en": "Above the morning fog",
+    "pl": "Ponad poranną mgłą"
+  },
+  "description": {
+    "en": "Layers of hills above a valley filled with fog, before sunrise.",
+    "pl": "Warstwy wzgórz nad doliną wypełnioną mgłą, przed wschodem słońca."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "poland",
+  "region": "Pieniny",
+  "year": 2025,
+  "takenAt": "2025-10-03T07:29:40",
+  "color": "color",
+  "tags": [
+    "fog",
+    "mountains",
+    "sunrise"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:10:05.060Z",
+  "image": {
+    "width": 3200,
+    "height": 1772,
+    "lqip": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAAAQBACdASoYAA0APu1mq04ppaQiMAgBMB2JZQCw/f/gPNbIS9qniOaaxgD9U9FgEejoPcGRjpk7hdmL9I+xbyBlJpBhCVrL9FyZm1VkjRbS5HOUHU+qmu5pqoVnVj23wjII5PxeC1stYm/kcLaTaWb8sAA=",
+    "dominant": "#b8b8b8"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS R5",
+    "lens": "RF24-105mm F4 L IS USM",
+    "focalLength": "83 mm",
+    "aperture": "f/11",
+    "shutter": "1/80 s",
+    "iso": 100
+  }
+}

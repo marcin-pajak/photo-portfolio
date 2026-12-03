@@ -1,0 +1,44 @@
+{
+  "id": "polish-mountains",
+  "file": "polish-mountains.jpg",
+  "title": {
+    "en": "Polish Mountains",
+    "pl": "Polskie góry"
+  },
+  "description": {
+    "en": "Evening light on the fields, with the Tatras on the horizon.",
+    "pl": "Wieczorne światło na polach, z Tatrami na horyzoncie."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "poland",
+  "region": "Podhale",
+  "year": 2025,
+  "takenAt": "2025-10-04T17:13:57",
+  "color": "color",
+  "tags": [
+    "mountains",
+    "countryside"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:10:05.877Z",
+  "image": {
+    "width": 3200,
+    "height": 1578,
+    "lqip": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAADQAwCdASoYAAwAPu1iqk2ppaQiMAgBMB2JZgC06CHDNm8CueoU9VAA/iXM2HMOqFLxZIcFVMZWfESomjgNBrWyo925ITyvTjJw2C4fNkuhVSmhOXUzwbSEmx1c/DPwx6BuTSum3RcU5PlD+LQ6hSmjocrva3n4AAA=",
+    "dominant": "#281808"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS R5",
+    "lens": "RF24-105mm F4 L IS USM",
+    "focalLength": "56 mm",
+    "aperture": "f/10",
+    "shutter": "1/50 s",
+    "iso": 100
+  }
+}

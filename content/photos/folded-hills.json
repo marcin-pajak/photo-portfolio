@@ -1,0 +1,44 @@
+{
+  "id": "folded-hills",
+  "file": "folded-hills.jpg",
+  "title": {
+    "en": "Folded hills",
+    "pl": "Pofałdowane wzgórza"
+  },
+  "description": {
+    "en": "Moss, snow patches and shadow on the highland ridges.",
+    "pl": "Mech, płaty śniegu i cień na grzbietach interioru."
+  },
+  "types": [
+    "landscape",
+    "abstract"
+  ],
+  "country": "iceland",
+  "region": "Landmannalaugar",
+  "year": 2026,
+  "takenAt": "2026-07-26T16:34:50",
+  "color": "color",
+  "tags": [
+    "mountains"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:10:16.226Z",
+  "image": {
+    "width": 3200,
+    "height": 1800,
+    "lqip": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAACwAwCdASoYAA0APu1iqU2ppaQiMAgBMB2JZQC7ABEmytd14PbuAAD+zEVVtux4h46ERxYZPs4imFrpgUpFpWxN6IkiGd0TdKpo+llWi+kdng1Ne39r48IPoQeohuBz0VzsD432QHy66oC/NWw/5Qo/eatGKAAA",
+    "dominant": "#282818"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS R5",
+    "lens": "RF24-105mm F4 L IS USM",
+    "focalLength": "88 mm",
+    "aperture": "f/10",
+    "shutter": "1/320 s",
+    "iso": 200
+  }
+}

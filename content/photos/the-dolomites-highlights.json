@@ -1,0 +1,46 @@
+{
+  "id": "the-dolomites-highlights",
+  "file": "the-dolomites-highlights.jpg",
+  "title": {
+    "en": "The Dolomites’ highlights",
+    "pl": "Dolomity w pigułce"
+  },
+  "description": {
+    "en": "The village church below the Odle peaks in the last light.",
+    "pl": "Wiejski kościół pod szczytami Odle w ostatnim świetle."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "italy",
+  "region": "Dolomites",
+  "year": 2026,
+  "takenAt": "2026-10-22T18:26:59",
+  "color": "color",
+  "tags": [
+    "mountains",
+    "countryside",
+    "architecture",
+    "autumn"
+  ],
+  "favorite": true,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:10:29.961Z",
+  "image": {
+    "width": 3197,
+    "height": 2100,
+    "lqip": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAABwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZgC7Ef/gPOAaujQNGWNVZqZlAADMjdGXJ++Sew55RGLJBaGKBIryHZ9L6ls/RQbex7v81UVukXqKD1yu/7US9YG1zYIS6jH4Bzj4VVTOICkQ2AJHbHNf7g4DySR85pXqo2U4ZMH3RoXN7nWAxhA/AtCRvpQrI4VCAA==",
+    "dominant": "#080808"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS R5",
+    "lens": "RF24-105mm F4 L IS USM",
+    "focalLength": "50 mm",
+    "aperture": "f/13",
+    "shutter": "2 s",
+    "iso": 100
+  }
+}

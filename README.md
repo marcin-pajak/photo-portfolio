@@ -18,7 +18,7 @@ Requires Node 22.13+ and pnpm.
 
 ```bash
 pnpm install
-pnpm images        # generate resized images (about 20 s for the sample set; incremental afterwards)
+pnpm images        # generate resized images (under a minute from scratch; incremental afterwards)
 pnpm dev           # public site        → http://localhost:4321
 pnpm admin         # back panel (local) → http://127.0.0.1:4311
 ```
@@ -98,11 +98,8 @@ More detail: [docs/architecture.md](docs/architecture.md) · decisions and trade
   sitemap, one indexable page per photo.
 - **Design system reference**: `/en/design-system/`.
 
-## Sample content
+## Content
 
-The 54 photographs are freely licensed files from Wikimedia Commons, used as
-development data. Author, licence and source are stored with each photo and shown on
-its page. Replace them with your own in the back panel. The About text is a placeholder.
-
-**Before publishing:** the footer states that all photographs are the site owner's own.
-That is only true once the samples have been replaced.
+The photographs are the site owner's own. Each is committed as a web-sized master
+(3200px on the long edge) in `content/originals`; the full-size files are kept
+outside the repository. Photos are added and edited in the back panel.

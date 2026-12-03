@@ -1,0 +1,44 @@
+{
+  "id": "earth-pyramids",
+  "file": "earth-pyramids.jpg",
+  "title": {
+    "en": "Earth pyramids",
+    "pl": "Piramidy ziemne"
+  },
+  "description": {
+    "en": "A spruce stands among the pillars in the fog.",
+    "pl": "Świerk stoi wśród słupów we mgle."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "italy",
+  "region": "South Tyrol",
+  "year": 2026,
+  "takenAt": "2026-10-21T11:55:40",
+  "color": "color",
+  "tags": [
+    "fog",
+    "forest"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:10:28.900Z",
+  "image": {
+    "width": 2134,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADQAwCdASoQABgAPu1kqk4ppaQiMAgBMB2JZQAAW6g84d8rG1iDZxAA4XAspTU6PtIZ/cWiYDZU5iEJAZgnVDeYJlFMHtdZz2f5nXk52OB04yyNCcNTQAAA",
+    "dominant": "#8898a8"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS R5",
+    "lens": "RF24-105mm F4 L IS USM",
+    "focalLength": "43 mm",
+    "aperture": "f/8",
+    "shutter": "1/200 s",
+    "iso": 320
+  }
+}

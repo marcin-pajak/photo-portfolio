@@ -1,0 +1,44 @@
+{
+  "id": "boat-among-the-ice",
+  "file": "boat-among-the-ice.jpg",
+  "title": {
+    "en": "A boat among the ice",
+    "pl": "Łódź wśród lodu"
+  },
+  "description": {
+    "en": "A boat waits on the shore of the glacier lagoon.",
+    "pl": "Łódź czeka na brzegu laguny lodowcowej."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "iceland",
+  "region": "Vatnajökull",
+  "year": 2026,
+  "takenAt": "2026-07-27T14:37:24",
+  "color": "bw",
+  "tags": [
+    "glacier",
+    "lake"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:10:20.773Z",
+  "image": {
+    "width": 3200,
+    "height": 1580,
+    "lqip": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAACwAwCdASoYAAwAPu1kqk4ppaQiMAgBMB2JaQAAP9SX3/TkeJVKMAD812C1TPBJVozOh8NoFU4PoEOd5qQ7wq9sqbmZOaZc6fc2/eot3BI5bBhZL2T8ykS+jZwrV2GyCSx7AAAA",
+    "dominant": "#080808"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS R5",
+    "lens": "RF14-35mm F4 L IS USM",
+    "focalLength": "18 mm",
+    "aperture": "f/10",
+    "shutter": "1/320 s",
+    "iso": 200
+  }
+}

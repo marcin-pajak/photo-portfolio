@@ -1,0 +1,45 @@
+{
+  "id": "autumn-tarn",
+  "file": "autumn-tarn.jpg",
+  "title": {
+    "en": "Autumn tarn",
+    "pl": "Jesienny staw"
+  },
+  "description": {
+    "en": "Pale rock walls reflected in a small lake among golden grass.",
+    "pl": "Jasne skalne ściany odbite w małym jeziorze wśród złotych traw."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "italy",
+  "region": "Dolomites",
+  "year": 2026,
+  "takenAt": "2026-10-19T17:28:41",
+  "color": "color",
+  "tags": [
+    "mountains",
+    "lake",
+    "autumn"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:10:26.580Z",
+  "image": {
+    "width": 3200,
+    "height": 1928,
+    "lqip": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAACQBACdASoYAA4APu1iqU2ppaOiMAgBMB2JZgCdMoMrin/ASSU+1fTILSdiugAA/mYzVVunZg2QohdzbbozaXESTNLiF5U3whKy5UdJJSiyVFUebF0KEj/8TOI5QEAfhvSxg1k2OUxmhaJrwQ9NWlgiyBwM8cljabzzd1Act8KdmO53kk+X+2bN1uws8KQ1m87QsAAA",
+    "dominant": "#684828"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS R5",
+    "lens": "RF14-35mm F4 L IS USM",
+    "focalLength": "14 mm",
+    "aperture": "f/11",
+    "shutter": "1/40 s",
+    "iso": 200
+  }
+}

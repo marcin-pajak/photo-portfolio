@@ -5,9 +5,10 @@
     "pl": "Polska"
   },
   "description": {
-    "en": "From the Tatra ridges to the Baltic shore.",
-    "pl": "Od tatrzańskich grani po bałtycki brzeg."
+    "en": "Fog in the valleys and the Tatras on the horizon.",
+    "pl": "Mgły w dolinach i Tatry na horyzoncie."
   },
+  "cover": "island-in-the-fog",
   "filter": {
     "types": [],
     "countries": [
@@ -21,7 +22,9 @@
   "include": [],
   "exclude": [],
   "sort": "newest",
-  "pinned": [],
-  "order": 2,
+  "pinned": [
+    "light-over-the-pastures"
+  ],
+  "order": 3,
   "published": true
 }
