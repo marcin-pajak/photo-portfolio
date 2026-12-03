@@ -149,8 +149,8 @@ saveSite({
   url: 'http://localhost:4321',
   home: {
     photo: hero?.id,
-    quote: {en: 'You don’t take a photograph, you make it.', pl: 'Fotografii się nie robi, fotografię się tworzy.'},
-    quoteAuthor: 'Ansel Adams',
+    quote: {en: 'Photography makes you kind.', pl: 'Fotografia uczy dobroci.'},
+    quoteAuthor: '',
   },
   about: {
     photo: aboutPhoto?.id,

@@ -158,13 +158,23 @@ pinned header would cover a large share of it. The threshold is in em, so it
 responds to browser zoom and to enlarged text. Phones in landscape get the same
 behaviour, which suits their short screens.
 
-## 5. Handwritten quote without a font download
+## 5. Handwritten quote without a font download or JavaScript
 
-The quote is converted to glyph outlines at build time and animated with CSS. The
-page ships SVG paths (a few KB) instead of a font, works without JavaScript and is
-skipped for reduced-motion users. The real text stays in a `<blockquote>`.
-**Limit:** outlines are traced and then filled, which reads as handwriting for a
-thin script face but is not a true single-stroke pen path.
+The quote is drawn at build time and animated by the SVG itself; the real text stays
+in a `<blockquote>`. Two ways of writing, chosen per quote at build time:
+
+1. **Tegaki** (https://tegaki.ink, MIT): real pen strokes, in order, with a pen-width
+   line. Its bundled Caveat has stroke data for plain Latin letters, digits and basic
+   punctuation only, so this is used when the whole quote is made of those.
+2. **Outline tracing** (our own): each letter's outline is traced and then filled.
+   Used for any other text, such as Polish diacritics or curly quotes, and shown
+   still to visitors who prefer reduced motion, because Tegaki's SVG animation cannot
+   be switched off from CSS.
+
+**Cost:** the Tegaki drawing adds about 15 KB compressed to the home page's HTML
+(tuned down from 46 KB with settings that look the same at display size).
+**To lift the character limit:** generate a full Caveat bundle with stroke data for
+Latin Extended in Tegaki Studio and point `lib/tegaki.ts` at it.
 
 ## 6. Data saver
 

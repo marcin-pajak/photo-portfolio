@@ -53,6 +53,28 @@ test.describe('home', () => {
     expect(low.shape).not.toBe(high.shape);
   });
 
+  test('the quote is written stroke by stroke, with a still version for reduced motion', async ({page, browser}) => {
+    await page.goto('/en/');
+    // Real text for screen readers and search engines; the drawing is decorative.
+    await expect(page.locator('.quote blockquote')).toHaveText(site.home.quote.en);
+    const ink = page.locator('.quote svg.quote__ink');
+    const plain = /^[A-Za-z0-9 .,;:!?'"()-]+$/.test(site.home.quote.en);
+    test.skip(!plain, 'this quote has characters without stroke data, so the outline version is used');
+    await expect(ink).toBeVisible();
+    await expect(ink).toHaveAttribute('aria-hidden', 'true');
+    expect(await ink.locator('animate').count()).toBeGreaterThan(10);
+    await expect(page.locator('.quote__svg--still')).toBeHidden();
+    // No script is involved in the writing.
+    expect(await page.locator('.quote script').count()).toBe(0);
+
+    const calm = await browser.newContext({reducedMotion: 'reduce'});
+    const still = await calm.newPage();
+    await still.goto('/en/');
+    await expect(still.locator('.quote svg.quote__ink')).toBeHidden();
+    await expect(still.locator('.quote__svg--still')).toBeVisible();
+    await calm.close();
+  });
+
   test('starts the canvas effect on top of the image', async ({page}) => {
     await page.goto('/en/');
     await expect(page.locator('canvas[data-hero-canvas]')).toHaveAttribute('data-ready', 'true', {timeout: 15_000});

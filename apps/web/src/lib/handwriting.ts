@@ -63,10 +63,25 @@ export function wrap(text: string, maxChars: number): string[] {
   return lines;
 }
 
+/**
+ * Like wrap(), but evens out the lines, so a quote that just overflows one
+ * line does not leave a single word stranded on the next.
+ */
+export function wrapBalanced(text: string, maxChars: number): string[] {
+  const first = wrap(text, maxChars);
+  if (first.length < 2) return first;
+  // Shrink the limit towards the average line length while the line count holds.
+  for (let limit = Math.ceil(text.length / first.length); limit < maxChars; limit++) {
+    const lines = wrap(text, limit);
+    if (lines.length === first.length) return lines;
+  }
+  return first;
+}
+
 export function handwriting(text: string, opts: {size?: number; maxChars?: number; lineHeight?: number} = {}): Handwriting {
   const {size = 96, maxChars = 24, lineHeight = 1.05} = opts;
   const f = loadFont();
-  const lines = wrap(text, maxChars);
+  const lines = wrapBalanced(text, maxChars);
   const pad = size * 0.2;
   const glyphs: Handwriting['glyphs'] = [];
   let width = 0;

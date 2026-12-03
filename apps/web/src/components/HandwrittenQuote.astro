@@ -2,8 +2,16 @@
 /**
  * A quote that writes itself. The real text sits in a <blockquote> for
  * screen readers and search engines; the animated SVG is decorative.
+ *
+ * Two ways of writing, chosen at build time:
+ *   1. Tegaki: real pen strokes in order. Used when every character of the
+ *      quote has stroke data (plain Latin letters and basic punctuation).
+ *   2. Outline tracing: each letter's outline is traced, then filled. Used
+ *      for any other text, and shown still to visitors who prefer reduced
+ *      motion (Tegaki's SVG animation cannot be switched off from CSS).
  */
 import {handwriting} from '../lib/handwriting';
+import {tegakiQuote} from '../lib/tegaki';
 
 interface Props {
   text: string;
@@ -12,17 +20,22 @@ interface Props {
 }
 
 const {text, author, lang} = Astro.props;
-const quote = handwriting(text, {maxChars: 26});
+// Quotes up to this length stay on one line; longer ones wrap into even lines.
+const MAX_LINE = 32;
+const quote = handwriting(text, {maxChars: MAX_LINE});
+const ink = tegakiQuote(text, {maxChars: MAX_LINE});
 const STEP = 55; // ms between glyphs
 const total = (quote.glyphs.at(-1)?.order ?? 0) * STEP;
 ---
 
 <figure class="quote" style={`--quote-total:${total}ms`}>
   <blockquote class="visually-hidden" lang={lang}>{text}</blockquote>
+  {ink && <Fragment set:html={ink} />}
   <svg
-    class="quote__svg"
+    class:list={['quote__svg', ink && 'quote__svg--still']}
     viewBox={`0 0 ${quote.width} ${quote.height}`}
     style={`aspect-ratio:${quote.width}/${quote.height}`}
+    data-outline
     aria-hidden="true"
     focusable="false"
   >
@@ -35,6 +48,18 @@ const total = (quote.glyphs.at(-1)?.order ?? 0) * STEP;
   .quote {
     margin: 0;
     color: #fff;
+  }
+  /* Tegaki's SVG is injected as raw markup, so it needs :global. */
+  .quote :global(.quote__ink) {
+    display: block;
+    width: min(100%, 44rem);
+    height: auto;
+    overflow: visible;
+    filter: drop-shadow(0 1px 12px rgb(0 0 0 / 0.35));
+  }
+  /* The outline version stands in, still, for reduced motion only. */
+  .quote__svg--still {
+    display: none;
   }
   .quote__svg {
     width: min(100%, 44rem);
@@ -94,6 +119,12 @@ const total = (quote.glyphs.at(-1)?.order ?? 0) * STEP;
     .quote__svg path,
     .quote__author {
       animation: none;
+    }
+    .quote :global(.quote__ink) {
+      display: none;
+    }
+    .quote__svg--still {
+      display: block;
     }
   }
 </style>
