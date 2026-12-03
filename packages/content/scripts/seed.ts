@@ -149,7 +149,7 @@ saveSite({
   url: 'http://localhost:4321',
   home: {
     photo: hero?.id,
-    quote: {en: 'Photography shows the view together with a reflection of who is looking.', pl: 'Fotografia pokazuje to, co widzimy, razem z odbiciem tego, kto patrzy.'},
+    quote: {en: 'Photography shows the view alongside a reflection of who is looking.', pl: 'Fotografia pokazuje widok razem z odbiciem tego, kto patrzy.'},
     quoteAuthor: '',
   },
   about: {
