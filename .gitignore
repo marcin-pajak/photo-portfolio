@@ -8,9 +8,9 @@ dist
 apps/web/public/media
 test-results
 playwright-report
-seed/preview
 .claude/settings.local.json
 .claude/build-start.txt
-seed/originals
-seed/preview
 apps/e2e/demo/out
+# Full-size photos waiting to be imported; only web-sized masters are committed.
+new-images-*/
+photos-part-*/

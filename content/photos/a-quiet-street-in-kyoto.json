@@ -1,0 +1,45 @@
+{
+  "id": "a-quiet-street-in-kyoto",
+  "file": "a-quiet-street-in-kyoto.jpg",
+  "title": {
+    "en": "A quiet street in Kyoto",
+    "pl": "Cicha uliczka w Kioto"
+  },
+  "description": {
+    "en": "A cyclist rides between the wooden houses after the rain.",
+    "pl": "Rowerzysta jedzie między drewnianymi domami po deszczu."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "japan",
+  "region": "Kyoto",
+  "year": 2016,
+  "takenAt": "2016-04-12T17:13:28",
+  "color": "color",
+  "tags": [
+    "street",
+    "cities",
+    "people"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:34:55.834Z",
+  "image": {
+    "width": 2134,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAACQBACdASoQABgAPu1iqU2ppaOiMAgBMB2JYwDCgywBgzrHmxnRrkkukqna5AAA/u0mlR3ApNvXyef0UmZ5L0nS2xEDjDkl4JS3ajhplA0NEUilSADIDdIYpymTFvZrfllNvF52H4LbfYWIPa8K7Q9bdVObkNgiPuppT+hrxYJGTnt3KjkEZPEQAAA=",
+    "dominant": "#080808"
+  },
+  "exif": {
+    "camera": "Apple iPhone 6",
+    "lens": "iPhone 6 back camera 4.15mm f/2.2",
+    "focalLength": "4 mm",
+    "aperture": "f/2.2",
+    "shutter": "1/542 s",
+    "iso": 32
+  }
+}

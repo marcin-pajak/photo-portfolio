@@ -1,0 +1,41 @@
+{
+  "id": "first-snow",
+  "file": "first-snow.jpg",
+  "title": {
+    "en": "First snow",
+    "pl": "Pierwszy śnieg"
+  },
+  "description": {
+    "en": "A mountain lake freezes over under fresh snow.",
+    "pl": "Górskie jezioro zamarza pod świeżym śniegiem."
+  },
+  "types": [
+    "landscape"
+  ],
+  "color": "color",
+  "tags": [
+    "mountains",
+    "lake",
+    "winter"
+  ],
+  "favorite": true,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:35:00.476Z",
+  "image": {
+    "width": 2400,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAAAwBQCdASoSABgAPu1irFAppSQisBgIATAdiWcAACnda2uyg1PxGxnwybb3+qTqFo5VoAD+w/2yJlBOGDV40ueiYmvUcUUB20OUd+shHf2af0wRL4PSfOxYQai3L02wp9FNjltxCCg1QMs2sRnqLybTyVQyLmJ/KtzoV8CiKT1vSxJa8RH+pIPGfZGUlnfGncYBJ6lXDXVPUaDpTjoAAAAA",
+    "dominant": "#d8d8d8"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "12 mm",
+    "aperture": "f/13",
+    "shutter": "1/250 s",
+    "iso": 200
+  }
+}

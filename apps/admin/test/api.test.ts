@@ -183,7 +183,8 @@ describe('galleries, categories, site', () => {
 
   it('stores the camera, settings and print switches, with sensible defaults', async () => {
     const [first] = await (await get('/api/photos')).json();
-    expect(first).toMatchObject({showCamera: true, showSettings: true, print: false});
+    // A fresh upload names its camera and lens, hides the exposure settings and is not a print.
+    expect(first).toMatchObject({showCamera: true, showSettings: false, print: false});
     const res = await json(`/api/photos/${first.id}`, 'PUT', {...first, showCamera: true, showSettings: false, print: true});
     expect(res.status).toBe(200);
     expect(read('photos', `${first.id}.json`)).toMatchObject({showCamera: true, showSettings: false, print: true});

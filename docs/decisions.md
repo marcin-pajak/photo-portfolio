@@ -213,7 +213,8 @@ commit and deploy from this machine. Phase 2 revisits this together with the dat
 
 ## 8. Originals are committed
 
-`content/originals` (about 120 MB for the sample set) is in git so the repository
+`content/originals` is in git, as web-sized masters (3200px on the long edge, about
+1 MB each; the full-size files stay outside the repository), so the repository
 is self-contained. Past a few hundred photos, move originals to object storage or
 Git LFS.
 

@@ -1,0 +1,43 @@
+{
+  "id": "the-parthenon",
+  "file": "the-parthenon.jpg",
+  "title": {
+    "en": "The Parthenon",
+    "pl": "Partenon"
+  },
+  "description": {
+    "en": "Visitors below the columns on the Acropolis.",
+    "pl": "Zwiedzający pod kolumnami na Akropolu."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "greece",
+  "region": "Athens",
+  "color": "bw",
+  "tags": [
+    "architecture",
+    "people",
+    "cities"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:34:56.978Z",
+  "image": {
+    "width": 3200,
+    "height": 2470,
+    "lqip": "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAAAwBQCdASoYABIAPu1urlIppiQiqAgBMB2JaQAD5tkHx/2rM6HkHow+GEEG0mDfQw85FAD+5yA4/xkWWLfiETx8cfi2rD45GcQDOZi8FZsgySjjOffbQo0NUu4f/te1/xSoSpEqGDOhL+neCxT+rRl3qY1QG7lCBIM2CeJhAKXZ6/jvsu4/gnthrurlSoQeRkf6/gOIOfBa4ggLNGVglxCwyq6aDLSbuwQHn2zZgAA=",
+    "dominant": "#d8d8d8"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "12 mm",
+    "aperture": "f/14",
+    "shutter": "1/400 s",
+    "iso": 400
+  }
+}

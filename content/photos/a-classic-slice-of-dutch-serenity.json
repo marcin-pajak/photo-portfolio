@@ -1,0 +1,46 @@
+{
+  "id": "a-classic-slice-of-dutch-serenity",
+  "file": "a-classic-slice-of-dutch-serenity.jpg",
+  "title": {
+    "en": "A classic slice of Dutch serenity",
+    "pl": "Klasyczny kawałek holenderskiego spokoju"
+  },
+  "description": {
+    "en": "A green wooden house and a windmill mirrored in the canal.",
+    "pl": "Zielony drewniany dom i wiatrak odbite w kanale."
+  },
+  "types": [
+    "landscape",
+    "travel"
+  ],
+  "country": "netherlands",
+  "region": "Zaanse Schans",
+  "year": 2024,
+  "takenAt": "2024-10-27T08:33:06",
+  "color": "color",
+  "tags": [
+    "architecture",
+    "countryside",
+    "sunrise"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:35:13.668Z",
+  "image": {
+    "width": 3200,
+    "height": 1800,
+    "lqip": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAABQBACdASoYAA0APu1iqU2ppaOiMAgBMB2JQBbZA+hcXha6+kVeH4qcr9YAAN4zF/TC2xg8/TSICZhSvDdq4to+rdQVA+u4ZEdPYJTGTdc9T2U8pdMo3RKIYV4Ss+lDz6/2DEsz3XKK2Nr3VZ7RX3yQyI5uKdaSNjIuWr4U+AAAAA==",
+    "dominant": "#686898"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS R5",
+    "lens": "RF14-35mm F4 L IS USM",
+    "focalLength": "15 mm",
+    "aperture": "f/14",
+    "shutter": "30 s",
+    "iso": 100
+  }
+}

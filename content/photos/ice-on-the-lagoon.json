@@ -1,0 +1,44 @@
+{
+  "id": "ice-on-the-lagoon",
+  "file": "ice-on-the-lagoon.jpg",
+  "title": {
+    "en": "Ice on the lagoon",
+    "pl": "Lód na lagunie"
+  },
+  "description": {
+    "en": "Icebergs drift on still water under a wide sky.",
+    "pl": "Góry lodowe dryfują po spokojnej wodzie pod szerokim niebem."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "iceland",
+  "region": "Vatnajökull",
+  "year": 2026,
+  "takenAt": "2026-07-27T14:34:07",
+  "color": "bw",
+  "tags": [
+    "glacier",
+    "lake"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:10:20.094Z",
+  "image": {
+    "width": 3200,
+    "height": 1532,
+    "lqip": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAABwAwCdASoYAAsAPu1iqU2ppaOiMAgBMB2JaQAAJBLDM1dFkrAA+pjdfPItq9h9JDwv4x1KO7iqXNeDarKTtcVyKpN/EYS2LIvJjIgc8+9iv5AzC7uzjuWJ6HW2B1u/7Mt/+nt6PE1NKnHbl+Pq/aD4AAA=",
+    "dominant": "#686868"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS R5",
+    "lens": "RF14-35mm F4 L IS USM",
+    "focalLength": "18 mm",
+    "aperture": "f/10",
+    "shutter": "1/400 s",
+    "iso": 200
+  }
+}

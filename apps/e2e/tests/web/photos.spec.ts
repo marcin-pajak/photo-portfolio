@@ -58,6 +58,23 @@ test.describe('photos explorer', () => {
     await expect(count(page)).toHaveText(plural(photos.length));
   });
 
+  test('a tap that leaves focus nowhere (Safari, iPhone) still ticks the choice', async ({page}) => {
+    await visit(page, '/en/photos/?show=all');
+    await page.getByRole('group', {name: 'Filters'}).getByRole('button', {name: /^Type/}).click();
+    const group = page.getByRole('group', {name: 'Type', exact: true});
+    const first = group.getByRole('checkbox').first();
+    await expect(first).toBeFocused();
+    // What Safari does on a tap: the focused choice loses focus and nothing gains it.
+    await page.evaluate(() => (document.activeElement as HTMLElement).blur());
+    await expect(group).toBeVisible();
+    await group.locator('.filter__option').first().click();
+    await expect(first).toBeChecked();
+    await expect(page).toHaveURL(/type=/);
+    // A click elsewhere on the page still closes the list.
+    await page.locator('h1').click();
+    await expect(group).toBeHidden();
+  });
+
   test('a choice that is off looks empty, and one that is on looks filled', async ({page}) => {
     await visit(page, '/en/photos/?show=all');
     await page.getByRole('group', {name: 'Filters'}).getByRole('button', {name: /^Type/}).click();
@@ -162,7 +179,8 @@ test.describe('photo dialog', () => {
     await expect(dialog).toBeVisible();
     await expect(dialog.getByRole('img', {name: first.title.en})).toBeVisible();
     await expect(dialog.getByRole('heading', {level: 2})).toHaveText(first.title.en);
-    await expect(dialog.locator('.credit')).toContainText('Photo:');
+    // A credit line appears only for photos that name an author (the owner's own do not need one).
+    await expect(dialog.locator('.credit')).toHaveCount(first.credit?.author ? 1 : 0);
     await expect(dialog.locator('.viewer__count')).toContainText(`Photo 1 of ${favourites.length}`);
     // The address is the photo's own page, so the link can be shared as is.
     await expect(page).toHaveURL(photoUrl(first.id));

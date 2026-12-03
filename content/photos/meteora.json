@@ -1,0 +1,44 @@
+{
+  "id": "meteora",
+  "file": "meteora.jpg",
+  "title": {
+    "en": "Meteora",
+    "pl": "Meteory"
+  },
+  "description": {
+    "en": "Monasteries on the rock pillars in the morning haze.",
+    "pl": "Klasztory na skalnych filarach w porannej mgiełce."
+  },
+  "types": [
+    "landscape",
+    "travel"
+  ],
+  "country": "greece",
+  "region": "Meteora",
+  "color": "color",
+  "tags": [
+    "mountains",
+    "architecture",
+    "fog"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:34:59.041Z",
+  "image": {
+    "width": 3200,
+    "height": 2400,
+    "lqip": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAAAQBQCdASoYABIAPu1krE+ppSQiMBgIATAdiWUAgAAEXgHQ/TYgJ1pcM3DXxsbJx93IAP7xzxm3ILry5f57OGqT59vHGklNi7aWXIl18mLaxPjLIQH7fXWCYBp32mKcG5VgxjU3CIxOESD/uw57gcPF04Wx8vSpKqY1FCn9+m7CDhoS5pZm093mKAAp6t8bAAA=",
+    "dominant": "#f8f8f8"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "32 mm",
+    "aperture": "f/8",
+    "shutter": "1/640 s",
+    "iso": 500
+  }
+}

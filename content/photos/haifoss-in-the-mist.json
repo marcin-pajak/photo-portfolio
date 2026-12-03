@@ -1,0 +1,43 @@
+{
+  "id": "haifoss-in-the-mist",
+  "file": "haifoss-in-the-mist.jpg",
+  "title": {
+    "en": "Háifoss in the mist",
+    "pl": "Háifoss w mgiełce"
+  },
+  "description": {
+    "en": "Spray drifts across the canyon under a heavy sky.",
+    "pl": "Wodna mgiełka snuje się po kanionie pod ciężkim niebem."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "iceland",
+  "region": "Háifoss",
+  "year": 2026,
+  "takenAt": "2026-07-24T18:23:35",
+  "color": "color",
+  "tags": [
+    "waterfall"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:10:07.935Z",
+  "image": {
+    "width": 3200,
+    "height": 2134,
+    "lqip": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAAAQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JQBibBHvloHwFvOBlPk4igAD+vZMl0z5jYVtE5rP+wfcUNCRhlXBll3uwO+jO/QFj595+FkGL50V31FkFbzvGRXL9Ehv5+sb6MoAzNTEa0YtgCyt2WAAA",
+    "dominant": "#080808"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS R5",
+    "lens": "RF14-35mm F4 L IS USM",
+    "focalLength": "14 mm",
+    "aperture": "f/9",
+    "shutter": "3.2 s",
+    "iso": 100
+  }
+}

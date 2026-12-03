@@ -1,0 +1,45 @@
+{
+  "id": "sunrise-over-the-ij",
+  "file": "sunrise-over-the-ij.jpg",
+  "title": {
+    "en": "Sunrise over the IJ",
+    "pl": "Wschód słońca nad IJ"
+  },
+  "description": {
+    "en": "The sky catches fire over the water and the city skyline.",
+    "pl": "Niebo płonie nad wodą i panoramą miasta."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "netherlands",
+  "region": "Amsterdam",
+  "year": 2024,
+  "takenAt": "2024-10-26T08:22:11",
+  "color": "color",
+  "tags": [
+    "cities",
+    "sunrise",
+    "coast"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:35:12.796Z",
+  "image": {
+    "width": 3200,
+    "height": 2000,
+    "lqip": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAADwAwCdASoYAA8APu1oqk6ppiQiMAgBMB2JQBYdhERsdCSxbjlK3/pwAP7u2eKLPF86jcpBMkcLpAS5z8gI4c1hSwDCS7RM5l67xJhb1tF1kwFX8Nt3nKxIs5NSVxRZJ712fV6O7EbrMfLJBcmAAA==",
+    "dominant": "#181818"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS R5",
+    "lens": "RF14-35mm F4 L IS USM",
+    "focalLength": "14 mm",
+    "aperture": "f/7.1",
+    "shutter": "1/10 s",
+    "iso": 320
+  }
+}

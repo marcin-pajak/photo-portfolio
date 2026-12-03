@@ -1,0 +1,46 @@
+{
+  "id": "rem-amsterdam",
+  "file": "rem-amsterdam.jpg",
+  "title": {
+    "en": "REM Amsterdam",
+    "pl": "REM Amsterdam"
+  },
+  "description": {
+    "en": "The former offshore platform REM Eiland in a long exposure at dawn.",
+    "pl": "Dawna platforma REM Eiland w długim naświetlaniu o świcie."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "netherlands",
+  "region": "Amsterdam",
+  "year": 2024,
+  "takenAt": "2024-10-26T09:20:43",
+  "color": "color",
+  "tags": [
+    "architecture",
+    "minimal",
+    "cities",
+    "sunrise"
+  ],
+  "favorite": true,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:10:02.825Z",
+  "image": {
+    "width": 2200,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAABwBACdASoRABgAPu1sq1EppiOiqAqpMB2JYwC7AA3cr5dcrRDRzxgh0j9LtAD+3G3IMcYF6yH9L9Z4KN2wooEtg+qjEiEBpGVo8sbc+DKj41XSMXtdeQ2gImIHXWc2gDc5/Vn7rcbxi7UJUozIgLqtMcmYSqs9Rpar8cS3H3j7dYnF5iAAAA==",
+    "dominant": "#484858"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS R5",
+    "lens": "RF24-105mm F4 L IS USM",
+    "focalLength": "50 mm",
+    "aperture": "f/13",
+    "shutter": "94 s",
+    "iso": 50
+  }
+}

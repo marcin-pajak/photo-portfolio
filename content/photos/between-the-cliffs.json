@@ -1,0 +1,44 @@
+{
+  "id": "between-the-cliffs",
+  "file": "between-the-cliffs.jpg",
+  "title": {
+    "en": "Between the cliffs",
+    "pl": "Między klifami"
+  },
+  "description": {
+    "en": "The sea turns to mist around the rocks.",
+    "pl": "Morze zamienia się w mgłę wokół skał."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "thailand",
+  "year": 2025,
+  "takenAt": "2025-03-17T13:37:53",
+  "color": "color",
+  "tags": [
+    "coast",
+    "seascape",
+    "minimal"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:35:16.076Z",
+  "image": {
+    "width": 3200,
+    "height": 1936,
+    "lqip": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAADwAwCdASoYAA8APu1iqU2ppaQiMAgBMB2JZQC06BjDSz2Md6DrTnfMAP7xbCxozAUN2CBqi+T0krx7guaQI3FmCFQitNk6SiCXQ9K9H0TcHauHLr5VUdqyvqx40zizBk+jkx0UEuxV2kN/lgBn/1XmsXAH0SYGMmHGj0kgMMj4evHnT98z2uejvc+wAAAA",
+    "dominant": "#080818"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS R5",
+    "lens": "RF14-35mm F4 L IS USM",
+    "focalLength": "14 mm",
+    "aperture": "f/10",
+    "shutter": "30 s",
+    "iso": 100
+  }
+}

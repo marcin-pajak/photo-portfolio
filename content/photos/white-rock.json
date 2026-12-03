@@ -1,0 +1,44 @@
+{
+  "id": "white-rock",
+  "file": "white-rock.jpg",
+  "title": {
+    "en": "White rock",
+    "pl": "Biała skała"
+  },
+  "description": {
+    "en": "A pale islet in a dark sea.",
+    "pl": "Jasna wysepka na ciemnym morzu."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "greece",
+  "region": "Kea island",
+  "year": 2024,
+  "takenAt": "2024-06-15T15:09:54",
+  "color": "bw",
+  "tags": [
+    "seascape",
+    "minimal"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:35:05.168Z",
+  "image": {
+    "width": 3200,
+    "height": 1800,
+    "lqip": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAAAwAwCdASoYAA0ALrV2u12jqampiYC0S0gABc6QAgCVNpwAAP7pX9E6VHerBhwfWnp7u9Yr8kK304GQ5BhqQhXKyRLMQKyS4QAAAA==",
+    "dominant": "#080808"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "34 mm",
+    "aperture": "f/13",
+    "shutter": "50 s",
+    "iso": 320
+  }
+}

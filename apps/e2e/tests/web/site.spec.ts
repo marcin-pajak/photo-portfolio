@@ -205,7 +205,7 @@ test.describe('pages', () => {
     await expect(page.getByRole('heading', {level: 1})).toHaveText(p.title.en);
     await expect(page.locator('.photo-view img')).toHaveAttribute('alt', p.title.en);
     await expect(page.locator('.chip').first()).toBeVisible();
-    await expect(page.locator('.credit')).toContainText('Photo:');
+    await expect(page.locator('.credit')).toHaveCount(p.credit?.author ? 1 : 0);
   });
 
   test('a photo page can show its photo full screen, from the button or the photo itself', async ({page}) => {

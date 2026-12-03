@@ -1,0 +1,43 @@
+{
+  "id": "stoa-of-attalos",
+  "file": "stoa-of-attalos.jpg",
+  "title": {
+    "en": "Stoa of Attalos",
+    "pl": "Stoa Attalosa"
+  },
+  "description": {
+    "en": "Stripes of light and shadow along the colonnade.",
+    "pl": "Pasy światła i cienia wzdłuż kolumnady."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "greece",
+  "region": "Athens",
+  "color": "bw",
+  "tags": [
+    "architecture",
+    "minimal",
+    "people"
+  ],
+  "favorite": true,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:34:57.933Z",
+  "image": {
+    "width": 2400,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAADwBACdASoSABgAPu1kqk2ppaQiMAgBMB2JaQAAW4NTNzNmlrbM7LuhC+65Xb27DAAA/vQonFQ3IyCIVgj45UsHb5iTPRVQFOKc0B/rl/l1wASwS90k+UysBIi5/Sih+A4RWnhj0tUvkN/yG6NKXQXuyXNkeTuCdNj6SpHRtpf2KAlT3wzM8OemWcYR2CjLXAAAAA==",
+    "dominant": "#080808"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "25 mm",
+    "aperture": "f/13",
+    "shutter": "1/160 s",
+    "iso": 400
+  }
+}

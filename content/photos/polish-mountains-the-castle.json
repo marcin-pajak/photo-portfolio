@@ -1,0 +1,45 @@
+{
+  "id": "polish-mountains-the-castle",
+  "file": "polish-mountains-the-castle.jpg",
+  "title": {
+    "en": "Polish Mountains: the castle",
+    "pl": "Polskie góry: zamek"
+  },
+  "description": {
+    "en": "A castle above the lake, with the snow-covered Tatras behind.",
+    "pl": "Zamek nad jeziorem, w tle ośnieżone Tatry."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "poland",
+  "region": "Pieniny",
+  "year": 2025,
+  "takenAt": "2025-10-04T17:41:00",
+  "color": "color",
+  "tags": [
+    "mountains",
+    "lake",
+    "architecture"
+  ],
+  "favorite": true,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:10:06.309Z",
+  "image": {
+    "width": 3200,
+    "height": 1926,
+    "lqip": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAADwAwCdASoYAA4APu1iqU2ppaOiMAgBMB2JZQDA3B4D2TIToSio9rsgAPI+DcFevldW5yl8Zw9IwGuRoxwQFiaoUEgFncW2h+B7pA5hAfWYJo2HZQ59MFOPJklASBviZ1Ene8gqlKBhTa4Z4cYG+AAA",
+    "dominant": "#383838"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS R5",
+    "lens": "RF24-105mm F4 L IS USM",
+    "focalLength": "105 mm",
+    "aperture": "f/10",
+    "shutter": "1/8 s",
+    "iso": 100
+  }
+}

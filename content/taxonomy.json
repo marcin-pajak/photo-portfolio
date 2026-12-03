@@ -8,27 +8,19 @@
       "en": "Landscape",
       "pl": "Krajobraz"
     },
-    "portrait": {
-      "en": "Portrait",
-      "pl": "Portret"
-    },
     "travel": {
       "en": "Travel",
       "pl": "Podróże"
     }
   },
   "countries": {
-    "algeria": {
-      "en": "Algeria",
-      "pl": "Algieria"
+    "china": {
+      "en": "China",
+      "pl": "Chiny"
     },
-    "canada": {
-      "en": "Canada",
-      "pl": "Kanada"
-    },
-    "germany": {
-      "en": "Germany",
-      "pl": "Niemcy"
+    "finland": {
+      "en": "Finland",
+      "pl": "Finlandia"
     },
     "greece": {
       "en": "Greece",
@@ -38,9 +30,9 @@
       "en": "Iceland",
       "pl": "Islandia"
     },
-    "india": {
-      "en": "India",
-      "pl": "Indie"
+    "indonesia": {
+      "en": "Indonesia",
+      "pl": "Indonezja"
     },
     "italy": {
       "en": "Italy",
@@ -50,17 +42,9 @@
       "en": "Japan",
       "pl": "Japonia"
     },
-    "morocco": {
-      "en": "Morocco",
-      "pl": "Maroko"
-    },
     "netherlands": {
       "en": "Netherlands",
       "pl": "Holandia"
-    },
-    "norway": {
-      "en": "Norway",
-      "pl": "Norwegia"
     },
     "poland": {
       "en": "Poland",
@@ -70,13 +54,13 @@
       "en": "Portugal",
       "pl": "Portugalia"
     },
-    "slovenia": {
-      "en": "Slovenia",
-      "pl": "Słowenia"
+    "thailand": {
+      "en": "Thailand",
+      "pl": "Tajlandia"
     },
-    "united-kingdom": {
-      "en": "United kingdom",
-      "pl": "Wielka Brytania"
+    "united-states": {
+      "en": "United states",
+      "pl": "Stany Zjednoczone"
     }
   },
   "tags": {
@@ -87,6 +71,14 @@
     "architecture": {
       "en": "Architecture",
       "pl": "Architektura"
+    },
+    "autumn": {
+      "en": "Autumn",
+      "pl": "Jesień"
+    },
+    "canyon": {
+      "en": "Canyon",
+      "pl": "Kanion"
     },
     "cities": {
       "en": "Cities",

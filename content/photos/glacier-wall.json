@@ -1,0 +1,45 @@
+{
+  "id": "glacier-wall",
+  "file": "glacier-wall.jpg",
+  "title": {
+    "en": "Glacier wall",
+    "pl": "Ściana lodowca"
+  },
+  "description": {
+    "en": "The broken front of a glacier where it meets the water.",
+    "pl": "Spękane czoło lodowca w miejscu, gdzie styka się z wodą."
+  },
+  "types": [
+    "landscape",
+    "abstract"
+  ],
+  "country": "iceland",
+  "region": "Vatnajökull",
+  "year": 2026,
+  "takenAt": "2026-07-27T17:05:29",
+  "color": "bw",
+  "tags": [
+    "glacier",
+    "minimal"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:10:23.207Z",
+  "image": {
+    "width": 3200,
+    "height": 1933,
+    "lqip": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAAAwBACdASoYAA4APu1iqU2ppaOiMAgBMB2JaQAAW+dodY65vNRMj2eogwAA/lvWpaPA0KBiifby9A4FrtCxlxL/5eeqJxMxsCp4vJr1BFqWKM6/Es2MrF3Y3ToUVwEE/vjb5VjtdjIqvme86jhPgAAA",
+    "dominant": "#686868"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS R5",
+    "lens": "RF24-105mm F4 L IS USM",
+    "focalLength": "105 mm",
+    "aperture": "f/10",
+    "shutter": "1/640 s",
+    "iso": 200
+  }
+}

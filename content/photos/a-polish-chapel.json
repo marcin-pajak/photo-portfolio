@@ -1,0 +1,35 @@
+{
+  "id": "a-polish-chapel",
+  "file": "a-polish-chapel.jpg",
+  "title": {
+    "en": "A Polish Chapel",
+    "pl": "Polska kapliczka"
+  },
+  "description": {
+    "en": "A small chapel among the trees, below the Tatra ridge.",
+    "pl": "Mała kapliczka wśród drzew, pod granią Tatr."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "poland",
+  "region": "Podhale",
+  "color": "color",
+  "tags": [
+    "mountains",
+    "countryside",
+    "architecture"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:34:55.414Z",
+  "image": {
+    "width": 1024,
+    "height": 510,
+    "lqip": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAADQAwCdASoYAAwAPu1kq04ppaQiMAgBMB2JZQAAW+XqfEysxtlCJQAA/VB3TDI6sIK6Nf/aQtw+s2DlBMyL7yjWIZNRamOsQkyAmrvDwWJl7SjcqqWQaKRP7sVboD/4wAA=",
+    "dominant": "#080808"
+  }
+}

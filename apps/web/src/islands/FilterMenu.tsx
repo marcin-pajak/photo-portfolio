@@ -11,7 +11,7 @@
  *                   typing letters jumps to the next choice that starts so;
  *                   Space or Enter ticks or unticks
  *   anywhere        Escape closes and returns focus to the button; moving
- *                   focus out of the filter closes it too
+ *                   focus to something outside the filter closes it too
  */
 import {useEffect, useId, useRef, useState} from 'react';
 
@@ -84,9 +84,14 @@ export default function FilterMenu({label, options, selected, onChange, anyLabel
       ref={root}
       data-open={open || undefined}
       data-active={chosen.length > 0 || undefined}
-      // Tabbing (or clicking) away closes the list.
+      // Tabbing away closes the list. Only when focus really lands somewhere
+      // else: Safari (and every iPhone browser) does not focus a checkbox or a
+      // button that is tapped, so a tap on a choice blurs the list with focus
+      // going nowhere. Closing then would hide the choice before it is ticked.
+      // Taps and clicks outside are handled by the pointerdown listener above.
       onBlur={(e) => {
-        if (!root.current?.contains(e.relatedTarget as Node | null)) setOpen(false);
+        const to = e.relatedTarget as Node | null;
+        if (to && !root.current?.contains(to)) setOpen(false);
       }}
     >
       <span className="filter__label" id={`${id}-label`}>

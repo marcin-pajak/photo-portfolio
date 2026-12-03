@@ -1,0 +1,46 @@
+{
+  "id": "lago-di-federa",
+  "file": "lago-di-federa.jpg",
+  "title": {
+    "en": "Lago di Federa",
+    "pl": "Lago di Federa"
+  },
+  "description": {
+    "en": "Autumn larches and a pink sky reflected in the lake.",
+    "pl": "Jesienne modrzewie i różowe niebo odbite w jeziorze."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "italy",
+  "region": "Dolomites",
+  "year": 2026,
+  "takenAt": "2026-10-19T07:37:33",
+  "color": "color",
+  "tags": [
+    "mountains",
+    "lake",
+    "autumn",
+    "sunrise"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:10:25.461Z",
+  "image": {
+    "width": 3200,
+    "height": 1800,
+    "lqip": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAABQBACdASoYAA0APu1iqU2ppaOiMAgBMB2JQBOgA+YegPr5CTgz1Kq6cDTgAPyKKcuP0XFV7wQKG9oY4vOmyDMvlE4fW9Kuv23TC44px8qJfnTfZ8iMN1Vj/CYeMrm+GWlfo8TSb8KKhU/GYD/AMAadCnnF4gMj5GGZO64TUx6Bzf8gAAA=",
+    "dominant": "#381808"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS R5",
+    "lens": "RF24-105mm F4 L IS USM",
+    "focalLength": "24 mm",
+    "aperture": "f/13",
+    "shutter": "1 s",
+    "iso": 100
+  }
+}
