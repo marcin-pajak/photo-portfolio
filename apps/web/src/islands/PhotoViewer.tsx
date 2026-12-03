@@ -40,8 +40,8 @@ export default function PhotoViewer({photos, index, origin, lang, taxonomy, memb
   const closeButton = useRef<HTMLButtonElement>(null);
   const fullButton = useRef<HTMLButtonElement>(null);
   const slide = useRef<HTMLDivElement>(null);
-  // A touch in progress on the photo: where it started and which way it is going.
-  const touch = useRef<{id: number; x: number; y: number; dx: number; axis: 'x' | 'y' | null; onButton: boolean} | null>(null);
+  // A touch or mouse drag in progress on the photo: where it started and which way it is going.
+  const touch = useRef<{id: number; x: number; y: number; dx: number; axis: 'x' | 'y' | null; onButton: boolean; mouse: boolean} | null>(null);
   // True right after a swipe, so the click that may follow it is not taken as a tap.
   const swiped = useRef(false);
   // Full screen: the details are hidden and the photo fills the screen.
@@ -136,26 +136,37 @@ export default function PhotoViewer({photos, index, origin, lang, taxonomy, memb
     >
       <div
         className="viewer__stage"
-        // Touch: the photo follows the finger sideways; let go past the
-        // threshold to turn the page, otherwise it springs back.
+        // The photo follows a finger, or a mouse drag, sideways; let go past
+        // the threshold to turn the page, otherwise it springs back.
         onPointerDown={(e) => {
           swiped.current = false;
-          if (e.pointerType === 'mouse') return;
+          const mouse = e.pointerType === 'mouse';
+          if (mouse && e.button !== 0) return;
           // A swipe may start anywhere, including on the arrows: on a phone they
           // sit at the edges, right where a thumb begins.
           const onButton = !!(e.target as Element).closest('button');
-          touch.current = {id: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, axis: null, onButton};
+          touch.current = {id: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, axis: null, onButton, mouse};
           // Keep receiving this touch here even if the photo under the finger is
           // swapped for the next one mid-gesture (a quick second swipe). Not for
-          // buttons: they must still get their own tap.
-          if (!onButton) e.currentTarget.setPointerCapture(e.pointerId);
+          // buttons: they must still get their own tap. A mouse is captured only
+          // once it is clearly dragging, so a plain click still reaches the photo.
+          if (!onButton && !mouse) e.currentTarget.setPointerCapture(e.pointerId);
         }}
         onPointerMove={(e) => {
           const t0 = touch.current;
           if (!t0 || t0.id !== e.pointerId) return;
+          if (t0.mouse && e.buttons === 0) {
+            // The button was let go somewhere we did not see (outside the window).
+            touch.current = null;
+            settle('');
+            return;
+          }
           const dx = e.clientX - t0.x;
           const dy = e.clientY - t0.y;
-          if (!t0.axis && Math.hypot(dx, dy) > 8) t0.axis = Math.abs(dx) > Math.abs(dy) * 1.2 ? 'x' : 'y';
+          if (!t0.axis && Math.hypot(dx, dy) > 8) {
+            t0.axis = Math.abs(dx) > Math.abs(dy) * 1.2 ? 'x' : 'y';
+            if (t0.axis === 'x' && t0.mouse && !t0.onButton) e.currentTarget.setPointerCapture(e.pointerId);
+          }
           if (t0.axis !== 'x' || !slide.current) return;
           // Resist at the ends of the set, where there is nothing to turn to.
           const blocked = (dx > 0 && !hasPrev) || (dx < 0 && !hasNext);
@@ -169,8 +180,9 @@ export default function PhotoViewer({photos, index, origin, lang, taxonomy, memb
           if (!t0 || t0.id !== e.pointerId) return;
           if (!t0.axis) {
             // No movement to speak of: a tap. On a button it is the button's own
-            // business; on the photo it switches full screen.
-            if (t0.onButton) return;
+            // business; on the photo it switches full screen. A mouse click does
+            // the same through the photo's own click handler.
+            if (t0.onButton || t0.mouse) return;
             swiped.current = true; // ignore the click the browser may send after it
             toggleFull();
             return;
@@ -236,7 +248,7 @@ export default function PhotoViewer({photos, index, origin, lang, taxonomy, memb
             data-saver-srcset={srcset(photo.id, photo.image, 'webp', {maxWidth: DATA_SAVER.lightbox})}
             sizes={full ? '100vw' : SIZES}
           />
-          <img src={fallbackUrl(photo.id, photo.image)} alt={title} width={photo.image.width} height={photo.image.height} decoding="async" />
+          <img src={fallbackUrl(photo.id, photo.image)} alt={title} width={photo.image.width} height={photo.image.height} decoding="async" draggable={false} />
         </picture>
         </div>
 

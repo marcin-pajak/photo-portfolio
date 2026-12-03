@@ -310,6 +310,32 @@ test.describe('photo dialog', () => {
     await expect(page.locator('dialog')).not.toHaveAttribute('data-full', 'true');
   });
 
+  test('dragging the photo with the mouse turns the page, and a click after it is still a click', async ({page}) => {
+    test.skip(favourites.length < 2, 'needs two photos');
+    await visit(page, '/en/photos/');
+    await tiles(page).first().getByRole('link').click();
+    await expect(page.locator('dialog.is-settled')).toBeVisible();
+    const box = (await page.locator('.viewer__stage').boundingBox())!;
+    const y = box.y + box.height / 2;
+    const drag = async (from: number, to: number) => {
+      await page.mouse.move(box.x + box.width * from, y);
+      await page.mouse.down();
+      await page.mouse.move(box.x + box.width * ((from + to) / 2), y, {steps: 4});
+      await page.mouse.move(box.x + box.width * to, y, {steps: 4});
+      await page.mouse.up();
+    };
+    const at = (i: number) => new RegExp(`/en/photos/${favourites[i]!.id}/$`);
+    await drag(0.7, 0.3); // to the left: next
+    await expect(page).toHaveURL(at(1));
+    await expect(page.locator('dialog')).not.toHaveAttribute('data-full', 'true'); // the drag was not also a click
+    await drag(0.3, 0.7); // to the right: previous
+    await expect(page).toHaveURL(at(0));
+    await drag(0.5, 0.48); // a nudge
+    await expect(page).toHaveURL(at(0));
+    await page.locator('.viewer__slide').click();
+    await expect(page.locator('dialog')).toHaveAttribute('data-full', 'true');
+  });
+
   test('modified clicks keep working as ordinary links', async ({page, context}) => {
     await visit(page, '/en/photos/');
     const [popup] = await Promise.all([
