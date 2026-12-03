@@ -10,6 +10,7 @@ import {useEffect, useRef, useState} from 'react';
 import {DATA_SAVER, FULL_QUALITY, fallbackUrl, localize, srcset, type Lang, type Localized, type PhotoCard, type Taxonomy} from '@portfolio/content/client';
 import PhotoDetails from '../components/PhotoDetails';
 import {ui} from '../i18n/ui';
+import {holdSidewaysTouches, isFlick, swipeDistance} from '../lib/swipe';
 import './viewer.css';
 
 export interface PhotoViewerProps {
@@ -25,8 +26,6 @@ export interface PhotoViewerProps {
 }
 
 const SIZES = '(min-width: 62em) calc(100vw - 24rem), 100vw';
-/** How far a swipe must travel to turn the page: a fifth of the width, at least 56px. */
-const swipeThreshold = (width: number) => Math.max(56, width * 0.2);
 
 const Icon = ({d}: {d: string}) => (
   <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -40,8 +39,9 @@ export default function PhotoViewer({photos, index, origin, lang, taxonomy, memb
   const closeButton = useRef<HTMLButtonElement>(null);
   const fullButton = useRef<HTMLButtonElement>(null);
   const slide = useRef<HTMLDivElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
   // A touch or mouse drag in progress on the photo: where it started and which way it is going.
-  const touch = useRef<{id: number; x: number; y: number; dx: number; axis: 'x' | 'y' | null; onButton: boolean; mouse: boolean} | null>(null);
+  const touch = useRef<{id: number; x: number; y: number; dx: number; axis: 'x' | 'y' | null; onButton: boolean; mouse: boolean; at: number} | null>(null);
   // True right after a swipe, so the click that may follow it is not taken as a tap.
   const swiped = useRef(false);
   // Full screen: the details are hidden and the photo fills the screen.
@@ -67,6 +67,9 @@ export default function PhotoViewer({photos, index, origin, lang, taxonomy, memb
       if (el.open) el.close();
     };
   }, []);
+
+  // iPhone: keep sideways touches from being taken over as a scroll (see lib/swipe).
+  useEffect(() => (stage.current ? holdSidewaysTouches(stage.current) : undefined), []);
 
   const go = (step: number) => {
     const next = index + step;
@@ -135,6 +138,7 @@ export default function PhotoViewer({photos, index, origin, lang, taxonomy, memb
       }}
     >
       <div
+        ref={stage}
         className="viewer__stage"
         // The photo follows a finger, or a mouse drag, sideways; let go past
         // the threshold to turn the page, otherwise it springs back.
@@ -145,7 +149,7 @@ export default function PhotoViewer({photos, index, origin, lang, taxonomy, memb
           // A swipe may start anywhere, including on the arrows: on a phone they
           // sit at the edges, right where a thumb begins.
           const onButton = !!(e.target as Element).closest('button');
-          touch.current = {id: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, axis: null, onButton, mouse};
+          touch.current = {id: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, axis: null, onButton, mouse, at: e.timeStamp};
           // Keep receiving this touch here even if the photo under the finger is
           // swapped for the next one mid-gesture (a quick second swipe). Not for
           // buttons: they must still get their own tap. A mouse is captured only
@@ -164,7 +168,7 @@ export default function PhotoViewer({photos, index, origin, lang, taxonomy, memb
           const dx = e.clientX - t0.x;
           const dy = e.clientY - t0.y;
           if (!t0.axis && Math.hypot(dx, dy) > 8) {
-            t0.axis = Math.abs(dx) > Math.abs(dy) * 1.2 ? 'x' : 'y';
+            t0.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
             if (t0.axis === 'x' && t0.mouse && !t0.onButton) e.currentTarget.setPointerCapture(e.pointerId);
           }
           if (t0.axis !== 'x' || !slide.current) return;
@@ -193,7 +197,9 @@ export default function PhotoViewer({photos, index, origin, lang, taxonomy, memb
           const width = e.currentTarget.clientWidth;
           const step = t0.dx < 0 ? 1 : -1;
           const can = step === 1 ? hasNext : hasPrev;
-          if (Math.abs(t0.dx) > swipeThreshold(width) && can) {
+          // Far enough, or a quick flick (touch only: a mouse does not flick).
+          const far = Math.abs(t0.dx) > swipeDistance(width) || (!t0.mouse && isFlick(t0.dx, e.timeStamp - t0.at));
+          if (far && can) {
             // Carry the photo off the edge, then show the next one.
             settle(`translateX(${-step * width}px)`);
             window.setTimeout(() => go(step), 180);
