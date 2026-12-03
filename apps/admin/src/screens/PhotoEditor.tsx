@@ -213,14 +213,14 @@ export function PhotoEditor({id}: {id: string}) {
               <Switch label="Published" description="Turn off to keep the photo in the back panel only." value={draft.published} onChange={(published) => set({published})} htmlName="published" />
               <Switch
                 label="Show camera and lens"
-                description={hasGear ? `Shown on the photo's page: ${gear.join(' · ')}` : 'This photo\'s file does not name a camera or lens, so there is nothing to show.'}
+                description={hasGear ? `From the file: ${gear.join(' · ')}` : 'This photo\'s file does not name a camera or lens, so there is nothing to show.'}
                 value={draft.showCamera}
                 onChange={(showCamera) => set({showCamera})}
                 htmlName="showCamera"
               />
               <Switch
                 label="Show exposure settings"
-                description={hasSettings ? `Shown on the photo's page: ${settings.join(' · ')}` : 'This photo\'s file has no exposure settings, so there is nothing to show.'}
+                description={hasSettings ? `From the file: ${settings.join(' · ')}` : 'This photo\'s file has no exposure settings, so there is nothing to show.'}
                 value={draft.showSettings}
                 onChange={(showSettings) => set({showSettings})}
                 htmlName="showSettings"
