@@ -1,0 +1,46 @@
+{
+  "id": "pink-dawn-at-the-maritime-museum",
+  "file": "pink-dawn-at-the-maritime-museum.jpg",
+  "title": {
+    "en": "Pink dawn at the Maritime Museum",
+    "pl": "Różowy świt przy Muzeum Morskim"
+  },
+  "description": {
+    "en": "The tall ship and the museum under a pink morning sky.",
+    "pl": "Żaglowiec i muzeum pod różowym porannym niebem."
+  },
+  "types": [
+    "landscape",
+    "travel"
+  ],
+  "country": "netherlands",
+  "region": "Amsterdam",
+  "year": 2024,
+  "takenAt": "2024-10-12T07:56:19",
+  "color": "color",
+  "tags": [
+    "architecture",
+    "cities",
+    "sunrise"
+  ],
+  "favorite": true,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:52:07.224Z",
+  "image": {
+    "width": 3200,
+    "height": 2000,
+    "lqip": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAABQBACdASoYAA8APu1iqU2ppaOiMAgBMB2JZACdICXDMpBGaMQ1zjEthBiUAPzSkFLl1fLl7HRvPDduhwOwsXkaRSfTL5B3adxTYZ+CFEtXH5hBFwkeyDljbvU8I7aI0Q1RF/n+PiN6tZMDNVEiYFTcrwhpX73lbNbW6OdwjsX9LdmoICpVnQAA",
+    "dominant": "#181818"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS R5",
+    "lens": "RF14-35mm F4 L IS USM",
+    "focalLength": "17 mm",
+    "aperture": "f/14",
+    "shutter": "1/2 s",
+    "iso": 250
+  }
+}
