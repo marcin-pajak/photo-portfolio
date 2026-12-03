@@ -85,6 +85,12 @@ export const Photo = z.object({
   favorite: z.boolean().default(false),
   /** Unpublished photos stay in the back panel only. */
   published: z.boolean().default(true),
+  /** Show which camera and lens were used. The data is kept either way. */
+  showCamera: z.boolean().default(true),
+  /** Show the exposure settings: focal length, aperture, shutter speed, ISO. */
+  showSettings: z.boolean().default(true),
+  /** Offered as a print: listed on the Prints page and marked on the photo. */
+  print: z.boolean().default(false),
   createdAt: z.string(),
   image: ImageMeta,
   exif: Exif.optional(),

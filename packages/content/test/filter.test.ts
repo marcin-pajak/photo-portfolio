@@ -1,6 +1,6 @@
 import {describe, expect, it} from 'vitest';
 import {
-  Credit, DEFAULT_QUERY, EMPTY_FACETS, Gallery, Id, facetCounts, filterPhotos, paginate, parseQuery, resolveGallery,
+  Credit, DEFAULT_QUERY, EMPTY_FACETS, Gallery, Id, Photo, toCard, facetCounts, filterPhotos, paginate, parseQuery, resolveGallery,
   runQuery, slugify, sortPhotos, srcset, toQueryString, widthsFor, type PhotoCard, type Query,
 } from '../src/index.ts';
 
@@ -96,6 +96,38 @@ describe('galleries', () => {
   it('is hand-picked only when no filter is set', () => expect(ids(resolveGallery(gallery({include: ['d', 'b']}), photos))).toBe('bd'));
   it('puts pinned photos first, in order', () => {
     expect(ids(resolveGallery(gallery({filter: {types: ['landscape', 'travel']}, pinned: ['c', 'b']}), photos))).toBe('cba');
+  });
+});
+
+describe('what the public site receives', () => {
+  const base = {
+    id: 'x', file: 'x.jpg', title: {en: 'X'}, createdAt: '2026-01-01T00:00:00Z',
+    image: {width: 10, height: 10, lqip: 'data:,', dominant: '#000000'},
+    exif: {camera: 'Test Camera', lens: 'Test Lens', focalLength: '32 mm', aperture: 'f/13', shutter: '60 s', iso: 200},
+  };
+  it('shows the camera and the settings by default, and is not a print by default', () => {
+    const photo = Photo.parse(base);
+    expect(photo).toMatchObject({showCamera: true, showSettings: true, print: false});
+    expect(toCard(photo).exif).toEqual(base.exif);
+    expect(toCard(photo).print).toBeUndefined();
+  });
+  it('can show the camera and lens without the settings', () => {
+    const card = toCard(Photo.parse({...base, showSettings: false}));
+    expect(card.exif).toEqual({camera: 'Test Camera', lens: 'Test Lens'});
+    expect(JSON.stringify(card)).not.toContain('f/13');
+  });
+  it('can show the settings without the camera and lens', () => {
+    const card = toCard(Photo.parse({...base, showCamera: false}));
+    expect(card.exif).toEqual({focalLength: '32 mm', aperture: 'f/13', shutter: '60 s', iso: 200});
+    expect(JSON.stringify(card)).not.toContain('Test Camera');
+    expect(JSON.stringify(card)).not.toContain('Test Lens');
+  });
+  it('leaves camera details out entirely when both are switched off', () => {
+    const card = toCard(Photo.parse({...base, showCamera: false, showSettings: false}));
+    expect(card.exif).toBeUndefined();
+  });
+  it('marks photos offered as prints', () => {
+    expect(toCard(Photo.parse({...base, print: true})).print).toBe(true);
   });
 });
 

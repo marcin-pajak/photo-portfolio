@@ -318,6 +318,40 @@ test.describe('pages', () => {
     }
   });
 
+  test('camera and lens, and exposure settings, each show only when their switch is on', async ({page}) => {
+    const withGear = photos.filter((p) => p.exif?.camera);
+    test.skip(withGear.length === 0, 'no photo with camera details in the content');
+    for (const p of withGear.slice(0, 4)) {
+      const res = await page.goto(`/en/photos/${p.id}/`);
+      const source = await res!.text();
+      const details = page.locator('.photo-view__info');
+      // Camera and lens.
+      if (p.showCamera === false) {
+        await expect(details).not.toContainText(p.exif!.camera!);
+        expect(source).not.toContain(p.exif!.camera!); // not in the page source either
+      } else {
+        await expect(details.locator('.meta-list')).toContainText(p.exif!.camera!);
+      }
+      // Exposure settings.
+      const settings = details.locator('.meta-list dt', {hasText: 'Settings'});
+      if (p.exif!.aperture) await expect(settings).toHaveCount(p.showSettings === false ? 0 : 1);
+    }
+  });
+
+  test('prints lists the photos marked as prints, or says they are in preparation', async ({page}) => {
+    const prints = photos.filter((p) => p.print);
+    await page.goto('/en/prints/');
+    if (prints.length === 0) {
+      await expect(page.locator('.lede')).toHaveText('Fine-art prints are in preparation.');
+      await expect(page.locator('.masonry__item')).toHaveCount(0);
+      return;
+    }
+    await expect(page.locator('.masonry__item')).toHaveCount(prints.length);
+    await page.goto(`/en/photos/${prints[0]!.id}/`);
+    await page.locator('.print-note a').click();
+    await expect(page).toHaveURL(/\/en\/prints\/$/);
+  });
+
   test('prints and about render', async ({page}) => {
     await page.goto('/en/prints/');
     await expect(page.getByRole('heading', {level: 1})).toHaveText('Prints');

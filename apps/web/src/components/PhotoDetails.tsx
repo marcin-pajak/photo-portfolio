@@ -75,6 +75,13 @@ export default function PhotoDetails({photo, lang, taxonomy, galleries = [], hea
           ))}
         </ul>
       )}
+      {photo.print && (
+        <p className="print-note">
+          <a className="quiet-link" href={`/${lang}/prints/`}>
+            {t.print}
+          </a>
+        </p>
+      )}
       {galleries.length > 0 && (
         <p>
           {t.inGalleries}:{' '}

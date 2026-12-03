@@ -109,6 +109,11 @@ export function PhotoEditor({id}: {id: string}) {
     }
   };
 
+  // The two parts of the camera details, each with its own switch.
+  const gear = [draft.exif?.camera, draft.exif?.lens].filter(Boolean) as string[];
+  const settings = [draft.exif?.focalLength, draft.exif?.aperture, draft.exif?.shutter, draft.exif?.iso ? `ISO ${draft.exif.iso}` : null].filter(Boolean) as string[];
+  const hasGear = gear.length > 0;
+  const hasSettings = settings.length > 0;
   const exif = draft.exif ? [draft.exif.camera, draft.exif.lens, draft.exif.focalLength, draft.exif.aperture, draft.exif.shutter, draft.exif.iso ? `ISO ${draft.exif.iso}` : null].filter(Boolean) : [];
 
   return (
@@ -206,6 +211,21 @@ export function PhotoEditor({id}: {id: string}) {
               <GroupTitle title="Visibility" />
               <Switch label="Favourite" description="Favourites are what visitors see first on the Photos page." value={draft.favorite} onChange={(favorite) => set({favorite})} htmlName="favorite" />
               <Switch label="Published" description="Turn off to keep the photo in the back panel only." value={draft.published} onChange={(published) => set({published})} htmlName="published" />
+              <Switch
+                label="Show camera and lens"
+                description={hasGear ? `From the file: ${gear.join(' · ')}` : 'This photo\'s file does not name a camera or lens, so there is nothing to show.'}
+                value={draft.showCamera}
+                onChange={(showCamera) => set({showCamera})}
+                htmlName="showCamera"
+              />
+              <Switch
+                label="Show exposure settings"
+                description={hasSettings ? `From the file: ${settings.join(' · ')}` : 'This photo\'s file has no exposure settings, so there is nothing to show.'}
+                value={draft.showSettings}
+                onChange={(showSettings) => set({showSettings})}
+                htmlName="showSettings"
+              />
+              <Switch label="Available as a print" description="Lists the photo on the Prints page and marks it on its own page." value={draft.print} onChange={(print) => set({print})} htmlName="print" />
             </VStack>
           </Card>
 
