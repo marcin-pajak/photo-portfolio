@@ -82,6 +82,13 @@ from page to page and survives a reload; leaving full screen removes the marker.
 the screen's width, springing back otherwise and resisting at the ends of the set.
 A swipe may begin on the arrow buttons, which sit at the screen edges on a phone.
 On a phone held sideways the photo gets the full height of the screen.
+**Gallery context:** photo links on a gallery page carry `?gallery=<slug>`, in the
+dialog's address and in the plain links alike. The photo's own page reads the
+gallery's order from a small JSON file (`/data/<lang>/galleries.json`) and keeps
+"previous", "next", the link back and a "3 of 6" position within that gallery. The
+bare address, an unknown gallery, or a photo that is not in the gallery all fall back
+to the archive's order, which is also what is built into the HTML. The canonical
+link stays the bare address, so search engines see one page per photo.
 **Costs:** no pinch-zoom (the previous lightbox had it); a filtered view can no
 longer be shared with a photo open in it, only the list or the photo.
 **Detail worth knowing:** after reloading a photo address that was opened as a
@@ -214,7 +221,7 @@ Git LFS.
 
 - Automated accessibility checks pass, but a manual screen-reader pass has not been done.
 - Prints is a placeholder page.
-- Photo page neighbours follow global newest-first order, not the gallery you came from.
+- A photo page opened from the Photos filters follows the archive's order, not the filtered results (galleries are handled: see 4b).
 
 ## 10. Open findings from the independent review
 
