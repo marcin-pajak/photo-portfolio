@@ -1,0 +1,44 @@
+{
+  "id": "mulagljufur-canyon",
+  "file": "mulagljufur-canyon.jpg",
+  "title": {
+    "en": "Múlagljúfur Canyon",
+    "pl": "Kanion Múlagljúfur"
+  },
+  "description": {
+    "en": "A waterfall drops into the green canyon.",
+    "pl": "Wodospad spada do zielonego kanionu."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "iceland",
+  "region": "Múlagljúfur",
+  "year": 2026,
+  "takenAt": "2026-07-27T13:23:43",
+  "color": "color",
+  "tags": [
+    "waterfall",
+    "canyon"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:10:30.761Z",
+  "image": {
+    "width": 3148,
+    "height": 2100,
+    "lqip": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAADQAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JQAAKTkPQCGtCp1Fvk2AA/unjbXf9mk/Zb5wJo24FHR5fQrB2ts/SkapqfoSw8pM6fHgSHggtoqXp2ib53bGbdIMkncjCGgY7RluZo4wZjHCesYmo6iW1wAA=",
+    "dominant": "#181808"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS R5",
+    "lens": "RF14-35mm F4 L IS USM",
+    "focalLength": "14 mm",
+    "aperture": "f/11",
+    "shutter": "1/20 s",
+    "iso": 100
+  }
+}

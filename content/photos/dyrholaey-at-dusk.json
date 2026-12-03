@@ -1,0 +1,45 @@
+{
+  "id": "dyrholaey-at-dusk",
+  "file": "dyrholaey-at-dusk.jpg",
+  "title": {
+    "en": "Dyrhólaey at dusk",
+    "pl": "Dyrhólaey o zmierzchu"
+  },
+  "description": {
+    "en": "The headland and its arch under a pink sky.",
+    "pl": "Przylądek i jego łuk pod różowym niebem."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "iceland",
+  "region": "Dyrhólaey",
+  "year": 2026,
+  "takenAt": "2026-07-26T00:39:56",
+  "color": "color",
+  "tags": [
+    "coast",
+    "seascape",
+    "sunset"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:10:13.966Z",
+  "image": {
+    "width": 3200,
+    "height": 1802,
+    "lqip": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAAAQBACdASoYAA0APu1iqU2ppaOiMAgBMB2JQBOiP/wHfRombiav5aaawAD+5B0XZQnTan+Ykk7JudtHOVwWTOfduiCpppHXdYF7tdqItW49Hr2mDCHPnzButDlzBsv07DxWvP3NRF+UHDVrMBwKgUwWqc6PApRwzjyo0QAA",
+    "dominant": "#080808"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS R5",
+    "lens": "RF24-105mm F4 L IS USM",
+    "focalLength": "58 mm",
+    "aperture": "f/11",
+    "shutter": "1/3 s",
+    "iso": 100
+  }
+}

@@ -1,4 +1,5 @@
 import {useEffect, useMemo, useState} from 'react';
+import {createReorderable} from '@astryxdesign/core';
 import {AlertDialog} from '@astryxdesign/core/AlertDialog';
 import {Banner} from '@astryxdesign/core/Banner';
 import {Button} from '@astryxdesign/core/Button';
@@ -6,6 +7,7 @@ import {Card} from '@astryxdesign/core/Card';
 import {Grid} from '@astryxdesign/core/Grid';
 import {HStack, VStack} from '@astryxdesign/core/Layout';
 import {Link} from '@astryxdesign/core/Link';
+import {List, ListItem} from '@astryxdesign/core/List';
 import {SegmentedControl, SegmentedControlItem} from '@astryxdesign/core/SegmentedControl';
 import {Selector} from '@astryxdesign/core/Selector';
 import {Spinner} from '@astryxdesign/core/Spinner';
@@ -13,7 +15,7 @@ import {Switch} from '@astryxdesign/core/Switch';
 import {Text} from '@astryxdesign/core/Text';
 import {TextInput} from '@astryxdesign/core/TextInput';
 import {useToast} from '@astryxdesign/core/Toast';
-import {EMPTY_FACETS, Gallery, hasFacets, resolveGallery, slugify, type Photo, type Sort} from '@portfolio/content';
+import {EMPTY_FACETS, Gallery, hasFacets, placeInGallery, resolveGallery, slugify, type Photo, type Sort} from '@portfolio/content';
 import {api, errorMessage, toFieldErrors, type FieldErrors} from '../api.ts';
 import {navigate, useDirty} from '../router.ts';
 import {GroupTitle, LocalizedField, Page, PhotoList, PhotoThumb, TokenField, fieldStatus, useLoad} from '../ui.tsx';
@@ -65,6 +67,15 @@ export function GalleryEditor({slug}: {slug: string | undefined}) {
 
   const published = useMemo<Photo[]>(() => (photos.data ?? []).filter((p) => p.published), [photos.data]);
   const preview = useMemo(() => (draft ? resolveGallery(draft, published) : []), [draft, published]);
+  // Dragging a photo in the Order list pins it, and the photos before it, in place.
+  const reorder = useMemo(
+    () =>
+      createReorderable({
+        onReorder: ({key, to}) =>
+          setDraft((d) => (d ? {...d, pinned: placeInGallery(resolveGallery(d, published).map((p) => p.id), d.pinned, String(key), to)} : d)),
+      }),
+    [published],
+  );
   const byFilter = useMemo(() => (draft ? resolveGallery({...draft, include: [], exclude: [], pinned: []}, published) : []), [draft, published]);
 
   if (loaded.error) {
@@ -204,9 +215,37 @@ export function GalleryEditor({slug}: {slug: string | undefined}) {
               <GroupTitle title="By hand" />
               <PhotoList label="Added photos" hint="Always in the gallery, whatever the filter says." photos={published} value={draft.include} onChange={(include) => set({include})} isMultiple addLabel="Add photos" />
               <PhotoList label="Removed photos" hint="Kept out even when the filter matches them." photos={published} value={draft.exclude} onChange={(exclude) => set({exclude})} isMultiple addLabel="Remove photos" />
-              <PhotoList label="Pinned to the front" hint="Shown first, in this order. The rest follow the sort order." photos={preview} value={draft.pinned} onChange={(pinned) => set({pinned})} isMultiple addLabel="Pin photos" />
               <PhotoList label="Cover photo" hint="Shown on the Galleries page. Defaults to the first photo." photos={preview} value={draft.cover ? [draft.cover] : []} onChange={(ids) => set({cover: ids[0]})} />
+            </VStack>
+          </Card>
+
+          <Card padding={6}>
+            <VStack gap={4}>
+              <GroupTitle
+                title="Order"
+                hint="Photos follow the sort order until you place them. Drag a photo by its handle, or select the handle and use the arrow keys. A placed photo, and those before it, stay where you put them."
+              />
               <Selector label="Sort order" options={SORT_OPTIONS} value={draft.sort} onChange={(v) => v && set({sort: v as Sort})} width={280} />
+              {preview.length === 0 ? (
+                <Text color="secondary">No photos yet.</Text>
+              ) : (
+                <List reorderable={reorder} hasDividers density="compact" edge="flush" header={<Text type="supporting" color="secondary">Photos in this gallery, first to last</Text>}>
+                  {preview.map((p, i) => (
+                    <ListItem
+                      key={p.id}
+                      itemKey={p.id}
+                      label={`${i + 1}. ${p.title.en}`}
+                      description={draft.pinned.includes(p.id) ? 'Placed by hand' : 'By sort order'}
+                      startContent={<PhotoThumb photo={p} ratio="square" className="order-thumb" />}
+                    />
+                  ))}
+                </List>
+              )}
+              {draft.pinned.length > 0 ? (
+                <HStack>
+                  <Button label="Back to sort order" variant="secondary" size="sm" onClick={() => set({pinned: []})} />
+                </HStack>
+              ) : null}
             </VStack>
           </Card>
 

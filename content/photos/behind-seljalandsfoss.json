@@ -1,0 +1,44 @@
+{
+  "id": "behind-seljalandsfoss",
+  "file": "behind-seljalandsfoss.jpg",
+  "title": {
+    "en": "Behind Seljalandsfoss",
+    "pl": "Za wodospadem Seljalandsfoss"
+  },
+  "description": {
+    "en": "The falling water catches the late evening sun.",
+    "pl": "Spadająca woda łapie późne wieczorne słońce."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "iceland",
+  "region": "Seljalandsfoss",
+  "year": 2026,
+  "takenAt": "2026-07-25T00:11:18",
+  "color": "color",
+  "tags": [
+    "waterfall",
+    "sunset"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:10:10.865Z",
+  "image": {
+    "width": 3200,
+    "height": 2074,
+    "lqip": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAACQBACdASoYABAAPu1iqU2ppaQiMAgBMB2JYgC7LwG4ACvo9sZDMgzMeB2Pp0AA/u9o46xZcO9GLfUaQ0zl6m0A7THHPhoU+48K5CSiC0V8Xxpl+r0Td+hAmnXgn6gdMKyr8s9uQONCVr3aNaRMl9SjlxiToj8D12HlxDqiBB5Gx+cZGN5RxP3xZh6u5eM0IAA=",
+    "dominant": "#080808"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS R5",
+    "lens": "RF14-35mm F4 L IS USM",
+    "focalLength": "14 mm",
+    "aperture": "f/16",
+    "shutter": "1/50 s",
+    "iso": 100
+  }
+}

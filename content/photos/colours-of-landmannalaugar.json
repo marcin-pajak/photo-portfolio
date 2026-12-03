@@ -1,0 +1,43 @@
+{
+  "id": "colours-of-landmannalaugar",
+  "file": "colours-of-landmannalaugar.jpg",
+  "title": {
+    "en": "Colours of Landmannalaugar",
+    "pl": "Kolory Landmannalaugar"
+  },
+  "description": {
+    "en": "Rhyolite slopes in ochre, green and rust above the lava.",
+    "pl": "Ryolitowe zbocza w ochrze, zieleni i rdzy ponad lawą."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "iceland",
+  "region": "Landmannalaugar",
+  "year": 2026,
+  "takenAt": "2026-07-26T16:28:10",
+  "color": "color",
+  "tags": [
+    "mountains"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:10:15.187Z",
+  "image": {
+    "width": 2135,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAAAwBACdASoQABgAPu1iqU2ppaOiMAgBMB2JZACsAYyotru5Iki61BUXy4AA9kPTtMzwD3EvIGfpa3Na1hQrIvYn27G5PlMvwcYXyjlQjJBhpywnUH/BOktvPsjtnx5p7tc8HyvfZRSU8ZiO4fsiHp98xYDhdo3CeKEFV+/1zprYlnpJqE8SlQEwolsgH2ObL5UnGUryG1sK1//N0DCN/Q0k4N99AAAA",
+    "dominant": "#080808"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS R5",
+    "lens": "RF24-105mm F4 L IS USM",
+    "focalLength": "53 mm",
+    "aperture": "f/10",
+    "shutter": "1/100 s",
+    "iso": 200
+  }
+}

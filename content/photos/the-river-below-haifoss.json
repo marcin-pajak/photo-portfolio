@@ -1,0 +1,44 @@
+{
+  "id": "the-river-below-haifoss",
+  "file": "the-river-below-haifoss.jpg",
+  "title": {
+    "en": "The river below Háifoss",
+    "pl": "Rzeka poniżej Háifoss"
+  },
+  "description": {
+    "en": "The river leaves the canyon over boulders and moss.",
+    "pl": "Rzeka opuszcza kanion wśród głazów i mchu."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "iceland",
+  "region": "Háifoss",
+  "year": 2026,
+  "takenAt": "2026-07-24T18:29:08",
+  "color": "color",
+  "tags": [
+    "waterfall",
+    "canyon"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:10:09.074Z",
+  "image": {
+    "width": 3200,
+    "height": 2367,
+    "lqip": "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAABwBQCdASoYABIAPu1qrFEppaQiqAqpMB2JZQDE3AgdgAfUiTk20Q9WTcUdsZqyYzMa5Q8AAP6FzhYZ60LP/L1iuPB6OqbzAjHVFh7l9vcP+dI/K06+7W9Z/TpUzL1TU1W1lbEIFLy/CYl+eflm1lvni/SiHdsZHxD/X9Mnn+8+3IySNO6rQw1wCluTB9jbDvuauFsDNEgK7DO4EBW1fMhyLXVoZskeng9PA87sAAA=",
+    "dominant": "#282818"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS R5",
+    "lens": "RF14-35mm F4 L IS USM",
+    "focalLength": "20 mm",
+    "aperture": "f/11",
+    "shutter": "6 s",
+    "iso": 100
+  }
+}

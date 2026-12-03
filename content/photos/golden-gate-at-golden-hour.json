@@ -1,0 +1,35 @@
+{
+  "id": "golden-gate-at-golden-hour",
+  "file": "golden-gate-at-golden-hour.jpg",
+  "title": {
+    "en": "Golden Gate at Golden Hour",
+    "pl": "Golden Gate o złotej godzinie"
+  },
+  "description": {
+    "en": "The bridge in warm evening light, seen from the headland.",
+    "pl": "Most w ciepłym wieczornym świetle, widziany z cypla."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "united-states",
+  "region": "San Francisco",
+  "color": "color",
+  "tags": [
+    "architecture",
+    "coast",
+    "sunset"
+  ],
+  "favorite": true,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:34:55.446Z",
+  "image": {
+    "width": 450,
+    "height": 600,
+    "lqip": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAABQBQCdASoSABgAPu1iqE2ppaOiMAgBMB2JYwC22f/gO77xhTRjpN/vuJkN1ipuEO925gAA/ucgK1TzN5cr7tGklXHaIHreU5SHrKfy1dsEoE0CQUKAIfzkua2HuMQDTp5mKZiDyDH5MQJeVD5qBFPj3uR3WrZQ3xCdJAQhrvtFvw10GfDUXRGSaaSG4ujCDsxXYuspgiywAA==",
+    "dominant": "#c8d8e8"
+  }
+}

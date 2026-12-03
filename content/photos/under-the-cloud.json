@@ -1,0 +1,42 @@
+{
+  "id": "under-the-cloud",
+  "file": "under-the-cloud.jpg",
+  "title": {
+    "en": "Under the cloud",
+    "pl": "Pod chmurą"
+  },
+  "description": {
+    "en": "A paddleboarder on the lake, below a towering summer cloud.",
+    "pl": "Kobieta na desce na jeziorze, pod spiętrzoną letnią chmurą."
+  },
+  "types": [
+    "landscape",
+    "travel"
+  ],
+  "country": "finland",
+  "color": "color",
+  "tags": [
+    "lake",
+    "people"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:34:58.457Z",
+  "image": {
+    "width": 2400,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAADQBACdASoSABgAPu1ur1KppiQiqAgBMB2JaACxHw6BKHKxsbRDX0M+SC9dAQN7EAD+2nYQjlEFTpUN5BMTlLwH1GxRXyVwL6bmgtzg0tVyMC5SMPfi4uIyIP82Xgd/KtTcmGeekXuMwxWu65evYXB30YI9QBfUlOb3c/7pRNYiyplfCX2L19C2VbLrq6AAAAA=",
+    "dominant": "#080818"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "17 mm",
+    "aperture": "f/5.6",
+    "shutter": "1/640 s",
+    "iso": 200
+  }
+}

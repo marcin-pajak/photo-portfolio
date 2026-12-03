@@ -1,0 +1,45 @@
+{
+  "id": "beyond-the-seven-mountains",
+  "file": "beyond-the-seven-mountains.jpg",
+  "title": {
+    "en": "Beyond the seven mountains",
+    "pl": "Za siedmioma górami"
+  },
+  "description": {
+    "en": "First light on the peaks, with mist in the valleys between them.",
+    "pl": "Pierwsze światło na szczytach, z mgłą w dolinach między nimi."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "italy",
+  "region": "Dolomites",
+  "year": 2026,
+  "takenAt": "2026-10-18T07:55:40",
+  "color": "color",
+  "tags": [
+    "mountains",
+    "sunrise",
+    "fog"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:10:24.153Z",
+  "image": {
+    "width": 3200,
+    "height": 2135,
+    "lqip": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAAAQBACdASoYABAAPu1iqU2ppaQiMAgBMB2JQBOgA3Puz8EwtjT3lj6RAAD76wjCrudaZMK1I+vypEz1Qol+PeE3F5wrKqAvp7i7zD+pWTaFlAHZMAdz6QSQyvMV4WReO4jYV+ZHgZMzW50+8J9yHWCik4UAAA==",
+    "dominant": "#283848"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS R5",
+    "lens": "RF100-400mm F5.6-8 IS USM",
+    "focalLength": "300 mm",
+    "aperture": "f/14",
+    "shutter": "1/4 s",
+    "iso": 100
+  }
+}

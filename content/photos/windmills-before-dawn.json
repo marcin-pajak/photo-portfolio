@@ -1,0 +1,46 @@
+{
+  "id": "windmills-before-dawn",
+  "file": "windmills-before-dawn.jpg",
+  "title": {
+    "en": "Windmills before dawn",
+    "pl": "Wiatraki przed świtem"
+  },
+  "description": {
+    "en": "A row of windmills along the river in the blue hour.",
+    "pl": "Rząd wiatraków nad rzeką w niebieskiej godzinie."
+  },
+  "types": [
+    "landscape",
+    "travel"
+  ],
+  "country": "netherlands",
+  "region": "Zaanse Schans",
+  "year": 2024,
+  "takenAt": "2024-10-27T07:43:11",
+  "color": "color",
+  "tags": [
+    "architecture",
+    "sunrise",
+    "countryside"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:35:13.218Z",
+  "image": {
+    "width": 3200,
+    "height": 2000,
+    "lqip": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAABwBACdASoYAA8APu1iqk2ppaQiMAgBMB2JbAC7IExDMlQ65/PtF79lDyFCgAD+u8OKqOXPfZqSMCtPq3qDlFQJWQL+NvaR64gVEksQwYot4gg16qjdJpIj0vkuuHHB/KsZnCH1RSEwY39/rL0A+UHinxzVjpUhL+hVtU/kVkqZ2iaYYAA=",
+    "dominant": "#080818"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS R5",
+    "lens": "RF14-35mm F4 L IS USM",
+    "focalLength": "14 mm",
+    "aperture": "f/10",
+    "shutter": "115 s",
+    "iso": 125
+  }
+}

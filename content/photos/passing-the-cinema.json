@@ -1,0 +1,45 @@
+{
+  "id": "passing-the-cinema",
+  "file": "passing-the-cinema.jpg",
+  "title": {
+    "en": "Passing the cinema",
+    "pl": "Obok kina"
+  },
+  "description": {
+    "en": "A cyclist blurs past an old cinema front.",
+    "pl": "Rowerzysta przemyka obok fasady starego kina."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "united-states",
+  "region": "New York",
+  "year": 2016,
+  "takenAt": "2016-09-09T00:17:51",
+  "color": "bw",
+  "tags": [
+    "street",
+    "cities",
+    "people"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:35:10.553Z",
+  "image": {
+    "width": 2400,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAABQBQCdASoSABgAPu1ur1IppiQiqAgBMB2JaQALAAGrHNXH9xGm/x9VizlYNw/LfX8m6wAA4lgD/4YZPThSeHmKWdPNjYz8VfdfTI/f7cD4REKk+ZxWGQ0PYWWoYx85/P+TuWc7dfv1XKqg+jxTfuJpn3uY4yXBfsNnMTC+d9TuqybQV15fGWOy5Xv9OOQf9nmY3qKcM6N9LueLqIwIw3nC3ENClAIXXnYKQkwoAAA=",
+    "dominant": "#080808"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "13 mm",
+    "aperture": "f/5",
+    "shutter": "1/80 s",
+    "iso": 200
+  }
+}

@@ -173,6 +173,8 @@ export function createApp(): Hono {
         title: {en: title},
         // New uploads stay hidden until their details are filled in.
         published: false,
+        // By default a photo names its camera and lens but not its exposure settings.
+        showSettings: false,
         createdAt: new Date().toISOString(),
         image,
         ...(exif ? {exif} : {}),

@@ -1,0 +1,44 @@
+{
+  "id": "earth-pyramids-in-the-fog",
+  "file": "earth-pyramids-in-the-fog.jpg",
+  "title": {
+    "en": "Earth pyramids in the fog",
+    "pl": "Piramidy ziemne we mgle"
+  },
+  "description": {
+    "en": "Stone-capped pillars of earth fade into the fog.",
+    "pl": "Ziemne słupy z kamiennymi czapami nikną we mgle."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "italy",
+  "region": "South Tyrol",
+  "year": 2026,
+  "takenAt": "2026-10-21T11:41:12",
+  "color": "color",
+  "tags": [
+    "fog",
+    "minimal"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:10:27.968Z",
+  "image": {
+    "width": 3200,
+    "height": 2134,
+    "lqip": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADwAwCdASoYABAAPu1iqU2ppaQiMAgBMB2JZQC06BrKClu1gOsRQJiAAPxPKNa4mbAqKY2CQSs2gHfkylTr8qC+wivvMPj8y7rswInVkAAAAA==",
+    "dominant": "#888898"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS R5",
+    "lens": "RF24-105mm F4 L IS USM",
+    "focalLength": "39 mm",
+    "aperture": "f/8",
+    "shutter": "1/200 s",
+    "iso": 400
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "sky-over-the-lagoon",
+  "file": "sky-over-the-lagoon.jpg",
+  "title": {
+    "en": "Sky over the lagoon",
+    "pl": "Niebo nad laguną"
+  },
+  "description": {
+    "en": "Clouds sweep over the icebergs and a small boat.",
+    "pl": "Chmury suną nad górami lodowymi i łodzią."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "iceland",
+  "region": "Vatnajökull",
+  "year": 2026,
+  "takenAt": "2026-07-27T14:39:18",
+  "color": "bw",
+  "tags": [
+    "glacier",
+    "lake"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:10:21.621Z",
+  "image": {
+    "width": 3200,
+    "height": 2000,
+    "lqip": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAACwAwCdASoYAA8APu1iqU2ppaOiMAgBMB2JaQAATpZ+WhTcLiLGgAD946lo+FreqJZzsIwKOrfMAVkPUk12VTTOfxwlWQNl2kmc67L2Flo1B3BiC4BgwyXNEZXDlyN5NCKALbTaQm+1oJQZJ/KNG9cgUPIOvRkAAAA=",
+    "dominant": "#787878"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS R5",
+    "lens": "RF14-35mm F4 L IS USM",
+    "focalLength": "14 mm",
+    "aperture": "f/10",
+    "shutter": "1/320 s",
+    "iso": 200
+  }
+}

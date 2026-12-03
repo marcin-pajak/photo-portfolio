@@ -1,0 +1,44 @@
+{
+  "id": "blue-ice",
+  "file": "blue-ice.jpg",
+  "title": {
+    "en": "Blue ice",
+    "pl": "Błękitny lód"
+  },
+  "description": {
+    "en": "An iceberg glows blue under an overcast sky.",
+    "pl": "Góra lodowa jaśnieje błękitem pod zachmurzonym niebem."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "iceland",
+  "region": "Vatnajökull",
+  "year": 2026,
+  "takenAt": "2026-07-27T14:43:27",
+  "color": "color",
+  "tags": [
+    "glacier",
+    "lake"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:10:22.246Z",
+  "image": {
+    "width": 3200,
+    "height": 1795,
+    "lqip": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAAAQBACdASoYAA0APu1iqU2ppaOiMAgBMB2JZwC+SB6XezqOBc3/guTqAAD3pxsHQlMeFDkAQw5DMAffV+CYjaS4UZyJ2xXMwrvMeG0N1Lri3O/77Gm3YOHe3FzyrZSRefMDLuOFNEAAAA==",
+    "dominant": "#a8a8b8"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS R5",
+    "lens": "RF14-35mm F4 L IS USM",
+    "focalLength": "31 mm",
+    "aperture": "f/10",
+    "shutter": "1/500 s",
+    "iso": 200
+  }
+}

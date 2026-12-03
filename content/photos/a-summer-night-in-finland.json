@@ -1,0 +1,41 @@
+{
+  "id": "a-summer-night-in-finland",
+  "file": "a-summer-night-in-finland.jpg",
+  "title": {
+    "en": "A summer night in Finland",
+    "pl": "Letnia noc w Finlandii"
+  },
+  "description": {
+    "en": "Pink clouds over a still lake, long after sunset.",
+    "pl": "Różowe chmury nad spokojnym jeziorem, długo po zachodzie słońca."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "finland",
+  "color": "color",
+  "tags": [
+    "lake",
+    "sunset"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:34:56.327Z",
+  "image": {
+    "width": 3200,
+    "height": 2000,
+    "lqip": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAADwAwCdASoYAA8APu1kqk2ppaQiMAgBMB2JQBOgBD0HHiWUTud97rYAAP6yEWKHR8DOC5yK6JXEUxZNKFgl51CM5QeY9j/cnEINjKJCK7BSj8f8gS3RdZ7M55mK53hRP3cOq59dFgWU/IQdd6pZwjkXJzx9BMyBlCoAAAAA",
+    "dominant": "#181828"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "12 mm",
+    "aperture": "f/7.1",
+    "shutter": "1/25 s",
+    "iso": 320
+  }
+}

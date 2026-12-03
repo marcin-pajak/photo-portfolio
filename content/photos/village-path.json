@@ -1,0 +1,45 @@
+{
+  "id": "village-path",
+  "file": "village-path.jpg",
+  "title": {
+    "en": "Village path",
+    "pl": "Wiejska ścieżka"
+  },
+  "description": {
+    "en": "A stone path between thatched houses.",
+    "pl": "Kamienna ścieżka między domami krytymi strzechą."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "indonesia",
+  "region": "Bali",
+  "year": 2018,
+  "takenAt": "2018-06-21T13:45:30",
+  "color": "color",
+  "tags": [
+    "architecture",
+    "people",
+    "countryside"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:35:09.238Z",
+  "image": {
+    "width": 2400,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAACQBACdASoSABgAPu1mqk8ppaOiKA1RMB2JZQDH5AfZExnwFccMQhMqX4jl8EAA/ozr0CTFGZI0yovOjQr+XuLxmZ5YfUZL7PYQ/BcB6uy8ypCShnADK/IdGKKE7UGiTLx/u7z+rFRuHwHuYWRTg6PsKbTmPrCLya9S50afCs7oXGs3pwN+oUmueacfAAAA",
+    "dominant": "#b8b8b8"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "16 mm",
+    "aperture": "f/9",
+    "shutter": "1/250 s",
+    "iso": 320
+  }
+}

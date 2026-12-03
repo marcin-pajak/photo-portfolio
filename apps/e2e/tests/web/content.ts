@@ -26,6 +26,7 @@ export interface P {
   showSettings?: boolean;
   print?: boolean;
   exif?: {camera?: string; aperture?: string};
+  credit?: {author?: string};
 }
 
 export const photos: P[] = readAll('photos').filter((p: P) => p.published);

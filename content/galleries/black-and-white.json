@@ -8,6 +8,7 @@
     "en": "Form and light, without colour.",
     "pl": "Forma i światło, bez koloru."
   },
+  "cover": "stoa-of-attalos",
   "filter": {
     "types": [],
     "countries": [],
@@ -18,9 +19,11 @@
   },
   "include": [],
   "exclude": [],
-  "sort": "year-desc",
-  "pinned": [],
-  "order": 4,
-  "published": true,
-  "cover": "spiral-stairs-ljubljana"
+  "sort": "newest",
+  "pinned": [
+    "sky-over-the-lagoon",
+    "stoa-of-attalos"
+  ],
+  "order": 2,
+  "published": true
 }

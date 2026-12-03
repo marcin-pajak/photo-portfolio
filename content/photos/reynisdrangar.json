@@ -1,0 +1,44 @@
+{
+  "id": "reynisdrangar",
+  "file": "reynisdrangar.jpg",
+  "title": {
+    "en": "Reynisdrangar",
+    "pl": "Reynisdrangar"
+  },
+  "description": {
+    "en": "Waves break on the black sand below the sea stacks.",
+    "pl": "Fale rozbijają się o czarny piasek u stóp skalnych iglic."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "iceland",
+  "region": "Reynisfjara",
+  "year": 2026,
+  "takenAt": "2026-07-25T23:51:48",
+  "color": "color",
+  "tags": [
+    "coast",
+    "seascape"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:10:13.253Z",
+  "image": {
+    "width": 3200,
+    "height": 1800,
+    "lqip": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAABwBACdASoYAA0APu1kqU2ppaQiMAgBMB2JZQCdH8GJ/gPJKlfGQULKQYY18AD+P/4Y7FGXLhdIvBXCjDAU7fc+ieNLGREPyezba47UsQnKBrLYxwsEF6z2u3A8eP5yde35kWPzGSdtpjrYwJvDL4VHd0Mh2vfOeKeOswfZtPx7wWi2ggioNCAA",
+    "dominant": "#181818"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS R5",
+    "lens": "RF24-105mm F4 L IS USM",
+    "focalLength": "58 mm",
+    "aperture": "f/10",
+    "shutter": "1/13 s",
+    "iso": 100
+  }
+}

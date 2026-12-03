@@ -1,0 +1,43 @@
+{
+  "id": "red-wall",
+  "file": "red-wall.jpg",
+  "title": {
+    "en": "Red wall",
+    "pl": "Czerwona ściana"
+  },
+  "description": {
+    "en": "A wooden door and two small windows in a weathered red wall.",
+    "pl": "Drewniane drzwi i dwa małe okna w spłowiałej czerwonej ścianie."
+  },
+  "types": [
+    "travel",
+    "abstract"
+  ],
+  "year": 2018,
+  "takenAt": "2018-02-23T11:49:22",
+  "color": "color",
+  "tags": [
+    "architecture",
+    "minimal"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:35:01.389Z",
+  "image": {
+    "width": 2400,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAABQBACdASoSABgAPuFgqE2opaQiMAwBEBwJYgC7AAjI1C7gRbn5jCfTj7BgAIaD7do/JAkeqIt+yJpFGHVjyZu1gkq4g4PeH/DLb/rfSu7ffiM4aQQf7eIxfc0urBWFj+gjFOWeyFjXhCMGKuiZ646xnYM2A/LDyUmpst0kHh4ZhTZR4AA=",
+    "dominant": "#988888"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "13 mm",
+    "aperture": "f/5.6",
+    "shutter": "1/400 s",
+    "iso": 640
+  }
+}

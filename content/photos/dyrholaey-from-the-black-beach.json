@@ -1,0 +1,46 @@
+{
+  "id": "dyrholaey-from-the-black-beach",
+  "file": "dyrholaey-from-the-black-beach.jpg",
+  "title": {
+    "en": "Dyrhólaey from the black beach",
+    "pl": "Dyrhólaey z czarnej plaży"
+  },
+  "description": {
+    "en": "A lone figure at the edge of the surf, with the arch of Dyrhólaey in the haze.",
+    "pl": "Samotna postać na skraju fal, z łukiem Dyrhólaey w oddali."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "iceland",
+  "region": "Reynisfjara",
+  "year": 2026,
+  "takenAt": "2026-07-25T23:40:14",
+  "color": "color",
+  "tags": [
+    "coast",
+    "seascape",
+    "minimal",
+    "people"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:10:12.587Z",
+  "image": {
+    "width": 3200,
+    "height": 1800,
+    "lqip": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADQAwCdASoYAA0APu1mq04ppaQiMAgBMB2JYwCdAB5uCzcAc2CsfmAA/njAw4jTr6BUn2/k19LA0dZWOv4pABaRjWO2/lvDwSQTiSQiH5q8WtDj2R7Bxc5eKWv+ON/Ow8cPiaW9wAA=",
+    "dominant": "#483838"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS R5",
+    "lens": "RF24-105mm F4 L IS USM",
+    "focalLength": "105 mm",
+    "aperture": "f/13",
+    "shutter": "6 s",
+    "iso": 100
+  }
+}

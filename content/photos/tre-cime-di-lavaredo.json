@@ -1,0 +1,44 @@
+{
+  "id": "tre-cime-di-lavaredo",
+  "file": "tre-cime-di-lavaredo.jpg",
+  "title": {
+    "en": "Tre Cime di Lavaredo",
+    "pl": "Tre Cime di Lavaredo"
+  },
+  "description": {
+    "en": "The three peaks and the mountain hut below them at dusk.",
+    "pl": "Trzy szczyty i schronisko u ich stóp o zmierzchu."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "italy",
+  "region": "Dolomites",
+  "year": 2026,
+  "takenAt": "2026-10-18T18:38:39",
+  "color": "color",
+  "tags": [
+    "mountains",
+    "sunset"
+  ],
+  "favorite": true,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:10:25.006Z",
+  "image": {
+    "width": 3200,
+    "height": 1919,
+    "lqip": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAABQBACdASoYAA4APu1iqU2ppaQiMAgBMB2JQBOkCYhmXKgiizEIY24nXqhAAP6jTKrryr7sYIVnxGFJyhRY9cxdFHYIp2vMBq5yFwDZbV2AbGoIyEjCz3phDUWot1290CQ9WyQmEDd2bVZnNOgwpHL94LgapYELl7DFaoAA",
+    "dominant": "#181818"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS R5",
+    "lens": "RF14-35mm F4 L IS USM",
+    "focalLength": "14 mm",
+    "aperture": "f/13",
+    "shutter": "1/2 s",
+    "iso": 100
+  }
+}

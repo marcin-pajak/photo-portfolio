@@ -155,7 +155,7 @@ async function siteTour({page, pause, click, scroll}) {
   await pause(700);
 
   // A photo's own page.
-  await page.goto(`${SITE}/en/photos/lago-di-braies-dolomites/`);
+  await page.goto(`${SITE}/en/photos/lago-di-federa/`);
   await pause(2500);
 
   // Polish, data saver, About.
@@ -179,7 +179,7 @@ async function adminTour({page, pause, click, type, scroll}) {
 
   // Upload a new photo.
   await click(page.getByRole('link', {name: 'Upload', exact: true}), 1200);
-  await page.locator('input[type="file"]').setInputFiles(join(root, 'content/originals/seljalandsfoss-iceland.jpg'));
+  await page.locator('input[type="file"]').setInputFiles(join(root, 'content/originals/seljalandsfoss.jpg'));
   await page.waitForURL(/#\/photos\/.+/, {timeout: 60_000});
   await pause(1800);
 

@@ -121,8 +121,8 @@ The photo sits in the same organic frame as the gallery covers (upright), and th
 text is split into sections, Bio and Contact, separated by a short green stroke.
 On a phone the order is title, bio, photo, contact, which is also the source order;
 on wide screens the photo moves to its own column.
-Contact appears only when an email or Instagram is set in the back panel; the
-Instagram field accepts a handle or a full profile link.
+Contact appears only when an email, Instagram or 500px is set in the back panel; the
+Instagram and 500px fields accept a handle or a full profile link.
 **Email harvesting:** the address is not written whole in the HTML. The page carries a
 readable "name [at] domain" form and the two halves reversed; a small script builds
 the real link in the browser. That defeats simple harvesters, not ones that run
@@ -183,6 +183,19 @@ pinned header would cover a large share of it. The threshold is in em, so it
 responds to browser zoom and to enlarged text. Phones in landscape get the same
 behaviour, which suits their short screens.
 
+## 4k. Arranging a gallery by hand
+
+A gallery's photos follow its sort order until the owner places one. In the back
+panel's gallery editor the Order list can be dragged by its handles (mouse, touch, or
+the keyboard: the handle, then arrow keys). A move pins the moved photo and the ones
+before it, in that order, and no more: the photos after it keep following the sort
+order, and so do photos that join the gallery later through its filter. "Back to sort
+order" clears the pins. This reuses the existing `pinned` field, so the public site
+and the gallery files did not change; the separate "Pinned to the front" picker was
+replaced by the list.
+**Cost:** to move one photo into the middle of a long gallery, everything before it
+becomes fixed, so a photo added later that would sort among those lands after them.
+
 ## 5. Handwritten quote without a font download or JavaScript
 
 The quote is drawn at build time and animated by the SVG itself; the real text stays
@@ -215,7 +228,8 @@ commit and deploy from this machine. Phase 2 revisits this together with the dat
 
 ## 8. Originals are committed
 
-`content/originals` (about 120 MB for the sample set) is in git so the repository
+`content/originals` is in git, as web-sized masters (3200px on the long edge, about
+1 MB each; the full-size files stay outside the repository), so the repository
 is self-contained. Past a few hundred photos, move originals to object storage or
 Git LFS.
 

@@ -1,0 +1,45 @@
+{
+  "id": "rush-hour-in-shanghai",
+  "file": "rush-hour-in-shanghai.jpg",
+  "title": {
+    "en": "Rush hour in Shanghai",
+    "pl": "Godziny szczytu w Szanghaju"
+  },
+  "description": {
+    "en": "Bicycles and scooters come down an old street.",
+    "pl": "Rowery i skutery jadą starą ulicą."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "china",
+  "region": "Shanghai",
+  "year": 2018,
+  "takenAt": "2018-06-12T13:21:50",
+  "color": "color",
+  "tags": [
+    "street",
+    "cities",
+    "people"
+  ],
+  "favorite": true,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:35:04.758Z",
+  "image": {
+    "width": 2400,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRtYAAABXRUJQVlA4IMoAAAAQBQCdASoSABgAPu1ur1IppiQiqAgBMB2JZQDE+IIJ/gFm+JwxdYNZovDXJnveP64gAP6CHYy17AQ6ZkaxrkLKqgkvDUWAPvyhSKgKFuddVFnil/Cks4IHJovgua9R39fXbU39ElwMBPyxtxXhKCoUqv7AT7PJ6808OuBgYqP0g+nJO6IW7YrjnuGxagR2bzg0LqQZBdpfPcxt8HCPJ1+bEuA8MS4zoX3r14nq3Yt8m5nBktdBfOcawMTchJrR58EaqMeGkkoshwAA",
+    "dominant": "#686868"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "38 mm",
+    "aperture": "f/5",
+    "shutter": "1/125 s",
+    "iso": 200
+  }
+}

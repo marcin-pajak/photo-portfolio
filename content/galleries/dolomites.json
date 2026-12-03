@@ -5,9 +5,10 @@
     "pl": "Dolomity"
   },
   "description": {
-    "en": "A hand-picked set from the pale mountains.",
-    "pl": "Ręcznie wybrany zestaw z bladych gór."
+    "en": "Autumn in the Italian Dolomites.",
+    "pl": "Jesień we włoskich Dolomitach."
   },
+  "cover": "cinque-torri",
   "filter": {
     "types": [],
     "countries": [],
@@ -17,16 +18,19 @@
     "favorites": false
   },
   "include": [
-    "seceda-odle-morning-fog-dolomites",
-    "tre-cime-di-lavaredo-winter-dolomites",
-    "lago-di-braies-dolomites",
-    "lago-di-carezza-latemar-dolomites",
-    "val-di-funes-autumn-dolomites",
-    "sassolungo-cloud-dolomites"
+    "beyond-the-seven-mountains",
+    "tre-cime-di-lavaredo",
+    "lago-di-federa",
+    "autumn-tarn",
+    "cinque-torri",
+    "alpe-di-siusi",
+    "the-dolomites-highlights"
   ],
   "exclude": [],
   "sort": "newest",
-  "pinned": [],
-  "order": 1,
+  "pinned": [
+    "beyond-the-seven-mountains"
+  ],
+  "order": 0,
   "published": true
 }
