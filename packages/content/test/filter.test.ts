@@ -43,7 +43,7 @@ describe('URL round trip', () => {
     expect(toQueryString(q({types: ['landscape', 'travel'], color: 'bw', page: 2}))).toBe('?type=landscape,travel&color=bw&page=2');
   });
   it('round-trips every field', () => {
-    const query = q({types: ['travel'], countries: ['italy', 'poland'], tags: ['cities'], years: [2021, 2019], color: 'color', sort: 'year-asc', page: 3, favorites: true});
+    const query = q({types: ['travel'], countries: ['italy', 'poland'], tags: ['cities'], years: [2021, 2019], color: 'color', sort: 'oldest', page: 3, favorites: true});
     expect(parseQuery(new URLSearchParams(toQueryString(query)))).toEqual(query);
   });
   it('ignores junk input', () => {
@@ -53,11 +53,38 @@ describe('URL round trip', () => {
 });
 
 describe('sorting and paging', () => {
-  it('sorts newest first by default', () => expect(ids(sortPhotos(photos, 'newest'))).toBe('abcde'));
-  it('sorts oldest first', () => expect(ids(sortPhotos(photos, 'oldest'))).toBe('edcba'));
-  it('sorts by year with undated photos last', () => {
-    expect(ids(sortPhotos(photos, 'year-desc'))).toBe('acbde');
-    expect(ids(sortPhotos(photos, 'year-asc'))).toBe('bacde');
+  // The fixtures have years only: a and c 2021, b 2019, d and e nothing.
+  it('sorts newest first by when photos were taken, undated last', () => expect(ids(sortPhotos(photos, 'newest'))).toBe('acbde'));
+  it('sorts oldest first, still with undated last', () => expect(ids(sortPhotos(photos, 'oldest'))).toBe('bacde'));
+  it('ignores upload order when dates are known', () => {
+    const set = [
+      photo('old-upload', {takenAt: '2024-06-18T06:42:10', createdAt: '2020-01-01T00:00:00Z'}),
+      photo('new-upload', {takenAt: '2019-03-02', createdAt: '2026-12-01T00:00:00Z'}),
+      photo('year-only', {year: 2022, createdAt: '2026-12-02T00:00:00Z'}),
+    ];
+    expect(sortPhotos(set, 'newest').map((p) => p.id)).toEqual(['old-upload', 'year-only', 'new-upload']);
+    expect(sortPhotos(set, 'oldest').map((p) => p.id)).toEqual(['new-upload', 'year-only', 'old-upload']);
+  });
+  it('orders within a day by time, and puts a year-only photo at the start of its year', () => {
+    const set = [
+      photo('evening', {takenAt: '2024-06-18T19:00:00'}),
+      photo('morning', {takenAt: '2024-06-18T06:00:00'}),
+      photo('just-2024', {year: 2024}),
+    ];
+    expect(sortPhotos(set, 'oldest').map((p) => p.id)).toEqual(['just-2024', 'morning', 'evening']);
+  });
+  it('treats the old year orders as newest and oldest', () => {
+    expect(ids(sortPhotos(photos, 'year-desc'))).toBe(ids(sortPhotos(photos, 'newest')));
+    expect(ids(sortPhotos(photos, 'year-asc'))).toBe(ids(sortPhotos(photos, 'oldest')));
+    expect(parseQuery(new URLSearchParams('sort=year-desc')).sort).toBe('newest');
+    expect(parseQuery(new URLSearchParams('sort=year-asc')).sort).toBe('oldest');
+  });
+  it('accepts real dates only', () => {
+    const ok = (v: string) => Photo.shape.takenAt.safeParse(v).success;
+    expect(ok('2024-06-18')).toBe(true);
+    expect(ok('2024-06-18T06:42:10')).toBe(true);
+    expect(ok('2024-13-40')).toBe(false);
+    expect(ok('June 2024')).toBe(false);
   });
   it('paginates and clamps the page', () => {
     expect(paginate([1, 2, 3, 4, 5], 2, 2)).toEqual({items: [3, 4], page: 2, pages: 3, total: 5});
@@ -66,7 +93,7 @@ describe('sorting and paging', () => {
   });
   it('runQuery filters, sorts and pages', () => {
     const r = runQuery(photos, q({types: ['landscape', 'travel'], sort: 'oldest'}), 'en', 2);
-    expect(ids(r.items)).toBe('cb');
+    expect(ids(r.items)).toBe('ba');
     expect(r.total).toBe(3);
   });
 });

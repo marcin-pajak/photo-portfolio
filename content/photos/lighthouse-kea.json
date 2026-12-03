@@ -15,6 +15,7 @@
   "country": "greece",
   "region": "Kea island",
   "year": 2024,
+  "takenAt": "2024-06-14T18:53:17",
   "color": "color",
   "tags": [
     "minimal",
@@ -22,6 +23,9 @@
   ],
   "favorite": true,
   "published": true,
+  "showCamera": true,
+  "showSettings": true,
+  "print": false,
   "createdAt": "2026-12-03T10:13:40.072Z",
   "image": {
     "width": 4608,

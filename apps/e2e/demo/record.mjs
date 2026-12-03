@@ -131,7 +131,7 @@ async function siteTour({page, pause, click, scroll}) {
   // Clear, sort, paginate.
   await scroll(0, 800);
   await click(page.getByRole('list', {name: 'Active filters'}).getByRole('button', {name: 'Clear filters'}), 1200);
-  await page.getByRole('combobox', {name: 'Sort'}).selectOption({label: 'Year, newest'});
+  await page.getByRole('combobox', {name: 'Sort'}).selectOption({label: 'Oldest first'});
   await pause(1200);
   await page.evaluate(() => window.scrollTo({top: document.body.scrollHeight, behavior: 'smooth'}));
   await pause(1800);

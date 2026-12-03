@@ -1,5 +1,5 @@
 import {expect, test, type Page} from '@playwright/test';
-import {PAGE_SIZE, favourites, newest, photos, topCountry} from './content';
+import {PAGE_SIZE, favourites, newest, photos, topCountry, oldest} from './content';
 
 const count = (page: Page) => page.locator('.explorer__count');
 /** Loads a page with a photo grid and waits until its controls respond. */
@@ -124,7 +124,7 @@ test.describe('photos explorer', () => {
     await visit(page, '/en/photos/?show=all');
     await page.getByRole('combobox', {name: 'Sort'}).selectOption({label: 'Oldest first'});
     await expect(page).toHaveURL(/sort=oldest/);
-    await expect(tiles(page).first().locator('img')).toHaveAttribute('alt', newest.at(-1)!.title.en);
+    await expect(tiles(page).first().locator('img')).toHaveAttribute('alt', oldest[0]!.title.en);
   });
 
   test('an impossible combination shows the empty state with a way out', async ({page}) => {

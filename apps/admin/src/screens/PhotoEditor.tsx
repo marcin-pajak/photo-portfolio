@@ -185,11 +185,31 @@ export function PhotoEditor({id}: {id: string}) {
               <TokenField label="Tags" options={facets.data?.tags ?? []} value={draft.tags} onChange={(tags) => set({tags})} canCreate htmlName="tags" status={fieldStatus(errors, 'tags')} />
               <Grid columns={{minWidth: 220}} gap={3} align="end">
                 <TextInput
+                  label="Date taken"
+                  isOptional
+                  description="Decides the photo's place in “newest first”. Read from the file on upload."
+                  value={(draft.takenAt ?? '').slice(0, 10)}
+                  placeholder="YYYY-MM-DD"
+                  htmlName="takenAt"
+                  onChange={(v) => {
+                    const date = v.trim();
+                    // Keep the stored time of day when the date itself is unchanged.
+                    const takenAt = !date ? undefined : saved?.takenAt?.startsWith(date) ? saved.takenAt : date;
+                    // Only a complete date sets the year, not one still being typed.
+                    const y = /^\d{4}-\d{2}-\d{2}$/.test(date) ? Number(date.slice(0, 4)) : undefined;
+                    if (y) setYear(String(y));
+                    set(y ? {takenAt, year: y} : {takenAt});
+                  }}
+                  status={fieldStatus(errors, 'takenAt')}
+                />
+                <TextInput
                   label="Year"
                   isOptional
                   value={year}
                   inputMode="numeric"
                   placeholder="e.g. 2024"
+                  isDisabled={Boolean(draft.takenAt)}
+                  description={draft.takenAt ? 'Follows the date taken.' : 'Enough on its own when the exact date is not known.'}
                   htmlName="year"
                   onChange={(v) => {
                     const digits = v.replace(/\D/g, '').slice(0, 4);

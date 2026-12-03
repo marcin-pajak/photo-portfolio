@@ -15,6 +15,7 @@
   "country": "netherlands",
   "region": "Rotterdam",
   "year": 2019,
+  "takenAt": "2019-09-05T12:01:22",
   "color": "color",
   "tags": [
     "architecture",
@@ -23,6 +24,9 @@
   ],
   "favorite": false,
   "published": true,
+  "showCamera": true,
+  "showSettings": true,
+  "print": false,
   "createdAt": "2026-11-12T00:00:00.000Z",
   "image": {
     "width": 2099,

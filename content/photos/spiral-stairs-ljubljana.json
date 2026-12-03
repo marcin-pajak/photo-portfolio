@@ -15,6 +15,7 @@
   "country": "slovenia",
   "region": "Ljubljana",
   "year": 2016,
+  "takenAt": "2016-10-27T11:34:26",
   "color": "bw",
   "tags": [
     "architecture",
@@ -22,6 +23,9 @@
   ],
   "favorite": false,
   "published": true,
+  "showCamera": true,
+  "showSettings": true,
+  "print": false,
   "createdAt": "2026-12-18T00:00:00.000Z",
   "image": {
     "width": 3031,

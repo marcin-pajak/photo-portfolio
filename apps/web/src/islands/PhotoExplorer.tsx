@@ -10,7 +10,7 @@
  */
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {
-  DEFAULT_QUERY, PAGE_SIZE, SORTS, facetCounts, filterPhotos, hasFacets, paginate, parseQuery, sortPhotos,
+  DEFAULT_QUERY, PAGE_SIZE, SORT_CHOICES, facetCounts, filterPhotos, hasFacets, paginate, parseQuery, sortPhotos,
   taxonomyLabel, toQueryString,
   type FacetOption, type Lang, type PhotoCard, type Query, type Sort, type Taxonomy,
 } from '@portfolio/content/client';
@@ -191,7 +191,7 @@ export default function PhotoExplorer({photos, taxonomy, lang, membership}: Prop
         <label className="explorer__sort">
           <span className="visually-hidden">{t.sort}</span>
           <select value={query.sort} onChange={(e) => update({sort: e.target.value as Sort})}>
-            {SORTS.map((s) => (
+            {SORT_CHOICES.map((s) => (
               <option key={s} value={s}>
                 {t.sorts[s]}
               </option>
