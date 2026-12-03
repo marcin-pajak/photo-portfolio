@@ -1,0 +1,43 @@
+{
+  "id": "lighthouse-kea",
+  "file": "lighthouse-kea.jpg",
+  "title": {
+    "en": "Lighthouse Kea",
+    "pl": "Latarnia morska na Kea"
+  },
+  "description": {
+    "en": "A long exposure photo of Lighthouse Kea during the day.",
+    "pl": "Zdjęcie latarni morskiej na wyspie Kea. Długi czas naświetlania w ciągu dnia."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "greece",
+  "region": "Kea island",
+  "year": 2024,
+  "color": "color",
+  "tags": [
+    "minimal",
+    "seascape"
+  ],
+  "favorite": true,
+  "published": true,
+  "createdAt": "2026-12-03T10:13:40.072Z",
+  "image": {
+    "width": 4608,
+    "height": 2880,
+    "lqip": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAwBACdASoYAA8APu1orU2ppqSiMAgBMB2JYwCdMoACsKOd3S3Eb5ocj6AA+mbgvKoreQjIw/QSSaYltctMXuTnnfUwI6RQW+gB0t4j113JF4D/t1CPGuxHyoAAAA==",
+    "dominant": "#081828"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "32 mm",
+    "aperture": "f/13",
+    "shutter": "60 s",
+    "iso": 200
+  },
+  "credit": {
+    "author": "Marcin Pajak"
+  }
+}
