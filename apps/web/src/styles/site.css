@@ -1290,6 +1290,16 @@ main {
   padding-top: var(--spacing-5);
   border-top: 1px solid var(--color-border);
 }
+/* An arrow with nowhere to go keeps its place, so the other one does not jump sides. */
+.pager a[hidden] {
+  display: block;
+  visibility: hidden;
+}
+.photo-context__position {
+  margin-inline-start: var(--spacing-3);
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+}
 .pager a {
   text-decoration: none;
   font-weight: 500;

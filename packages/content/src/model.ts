@@ -41,8 +41,14 @@ export function toCard(p: Photo): PhotoCard {
     image: p.image,
   };
   if (p.description.en || p.description.pl) card.description = p.description;
-  // Hidden camera details never leave the build: they are not sent to the browser at all.
-  if (p.exif && p.showExif) card.exif = p.exif;
+  // Camera details come in two parts, each with its own switch. A hidden part
+  // never leaves the build: it is not sent to the browser at all.
+  if (p.exif) {
+    const {camera, lens, ...settings} = p.exif;
+    const shown = {...(p.showCamera ? {camera, lens} : {}), ...(p.showSettings ? settings : {})};
+    const kept = Object.fromEntries(Object.entries(shown).filter(([, v]) => v !== undefined));
+    if (Object.keys(kept).length > 0) card.exif = kept;
+  }
   if (p.print) card.print = true;
   if (p.credit?.author || p.credit?.source) card.credit = p.credit;
   return card;

@@ -181,18 +181,17 @@ describe('galleries, categories, site', () => {
     expect(existsSync(join(temp.content, 'galleries', 'new.json'))).toBe(false);
   });
 
-  it('stores the camera-details and print switches, with sensible defaults', async () => {
+  it('stores the camera, settings and print switches, with sensible defaults', async () => {
     const [first] = await (await get('/api/photos')).json();
-    expect(first.showExif).toBe(true);
-    expect(first.print).toBe(false);
-    const res = await json(`/api/photos/${first.id}`, 'PUT', {...first, showExif: false, print: true});
+    expect(first).toMatchObject({showCamera: true, showSettings: true, print: false});
+    const res = await json(`/api/photos/${first.id}`, 'PUT', {...first, showCamera: true, showSettings: false, print: true});
     expect(res.status).toBe(200);
-    expect(read('photos', `${first.id}.json`)).toMatchObject({showExif: false, print: true});
+    expect(read('photos', `${first.id}.json`)).toMatchObject({showCamera: true, showSettings: false, print: true});
     // An entry written before these fields existed still loads, with the defaults.
-    const {showExif: _a, print: _b, ...older} = read('photos', `${first.id}.json`);
+    const {showCamera: _a, showSettings: _b, print: _c, ...older} = read('photos', `${first.id}.json`);
     writeFileSync(join(temp.content, 'photos', `${first.id}.json`), JSON.stringify(older));
     const loaded = await (await get(`/api/photos/${first.id}`)).json();
-    expect(loaded).toMatchObject({showExif: true, print: false});
+    expect(loaded).toMatchObject({showCamera: true, showSettings: true, print: false});
   });
 
   it('refuses links that are not web links', async () => {

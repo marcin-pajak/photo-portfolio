@@ -103,19 +103,28 @@ describe('what the public site receives', () => {
   const base = {
     id: 'x', file: 'x.jpg', title: {en: 'X'}, createdAt: '2026-01-01T00:00:00Z',
     image: {width: 10, height: 10, lqip: 'data:,', dominant: '#000000'},
-    exif: {camera: 'Test Camera', iso: 200},
+    exif: {camera: 'Test Camera', lens: 'Test Lens', focalLength: '32 mm', aperture: 'f/13', shutter: '60 s', iso: 200},
   };
-  it('shows camera details by default and is not a print by default', () => {
+  it('shows the camera and the settings by default, and is not a print by default', () => {
     const photo = Photo.parse(base);
-    expect(photo.showExif).toBe(true);
-    expect(photo.print).toBe(false);
-    expect(toCard(photo).exif).toEqual({camera: 'Test Camera', iso: 200});
+    expect(photo).toMatchObject({showCamera: true, showSettings: true, print: false});
+    expect(toCard(photo).exif).toEqual(base.exif);
     expect(toCard(photo).print).toBeUndefined();
   });
-  it('leaves camera details out entirely when they are switched off', () => {
-    const card = toCard(Photo.parse({...base, showExif: false}));
-    expect(card.exif).toBeUndefined();
+  it('can show the camera and lens without the settings', () => {
+    const card = toCard(Photo.parse({...base, showSettings: false}));
+    expect(card.exif).toEqual({camera: 'Test Camera', lens: 'Test Lens'});
+    expect(JSON.stringify(card)).not.toContain('f/13');
+  });
+  it('can show the settings without the camera and lens', () => {
+    const card = toCard(Photo.parse({...base, showCamera: false}));
+    expect(card.exif).toEqual({focalLength: '32 mm', aperture: 'f/13', shutter: '60 s', iso: 200});
     expect(JSON.stringify(card)).not.toContain('Test Camera');
+    expect(JSON.stringify(card)).not.toContain('Test Lens');
+  });
+  it('leaves camera details out entirely when both are switched off', () => {
+    const card = toCard(Photo.parse({...base, showCamera: false, showSettings: false}));
+    expect(card.exif).toBeUndefined();
   });
   it('marks photos offered as prints', () => {
     expect(toCard(Photo.parse({...base, print: true})).print).toBe(true);

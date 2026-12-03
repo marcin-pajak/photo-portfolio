@@ -300,6 +300,9 @@
 a.viewer__nav {
   text-decoration: none;
 }
+a.viewer__nav[hidden] {
+  display: none;
+}
 
 /* The photo page's own full-screen view: just the stage, no details. */
 .photo-full .viewer__pic {

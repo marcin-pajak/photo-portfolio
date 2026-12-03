@@ -245,7 +245,7 @@ test.describe('pages', () => {
     await expect(full).toBeVisible();
     await expect(page).toHaveURL(/#full$/);
     // The first photo has no previous one.
-    await expect(full.locator('a[rel="prev"]')).toHaveCount(0);
+    await expect(full.locator('a[rel="prev"]')).toBeHidden();
 
     await page.keyboard.press('ArrowRight');
     await expect(page).toHaveURL(new RegExp(`/en/photos/${second!.id}/#full$`));
@@ -265,20 +265,76 @@ test.describe('pages', () => {
     await expect(full).toBeHidden();
   });
 
-  test('camera details show only for photos that have them and have not switched them off', async ({page}) => {
-    const shown = photos.find((p) => p.exif?.camera && p.showExif !== false);
-    const hidden = photos.find((p) => p.exif?.camera && p.showExif === false);
-    test.skip(!shown && !hidden, 'no photo with camera details in the content');
-    if (shown) {
-      await page.goto(`/en/photos/${shown.id}/`);
-      await expect(page.locator('.meta-list')).toContainText(shown.exif!.camera!);
+  test('a photo opened from a gallery keeps previous and next within that gallery', async ({page}) => {
+    // Take a gallery's real order from its page.
+    await page.goto('/en/galleries/');
+    const galleryHref = (await page.locator('.gallery-card a').first().getAttribute('href'))!;
+    const slug = galleryHref.split('/').filter(Boolean).at(-1)!;
+    await page.goto(galleryHref);
+    const galleryTitle = await page.getByRole('heading', {level: 1}).innerText();
+    const ids = await page.locator('.masonry__link').evaluateAll((els) => els.map((el) => el.getAttribute('data-photo')!));
+    test.skip(ids.length < 3, 'needs a gallery with three photos');
+    const url = (id: string, extra = '') => new RegExp(`/en/photos/${id}/\\?gallery=${slug}${extra}$`);
+
+    // The middle photo's own page, as a shared link or a reload would open it.
+    await page.goto(`/en/photos/${ids[1]}/?gallery=${slug}`);
+    await expect(page.locator('html')).toHaveAttribute('data-gallery-context', slug);
+    const back = page.locator('[data-photo-context] a');
+    await expect(back).toHaveText(`← ${galleryTitle}`);
+    await expect(back).toHaveAttribute('href', galleryHref);
+    await expect(page.locator('[data-position-text]')).toHaveText(`Photo 2 of ${ids.length}`);
+    const pager = page.getByRole('navigation', {name: 'Pages'});
+    await expect(pager.locator('a[rel="prev"]')).toHaveAttribute('href', url(ids[0]!));
+    await pager.locator('a[rel="next"]').click();
+    await expect(page).toHaveURL(url(ids[2]!));
+    await expect(page.locator('[data-position-text]')).toHaveText(`Photo 3 of ${ids.length}`);
+
+    // The gallery's last photo has no next, even though the archive has more photos.
+    await page.goto(`/en/photos/${ids.at(-1)}/?gallery=${slug}`);
+    await expect(page.locator('html')).toHaveAttribute('data-gallery-context', slug);
+    await expect(pager.locator('a[rel="next"]')).toBeHidden();
+    await expect(pager.locator('a[rel="prev"]')).toHaveAttribute('href', url(ids.at(-2)!));
+
+    // Full screen follows the gallery too.
+    await page.goto(`/en/photos/${ids[0]}/?gallery=${slug}`);
+    await expect(page.locator('html')).toHaveAttribute('data-gallery-context', slug);
+    await page.getByRole('button', {name: 'Full screen', exact: true}).click();
+    await expect(page.locator('dialog.photo-full a[rel="prev"]')).toBeHidden();
+    await page.keyboard.press('ArrowRight');
+    await expect(page).toHaveURL(url(ids[1]!, '#full'));
+    await expect(page.locator('dialog.photo-full')).toBeVisible();
+  });
+
+  test('without a gallery, or with one the photo is not in, a photo page follows the archive', async ({page}) => {
+    const [first, second] = newest;
+    const pager = page.getByRole('navigation', {name: 'Pages'});
+    for (const query of ['', '?gallery=no-such-gallery', '?gallery=<script>']) {
+      await page.goto(`/en/photos/${first!.id}/${query}`);
+      await page.waitForLoadState('networkidle');
+      await expect(page.locator('html')).not.toHaveAttribute('data-gallery-context', /.+/);
+      await expect(page.locator('[data-photo-context] a')).toHaveText('← All photos');
+      await expect(pager.locator('a[rel="next"]')).toHaveAttribute('href', new RegExp(`/en/photos/${second!.id}/$`));
+      await expect(pager.locator('a[rel="prev"]')).toBeHidden();
     }
-    if (hidden) {
-      const res = await page.goto(`/en/photos/${hidden.id}/`);
-      await expect(page.locator('.photo-view')).not.toContainText(hidden.exif!.camera!);
-      // Not in the page source either, nor in the data the Photos page ships.
-      expect(await res!.text()).not.toContain(hidden.exif!.camera!);
-      expect(await (await page.request.get('/en/photos/')).text()).not.toContain(hidden.exif!.camera!);
+  });
+
+  test('camera and lens, and exposure settings, each show only when their switch is on', async ({page}) => {
+    const withGear = photos.filter((p) => p.exif?.camera);
+    test.skip(withGear.length === 0, 'no photo with camera details in the content');
+    for (const p of withGear.slice(0, 4)) {
+      const res = await page.goto(`/en/photos/${p.id}/`);
+      const source = await res!.text();
+      const details = page.locator('.photo-view__info');
+      // Camera and lens.
+      if (p.showCamera === false) {
+        await expect(details).not.toContainText(p.exif!.camera!);
+        expect(source).not.toContain(p.exif!.camera!); // not in the page source either
+      } else {
+        await expect(details.locator('.meta-list')).toContainText(p.exif!.camera!);
+      }
+      // Exposure settings.
+      const settings = details.locator('.meta-list dt', {hasText: 'Settings'});
+      if (p.exif!.aperture) await expect(settings).toHaveCount(p.showSettings === false ? 0 : 1);
     }
   });
 

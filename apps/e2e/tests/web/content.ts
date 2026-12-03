@@ -20,9 +20,10 @@ export interface P {
   favorite: boolean;
   published: boolean;
   createdAt: string;
-  showExif?: boolean;
+  showCamera?: boolean;
+  showSettings?: boolean;
   print?: boolean;
-  exif?: {camera?: string};
+  exif?: {camera?: string; aperture?: string};
 }
 
 export const photos: P[] = readAll('photos').filter((p: P) => p.published);

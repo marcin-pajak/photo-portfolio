@@ -247,7 +247,8 @@ test.describe('photo dialog', () => {
     await expect(dialog).toBeVisible();
     await expect(dialog.getByText('In galleries:')).toBeVisible();
     await expect(dialog.locator('p', {hasText: 'In galleries:'}).getByRole('link', {name: heading, exact: true})).toBeVisible();
-    await expect(page).toHaveURL(/\/en\/photos\/[a-z0-9-]+\/$/);
+    // The address remembers the gallery, so the photo's own page can too.
+    await expect(page).toHaveURL(/\/en\/photos\/[a-z0-9-]+\/\?gallery=[a-z0-9-]+$/);
   });
 
   test('full screen: the photo takes the whole dialog; Escape leaves it first, then closes', async ({page}) => {
