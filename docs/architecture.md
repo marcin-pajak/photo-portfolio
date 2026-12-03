@@ -18,7 +18,7 @@
 
 | Entity | File | Notes |
 |---|---|---|
-| Photo | `content/photos/<id>.json` | title and description (en, pl), types[], country, region, year, colour mode, tags[], favourite, published, credit, EXIF, image meta |
+| Photo | `content/photos/<id>.json` | title and description (en, pl), types[], country, region, year, colour mode, tags[], favourite, published, show camera details, available as print, credit, EXIF, image meta |
 | Gallery | `content/galleries/<slug>.json` | saved filter + include[] + exclude[] + pinned[] + cover + sort |
 | Taxonomy | `content/taxonomy.json` | translated labels for type, country and tag ids |
 | Site | `content/site.json` | name, tagline, home photo and quote, about text and photo, contact |

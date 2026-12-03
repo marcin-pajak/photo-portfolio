@@ -1,4 +1,4 @@
-import {chmodSync, existsSync, readFileSync, readdirSync, rmSync} from 'node:fs';
+import {chmodSync, existsSync, readFileSync, readdirSync, rmSync, writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {afterAll, beforeAll, describe, expect, it} from 'vitest';
 import type {Hono} from 'hono';
@@ -179,6 +179,20 @@ describe('galleries, categories, site', () => {
     expect(res.status).toBe(409);
     expect((await res.json()).issues[0].path).toBe('slug');
     expect(existsSync(join(temp.content, 'galleries', 'new.json'))).toBe(false);
+  });
+
+  it('stores the camera-details and print switches, with sensible defaults', async () => {
+    const [first] = await (await get('/api/photos')).json();
+    expect(first.showExif).toBe(true);
+    expect(first.print).toBe(false);
+    const res = await json(`/api/photos/${first.id}`, 'PUT', {...first, showExif: false, print: true});
+    expect(res.status).toBe(200);
+    expect(read('photos', `${first.id}.json`)).toMatchObject({showExif: false, print: true});
+    // An entry written before these fields existed still loads, with the defaults.
+    const {showExif: _a, print: _b, ...older} = read('photos', `${first.id}.json`);
+    writeFileSync(join(temp.content, 'photos', `${first.id}.json`), JSON.stringify(older));
+    const loaded = await (await get(`/api/photos/${first.id}`)).json();
+    expect(loaded).toMatchObject({showExif: true, print: false});
   });
 
   it('refuses links that are not web links', async () => {

@@ -1266,6 +1266,22 @@ main {
   border-color: var(--color-text-primary);
 }
 
+/* "Available as a print", marked with the accent pebble. */
+.print-note {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  font-weight: 500;
+}
+.print-note::before {
+  content: '';
+  flex: none;
+  width: 0.5em;
+  height: 0.45em;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
 .pager {
   display: flex;
   justify-content: space-between;

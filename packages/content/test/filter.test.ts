@@ -1,6 +1,6 @@
 import {describe, expect, it} from 'vitest';
 import {
-  Credit, DEFAULT_QUERY, EMPTY_FACETS, Gallery, Id, facetCounts, filterPhotos, paginate, parseQuery, resolveGallery,
+  Credit, DEFAULT_QUERY, EMPTY_FACETS, Gallery, Id, Photo, toCard, facetCounts, filterPhotos, paginate, parseQuery, resolveGallery,
   runQuery, slugify, sortPhotos, srcset, toQueryString, widthsFor, type PhotoCard, type Query,
 } from '../src/index.ts';
 
@@ -96,6 +96,29 @@ describe('galleries', () => {
   it('is hand-picked only when no filter is set', () => expect(ids(resolveGallery(gallery({include: ['d', 'b']}), photos))).toBe('bd'));
   it('puts pinned photos first, in order', () => {
     expect(ids(resolveGallery(gallery({filter: {types: ['landscape', 'travel']}, pinned: ['c', 'b']}), photos))).toBe('cba');
+  });
+});
+
+describe('what the public site receives', () => {
+  const base = {
+    id: 'x', file: 'x.jpg', title: {en: 'X'}, createdAt: '2026-01-01T00:00:00Z',
+    image: {width: 10, height: 10, lqip: 'data:,', dominant: '#000000'},
+    exif: {camera: 'Test Camera', iso: 200},
+  };
+  it('shows camera details by default and is not a print by default', () => {
+    const photo = Photo.parse(base);
+    expect(photo.showExif).toBe(true);
+    expect(photo.print).toBe(false);
+    expect(toCard(photo).exif).toEqual({camera: 'Test Camera', iso: 200});
+    expect(toCard(photo).print).toBeUndefined();
+  });
+  it('leaves camera details out entirely when they are switched off', () => {
+    const card = toCard(Photo.parse({...base, showExif: false}));
+    expect(card.exif).toBeUndefined();
+    expect(JSON.stringify(card)).not.toContain('Test Camera');
+  });
+  it('marks photos offered as prints', () => {
+    expect(toCard(Photo.parse({...base, print: true})).print).toBe(true);
   });
 });
 

@@ -1,22 +1,37 @@
 ---
+/**
+ * Prints: the photographs marked "Available as a print" in the back panel.
+ * While none is marked, the page says prints are in preparation.
+ */
 import type {Lang} from '@portfolio/content/client';
 import Base from '../../layouts/Base.astro';
+import GalleryGrid from '../../islands/GalleryGrid';
+import {content, membership} from '../../lib/content';
 import {href, langPaths, ui} from '../../i18n/ui';
 
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
 const t = ui(lang);
+const {cards, taxonomy} = content();
+const prints = cards.filter((p) => p.print);
 ---
 
-<Base lang={lang} title={t.prints.title} description={t.prints.intro}>
+<Base lang={lang} title={t.prints.title} description={prints.length > 0 ? t.prints.available : t.prints.intro} image={prints[0]}>
   <div class="wrap page">
     <header class="page-head">
       <h1>{t.prints.title}</h1>
-      <p class="lede">{t.prints.intro}</p>
+      <p class="lede">{prints.length > 0 ? t.prints.available : t.prints.intro}</p>
+      {prints.length > 0 && <p>{t.prints.ask}</p>}
     </header>
-    <div class="prose">
-      <p>{t.prints.body}</p>
-      <p><a class="arrow-link" href={href(lang, '/photos/')}>{t.home.viewPhotos}</a></p>
-    </div>
+    {
+      prints.length > 0 ? (
+        <GalleryGrid client:load photos={prints} lang={lang} taxonomy={taxonomy} membership={membership(lang)} variant="gallery" label={t.prints.title} />
+      ) : (
+        <div class="prose">
+          <p>{t.prints.body}</p>
+          <p><a class="arrow-link" href={href(lang, '/photos/')}>{t.home.viewPhotos}</a></p>
+        </div>
+      )
+    }
   </div>
 </Base>

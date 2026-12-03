@@ -265,6 +265,37 @@ test.describe('pages', () => {
     await expect(full).toBeHidden();
   });
 
+  test('camera details show only for photos that have them and have not switched them off', async ({page}) => {
+    const shown = photos.find((p) => p.exif?.camera && p.showExif !== false);
+    const hidden = photos.find((p) => p.exif?.camera && p.showExif === false);
+    test.skip(!shown && !hidden, 'no photo with camera details in the content');
+    if (shown) {
+      await page.goto(`/en/photos/${shown.id}/`);
+      await expect(page.locator('.meta-list')).toContainText(shown.exif!.camera!);
+    }
+    if (hidden) {
+      const res = await page.goto(`/en/photos/${hidden.id}/`);
+      await expect(page.locator('.photo-view')).not.toContainText(hidden.exif!.camera!);
+      // Not in the page source either, nor in the data the Photos page ships.
+      expect(await res!.text()).not.toContain(hidden.exif!.camera!);
+      expect(await (await page.request.get('/en/photos/')).text()).not.toContain(hidden.exif!.camera!);
+    }
+  });
+
+  test('prints lists the photos marked as prints, or says they are in preparation', async ({page}) => {
+    const prints = photos.filter((p) => p.print);
+    await page.goto('/en/prints/');
+    if (prints.length === 0) {
+      await expect(page.locator('.lede')).toHaveText('Fine-art prints are in preparation.');
+      await expect(page.locator('.masonry__item')).toHaveCount(0);
+      return;
+    }
+    await expect(page.locator('.masonry__item')).toHaveCount(prints.length);
+    await page.goto(`/en/photos/${prints[0]!.id}/`);
+    await page.locator('.print-note a').click();
+    await expect(page).toHaveURL(/\/en\/prints\/$/);
+  });
+
   test('prints and about render', async ({page}) => {
     await page.goto('/en/prints/');
     await expect(page.getByRole('heading', {level: 1})).toHaveText('Prints');

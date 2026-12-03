@@ -206,6 +206,14 @@ export function PhotoEditor({id}: {id: string}) {
               <GroupTitle title="Visibility" />
               <Switch label="Favourite" description="Favourites are what visitors see first on the Photos page." value={draft.favorite} onChange={(favorite) => set({favorite})} htmlName="favorite" />
               <Switch label="Published" description="Turn off to keep the photo in the back panel only." value={draft.published} onChange={(published) => set({published})} htmlName="published" />
+              <Switch
+                label="Show camera details"
+                description={exif.length > 0 ? 'Camera, lens and settings appear on the photo\'s page. Turn off to keep them private.' : 'This photo has no camera details in its file, so there is nothing to show.'}
+                value={draft.showExif}
+                onChange={(showExif) => set({showExif})}
+                htmlName="showExif"
+              />
+              <Switch label="Available as a print" description="Lists the photo on the Prints page and marks it on its own page." value={draft.print} onChange={(print) => set({print})} htmlName="print" />
             </VStack>
           </Card>
 
