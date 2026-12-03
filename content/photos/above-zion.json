@@ -1,0 +1,46 @@
+{
+  "id": "above-zion",
+  "file": "above-zion.jpg",
+  "title": {
+    "en": "Above Zion",
+    "pl": "Ponad Zion"
+  },
+  "description": {
+    "en": "Looking down the canyon from the rim.",
+    "pl": "Spojrzenie w głąb kanionu z krawędzi."
+  },
+  "types": [
+    "landscape",
+    "travel"
+  ],
+  "country": "united-states",
+  "region": "Zion",
+  "year": 2017,
+  "takenAt": "2017-06-19T00:57:48",
+  "color": "color",
+  "tags": [
+    "canyon",
+    "desert",
+    "people"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:35:07.747Z",
+  "image": {
+    "width": 2400,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRswAAABXRUJQVlA4IMAAAACQBQCdASoSABgAPu1kqU2ppaOiMAgBMB2JYgCxHuCv/gPIRY9LP63Dz1a7ALSbA7+/L3vf8AD+54swJaH3TcmZ9vjUzduKXtAU09AbK7tnWME9f2yAzvREab16WHHBcsViK8dAUGxW60Hj7iuRStufdd8rmeuqxcfCbgZ7TLILQEu2MLD+6pZLTNkS+5aYCxy6+6k0l0/sU2M2XTv7ESjKIy2HkMRXx3NOLrSVlAO3pJ+lUINFlI3xLHp4znB4AAA=",
+    "dominant": "#d8e8f8"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "25 mm",
+    "aperture": "f/11",
+    "shutter": "1/125 s",
+    "iso": 200
+  }
+}

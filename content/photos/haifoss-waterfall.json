@@ -1,0 +1,44 @@
+{
+  "id": "haifoss-waterfall",
+  "file": "haifoss-waterfall.jpg",
+  "title": {
+    "en": "Háifoss Waterfall",
+    "pl": "Wodospad Háifoss"
+  },
+  "description": {
+    "en": "One of the tallest waterfalls in Iceland, seen from the canyon floor.",
+    "pl": "Jeden z najwyższych wodospadów Islandii, widziany z dna kanionu."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "iceland",
+  "region": "Háifoss",
+  "year": 2026,
+  "takenAt": "2026-07-24T18:32:34",
+  "color": "color",
+  "tags": [
+    "waterfall",
+    "canyon"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:10:10.104Z",
+  "image": {
+    "width": 3200,
+    "height": 1800,
+    "lqip": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAAAQBACdASoYAA0APu1iqU2ppaQiMAgBMB2JYgC+SCIAdBemQ9clsfPIAAD+eQox0rIKk4vQo5MeObsyei/rg2FGGdhxLQmC6Q7FiKh8P/h7tesqw/KN3BGlpULstSfcmCU0wy+kaEqcu4IWqD5NozB6LwC3UBneOBP67PNCEah6TEnWAAA=",
+    "dominant": "#181808"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS R5",
+    "lens": "RF14-35mm F4 L IS USM",
+    "focalLength": "25 mm",
+    "aperture": "f/11",
+    "shutter": "4 s",
+    "iso": 100
+  }
+}

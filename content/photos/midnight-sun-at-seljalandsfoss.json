@@ -1,0 +1,45 @@
+{
+  "id": "midnight-sun-at-seljalandsfoss",
+  "file": "midnight-sun-at-seljalandsfoss.jpg",
+  "title": {
+    "en": "Midnight sun at Seljalandsfoss",
+    "pl": "Słońce o północy przy Seljalandsfoss"
+  },
+  "description": {
+    "en": "A figure on the path behind the waterfall, late on a summer night.",
+    "pl": "Postać na ścieżce za wodospadem, późną letnią nocą."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "iceland",
+  "region": "Seljalandsfoss",
+  "year": 2026,
+  "takenAt": "2026-07-25T00:18:00",
+  "color": "color",
+  "tags": [
+    "waterfall",
+    "sunset",
+    "people"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:10:11.465Z",
+  "image": {
+    "width": 3200,
+    "height": 2193,
+    "lqip": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAABQBACdASoYABAAPu1mqk4ppaOiMAgBMB2JZgAAYcwpX0AqZxviWSKWvVNwAP7y4pkgOwfWE6dGgwXZhHzTbTjwLPCvDXI1WMAzkCeGTcD2T5Dp58b/EafjxvMv8aE9kGSlw778JHT/piN1R0LheJIxRmZdXb3imPQOcWQgvu+NMFsLlLQqUsAA",
+    "dominant": "#080808"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS R5",
+    "lens": "RF14-35mm F4 L IS USM",
+    "focalLength": "14 mm",
+    "aperture": "f/16",
+    "shutter": "6 s",
+    "iso": 100
+  }
+}

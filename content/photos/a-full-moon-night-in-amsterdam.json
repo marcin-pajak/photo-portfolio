@@ -1,0 +1,46 @@
+{
+  "id": "a-full-moon-night-in-amsterdam",
+  "file": "a-full-moon-night-in-amsterdam.jpg",
+  "title": {
+    "en": "A full moon night in Amsterdam",
+    "pl": "Noc pełni w Amsterdamie"
+  },
+  "description": {
+    "en": "The moon rises behind the masts at the Maritime Museum.",
+    "pl": "Księżyc wschodzi za masztami przy Muzeum Morskim."
+  },
+  "types": [
+    "landscape",
+    "travel"
+  ],
+  "country": "netherlands",
+  "region": "Amsterdam",
+  "year": 2024,
+  "takenAt": "2024-10-17T20:04:24",
+  "color": "color",
+  "tags": [
+    "architecture",
+    "cities",
+    "night"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:52:08.255Z",
+  "image": {
+    "width": 3200,
+    "height": 1800,
+    "lqip": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAwBACdASoYAA0APu1iqU2ppaOiMAgBMB2JZQC7Ef/gQFhr37iTQyYTkQwA/uQP73OXxa0z5zCRrs8YuImqxCFWm+kbLnT74+74T+yYuF2AWuAnxZ+s6fC0iF/nATGmRQiYAA==",
+    "dominant": "#080808"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS R5",
+    "lens": "RF14-35mm F4 L IS USM",
+    "focalLength": "14 mm",
+    "aperture": "f/9",
+    "shutter": "10 s",
+    "iso": 250
+  }
+}

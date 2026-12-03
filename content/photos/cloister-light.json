@@ -1,0 +1,40 @@
+{
+  "id": "cloister-light",
+  "file": "cloister-light.jpg",
+  "title": {
+    "en": "Cloister light",
+    "pl": "Światło w krużganku"
+  },
+  "description": {
+    "en": "Sun through the tracery draws patterns on the cloister floor.",
+    "pl": "Słońce przez maswerki rysuje wzory na posadzce krużganka."
+  },
+  "types": [
+    "travel"
+  ],
+  "color": "color",
+  "tags": [
+    "architecture",
+    "people"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:34:59.716Z",
+  "image": {
+    "width": 3200,
+    "height": 2400,
+    "lqip": "data:image/webp;base64,UklGRugAAABXRUJQVlA4INwAAABwBQCdASoYABIAPu1srFEppaQiqAqpMB2JZQDE+SAgugv9nO72mNZRjDvkLb6kRkoj2fkgAP7wyXJ3/qFgiApJR09ZAZA9QopaP84lPAQ8bKb4jFIQHX4Q+/vFYxVkbGViTJo8WHxQg/Yronvod0DMm2UXEwKcfTT++tOWWB72k5a9uUXyAdtn3dyicOuDxk0nwNvXwrnkIXjxrD5VJZnh34Qg7sj8EDkwPprFdwqGipoIdPkIZwL4/HoN2lG/Gz4cke974NgBGybWlndf9GMcl8K/4PhIkTQ4/gAA",
+    "dominant": "#081818"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "12 mm",
+    "aperture": "f/5.6",
+    "shutter": "1/60 s",
+    "iso": 400
+  }
+}

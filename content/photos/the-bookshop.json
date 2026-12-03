@@ -1,0 +1,45 @@
+{
+  "id": "the-bookshop",
+  "file": "the-bookshop.jpg",
+  "title": {
+    "en": "The bookshop",
+    "pl": "Księgarnia"
+  },
+  "description": {
+    "en": "A crowded staircase under a stained-glass ceiling.",
+    "pl": "Zatłoczone schody pod witrażowym sufitem."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "portugal",
+  "region": "Porto",
+  "year": 2018,
+  "takenAt": "2018-11-10T21:33:01",
+  "color": "bw",
+  "tags": [
+    "architecture",
+    "people",
+    "cities"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:35:11.873Z",
+  "image": {
+    "width": 2400,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAADQBACdASoSABgAPu1srlIppaQiqAgBMB2JaQAAKqCZ7Y0mGTNl9nOE+phVr8sHAAD+wZkgbOzrhwWrh3VSQMwpxPnjRdxVYE9JjgA4rHVo5cG5Fx+jSW97O0wq1mh/heJQqE1PU5FPoZ3WjriTWT50Xf7bZTl4ZMX8B7gPAQOC2fZNUsuOv7DNTNe8xDwRbMXiEMyTlzn06dYe5wrpug4a/TP56nxYc6LFYAAA",
+    "dominant": "#181818"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "12 mm",
+    "aperture": "f/2.8",
+    "shutter": "1/125 s",
+    "iso": 800
+  }
+}

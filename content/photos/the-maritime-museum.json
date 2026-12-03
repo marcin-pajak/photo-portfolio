@@ -1,0 +1,45 @@
+{
+  "id": "the-maritime-museum",
+  "file": "the-maritime-museum.jpg",
+  "title": {
+    "en": "The Maritime Museum",
+    "pl": "Muzeum Morskie"
+  },
+  "description": {
+    "en": "A long exposure of the harbour, with the tall ship at its quay.",
+    "pl": "Długie naświetlanie portu, z żaglowcem przy nabrzeżu."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "netherlands",
+  "region": "Amsterdam",
+  "year": 2024,
+  "takenAt": "2024-10-12T08:22:05",
+  "color": "bw",
+  "tags": [
+    "architecture",
+    "cities",
+    "minimal"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:35:12.313Z",
+  "image": {
+    "width": 3200,
+    "height": 2000,
+    "lqip": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAADwAwCdASoYAA8APu1iqU2ppaOiMAgBMB2JaQAAOvcCuRl8DMop3wcAAPuAc7iPmW2m4sBxWqzrswDtfdldOG3iBHKlXYahz+KN0HRv4huQU4k4Fn3ExY9bs0scdW4ABdBAgSBg9oc0n9M9DUdnYBsWuPMAAA==",
+    "dominant": "#b8b8b8"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS R5",
+    "lens": "RF14-35mm F4 L IS USM",
+    "focalLength": "14 mm",
+    "aperture": "f/13",
+    "shutter": "44 s",
+    "iso": 100
+  }
+}

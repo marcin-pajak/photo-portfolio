@@ -1,0 +1,43 @@
+{
+  "id": "a-trail-through-landmannalaugar",
+  "file": "a-trail-through-landmannalaugar.jpg",
+  "title": {
+    "en": "A trail through Landmannalaugar",
+    "pl": "Szlak przez Landmannalaugar"
+  },
+  "description": {
+    "en": "A path winds over the bare hills towards the snow.",
+    "pl": "Ścieżka wije się przez nagie wzgórza w stronę śniegu."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "iceland",
+  "region": "Landmannalaugar",
+  "year": 2026,
+  "takenAt": "2026-07-26T16:36:19",
+  "color": "color",
+  "tags": [
+    "mountains"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:10:17.270Z",
+  "image": {
+    "width": 3200,
+    "height": 2134,
+    "lqip": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAACwAwCdASoYABAAPu1iqk2ppaQiMAgBMB2JZQCdACHIxh9LeDUtwADyiO9quq52desVPJk94LumCAOtTfyYFPDMd8Q88xx5NQrf6/9+za89FWmvlMnaYmvbzq73YddzQO47bm//pn7ySCzqbEzoQmkl01+Oa3SUM4s3z5hD+Ej0a1iJi2AAAA==",
+    "dominant": "#080808"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS R5",
+    "lens": "RF24-105mm F4 L IS USM",
+    "focalLength": "92 mm",
+    "aperture": "f/10",
+    "shutter": "1/320 s",
+    "iso": 200
+  }
+}

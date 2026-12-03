@@ -1,0 +1,44 @@
+{
+  "id": "seljalandsfoss",
+  "file": "seljalandsfoss.jpg",
+  "title": {
+    "en": "Seljalandsfoss",
+    "pl": "Seljalandsfoss"
+  },
+  "description": {
+    "en": "The sun sets behind the curtain of water.",
+    "pl": "Słońce zachodzi za kurtyną wody."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "iceland",
+  "region": "Seljalandsfoss",
+  "year": 2026,
+  "takenAt": "2026-07-25T00:21:00",
+  "color": "color",
+  "tags": [
+    "waterfall",
+    "sunset"
+  ],
+  "favorite": true,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:10:12.076Z",
+  "image": {
+    "width": 3200,
+    "height": 2000,
+    "lqip": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAAAwBACdASoYAA8APu1kqk4ppaQiMAgBMB2JYgDE2B5vn6P5pORkz1P8OAAA/vK0z7vUJJI/i6jycOYbQssUrJhDYGF/W/GgYkh/20HgT0a5torxkh70aYp45EFa+4DLwIwq3zTdX7ECtR5iY17ydZPW/ixeqSMLTl0hJH/QAAA=",
+    "dominant": "#080808"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS R5",
+    "lens": "RF14-35mm F4 L IS USM",
+    "focalLength": "14 mm",
+    "aperture": "f/16",
+    "shutter": "8 s",
+    "iso": 100
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "id": "cinque-torri",
+  "file": "cinque-torri.jpg",
+  "title": {
+    "en": "Cinque Torri",
+    "pl": "Cinque Torri"
+  },
+  "description": {
+    "en": "The towers come out of the fog above the autumn larches.",
+    "pl": "Wieże wyłaniają się z mgły ponad jesiennymi modrzewiami."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "italy",
+  "region": "Dolomites",
+  "year": 2026,
+  "takenAt": "2026-10-20T08:38:17",
+  "color": "color",
+  "tags": [
+    "mountains",
+    "fog",
+    "autumn"
+  ],
+  "favorite": true,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:10:27.182Z",
+  "image": {
+    "width": 3200,
+    "height": 1850,
+    "lqip": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAAAwBACdASoYAA4APu1iqU2ppaQiMAgBMB2JQBdgA0U6O0s3I9Ca/XhPb2QA/u1MRbee039deaYgT5zjyisGgbFlFJpzXhvfG1DnuoB06YT3yfFUbxdkLC9wuKKGh8eujgqbUjsWMcs+JSrwOgp7w9IZXjd01qvwKHIAAA==",
+    "dominant": "#988888"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS R5",
+    "lens": "RF24-105mm F4 L IS USM",
+    "focalLength": "24 mm",
+    "aperture": "f/11",
+    "shutter": "1/8 s",
+    "iso": 100
+  }
+}

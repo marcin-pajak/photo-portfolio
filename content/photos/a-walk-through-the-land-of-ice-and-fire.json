@@ -1,0 +1,44 @@
+{
+  "id": "a-walk-through-the-land-of-ice-and-fire",
+  "file": "a-walk-through-the-land-of-ice-and-fire.jpg",
+  "title": {
+    "en": "A Walk Through the Land of Ice and Fire",
+    "pl": "Spacer przez krainę Lodu i Ognia"
+  },
+  "description": {
+    "en": "A hiker walks towards the black lava and the striped slopes beyond.",
+    "pl": "Wędrowiec idący w stronę lawy i pasiastych zboczy."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "iceland",
+  "region": "Landmannalaugar",
+  "year": 2026,
+  "takenAt": "2026-07-26T16:40:52",
+  "color": "color",
+  "tags": [
+    "mountains",
+    "people"
+  ],
+  "favorite": true,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:10:18.165Z",
+  "image": {
+    "width": 2400,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRuQAAABXRUJQVlA4INgAAADQBQCdASoSABgAPu1srFEppaQiqAqpMB2JQBYj5l/I2ATqYSZ10BCa0OFe+SEbF2WxKXEToxpAAP7o7S1su0rUlp3iYQrXSzFK4GCrlB5xk+IlGmaSQs3nMDs+tijGynYn+Y13p4LYirN7j1HZfq5bYwCA21WjZS/uHKA9axP91kEZ/K6BSgQO5Eappduv8R6xadkkddhHeATsYSByr3lReoFTEE5hCSR0BX8SELg/Iw4rdCzPhpjnOUTybwfxrjbnGm83Wn49Bj/rovVeLnQsCmL9ZYAAAAA=",
+    "dominant": "#080808"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS R5",
+    "lens": "RF24-105mm F4 L IS USM",
+    "focalLength": "91 mm",
+    "aperture": "f/10",
+    "shutter": "1/125 s",
+    "iso": 200
+  }
+}

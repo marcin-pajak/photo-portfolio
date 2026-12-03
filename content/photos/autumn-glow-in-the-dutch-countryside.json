@@ -1,0 +1,46 @@
+{
+  "id": "autumn-glow-in-the-dutch-countryside",
+  "file": "autumn-glow-in-the-dutch-countryside.jpg",
+  "title": {
+    "en": "Autumn Glow in the Dutch Countryside",
+    "pl": "Jesienny blask na holenderskiej wsi"
+  },
+  "description": {
+    "en": "A row of wooden houses and one orange tree, reflected in the river.",
+    "pl": "Rząd drewnianych domów i jedno pomarańczowe drzewo, odbite w rzece."
+  },
+  "types": [
+    "landscape",
+    "travel"
+  ],
+  "country": "netherlands",
+  "region": "Zaanse Schans",
+  "year": 2024,
+  "takenAt": "2024-10-27T09:03:51",
+  "color": "color",
+  "tags": [
+    "architecture",
+    "countryside",
+    "autumn"
+  ],
+  "favorite": true,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:35:14.210Z",
+  "image": {
+    "width": 3200,
+    "height": 1800,
+    "lqip": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAADwAwCdASoYAA0APu1iqU2ppaOiMAgBMB2JZwC/OCHpCT+q+n1y9XJwAOFdCQj2JPcm7qK4drI4JnX/vwCpOxhQVWwtZ3P+xZLnW8tFaKMqvznHEnEePevr2mOMrfP9sKLTmGpa3vXu6B/Ir1tWhwAA",
+    "dominant": "#a8a8b8"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS R5",
+    "lens": "RF24-105mm F4 L IS USM",
+    "focalLength": "61 mm",
+    "aperture": "f/14",
+    "shutter": "10 s",
+    "iso": 50
+  }
+}

@@ -24,7 +24,7 @@
   "favorite": true,
   "published": true,
   "showCamera": true,
-  "showSettings": true,
+  "showSettings": false,
   "print": false,
   "createdAt": "2026-12-03T10:13:40.072Z",
   "image": {

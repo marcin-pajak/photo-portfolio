@@ -8,6 +8,7 @@
     "en": "Every photograph tagged mountains, from any country.",
     "pl": "Wszystkie zdjęcia z tagiem góry, z każdego kraju."
   },
+  "cover": "tre-cime-di-lavaredo",
   "filter": {
     "types": [],
     "countries": [],
@@ -21,7 +22,9 @@
   "include": [],
   "exclude": [],
   "sort": "newest",
-  "pinned": [],
+  "pinned": [
+    "tre-cime-di-lavaredo"
+  ],
   "order": 5,
   "published": true
 }

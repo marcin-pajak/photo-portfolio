@@ -1,0 +1,34 @@
+{
+  "id": "cow-ntess-of-the-mountains",
+  "file": "cow-ntess-of-the-mountains.jpg",
+  "title": {
+    "en": "Cow-ntess of the Mountains",
+    "pl": "Krowia hrabina gór"
+  },
+  "description": {
+    "en": "A cow grazes above the valley, with the snow-covered Tatras behind.",
+    "pl": "Krowa pasie się nad doliną, w tle ośnieżone Tatry."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "poland",
+  "region": "Podhale",
+  "color": "color",
+  "tags": [
+    "mountains",
+    "countryside"
+  ],
+  "favorite": true,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:34:55.364Z",
+  "image": {
+    "width": 1024,
+    "height": 682,
+    "lqip": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAAAQBACdASoYABAAPu1kqU2ppaOiMAgBMB2JZAC06CKQg2cIrTCn/8EVkAD+JpoxDPIOI1ixv4pmOEpPhRdtLCQILVQH9ZrL7YqXqLRujd/o1uoanRS7/BpMfz5aVWQZehOhK0e/b89ZhrlrUTf8O2+YQYzigPQM4nYTHwGwAAA=",
+    "dominant": "#282828"
+  }
+}

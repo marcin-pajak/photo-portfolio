@@ -1,0 +1,46 @@
+{
+  "id": "amsterdam-corner",
+  "file": "amsterdam-corner.jpg",
+  "title": {
+    "en": "Amsterdam corner",
+    "pl": "Amsterdamski narożnik"
+  },
+  "description": {
+    "en": "A corner house where two canals meet, before sunrise.",
+    "pl": "Narożna kamienica u zbiegu dwóch kanałów, przed wschodem słońca."
+  },
+  "types": [
+    "landscape",
+    "travel"
+  ],
+  "country": "netherlands",
+  "region": "Amsterdam",
+  "year": 2024,
+  "takenAt": "2024-10-18T07:47:51",
+  "color": "color",
+  "tags": [
+    "architecture",
+    "cities",
+    "sunrise"
+  ],
+  "favorite": true,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-03T14:52:08.740Z",
+  "image": {
+    "width": 3200,
+    "height": 1800,
+    "lqip": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAACwAwCdASoYAA0APu1iqk4ppaQiMAgBMB2JQBOgA9YtKiR1LeL0OAD4z08gMT44UnH8nt+9TH79pbBhSYG9QvtDkbveFO506umzHSJ2iU4XghMQYEQIrm216jKiiXqcmVrM8QMb3z+mickiixpeaG8iRo3TSYAqiAAAAA==",
+    "dominant": "#080808"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS R5",
+    "lens": "RF14-35mm F4 L IS USM",
+    "focalLength": "14 mm",
+    "aperture": "f/9",
+    "shutter": "13 s",
+    "iso": 160
+  }
+}

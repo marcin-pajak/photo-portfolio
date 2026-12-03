@@ -1,0 +1,46 @@
+{
+  "id": "starry-night",
+  "file": "starry-night.jpg",
+  "title": {
+    "en": "Starry Night",
+    "pl": "Gwieździsta noc"
+  },
+  "description": {
+    "en": "Canal houses lit for the evening, with the moon above the gables.",
+    "pl": "Kamienice nad kanałem w wieczornym świetle, z pełnią księżyca."
+  },
+  "types": [
+    "landscape",
+    "travel"
+  ],
+  "country": "netherlands",
+  "region": "Amsterdam",
+  "year": 2024,
+  "takenAt": "2024-10-16T21:22:43",
+  "color": "color",
+  "tags": [
+    "architecture",
+    "cities",
+    "night"
+  ],
+  "favorite": true,
+  "published": true,
+  "showCamera": true,
+  "showSettings": true,
+  "print": false,
+  "createdAt": "2026-12-03T14:52:07.768Z",
+  "image": {
+    "width": 3200,
+    "height": 2000,
+    "lqip": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAADQBACdASoYAA8APu1iqU2ppaOiMAgBMB2JZACdMoMf2n/Aeh/H+8HgyWa7Cvz0oAD+8NNaYMVDkw49AX4GQMjixybQF7trZ0mTHBLneUP99Ph3BYq8UKIgl2jjYN7tNR6NTnOTmP+cVBP6I7bOE4GpSfYkbtrXaRBFu41rVcABcW9y2vWAAA==",
+    "dominant": "#080808"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS R5",
+    "lens": "RF14-35mm F4 L IS USM",
+    "focalLength": "14 mm",
+    "aperture": "f/10",
+    "shutter": "30 s",
+    "iso": 200
+  }
+}
