@@ -123,6 +123,24 @@ const heroPlace = hero ? [hero.region, hero.country && localize(taxonomy.countri
     font-size: 0.875rem;
     text-align: end;
   }
+  /*
+   * On a phone the two links sit one under the other, which leaves room for
+   * the photo's title beside them instead of on a line of its own below.
+   */
+  @media (max-width: 40em) {
+    .hero__foot {
+      flex-wrap: nowrap;
+      gap: var(--spacing-4);
+    }
+    .hero__links {
+      flex-direction: column;
+      align-items: flex-start;
+      flex: none;
+    }
+    .hero__caption {
+      min-width: 0;
+    }
+  }
   .hero__caption a {
     text-decoration: none;
     font-weight: 500;
