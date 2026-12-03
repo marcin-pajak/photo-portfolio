@@ -128,9 +128,7 @@
 }
 
 .explorer__sort {
-  position: relative;
-  z-index: 1;
-  padding-bottom: var(--spacing-1);
+  margin-inline-start: auto;
 }
 .explorer__sort select {
   appearance: none;
@@ -335,13 +333,12 @@
   background-size: 100% 1.5px;
 }
 
-/* Narrow screens: the sort control moves above the tabs, so the tabs still
-   stand on the green line; and menus on the right open towards the left. */
+/* Narrow screens: the tabs share the row evenly, and menus on the right open towards the left. */
 @media (max-width: 40em) {
-  .explorer__sort {
-    order: -1;
-    width: 100%;
-    padding-bottom: 0;
+  /* Count on the left and sorting on the right share one row; active filters go on the row below. */
+  .explorer__active {
+    order: 3;
+    flex-basis: 100%;
   }
   .explorer__tabs {
     width: 100%;
