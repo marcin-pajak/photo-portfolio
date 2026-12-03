@@ -19,7 +19,13 @@ const instagram = site.contact.instagram
   .replace(/^https?:\/\/(www\.)?instagram\.com\//i, '')
   .replace(/^@/, '')
   .replace(/[/?#].*$/, '');
-const hasContact = !!(site.contact.email || instagram);
+// Accepts "name", "@name" or a full profile link (500px.com/p/name).
+const fiveHundredPx = site.contact.fivehundredpx
+  ?.trim()
+  .replace(/^https?:\/\/(www\.)?500px\.com\/(p\/)?/i, '')
+  .replace(/^@/, '')
+  .replace(/[/?#].*$/, '');
+const hasContact = !!(site.contact.email || instagram || fiveHundredPx);
 // The address never appears whole in the HTML, where harvesters look for it:
 // the page carries a readable "[at]" form plus the two halves reversed, and
 // the script below assembles a real link in the visitor's browser.
@@ -67,6 +73,12 @@ const emailParts = {
                 <li>
                   <span>Instagram</span>
                   <a class="quiet-link" href={`https://www.instagram.com/${instagram}/`} rel="me noopener">@{instagram}</a>
+                </li>
+              )}
+              {fiveHundredPx && (
+                <li>
+                  <span>500px</span>
+                  <a class="quiet-link" href={`https://500px.com/p/${fiveHundredPx}`} rel="me noopener">{fiveHundredPx}</a>
                 </li>
               )}
             </ul>
