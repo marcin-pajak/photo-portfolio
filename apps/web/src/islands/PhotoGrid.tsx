@@ -53,6 +53,12 @@ export interface PhotoGridProps {
    * lead image two columns wide when it is a landscape shot.
    */
   variant?: 'grid' | 'gallery';
+  /**
+   * The gallery these photos are shown in. Photo links then carry
+   * ?gallery=<slug>, so the photo's own page (a reload, a shared link, no
+   * JavaScript) can keep "previous" and "next" within the gallery.
+   */
+  gallery?: string;
   /** Called after the dialog has closed, with the index it was on. */
   onViewerClose?: (index: number) => void;
   label: string;
@@ -63,10 +69,10 @@ export function place(p: PhotoCard, taxonomy: Taxonomy, lang: Lang): string {
   return [p.region, country].filter(Boolean).join(', ');
 }
 
-const photoPath = (lang: Lang, id: string) => `/${lang}/photos/${id}/`;
+const photoPath = (lang: Lang, id: string, gallery?: string) => `/${lang}/photos/${id}/${gallery ? `?gallery=${gallery}` : ''}`;
 const idFromPath = (pathname: string) => /^\/(?:en|pl)\/photos\/([a-z0-9-]+)\/$/.exec(pathname)?.[1];
 
-export default function PhotoGrid({photos, viewerPhotos, viewerOffset = 0, lang, taxonomy, membership, variant = 'grid', onViewerClose, label}: PhotoGridProps) {
+export default function PhotoGrid({photos, viewerPhotos, viewerOffset = 0, lang, taxonomy, membership, variant = 'grid', gallery, onViewerClose, label}: PhotoGridProps) {
   const all = viewerPhotos ?? photos;
   const [open, setOpen] = useState<number | null>(null);
   const [origin, setOrigin] = useState<{x: number; y: number}>();
@@ -87,7 +93,7 @@ export default function PhotoGrid({photos, viewerPhotos, viewerOffset = 0, lang,
     (index: number, from?: {x: number; y: number}) => {
       const photo = allRef.current[index];
       if (!photo) return;
-      const url = photoPath(lang, photo.id);
+      const url = photoPath(lang, photo.id, gallery);
       if (openRef.current === null) {
         setOrigin(from);
         history.pushState({viewer: true}, '', url);
@@ -96,7 +102,7 @@ export default function PhotoGrid({photos, viewerPhotos, viewerOffset = 0, lang,
       }
       setOpen(index);
     },
-    [lang],
+    [lang, gallery],
   );
 
   // The URL is the source of truth for whether the dialog is open.
@@ -147,7 +153,7 @@ export default function PhotoGrid({photos, viewerPhotos, viewerOffset = 0, lang,
             <li key={p.id} className={lead ? 'masonry__item masonry__item--lead' : 'masonry__item'} style={{'--span': span} as React.CSSProperties}>
               <a
                 className="masonry__link"
-                href={photoPath(lang, p.id)}
+                href={photoPath(lang, p.id, gallery)}
                 data-photo={p.id}
                 onPointerEnter={loadViewer}
                 onFocus={loadViewer}
