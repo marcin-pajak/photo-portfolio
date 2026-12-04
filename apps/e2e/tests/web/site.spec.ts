@@ -14,6 +14,30 @@ test.describe('home', () => {
     for (const name of ['Photos', 'Galleries', 'Prints', 'About']) await expect(nav.getByRole('link', {name})).toBeVisible();
   });
 
+  test('home: the pointer is a pebble over the photo while the photo reacts to it, and a hand over links', async ({page}) => {
+    await page.goto('/en/');
+    const hero = page.locator('.hero');
+    const cursor = () => hero.evaluate((el) => getComputedStyle(el).cursor);
+    // Before the effect is running (or where it never runs) the pointer is the ordinary one.
+    await page.locator('.hero__canvas').evaluate((el) => el.removeAttribute('data-ready'));
+    expect(await cursor()).toBe('auto');
+    await page.locator('.hero__canvas').evaluate((el) => el.setAttribute('data-ready', 'true'));
+    expect(await cursor()).toMatch(/^url\("data:image\/svg\+xml.*"\) 12 12, auto$/);
+    for (const link of await page.locator('.hero a').all()) expect(await link.evaluate((el) => getComputedStyle(el).cursor)).toBe('pointer');
+    // The header above the photo is not part of it.
+    expect(await page.getByRole('navigation', {name: 'Main'}).getByRole('link', {name: 'About'}).evaluate((el) => getComputedStyle(el).cursor)).toBe('pointer');
+  });
+
+  test('visitors who prefer reduced motion get no effect and so no pebble pointer', async ({browser}) => {
+    const context = await browser.newContext({reducedMotion: 'reduce', baseURL: 'http://127.0.0.1:4399'});
+    const page = await context.newPage();
+    await page.goto('/en/');
+    await page.waitForLoadState('load');
+    await page.waitForTimeout(500);
+    expect(await page.locator('.hero').evaluate((el) => getComputedStyle(el).cursor)).toBe('auto');
+    await context.close();
+  });
+
   test('the name sits in the centre of the header, between the two halves of the navigation', async ({page}) => {
     await page.goto('/en/galleries/');
     const nav = page.getByRole('navigation', {name: 'Main'});
