@@ -272,6 +272,11 @@ A gallery brought in as a set is finished in two steps in the back panel.
   (also Ctrl or Cmd + Enter from any field). After the last photo it returns to the gallery.
 - **Confirm:** "Publish gallery and N hidden photos" publishes the gallery and every
   hidden photo in it in one request. Photos outside the gallery are not touched.
+- **Or the photos alone:** "Publish photos only" publishes the hidden photos and leaves
+  the gallery hidden, for a gallery that is not ready (too few photos yet). The photos
+  then show in Photos and on their own pages; the site builds no page for a hidden
+  gallery and does not list it under a photo, so nothing points at it. "Publish
+  gallery" later brings the gallery in.
 
 The gallery editor therefore shows hidden photos as part of the gallery (faded), in
 the preview and in the Order list; before, they were left out, so a set that was not

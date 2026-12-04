@@ -251,6 +251,33 @@ test('reviews a hidden gallery photo by photo, then publishes everything at once
   for (const id of ids) expect(readJson('photos', `${id}.json`).published).toBe(true);
 });
 
+test('publishes the photos of a hidden gallery and keeps the gallery hidden for now', async ({request}) => {
+  const sample = await (await request.get(`${ADMIN}/media/morskie-oko/1280.jpg`)).body();
+  const ids: string[] = [];
+  for (const name of [`Waiting a ${run}.jpg`, `Waiting b ${run}.jpg`]) {
+    const res = await request.post(`${ADMIN}/api/photos`, {multipart: {file: {name, mimeType: 'image/jpeg', buffer: sample}}});
+    ids.push((await res.json()).id);
+  }
+  const slug = `waiting-${run}`;
+  await request.post(`${ADMIN}/api/galleries`, {data: {slug, title: {en: `Waiting ${run}`}, include: ids, published: false}});
+
+  await page.goto(`/#/galleries/${slug}`);
+  await expect(page.getByText('or publish the photos and keep the gallery hidden for now')).toBeVisible();
+  await page.getByRole('button', {name: 'Publish photos only'}).click();
+  const dialog = page.getByRole('alertdialog');
+  await expect(dialog).toContainText('Publish 2 photos and keep the gallery hidden?');
+  await dialog.getByRole('button', {name: 'Publish photos'}).click();
+  await expect(toast(/Published 2 photos.*The gallery stays hidden/)).toBeVisible();
+
+  for (const id of ids) expect(readJson('photos', `${id}.json`).published).toBe(true);
+  expect(readJson('galleries', `${slug}.json`).published).toBe(false);
+  // The gallery still says it is hidden, now with its photos live, and can be published later.
+  await expect(page.getByText('Hidden gallery')).toBeVisible();
+  await expect(page.getByText('Its 2 photos are published and show in Photos.')).toBeVisible();
+  await expect(page.getByRole('button', {name: 'Publish photos only'})).toHaveCount(0);
+  await expect(page.getByRole('button', {name: 'Publish gallery', exact: true})).toBeVisible();
+});
+
 test('edits a category label', async () => {
   await page.goto('/#/categories');
   await page.getByRole('radio', {name: /^Countries/}).click();
