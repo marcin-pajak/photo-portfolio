@@ -65,11 +65,11 @@ test('mobile: About reads title, bio, photo, contact; Photos keeps sorting besid
 });
 
 /** A real touch swipe (touch events, hence touch pointer events), not a mouse drag. */
-async function swipe(page: Page, fromX: number, toX: number, y: number) {
+async function swipe(page: Page, fromX: number, toX: number, y: number, steps = 8) {
   const cdp = await page.context().newCDPSession(page);
   await cdp.send('Input.dispatchTouchEvent', {type: 'touchStart', touchPoints: [{x: fromX, y}]});
-  for (let i = 1; i <= 8; i++) {
-    await cdp.send('Input.dispatchTouchEvent', {type: 'touchMove', touchPoints: [{x: fromX + ((toX - fromX) * i) / 8, y}]});
+  for (let i = 1; i <= steps; i++) {
+    await cdp.send('Input.dispatchTouchEvent', {type: 'touchMove', touchPoints: [{x: fromX + ((toX - fromX) * i) / steps, y}]});
     await page.waitForTimeout(16);
   }
   await cdp.send('Input.dispatchTouchEvent', {type: 'touchEnd', touchPoints: []});
@@ -95,6 +95,27 @@ test('mobile: swiping the photo turns the page; short swipes and the ends of the
   await expect(page).toHaveURL(at(0));
   await swipe(page, 200, 172, y); // a nudge, not a swipe
   await expect(page).toHaveURL(at(0));
+  // A flick: shorter than a fifth of the screen, but quick. It counts. One
+  // move only, so the test's own pace (slow in CI) does not turn it into a drag.
+  expect(70).toBeLessThan(Math.max(56, width * 0.2));
+  await swipe(page, 230, 160, y, 1);
+  await expect(page).toHaveURL(at(1));
+  await swipe(page, 160, 230, y, 1);
+  await expect(page).toHaveURL(at(0));
+  // A sideways swipe that starts a little diagonally is still a swipe, and is
+  // kept from the browser: its default (scrolling) is refused.
+  const kept = await page.evaluate(
+    () =>
+      new Promise<boolean>((done) => {
+        const stage = document.querySelector('.viewer__stage')!;
+        stage.addEventListener('touchmove', (e) => setTimeout(() => done(e.defaultPrevented)), {once: true});
+        const touch = (x: number, y: number) => new Touch({identifier: 7, target: stage, clientX: x, clientY: y});
+        stage.dispatchEvent(new TouchEvent('touchstart', {touches: [touch(200, 200)], bubbles: true, cancelable: true}));
+        stage.dispatchEvent(new TouchEvent('touchmove', {touches: [touch(188, 207)], bubbles: true, cancelable: true}));
+        stage.dispatchEvent(new TouchEvent('touchend', {touches: [], bubbles: true}));
+      }),
+  );
+  expect(kept).toBe(true);
   // A swipe that begins on an arrow button still counts, and does not also press it.
   const next = (await page.getByRole('button', {name: 'Next photo'}).boundingBox())!;
   await swipe(page, next.x + next.width / 2, 40, next.y + next.height / 2);

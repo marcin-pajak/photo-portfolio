@@ -81,6 +81,9 @@ from page to page and survives a reload; leaving full screen removes the marker.
 **Touch:** the photo follows the finger sideways and turns the page past a fifth of
 the screen's width, springing back otherwise and resisting at the ends of the set.
 A swipe may begin on the arrow buttons, which sit at the screen edges on a phone.
+A quick flick counts as well as a long drag. On iPhone a sideways touch is also held
+back from the browser on its first move (`lib/swipe.ts`), because `touch-action` alone
+did not stop Safari from taking slightly diagonal swipes as scrolling.
 A mouse drag does the same as a finger. On the photo's own page the photo can be
 swiped too, in the page and in full screen; there the swipe loads the neighbouring page.
 On a phone held sideways the photo gets the full height of the screen.

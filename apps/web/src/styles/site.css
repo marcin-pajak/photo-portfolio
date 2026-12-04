@@ -1211,9 +1211,12 @@ main {
   position: relative;
   cursor: zoom-in;
   /* A sideways swipe turns the page (see the page's script); up and down still scrolls. */
-  touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
+}
+.photo-view__image,
+.photo-view__image * {
+  touch-action: pan-y;
 }
 .photo-view__image .pic {
   border-radius: var(--radius-inner);
