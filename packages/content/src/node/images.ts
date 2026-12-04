@@ -5,10 +5,13 @@
  *   <media>/<id>/<width>.webp   wide support
  *   <media>/<id>/1280.jpg       social cards / legacy fallback
  *
+ * and <media>/<id>/.source, a fingerprint of the original they were made from.
+ *
  * Plus two things stored in the photo's JSON so pages can paint instantly:
  * a ~20px blurred preview (inlined data URI) and the dominant colour.
  */
-import {existsSync, mkdirSync, readdirSync, rmSync, statSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import sharp from 'sharp';
 import {FALLBACK_WIDTH, FORMATS, widthsFor} from '../media.ts';
@@ -16,6 +19,17 @@ import type {ImageMeta, Photo} from '../schema.ts';
 import {paths} from './repo.ts';
 
 const QUALITY = {avif: 55, webp: 78, jpg: 82} as const;
+
+/**
+ * What a photo's renditions were made from: a fingerprint of the original's
+ * bytes and of the settings above, kept in a small file beside them. Renditions
+ * are current while it matches. File times are not used: a fresh checkout or a
+ * restored cache (as in CI) gives every file a new time, which says nothing
+ * about whether the picture changed.
+ */
+const STAMP_FILE = '.source';
+const SETTINGS = createHash('sha1').update(JSON.stringify({QUALITY, avifEffort: 3, webpEffort: 4})).digest('hex').slice(0, 8);
+const stampOf = (original: string) => `${createHash('sha1').update(readFileSync(original)).digest('hex').slice(0, 16)} ${SETTINGS}`;
 
 const hex = (n: number) => Math.round(n).toString(16).padStart(2, '0');
 
@@ -47,8 +61,10 @@ export async function renderPhoto(photo: Pick<Photo, 'id' | 'file' | 'image'>, o
   if (!existsSync(original)) throw new Error(`Original missing for "${photo.id}": ${original}`);
   const outDir = join(paths.media, photo.id);
   mkdirSync(outDir, {recursive: true});
-  const sourceTime = statSync(original).mtimeMs;
-  const fresh = (file: string) => !opts.force && existsSync(file) && statSync(file).mtimeMs >= sourceTime;
+  const stampFile = join(outDir, STAMP_FILE);
+  const stamp = stampOf(original);
+  const current = !opts.force && existsSync(stampFile) && readFileSync(stampFile, 'utf8') === stamp;
+  const fresh = (file: string) => current && existsSync(file);
 
   const widths = widthsFor(photo.image);
   const jobs: {file: string; width: number; format: 'avif' | 'webp' | 'jpg'}[] = [];
@@ -57,7 +73,7 @@ export async function renderPhoto(photo: Pick<Photo, 'id' | 'file' | 'image'>, o
   jobs.push({file: join(outDir, `${jpgWidth}.jpg`), width: jpgWidth, format: 'jpg'});
 
   // Remove renditions that are no longer part of the ladder.
-  const wanted = new Set(jobs.map((j) => j.file));
+  const wanted = new Set([...jobs.map((j) => j.file), stampFile]);
   for (const f of readdirSync(outDir)) if (!wanted.has(join(outDir, f))) rmSync(join(outDir, f));
 
   let written = 0;
@@ -74,6 +90,8 @@ export async function renderPhoto(photo: Pick<Photo, 'id' | 'file' | 'image'>, o
     else await resized.jpeg({quality: QUALITY.jpg, mozjpeg: true, progressive: true}).toFile(job.file);
     written++;
   }
+  // Only once every size exists: an interrupted run starts this photo over.
+  if (!current) writeFileSync(stampFile, stamp);
   return {written, skipped};
 }
 

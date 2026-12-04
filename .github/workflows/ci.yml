@@ -5,9 +5,12 @@ on:
     branches: [main]
   pull_request:
 
+# A newer push to a pull request replaces its running check. Runs on main are
+# never cancelled: each one saves the resized images that later runs start from,
+# and merging two pull requests in a row must not throw that away.
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   check:
@@ -30,20 +33,18 @@ jobs:
         run: pnpm test
 
       # Renditions are a build product of the originals, so they are cached by
-      # content. Restore and save are separate steps: the cache is written as
-      # soon as the images exist, even if a later step fails.
+      # content. When the exact set is not cached (photos were added, replaced
+      # or removed), the most recent earlier set is restored instead and only
+      # the photos that changed are resized: each photo's folder records what
+      # it was made from. Restore and save are separate steps: the cache is
+      # written as soon as the images exist, even if a later step fails.
       - name: Restore resized images
         id: media
         uses: actions/cache/restore@v4
         with:
           path: apps/web/public/media
           key: media-${{ hashFiles('content/originals/**', 'packages/content/src/media.ts', 'packages/content/src/node/images.ts') }}
-      # The pipeline skips files newer than their original. A fresh checkout
-      # makes every original look new, so mark the restored files as current;
-      # the cache key already guarantees they match the originals.
-      - name: Mark restored images as current
-        if: steps.media.outputs.cache-hit == 'true'
-        run: find apps/web/public/media -type f -exec touch {} +
+          restore-keys: media-
       - name: Resize images
         run: pnpm images
       - name: Save resized images
