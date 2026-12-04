@@ -108,6 +108,7 @@ const landscape = photo.image.width >= photo.image.height;
 </Base>
 
 <script>
+  import {quietControls} from '../../../lib/quiet-controls';
   import {holdSidewaysTouches, isFlick, swipeDistance} from '../../../lib/swipe';
 
   // This address can also be reached as a dialog over a list (see PhotoGrid).
@@ -167,9 +168,12 @@ const landscape = photo.image.width >= photo.image.height;
     // "#full" in the address means "show this photo full screen". It lets the
     // arrows carry full screen from one photo's page to the next, and survives a reload.
     const setHash = (on: boolean) => history.replaceState(history.state, '', `${location.pathname}${location.search}${on ? '#full' : ''}`);
+    // The buttons step aside until they are looked for.
+    const quiet = quietControls(full);
     const open = (byUser = true) => {
       if (full.open) return;
       full.showModal();
+      quiet.wake();
       full.querySelector<HTMLButtonElement>('button[data-full-close]')?.focus();
       setHash(true);
       // Real full screen too, where the browser has it (not on iPhone). Browsers

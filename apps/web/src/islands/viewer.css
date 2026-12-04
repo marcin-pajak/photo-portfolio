@@ -261,6 +261,27 @@
   box-shadow: none;
 }
 
+/*
+ * Full screen is for the photograph: its buttons fade out until they are
+ * looked for. `data-controls` is set while they should show (see
+ * lib/quiet-controls.ts). Without JavaScript there is no full screen at all,
+ * so nothing here can strand a visitor.
+ */
+.viewer[data-full] .viewer__nav {
+  transition:
+    opacity 240ms ease,
+    background-color var(--duration-fast),
+    scale var(--duration-fast);
+}
+.viewer[data-full]:not([data-controls]) .viewer__nav {
+  opacity: 0;
+  /* A tap or click where a button was reaches the photo instead. */
+  pointer-events: none;
+}
+/* The pointer rests too, until it moves. */
+.viewer[data-full]:not([data-controls]) .viewer__slide {
+  cursor: none;
+}
 /* ── Sidebar ────────────────────────────────────────────────────────── */
 
 .viewer__side {

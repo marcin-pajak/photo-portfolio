@@ -300,6 +300,59 @@ test.describe('photo dialog', () => {
     await expect(dialog).toBeHidden();
   });
 
+  test('full screen: the buttons fade out, and come back for the mouse and for Tab but not for arrow keys', async ({page}) => {
+    test.skip(favourites.length < 2, 'needs two photos');
+    await visit(page, '/en/photos/');
+    await tiles(page).first().getByRole('link').click();
+    await expect(page.locator('dialog.is-settled')).toBeVisible();
+    const dialog = page.locator('dialog');
+    const buttons = dialog.locator('.viewer__stage .viewer__nav');
+    const shown = async () => expect(dialog).toHaveAttribute('data-controls', '');
+    const hidden = async () => {
+      await expect(dialog).not.toHaveAttribute('data-controls', '', {timeout: 6000});
+      for (const b of await buttons.all()) {
+        await expect(b).toHaveCSS('opacity', '0');
+        await expect(b).toHaveCSS('pointer-events', 'none');
+      }
+    };
+
+    // Outside full screen nothing fades.
+    await page.waitForTimeout(3000);
+    await expect(dialog.getByRole('button', {name: 'Full screen'})).toHaveCSS('opacity', '1');
+
+    // Entering shows them for a moment, then they go.
+    await page.locator('.viewer__slide').click();
+    await expect(dialog).toHaveAttribute('data-full', 'true');
+    await shown();
+    await hidden();
+
+    // Arrow keys turn the page and leave only the photo.
+    await page.keyboard.press('ArrowRight');
+    await expect(page).toHaveURL(new RegExp(`/en/photos/${favourites[1]!.id}/$`));
+    await hidden();
+
+    // Moving the mouse brings them back; resting on one keeps it.
+    const next = dialog.getByRole('button', {name: 'Next photo'});
+    await page.mouse.move(300, 300);
+    await page.mouse.move(320, 310);
+    await shown();
+    await next.hover();
+    await page.waitForTimeout(3200);
+    await shown();
+    await page.mouse.move(400, 400);
+    await hidden();
+
+    // Tab brings them back and they stay while the keyboard is on them.
+    await page.keyboard.press('Tab');
+    await shown();
+    await page.waitForTimeout(3200);
+    await shown();
+    // They are still there for assistive technology when faded.
+    await page.keyboard.press('ArrowLeft');
+    await hidden();
+    await expect(dialog.getByRole('button', {name: 'Exit full screen'})).toHaveCount(1);
+  });
+
   test('clicking the photo itself switches full screen on and off', async ({page}) => {
     await visit(page, '/en/photos/');
     await tiles(page).first().getByRole('link').click();

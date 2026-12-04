@@ -10,6 +10,7 @@ import {useEffect, useRef, useState} from 'react';
 import {DATA_SAVER, FULL_QUALITY, fallbackUrl, localize, srcset, type Lang, type Localized, type PhotoCard, type Taxonomy} from '@portfolio/content/client';
 import PhotoDetails from '../components/PhotoDetails';
 import {ui} from '../i18n/ui';
+import {quietControls} from '../lib/quiet-controls';
 import {holdSidewaysTouches, isFlick, swipeDistance} from '../lib/swipe';
 import './viewer.css';
 
@@ -83,6 +84,18 @@ export default function PhotoViewer({photos, index, origin, lang, taxonomy, memb
     el.style.transition = 'none';
     el.style.transform = '';
   }, [index]);
+
+  // In full screen the buttons step aside until they are looked for (see lib/quiet-controls).
+  const quiet = useRef<ReturnType<typeof quietControls> | null>(null);
+  useEffect(() => {
+    if (!dialog.current) return;
+    quiet.current = quietControls(dialog.current);
+    return () => quiet.current?.stop();
+  }, []);
+  // Entering full screen shows them for a moment, so they are known to be there.
+  useEffect(() => {
+    if (full) quiet.current?.wake();
+  }, [full]);
 
   const toggleFull = () => {
     const next = !full;
