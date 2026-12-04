@@ -6,8 +6,8 @@
     "pl": "Tłum przy wysokich oknach"
   },
   "description": {
-    "en": "Visitors crowd behind a carved wooden balustrade, silhouetted against tall windows, many holding up their phones.",
-    "pl": "Zwiedzający tłoczą się za rzeźbioną drewnianą balustradą na tle wysokich okien, wielu z uniesionymi telefonami."
+    "en": "",
+    "pl": "."
   },
   "types": [
     "travel"
@@ -22,7 +22,7 @@
     "cities"
   ],
   "favorite": false,
-  "published": false,
+  "published": true,
   "showCamera": true,
   "showSettings": false,
   "print": false,

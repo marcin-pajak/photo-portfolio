@@ -10,8 +10,7 @@
     "pl": "Słońce świeci nisko między drzewami na zakolu kanału, a mała łódka zostawia zmarszczki na wodzie przed wysokimi ceglanymi kamienicami."
   },
   "types": [
-    "landscape",
-    "travel"
+    "landscape"
   ],
   "country": "netherlands",
   "year": 2024,
@@ -23,7 +22,7 @@
     "sunrise"
   ],
   "favorite": false,
-  "published": false,
+  "published": true,
   "showCamera": true,
   "showSettings": false,
   "print": false,

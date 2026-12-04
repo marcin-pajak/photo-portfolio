@@ -12,13 +12,16 @@
   "types": [
     "landscape"
   ],
+  "country": "belgium",
+  "year": 2019,
+  "takenAt": "2019-07-27",
   "color": "color",
   "tags": [
     "architecture",
     "lake"
   ],
   "favorite": false,
-  "published": false,
+  "published": true,
   "showCamera": true,
   "showSettings": false,
   "print": false,

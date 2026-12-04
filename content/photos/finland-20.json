@@ -13,13 +13,15 @@
     "landscape"
   ],
   "country": "finland",
+  "year": 2024,
+  "takenAt": "2024-08-13",
   "color": "color",
   "tags": [
     "lake",
     "sunset"
   ],
   "favorite": false,
-  "published": false,
+  "published": true,
   "showCamera": true,
   "showSettings": false,
   "print": false,

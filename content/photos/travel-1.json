@@ -12,6 +12,8 @@
   "types": [
     "travel"
   ],
+  "year": 2019,
+  "takenAt": "2019-07-28",
   "color": "color",
   "tags": [
     "architecture",
@@ -20,7 +22,7 @@
     "cities"
   ],
   "favorite": false,
-  "published": false,
+  "published": true,
   "showCamera": true,
   "showSettings": false,
   "print": false,

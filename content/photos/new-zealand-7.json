@@ -20,8 +20,8 @@
     "waterfall",
     "forest"
   ],
-  "favorite": false,
-  "published": false,
+  "favorite": true,
+  "published": true,
   "showCamera": true,
   "showSettings": false,
   "print": false,

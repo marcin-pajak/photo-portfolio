@@ -10,7 +10,7 @@
     "pl": "Ludzie przechodzą przez skrzyżowanie na pochyłej ulicy pełnej szyldów i przewodów, w czerni i bieli, w południowym słońcu."
   },
   "types": [
-    "landscape"
+    "travel"
   ],
   "country": "united-states",
   "year": 2017,
@@ -22,7 +22,7 @@
     "people"
   ],
   "favorite": false,
-  "published": false,
+  "published": true,
   "showCamera": true,
   "showSettings": false,
   "print": false,

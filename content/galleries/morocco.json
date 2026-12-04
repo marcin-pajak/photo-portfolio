@@ -6,6 +6,7 @@
   "description": {
     "en": ""
   },
+  "cover": "red-wall",
   "filter": {
     "types": [],
     "countries": [],
@@ -30,7 +31,20 @@
   ],
   "exclude": [],
   "sort": "newest",
-  "pinned": [],
+  "pinned": [
+    "morocco-1",
+    "red-wall",
+    "morocco-4",
+    "morocco-10",
+    "morocco-9",
+    "morocco-8",
+    "morocco-7",
+    "morocco-6",
+    "morocco-5",
+    "morocco-3",
+    "morocco-2",
+    "morocco-11"
+  ],
   "order": 13,
-  "published": false
+  "published": true
 }

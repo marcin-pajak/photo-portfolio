@@ -10,10 +10,12 @@
     "pl": "Most w ciepłym wieczornym świetle, widziany z cypla."
   },
   "types": [
-    "travel"
+    "landscape"
   ],
   "country": "united-states",
   "region": "San Francisco",
+  "year": 2017,
+  "takenAt": "2017-06-05",
   "color": "color",
   "tags": [
     "architecture",

@@ -10,8 +10,7 @@
     "pl": "Niskie słońce przebija się przez drzewo obok wysokich kamienic nad kanałem, a złote jesienne liście i ciemne odbicia kładą się na spokojnej wodzie."
   },
   "types": [
-    "landscape",
-    "travel"
+    "landscape"
   ],
   "country": "netherlands",
   "year": 2024,
@@ -24,7 +23,7 @@
     "sunrise"
   ],
   "favorite": false,
-  "published": false,
+  "published": true,
   "showCamera": true,
   "showSettings": false,
   "print": false,

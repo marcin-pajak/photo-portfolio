@@ -1,11 +1,13 @@
 {
   "slug": "thailand",
   "title": {
-    "en": "Thailand"
+    "en": "Thailand",
+    "pl": "Tajlandia"
   },
   "description": {
     "en": ""
   },
+  "cover": "thailand-1",
   "filter": {
     "types": [],
     "countries": [],

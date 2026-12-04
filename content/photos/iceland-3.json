@@ -3,7 +3,7 @@
   "file": "iceland-3.jpg",
   "title": {
     "en": "Ash-streaked glacier ice",
-    "pl": "Lód lodowca w smugach popiołu"
+    "pl": "Lodowiec w smugach popiołu"
   },
   "description": {
     "en": "Ridges of glacier ice streaked with dark grit and cut by a crevasse stretch away under a heavy, broken sky.",
@@ -20,7 +20,7 @@
     "glacier"
   ],
   "favorite": false,
-  "published": false,
+  "published": true,
   "showCamera": true,
   "showSettings": false,
   "print": false,

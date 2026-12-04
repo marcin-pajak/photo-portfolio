@@ -6,8 +6,8 @@
     "pl": "Chata pod płonącym niebem"
   },
   "description": {
-    "en": "A wooden hut stands in a brown meadow below a snow-dusted rocky peak, under a sky glowing orange and red.",
-    "pl": "Drewniana chata stoi na brunatnej łące pod przyprószonym śniegiem skalistym szczytem, a niebo płonie pomarańczem i czerwienią."
+    "en": "A wooden hut in a brown meadow below a snow-dusted rocky peak, under a sky glowing orange and red.",
+    "pl": "Drewniana chata na brunatnej łące pod przyprószonym śniegiem skalistym szczytem, a niebo płonie pomarańczem i czerwienią."
   },
   "types": [
     "landscape"
@@ -23,9 +23,9 @@
     "countryside"
   ],
   "favorite": false,
-  "published": false,
+  "published": true,
   "showCamera": true,
-  "showSettings": false,
+  "showSettings": true,
   "print": false,
   "createdAt": "2026-12-04T20:54:53.423Z",
   "image": {

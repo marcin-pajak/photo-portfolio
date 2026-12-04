@@ -10,8 +10,7 @@
     "pl": "Drewniany pomost prowadzi wzrok po gładkiej wodzie ku trójmasztowemu żaglowcowi i dużemu jasnemu gmachowi pod ciężkim, zachmurzonym niebem; zdjęcie czarno-białe."
   },
   "types": [
-    "landscape",
-    "travel"
+    "landscape"
   ],
   "country": "netherlands",
   "year": 2024,
@@ -23,7 +22,7 @@
     "minimal"
   ],
   "favorite": false,
-  "published": false,
+  "published": true,
   "showCamera": true,
   "showSettings": false,
   "print": false,

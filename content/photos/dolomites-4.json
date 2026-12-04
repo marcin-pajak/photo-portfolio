@@ -6,8 +6,8 @@
     "pl": "Ścieżka do skalnych wież"
   },
   "description": {
-    "en": "A path winds up a grassy slope to a group of rock towers under dark, streaked storm clouds.",
-    "pl": "Ścieżka wije się po trawiastym zboczu ku grupie skalnych wież pod ciemnymi, rozmytymi chmurami burzowymi."
+    "en": "A path winds up a grassy slope to a group of rock towers under dark, streaked clouds before sunrise.",
+    "pl": "Wijąca się ścieżka ku grupie skalnych wież pod ciemnymi, rozmytymi chmurami przed wschodem słońca."
   },
   "types": [
     "landscape"
@@ -22,7 +22,7 @@
     "autumn"
   ],
   "favorite": false,
-  "published": false,
+  "published": true,
   "showCamera": true,
   "showSettings": false,
   "print": false,

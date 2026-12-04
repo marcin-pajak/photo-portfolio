@@ -13,6 +13,8 @@
     "landscape"
   ],
   "country": "poland",
+  "year": 2025,
+  "takenAt": "2025-10-06",
   "color": "color",
   "tags": [
     "mountains",
@@ -20,7 +22,7 @@
     "fog"
   ],
   "favorite": false,
-  "published": false,
+  "published": true,
   "showCamera": true,
   "showSettings": false,
   "print": false,

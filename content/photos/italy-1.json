@@ -13,6 +13,8 @@
     "landscape"
   ],
   "country": "italy",
+  "year": 2023,
+  "takenAt": "2023-03-28",
   "color": "bw",
   "tags": [
     "architecture",
@@ -20,7 +22,7 @@
     "street"
   ],
   "favorite": false,
-  "published": false,
+  "published": true,
   "showCamera": true,
   "showSettings": false,
   "print": false,

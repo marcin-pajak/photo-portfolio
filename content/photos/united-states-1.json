@@ -13,12 +13,14 @@
     "landscape"
   ],
   "country": "united-states",
+  "year": 2017,
+  "takenAt": "2017-06-17",
   "color": "bw",
   "tags": [
     "architecture"
   ],
   "favorite": false,
-  "published": false,
+  "published": true,
   "showCamera": true,
   "showSettings": false,
   "print": false,

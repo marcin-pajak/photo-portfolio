@@ -2,12 +2,11 @@
   "id": "portugal-4",
   "file": "portugal-4.jpg",
   "title": {
-    "en": "Iron tower above the street",
-    "pl": "Żelazna wieża nad ulicą"
+    "en": "Elevador de Santa Justa",
+    "pl": "Winda Santa Justa"
   },
   "description": {
-    "en": "An ornate iron tower with a viewing platform rises between town houses at the end of a narrow street, against a bright sky.",
-    "pl": "Ozdobna żelazna wieża z platformą widokową wyrasta między kamienicami na końcu wąskiej ulicy, na tle jasnego nieba."
+    "en": ""
   },
   "types": [
     "travel"
@@ -21,8 +20,8 @@
     "cities",
     "street"
   ],
-  "favorite": false,
-  "published": false,
+  "favorite": true,
+  "published": true,
   "showCamera": true,
   "showSettings": false,
   "print": false,

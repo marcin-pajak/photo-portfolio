@@ -14,13 +14,15 @@
   ],
   "country": "poland",
   "region": "Podhale",
+  "year": 2025,
+  "takenAt": "2025-10-04",
   "color": "color",
   "tags": [
     "mountains",
     "countryside",
     "architecture"
   ],
-  "favorite": false,
+  "favorite": true,
   "published": true,
   "showCamera": true,
   "showSettings": false,

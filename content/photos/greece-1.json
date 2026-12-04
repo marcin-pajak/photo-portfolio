@@ -13,6 +13,8 @@
     "travel"
   ],
   "country": "greece",
+  "year": 2019,
+  "takenAt": "2019-03-27",
   "color": "color",
   "tags": [
     "architecture",

@@ -1,7 +1,8 @@
 {
   "slug": "portugal",
   "title": {
-    "en": "Portugal"
+    "en": "B&W Portugal",
+    "pl": "Czarno-biała Portugalia"
   },
   "description": {
     "en": ""
@@ -28,7 +29,16 @@
   ],
   "exclude": [],
   "sort": "newest",
-  "pinned": [],
+  "pinned": [
+    "portugal-4",
+    "portugal-1",
+    "portugal-2",
+    "the-bookshop",
+    "portugal-8",
+    "portugal-9",
+    "portugal-6",
+    "portugal-5"
+  ],
   "order": 15,
-  "published": false
+  "published": true
 }

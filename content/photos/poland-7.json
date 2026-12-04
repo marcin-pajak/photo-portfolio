@@ -6,8 +6,8 @@
     "pl": "Szlak wzdłuż grani"
   },
   "description": {
-    "en": "A pale trail winds along a bare mountain ridge while clouds roll over the higher peaks behind, in black and white.",
-    "pl": "Jasny szlak wije się po nagiej górskiej grani, a nad wyższymi szczytami w tle przewalają się chmury; zdjęcie czarno-białe."
+    "en": "A pale trail winds along a bare mountain ridge.",
+    "pl": "Jasny szlak wije się po nagiej górskiej grani."
   },
   "types": [
     "landscape"
@@ -20,7 +20,7 @@
     "mountains"
   ],
   "favorite": false,
-  "published": false,
+  "published": true,
   "showCamera": true,
   "showSettings": false,
   "print": false,

@@ -16,7 +16,8 @@
   },
   "include": [
     "shanghai-1",
-    "shanghai-street"
+    "shanghai-street",
+    "rush-hour-in-shanghai"
   ],
   "exclude": [],
   "sort": "newest",

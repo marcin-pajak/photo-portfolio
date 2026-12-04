@@ -10,8 +10,7 @@
     "pl": "Jasny księżyc wisi na czystym nocnym niebie nad rzędem oświetlonych kamienic i zacumowanych łodzi, które odbijają się w wodzie."
   },
   "types": [
-    "landscape",
-    "travel"
+    "landscape"
   ],
   "country": "netherlands",
   "year": 2024,
@@ -23,7 +22,7 @@
     "night"
   ],
   "favorite": false,
-  "published": false,
+  "published": true,
   "showCamera": true,
   "showSettings": false,
   "print": false,

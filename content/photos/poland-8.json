@@ -7,7 +7,7 @@
   },
   "description": {
     "en": "A person sits on the rocky shore of a still mountain lake while low cloud hides the slopes above.",
-    "pl": "Ktoś siedzi na kamienistym brzegu spokojnego górskiego stawu, a niskie chmury zasłaniają zbocza powyżej."
+    "pl": "Odpoczynek na kamienistym brzegu spokojnego górskiego stawu."
   },
   "types": [
     "landscape"
@@ -23,7 +23,7 @@
     "people"
   ],
   "favorite": false,
-  "published": false,
+  "published": true,
   "showCamera": true,
   "showSettings": false,
   "print": false,

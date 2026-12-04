@@ -12,6 +12,7 @@
   "types": [
     "travel"
   ],
+  "country": "poland",
   "year": 2016,
   "takenAt": "2016-11-12T11:42:09",
   "color": "bw",
@@ -22,7 +23,7 @@
     "architecture"
   ],
   "favorite": false,
-  "published": false,
+  "published": true,
   "showCamera": true,
   "showSettings": false,
   "print": false,
