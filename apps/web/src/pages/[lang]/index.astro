@@ -94,16 +94,18 @@ const heroPlace = hero ? [hero.region, hero.country && localize(taxonomy.countri
     opacity: 1;
   }
   /*
-   * While the photo reacts to the mouse, the pointer over it is an accent
-   * pebble: the thing that stirs the picture. Only then (no effect, no
-   * pebble), only over the photo, and links keep the usual hand. An SVG
-   * pointer at 28px, centred on its middle; browsers that cannot use it show
-   * the ordinary arrow.
+   * While the photo reacts to the mouse, the pointer over it is a pebble: the
+   * thing that stirs the picture. It is the pale pebble that sits between the
+   * navigation links on this page, not the accent one: quiet on the photo.
+   * A faint dark edge keeps it readable over bright sky. Only while the
+   * effect runs (no effect, no pebble), only over the photo, and links keep
+   * the usual hand. An SVG pointer at 24px, centred on its middle; browsers
+   * that cannot use it show the ordinary arrow.
    */
   .hero:has(.hero__canvas[data-ready='true']) {
     cursor:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='-8 -8 116 116'%3E%3Cpath d='M46 0C78 0 100 14 100 42C100 76 86 100 58 100C24 100 0 88 0 60C0 26 18 0 46 0Z' fill='%23E74536' stroke='%23F5F5F1' stroke-width='7'/%3E%3C/svg%3E")
-        14 14,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='-8 -8 116 116'%3E%3Cpath d='M46 0C78 0 100 14 100 42C100 76 86 100 58 100C24 100 0 88 0 60C0 26 18 0 46 0Z' fill='%23F5F5F1' fill-opacity='0.9' stroke='%2310140F' stroke-opacity='0.35' stroke-width='5'/%3E%3C/svg%3E")
+        12 12,
       auto;
   }
   .hero a {

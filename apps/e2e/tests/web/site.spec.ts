@@ -22,7 +22,7 @@ test.describe('home', () => {
     await page.locator('.hero__canvas').evaluate((el) => el.removeAttribute('data-ready'));
     expect(await cursor()).toBe('auto');
     await page.locator('.hero__canvas').evaluate((el) => el.setAttribute('data-ready', 'true'));
-    expect(await cursor()).toMatch(/^url\("data:image\/svg\+xml.*"\) 14 14, auto$/);
+    expect(await cursor()).toMatch(/^url\("data:image\/svg\+xml.*"\) 12 12, auto$/);
     for (const link of await page.locator('.hero a').all()) expect(await link.evaluate((el) => getComputedStyle(el).cursor)).toBe('pointer');
     // The header above the photo is not part of it.
     expect(await page.getByRole('navigation', {name: 'Main'}).getByRole('link', {name: 'About'}).evaluate((el) => getComputedStyle(el).cursor)).toBe('pointer');
