@@ -41,6 +41,12 @@ const fileForm = (file: File) => {
   return form;
 };
 
+export interface UploadDefaults {
+  types?: string[];
+  country?: string;
+  tags?: string[];
+}
+
 export interface FacetUsage {
   id: string;
   count: number;
@@ -57,7 +63,13 @@ export interface Facets {
 export const api = {
   photos: () => request<Photo[]>('GET', '/api/photos'),
   photo: (id: string) => request<Photo>('GET', `/api/photos/${id}`),
-  uploadPhoto: (file: File) => request<Photo>('POST', '/api/photos', fileForm(file)),
+  /** `into` names a gallery: the photo is then numbered after it and added to it. `defaults` are details shared by a whole upload. */
+  uploadPhoto: (file: File, opts: {gallery?: string; defaults?: UploadDefaults} = {}) => {
+    const form = fileForm(file);
+    if (opts.gallery) form.append('gallery', opts.gallery);
+    if (opts.defaults && Object.keys(opts.defaults).length > 0) form.append('defaults', JSON.stringify(opts.defaults));
+    return request<Photo>('POST', '/api/photos', form);
+  },
   savePhoto: (photo: Photo) => request<Photo>('PUT', `/api/photos/${photo.id}`, photo),
   setFavorite: (id: string, favorite: boolean) => request<Photo>('POST', `/api/photos/${id}/favorite`, {favorite}),
   replaceImage: (id: string, file: File) => request<Photo>('POST', `/api/photos/${id}/image`, fileForm(file)),

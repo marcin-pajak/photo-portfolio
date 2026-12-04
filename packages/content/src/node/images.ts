@@ -77,6 +77,27 @@ export async function renderPhoto(photo: Pick<Photo, 'id' | 'file' | 'image'>, o
   return {written, skipped};
 }
 
+/** Longest edge of a stored original. Larger uploads are reduced to this. */
+export const MASTER_EDGE = 3200;
+
+/**
+ * The file kept as a photo's original: the upload itself when it is small
+ * enough, otherwise a copy reduced to MASTER_EDGE on its longest edge. The
+ * repository holds these files, so they are web-sized masters, not camera
+ * files; camera data (EXIF) is kept.
+ */
+export async function toMaster(bytes: Buffer): Promise<Buffer> {
+  const meta = await sharp(bytes).metadata();
+  if (Math.max(meta.width ?? 0, meta.height ?? 0) <= MASTER_EDGE) return bytes;
+  // rotate() applies the camera's orientation before resizing, so the copy is upright.
+  const resized = sharp(bytes).rotate().resize({width: MASTER_EDGE, height: MASTER_EDGE, fit: 'inside', withoutEnlargement: true}).keepExif();
+  if (meta.format === 'jpeg') return resized.jpeg({quality: 90, mozjpeg: true}).toBuffer();
+  if (meta.format === 'webp') return resized.webp({quality: 90}).toBuffer();
+  if (meta.format === 'heif') return resized.avif({quality: 80}).toBuffer();
+  // PNG and TIFF are lossless: keep the format as it is.
+  return resized.toBuffer();
+}
+
 /** Reads camera settings from EXIF when the file has them. */
 export async function readExif(original: string): Promise<{exif?: Photo['exif']; year?: number; takenAt?: string}> {
   try {

@@ -12,9 +12,10 @@ const HOST = {host: '127.0.0.1:4311'};
 const json = (path: string, method: string, body: unknown, headers: Record<string, string> = {}) =>
   app.request(path, {method, headers: {...HOST, 'content-type': 'application/json', ...headers}, body: JSON.stringify(body)});
 const get = (path: string, headers: Record<string, string> = HOST) => app.request(path, {headers});
-const upload = async (path: string, name: string, bytes: Buffer | string) => {
+const upload = async (path: string, name: string, bytes: Buffer | string, fields: Record<string, string> = {}) => {
   const form = new FormData();
   form.append('file', new File([bytes as BlobPart], name, {type: 'image/jpeg'}));
+  for (const [k, v] of Object.entries(fields)) form.append(k, v);
   return app.request(path, {method: 'POST', headers: HOST, body: form});
 };
 const read = (...parts: string[]) => JSON.parse(readFileSync(join(temp.content, ...parts), 'utf8'));
@@ -200,6 +201,50 @@ describe('galleries, categories, site', () => {
     const res = await json(`/api/photos/${first.id}`, 'PUT', {...first, credit: {source: 'javascript:alert(1)'}});
     expect(res.status).toBe(422);
     expect((await res.json()).issues[0].path).toBe('credit.source');
+  });
+
+  it('stores a large upload as a web-sized master, and a small one untouched', async () => {
+    const big = await fixtureImage({width: 4800, height: 3200});
+    const photo = await (await upload('/api/photos', 'huge.jpg', big)).json();
+    expect(photo.image).toMatchObject({width: 3200, height: 2133});
+    const stored = readFileSync(join(temp.content, 'originals', photo.file));
+    expect(stored.length).toBeLessThan(big.length);
+    const small = await fixtureImage({width: 900, height: 600});
+    const kept = await (await upload('/api/photos', 'small.jpg', small)).json();
+    expect(readFileSync(join(temp.content, 'originals', kept.file)).equals(small)).toBe(true);
+  });
+
+  it('uploads into a gallery: numbered names, shared details, added to the gallery', async () => {
+    await json('/api/galleries', 'POST', {slug: 'lofoten', title: {en: 'Lofoten', pl: 'Lofoty'}, published: false});
+    const defaults = JSON.stringify({types: ['landscape'], country: 'norway', tags: ['sea', 'winter']});
+    const names = ['_M0A1106-Enhanced-NR.jpg', 'DSC_0042.JPG', 'IMG 3.jpeg'];
+    const made = [];
+    for (const name of names) {
+      const res = await upload('/api/photos', name, await fixtureImage({width: 800, height: 600}), {gallery: 'lofoten', defaults});
+      expect(res.status).toBe(201);
+      made.push(await res.json());
+    }
+    expect(made.map((p) => p.id)).toEqual(['lofoten-1', 'lofoten-2', 'lofoten-3']);
+    expect(made.map((p) => p.file)).toEqual(['lofoten-1.jpg', 'lofoten-2.jpg', 'lofoten-3.jpg']);
+    expect(made[1]).toMatchObject({title: {en: 'Lofoten 2', pl: 'Lofoty 2'}, types: ['landscape'], country: 'norway', tags: ['sea', 'winter'], published: false});
+    expect(read('galleries', 'lofoten.json').include).toEqual(['lofoten-1', 'lofoten-2', 'lofoten-3']);
+    // The shared details become known categories, like ones typed in the editor.
+    expect(read('taxonomy.json').countries.norway).toBeTruthy();
+
+    // A later drop into the same gallery carries on counting, even after a deletion.
+    await app.request('/api/photos/lofoten-2', {method: 'DELETE', headers: HOST});
+    const later = await (await upload('/api/photos', 'again.jpg', await fixtureImage({width: 800, height: 600}), {gallery: 'lofoten'})).json();
+    expect(later.id).toBe('lofoten-4');
+    expect(read('galleries', 'lofoten.json').include).toEqual(['lofoten-1', 'lofoten-3', 'lofoten-4']);
+  });
+
+  it('refuses an upload into a gallery that does not exist, or with malformed shared details', async () => {
+    const before = readdirSync(join(temp.content, 'originals'));
+    expect((await upload('/api/photos', 'a.jpg', await fixtureImage(), {gallery: 'nowhere'})).status).toBe(404);
+    expect((await upload('/api/photos', 'a.jpg', await fixtureImage(), {gallery: 'lofoten', defaults: '{"types": "landscape"}'})).status).toBe(422);
+    expect((await upload('/api/photos', 'a.jpg', await fixtureImage(), {gallery: 'lofoten', defaults: 'not json'})).status).toBe(400);
+    expect(readdirSync(join(temp.content, 'originals'))).toEqual(before);
+    expect(read('galleries', 'lofoten.json').include).toEqual(['lofoten-1', 'lofoten-3', 'lofoten-4']);
   });
 
   it('a failed upload leaves no entry, original or renditions behind', async () => {

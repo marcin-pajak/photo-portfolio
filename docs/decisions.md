@@ -196,6 +196,22 @@ replaced by the list.
 **Cost:** to move one photo into the middle of a long gallery, everything before it
 becomes fixed, so a photo added later that would sort among those lands after them.
 
+## 4l. Uploading a folder as a gallery
+
+A set of photos curated in a folder goes in at once. On the Upload screen a gallery
+is chosen (or a folder is dropped or chosen, and its name becomes a new gallery), and
+details shared by the whole set (type, country, tags) are given once.
+- **Names:** photos uploaded into a gallery are named after it and numbered
+  (`lofoten-1`, `lofoten-2`, …), in file-name order with numbers compared as numbers.
+  Camera file names are dropped. The number is both the file name and the photo's
+  address; a later drop into the same gallery carries on counting.
+- **Hidden until confirmed:** the photos are hidden, and so is a gallery created this
+  way, so a half-finished set never reaches the site.
+- **Membership:** the photos are added to the gallery by hand (its include list), so
+  they stay in it whatever its filter says.
+- **Shared details are a starting point:** they are written into each photo at upload;
+  exceptions are edited per photo afterwards.
+
 ## 5. Handwritten quote without a font download or JavaScript
 
 The quote is drawn at build time and animated by the SVG itself; the real text stays
@@ -230,7 +246,8 @@ commit and deploy from this machine. Phase 2 revisits this together with the dat
 
 `content/originals` is in git, as web-sized masters (3200px on the long edge, about
 1 MB each; the full-size files stay outside the repository), so the repository
-is self-contained. Past a few hundred photos, move originals to object storage or
+is self-contained. The back panel enforces this on upload: a larger file is stored
+reduced to 3200px with its camera data kept, a smaller one as it is. Past a few hundred photos, move originals to object storage or
 Git LFS.
 
 ## 9. Known gaps

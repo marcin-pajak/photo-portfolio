@@ -14,7 +14,7 @@ import {ZodError} from 'zod';
 import {Gallery, Photo, Site, Taxonomy, humanize, slugify, type TaxonomyKind} from '@portfolio/content';
 import {
   analyse, deleteGallery, deletePhoto, getGallery, getPhoto, getSite, getTaxonomy, listGalleries, listPhotos,
-  paths, readExif, renderPhoto, saveGallery, savePhoto, saveSite, saveTaxonomy,
+  paths, readExif, renderPhoto, saveGallery, savePhoto, saveSite, saveTaxonomy, toMaster,
 } from '@portfolio/content/node';
 
 export const MAX_UPLOAD_BYTES = 80 * 1024 * 1024;
@@ -59,8 +59,21 @@ function uniqueOriginal(stem: string, ext: string): string {
   return name;
 }
 
+/** The next free number for a gallery's uploads: iceland-1, iceland-2, … */
+function nextInGallery(slug: string): number {
+  const taken = listPhotos({includeUnpublished: true})
+    .map((p) => (p.id.startsWith(`${slug}-`) && /^\d+$/.test(p.id.slice(slug.length + 1)) ? Number(p.id.slice(slug.length + 1)) : 0))
+    .reduce((max, n) => Math.max(max, n), 0);
+  let n = taken + 1;
+  while (existsSync(join(paths.photos, `${slug}-${n}.json`))) n++;
+  return n;
+}
+
+/** Details given once for a whole upload, applied to each photo in it. */
+const UploadDefaults = Photo.pick({types: true, country: true, region: true, tags: true}).partial();
+
 /** Reads the uploaded file, proves it is a real image and stores the original. */
-async function storeUpload(c: Context, stem?: string): Promise<{file: string; name: string}> {
+async function storeUpload(c: Context, stem?: string | ((body: Record<string, unknown>) => string | undefined)): Promise<{file: string; name: string; body: Record<string, unknown>}> {
   const length = Number(c.req.header('content-length') ?? 0);
   if (length > MAX_UPLOAD_BYTES) throw new HttpError(413, 'File is too large (80 MB max)');
   if (!(c.req.header('content-type') ?? '').startsWith('multipart/form-data')) throw new HttpError(415, 'Expected a file upload');
@@ -82,9 +95,11 @@ async function storeUpload(c: Context, stem?: string): Promise<{file: string; na
   if (!ext) throw new HttpError(422, `Unsupported image format${format ? ` (${format})` : ''}. Use JPEG, PNG, WebP, TIFF or AVIF.`, 'file');
   const name = basename(upload.name, extname(upload.name));
   mkdirSync(paths.originals, {recursive: true});
-  const file = uniqueOriginal(stem ?? name, ext);
-  writeFileSync(join(paths.originals, file), bytes);
-  return {file, name};
+  const wanted = typeof stem === 'function' ? stem(body) : stem;
+  const file = uniqueOriginal(wanted ?? name, ext);
+  // Kept at a web-sized master, not at camera size (see toMaster).
+  writeFileSync(join(paths.originals, file), await toMaster(bytes));
+  return {file, name, body};
 }
 
 function usage() {
@@ -157,20 +172,35 @@ export function createApp(): Hono {
   });
 
   app.post('/api/photos', async (c) => {
-    const {file, name} = await storeUpload(c);
+    // Uploaded into a gallery, a photo is named after it and numbered
+    // (iceland-1, iceland-2, …): camera file names are not worth keeping.
+    let gallery: Gallery | undefined;
+    let number = 0;
+    const {file, name, body} = await storeUpload(c, (form) => {
+      if (typeof form.gallery !== 'string' || !form.gallery) return undefined;
+      gallery = getGallery(safeName(form.gallery));
+      if (!gallery) throw new HttpError(404, 'Gallery not found', 'gallery');
+      number = nextInGallery(gallery.slug);
+      return `${gallery.slug}-${number}`;
+    });
     const original = join(paths.originals, file);
     let created: string | undefined;
     try {
+      let defaults: ReturnType<typeof UploadDefaults.parse> = {};
+      if (typeof body.defaults === 'string' && body.defaults) defaults = UploadDefaults.parse(JSON.parse(body.defaults));
       const [image, {exif, year, takenAt}] = await Promise.all([analyse(original), readExif(original)]);
-      const title = humanize(slugify(name) || 'untitled');
-      const id = uniqueId(name);
+      const inGallery = gallery as Gallery | undefined;
+      const title = inGallery ? `${inGallery.title.en} ${number}` : humanize(slugify(name) || 'untitled');
+      const titlePl = inGallery?.title.pl ? `${inGallery.title.pl} ${number}` : undefined;
+      const id = inGallery ? uniqueId(`${inGallery.slug}-${number}`) : uniqueId(name);
       created = id;
       // Render before saving: an entry must never exist without its files.
       await renderPhoto({id, file, image});
       const photo = savePhoto({
         id,
         file,
-        title: {en: title},
+        title: {en: title, ...(titlePl ? {pl: titlePl} : {})},
+        ...defaults,
         // New uploads stay hidden until their details are filled in.
         published: false,
         // By default a photo names its camera and lens but not its exposure settings.
@@ -181,6 +211,9 @@ export function createApp(): Hono {
         ...(year ? {year} : {}),
         ...(takenAt ? {takenAt} : {}),
       });
+      // Read the gallery again: an earlier upload of the same drop has changed it.
+      const current = inGallery ? getGallery(inGallery.slug) : undefined;
+      if (current && !current.include.includes(id)) saveGallery({...current, include: [...current.include, id]});
       return c.json(photo, 201);
     } catch (err) {
       rmSync(original, {force: true});
