@@ -1,4 +1,4 @@
-import {useEffect, useState} from 'react';
+import {useEffect, useMemo, useRef, useState} from 'react';
 import {AlertDialog} from '@astryxdesign/core/AlertDialog';
 import {Banner} from '@astryxdesign/core/Banner';
 import {Button} from '@astryxdesign/core/Button';
@@ -13,14 +13,38 @@ import {Switch} from '@astryxdesign/core/Switch';
 import {Text} from '@astryxdesign/core/Text';
 import {TextInput} from '@astryxdesign/core/TextInput';
 import {useToast} from '@astryxdesign/core/Toast';
-import type {Photo} from '@portfolio/content';
+import {resolveGallery, type Photo} from '@portfolio/content';
 import {api, errorMessage, toFieldErrors, type FieldErrors} from '../api.ts';
 import {navigate, useDirty} from '../router.ts';
 import {GroupTitle, LocalizedField, Page, TokenField, fieldStatus, thumbUrl, useLoad} from '../ui.tsx';
 
-export function PhotoEditor({id}: {id: string}) {
+/**
+ * `review` is a gallery's address: the editor then steps through that gallery's
+ * photos, hidden ones included, with "Save and next".
+ */
+export function PhotoEditor({id, review}: {id: string; review?: string}) {
   const toast = useToast();
   const loaded = useLoad(() => api.photo(id), [id]);
+  const reviewGallery = useLoad(() => (review ? api.gallery(review) : Promise.resolve(undefined)), [review]);
+  const reviewPhotos = useLoad(() => (review ? api.photos() : Promise.resolve(undefined)), [review]);
+  // The gallery's photos in the order it shows them.
+  const sequence = useMemo(() => (reviewGallery.data && reviewPhotos.data ? resolveGallery(reviewGallery.data, reviewPhotos.data) : []), [reviewGallery.data, reviewPhotos.data]);
+  const at = sequence.findIndex((p) => p.id === id);
+  const previous = at > 0 ? sequence[at - 1] : undefined;
+  const following = at >= 0 ? sequence[at + 1] : undefined;
+  const reviewPath = (photoId: string) => `/galleries/${review}/review/${photoId}`;
+  // Cmd/Ctrl + Enter saves and moves on, from any field.
+  const saveAndNext = useRef<() => void>(() => {});
+  useEffect(() => {
+    if (!review) return;
+    const keys = (e: KeyboardEvent) => {
+      if (e.key !== 'Enter' || !(e.metaKey || e.ctrlKey)) return;
+      e.preventDefault();
+      saveAndNext.current();
+    };
+    window.addEventListener('keydown', keys);
+    return () => window.removeEventListener('keydown', keys);
+  }, [review]);
   const facets = useLoad(() => api.facets(), [id]);
   const [draft, setDraft] = useState<Photo>();
   const [saved, setSaved] = useState<Photo>();
@@ -72,12 +96,22 @@ export function PhotoEditor({id}: {id: string}) {
       setErrors({});
       facets.reload();
       toast({body: photo.published ? 'Saved. The photo is live on the next site build.' : 'Saved as hidden.'});
+      return true;
     } catch (err) {
       setErrors(toFieldErrors(err));
       toast({body: errorMessage(err), type: 'error'});
+      return false;
     } finally {
       setSaving(false);
     }
+  };
+
+  // Review: save, then open the next photo of the gallery; after the last one, the gallery itself.
+  saveAndNext.current = () => {
+    if (saving) return;
+    void save().then((ok) => {
+      if (ok) navigate(following ? reviewPath(following.id) : `/galleries/${review}`, {force: true});
+    });
   };
 
   const replace = async (picked: File | File[] | null) => {
@@ -129,11 +163,40 @@ export function PhotoEditor({id}: {id: string}) {
           <Text type="supporting" color="secondary" aria-live="polite">
             {dirty ? 'Unsaved changes' : 'All changes saved'}
           </Text>
-          {!draft.published ? <Button label="Save & publish" onClick={() => void save({published: true})} isDisabled={saving} /> : null}
-          <Button label="Save" variant="primary" onClick={() => void save()} isLoading={saving} />
+          {!draft.published && !review ? <Button label="Save & publish" onClick={() => void save({published: true})} isDisabled={saving} /> : null}
+          <Button label="Save" variant={review ? 'secondary' : 'primary'} onClick={() => void save()} isLoading={saving} />
+          {review ? <Button label={following ? 'Save and next' : 'Save and finish'} variant="primary" onClick={() => saveAndNext.current()} isDisabled={saving} /> : null}
         </>
       }
     >
+      {review && reviewGallery.data ? (
+        <Card padding={4}>
+          <VStack gap={3}>
+            <HStack hAlign="between" vAlign="center" wrap="wrap" gap={3}>
+              <Text weight="medium" aria-live="polite">
+                Reviewing <Link href={`#/galleries/${review}`}>{reviewGallery.data.title.en}</Link>
+                {at >= 0 ? ` · photo ${at + 1} of ${sequence.length}` : ''}
+              </Text>
+              <HStack gap={2} vAlign="center">
+                <Text type="supporting" color="secondary">
+                  Ctrl or ⌘ + Enter saves and moves on
+                </Text>
+                <Button label="Previous" variant="secondary" size="sm" onClick={() => previous && navigate(reviewPath(previous.id))} isDisabled={!previous} />
+                <Button label="Skip" variant="secondary" size="sm" onClick={() => following && navigate(reviewPath(following.id))} isDisabled={!following} />
+              </HStack>
+            </HStack>
+            <ul className="review-strip" aria-label="Photos in this gallery">
+              {sequence.map((p, i) => (
+                <li key={p.id}>
+                  <a href={`#${reviewPath(p.id)}`} aria-current={p.id === id ? 'true' : undefined} aria-label={`${i + 1}. ${p.title.en}${p.published ? '' : ' (hidden)'}`} data-hidden={!p.published || undefined}>
+                    <img className="thumb thumb-square" src={thumbUrl(p)} alt="" width={56} height={56} loading="lazy" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </VStack>
+        </Card>
+      ) : null}
       {!draft.published ? <Banner status="warning" title="Hidden" description="This photo is not shown on the site until you publish it." collapsible={false} /> : null}
 
       <div className="editor-columns">

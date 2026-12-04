@@ -54,6 +54,7 @@ export function GalleryEditor({slug}: {slug: string | undefined}) {
   const [order, setOrder] = useState('0');
   const [saving, setSaving] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [confirmPublish, setConfirmPublish] = useState(false);
 
   useEffect(() => {
     if (!loaded.data) return;
@@ -66,15 +67,18 @@ export function GalleryEditor({slug}: {slug: string | undefined}) {
   useDirty(dirty);
 
   const published = useMemo<Photo[]>(() => (photos.data ?? []).filter((p) => p.published), [photos.data]);
-  const preview = useMemo(() => (draft ? resolveGallery(draft, published) : []), [draft, published]);
+  const everyPhoto = useMemo<Photo[]>(() => photos.data ?? [], [photos.data]);
+  // The gallery's photos in order, hidden ones included: they are part of it, just not live yet.
+  const preview = useMemo(() => (draft ? resolveGallery(draft, everyPhoto) : []), [draft, everyPhoto]);
+  const hidden = preview.filter((p) => !p.published);
   // Dragging a photo in the Order list pins it, and the photos before it, in place.
   const reorder = useMemo(
     () =>
       createReorderable({
         onReorder: ({key, to}) =>
-          setDraft((d) => (d ? {...d, pinned: placeInGallery(resolveGallery(d, published).map((p) => p.id), d.pinned, String(key), to)} : d)),
+          setDraft((d) => (d ? {...d, pinned: placeInGallery(resolveGallery(d, everyPhoto).map((p) => p.id), d.pinned, String(key), to)} : d)),
       }),
-    [published],
+    [everyPhoto],
   );
   const byFilter = useMemo(() => (draft ? resolveGallery({...draft, include: [], exclude: [], pinned: []}, published) : []), [draft, published]);
 
@@ -127,6 +131,21 @@ export function GalleryEditor({slug}: {slug: string | undefined}) {
     }
   };
 
+  const publishLabel =
+    hidden.length === 0 ? 'Publish gallery' : `Publish ${draft.published ? '' : 'gallery and '}${hidden.length} hidden ${hidden.length === 1 ? 'photo' : 'photos'}`;
+  const publishAll = async () => {
+    setConfirmPublish(false);
+    try {
+      const result = await api.publishGallery(slug!);
+      setDraft(result.gallery);
+      setSaved(result.gallery);
+      photos.reload();
+      toast({body: `Published${result.published.length ? ` ${result.published.length} ${result.published.length === 1 ? 'photo' : 'photos'}` : ''}. Live on the next site build.`});
+    } catch (err) {
+      toast({body: errorMessage(err), type: 'error'});
+    }
+  };
+
   return (
     <Page
       title={isNew ? 'New gallery' : (saved?.title.en ?? 'Gallery')}
@@ -140,10 +159,24 @@ export function GalleryEditor({slug}: {slug: string | undefined}) {
           <Text type="supporting" color="secondary" aria-live="polite">
             {dirty ? 'Unsaved changes' : isNew ? '' : 'All changes saved'}
           </Text>
+          {!isNew && preview.length > 0 ? (
+            <Button label="Review photos" variant="secondary" onClick={() => navigate(`/galleries/${slug}/review/${(hidden[0] ?? preview[0]!).id}`)} isDisabled={dirty} />
+          ) : null}
+          {!isNew && (hidden.length > 0 || !draft.published) ? (
+            <Button label={publishLabel} variant="secondary" onClick={() => setConfirmPublish(true)} isDisabled={dirty || saving} />
+          ) : null}
           <Button label={isNew ? 'Create gallery' : 'Save'} variant="primary" onClick={() => void save()} isLoading={saving} />
         </>
       }
     >
+      {!isNew && (hidden.length > 0 || !draft.published) ? (
+        <Banner
+          status="warning"
+          title={!draft.published ? 'Hidden gallery' : 'Some photos are hidden'}
+          description={`${!draft.published ? 'This gallery is not on the site yet. ' : ''}${hidden.length > 0 ? `${hidden.length} of its ${preview.length} ${preview.length === 1 ? 'photo is' : 'photos are'} hidden. ` : ''}Review the photos, then publish everything in one step.${dirty ? ' Save your changes first.' : ''}`}
+          collapsible={false}
+        />
+      ) : null}
       <div className="editor-columns form-first">
         <VStack gap={4}>
           <Card padding={6}>
@@ -235,7 +268,7 @@ export function GalleryEditor({slug}: {slug: string | undefined}) {
                       key={p.id}
                       itemKey={p.id}
                       label={`${i + 1}. ${p.title.en}`}
-                      description={draft.pinned.includes(p.id) ? 'Placed by hand' : 'By sort order'}
+                      description={`${draft.pinned.includes(p.id) ? 'Placed by hand' : 'By sort order'}${p.published ? '' : ' · hidden'}`}
                       startContent={<PhotoThumb photo={p} ratio="square" className="order-thumb" />}
                     />
                   ))}
@@ -258,13 +291,13 @@ export function GalleryEditor({slug}: {slug: string | undefined}) {
 
         <Card padding={6} className="sticky">
           <VStack gap={4}>
-            <GroupTitle title={`Preview · ${preview.length} ${preview.length === 1 ? 'photo' : 'photos'}`} hint="What visitors will see, in order. Hidden photos are left out." />
+            <GroupTitle title={`Preview · ${preview.length} ${preview.length === 1 ? 'photo' : 'photos'}`} hint="The gallery in order. Hidden photos are faded: visitors do not see them until they are published." />
             {preview.length === 0 ? (
               <Text color="secondary">No photos yet. Set a filter or add photos by hand.</Text>
             ) : (
               <ul className="preview-grid" aria-label="Gallery preview" data-count={preview.length}>
                 {preview.map((p) => (
-                  <li key={p.id} title={p.title.en}>
+                  <li key={p.id} title={p.published ? p.title.en : `${p.title.en} (hidden)`} data-hidden={!p.published || undefined}>
                     <PhotoThumb photo={p} ratio="square" />
                   </li>
                 ))}
@@ -274,6 +307,14 @@ export function GalleryEditor({slug}: {slug: string | undefined}) {
         </Card>
       </div>
 
+      <AlertDialog
+        isOpen={confirmPublish}
+        onOpenChange={setConfirmPublish}
+        title={`${publishLabel}?`}
+        description={`${hidden.length > 0 ? `${hidden.length} hidden ${hidden.length === 1 ? 'photo goes' : 'photos go'} live` : 'The gallery goes live'}${!draft.published && hidden.length > 0 ? ', and so does the gallery' : ''}, on the next site build.`}
+        actionLabel="Publish"
+        onAction={() => void publishAll()}
+      />
       <AlertDialog
         isOpen={confirmDelete}
         onOpenChange={setConfirmDelete}

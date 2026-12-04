@@ -11,7 +11,7 @@ import {basename, extname, join, resolve, sep} from 'node:path';
 import {Hono, type Context} from 'hono';
 import sharp from 'sharp';
 import {ZodError} from 'zod';
-import {Gallery, Photo, Site, Taxonomy, humanize, slugify, type TaxonomyKind} from '@portfolio/content';
+import {Gallery, Photo, Site, Taxonomy, humanize, resolveGallery, slugify, type TaxonomyKind} from '@portfolio/content';
 import {
   analyse, deleteGallery, deletePhoto, getGallery, getPhoto, getSite, getTaxonomy, listGalleries, listPhotos,
   paths, readExif, renderPhoto, saveGallery, savePhoto, saveSite, saveTaxonomy, toMaster,
@@ -301,6 +301,16 @@ export function createApp(): Hono {
       return c.json(gallery);
     }
     return c.json(saveGallery(gallery));
+  });
+
+  // Confirms a gallery in one step: every hidden photo in it goes live, and so does the gallery.
+  app.post('/api/galleries/:slug/publish', (c) => {
+    const gallery = getGallery(safeName(c.req.param('slug')));
+    if (!gallery) throw new HttpError(404, 'Gallery not found');
+    const hidden = resolveGallery(gallery, listPhotos({includeUnpublished: true})).filter((p) => !p.published);
+    for (const photo of hidden) savePhoto({...photo, published: true});
+    const saved = gallery.published ? gallery : saveGallery({...gallery, published: true});
+    return c.json({gallery: saved, published: hidden.map((p) => p.id)});
   });
 
   app.delete('/api/galleries/:slug', (c) => {

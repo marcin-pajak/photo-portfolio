@@ -245,6 +245,21 @@ flight when the switch is read.
 No login, no hosting, no attack surface. The price is that publishing needs a
 commit and deploy from this machine. Phase 2 revisits this together with the database.
 
+## 7a. Reviewing and confirming a gallery
+
+A gallery brought in as a set is finished in two steps in the back panel.
+- **Review:** "Review photos" on a gallery opens the photo editor with the gallery as
+  its context: a strip of the gallery's photos, Previous and Skip, and "Save and next"
+  (also Ctrl or Cmd + Enter from any field). After the last photo it returns to the gallery.
+- **Confirm:** "Publish gallery and N hidden photos" publishes the gallery and every
+  hidden photo in it in one request. Photos outside the gallery are not touched.
+
+The gallery editor therefore shows hidden photos as part of the gallery (faded), in
+the preview and in the Order list; before, they were left out, so a set that was not
+yet published looked empty.
+**Cost:** with a saved filter, "publish" also publishes hidden photos that merely match
+the filter. The button and the dialog state the number first.
+
 ## 8. Originals are committed
 
 `content/originals` is in git, as web-sized masters (3200px on the long edge, about

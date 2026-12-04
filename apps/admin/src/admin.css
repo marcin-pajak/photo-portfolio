@@ -43,6 +43,12 @@ body { margin: 0; background: var(--color-background-body); }
 .sticky { position: sticky; top: var(--spacing-6); align-self: start; }
 .preview-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--spacing-2); grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
 .preview-grid .thumb { aspect-ratio: 1; height: 100%; }
+.preview-grid li[data-hidden] .thumb { opacity: 0.45; }
+.review-strip { list-style: none; margin: 0; padding: 0 0 var(--spacing-1); display: flex; gap: var(--spacing-1); overflow-x: auto; }
+.review-strip a { display: block; width: 56px; height: 56px; border-radius: var(--radius-element); outline-offset: 2px; }
+.review-strip a[data-hidden] .thumb { opacity: 0.55; }
+.review-strip a[aria-current] { outline: 3px solid var(--color-accent); }
+.review-strip a[aria-current] .thumb { opacity: 1; }
 .order-thumb { width: 48px; height: 48px; flex: none; border-radius: var(--radius-inner); }
 .gallery-cover { aspect-ratio: 3 / 2; border-radius: 0; }
 .gallery-cover-empty { aspect-ratio: 3 / 2; display: grid; place-items: center; background: var(--color-background-muted); color: var(--color-text-secondary); }

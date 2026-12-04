@@ -30,6 +30,8 @@ export function App() {
   if (section === 'photos' && route[1]) screen = <PhotoEditor key={route[1]} id={route[1]} />;
   else if (section === 'photos') screen = <Photos />;
   else if (section === 'upload') screen = <Upload />;
+  // Stepping through a gallery's photos: the photo editor, with the gallery as its context.
+  else if (section === 'galleries' && route[1] && route[2] === 'review' && route[3]) screen = <PhotoEditor key={route[3]} id={route[3]} review={route[1]} />;
   else if (section === 'galleries' && route[1]) screen = <GalleryEditor key={route[1]} slug={route[1] === 'new' ? undefined : route[1]} />;
   else if (section === 'galleries') screen = <Galleries />;
   else if (section === 'categories') screen = <Categories />;
