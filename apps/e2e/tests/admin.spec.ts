@@ -5,7 +5,8 @@
  * Runs against a throwaway content directory, never the real /content:
  *   pnpm --filter @portfolio/admin dev:test   (serves http://127.0.0.1:4319)
  */
-import {existsSync, readFileSync} from 'node:fs';
+import {existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {expect, test, type Page} from '@playwright/test';
 
@@ -71,7 +72,7 @@ test('uploads a photo and opens its editor', async ({request}) => {
   expect(sample.ok()).toBe(true);
 
   await page.goto('/#/upload');
-  await page.locator('input[type="file"]').setInputFiles({name: `E2E upload ${run}.jpg`, mimeType: 'image/jpeg', buffer: await sample.body()});
+  await page.locator('input[type="file"]:not([aria-label="Folder to upload"])').setInputFiles({name: `E2E upload ${run}.jpg`, mimeType: 'image/jpeg', buffer: await sample.body()});
   await expect(page).toHaveURL(/#\/photos\/e2e-upload-/, {timeout: 30_000});
   photoId = decodeURIComponent(page.url().split('#/photos/')[1]!);
 
@@ -233,4 +234,68 @@ test('deletes the uploaded photo after confirmation', async () => {
   await dialog.getByRole('button', {name: 'Delete photo'}).click();
   await expect(page).toHaveURL(/#\/photos$/);
   expect(existsSync(join(contentDir, 'photos', `${photoId}.json`))).toBe(false);
+});
+
+test('uploads a folder as a new hidden gallery: numbered names and shared details', async ({request}) => {
+  const sample = await (await request.get(`${ADMIN}/media/morskie-oko/1280.jpg`)).body();
+  // A folder as it comes from the camera: its name is the gallery, the file names are noise.
+  const parent = mkdtempSync(join(tmpdir(), 'portfolio-folder-'));
+  const title = `Lofoten trip ${run}`;
+  const slug = `lofoten-trip-${run}`;
+  const folder = join(parent, title);
+  mkdirSync(folder);
+  for (const name of ['_M0A1311-Enhanced-NR.jpg', '_M0A1106.jpg', 'IMG_10.JPG', 'notes.txt']) writeFileSync(join(folder, name), name.endsWith('.txt') ? 'not a photo' : sample);
+  try {
+    await page.goto('/#/upload');
+    await page.locator('input[aria-label="Folder to upload"]').setInputFiles(folder);
+    await expect(page.getByRole('textbox', {name: 'New gallery title'})).toHaveValue(title);
+    await expect(page.getByText(`3 photos ready, to be named ${slug}-…`)).toBeVisible();
+    await addToken('Country', 'Norway');
+    await addToken('Tags', 'Sea');
+    await page.getByRole('button', {name: `Upload 3 photos into ${title}`}).click();
+    await expect(page.getByRole('button', {name: 'Open gallery'})).toBeVisible({timeout: 60_000});
+
+    const ids = [1, 2, 3].map((n) => `${slug}-${n}`);
+    const gallery = readJson('galleries', `${slug}.json`);
+    expect(gallery).toMatchObject({slug, title: {en: title}, published: false, include: ids});
+    for (const [i, id] of ids.entries()) {
+      const photo = readJson('photos', `${id}.json`);
+      expect(photo).toMatchObject({id, file: `${id}.jpg`, title: {en: `${title} ${i + 1}`}, country: 'norway', tags: ['sea'], published: false});
+      expect(existsSync(join(contentDir, 'originals', `${id}.jpg`))).toBe(true);
+    }
+    // Numbered in file-name order, numbers compared as numbers.
+    const uploaded = await page.getByRole('list').filter({hasText: 'IMG_10.JPG'}).getByRole('listitem').allInnerTexts();
+    expect(uploaded.map((t) => t.split('\n')[0])).toEqual(['_M0A1106.jpg', '_M0A1311-Enhanced-NR.jpg', 'IMG_10.JPG']);
+
+    await page.getByRole('button', {name: 'Open gallery'}).click();
+    await expect(page).toHaveURL(new RegExp(`#/galleries/${slug}$`));
+  } finally {
+    rmSync(parent, {recursive: true, force: true});
+  }
+});
+
+test('a folder dropped on the upload screen is read in full and offered as a gallery', async () => {
+  await page.goto('/#/upload');
+  await expect(page.getByRole('button', {name: 'Choose a folder'})).toBeVisible();
+  // A drop cannot be made by hand in a test, so hand the screen what a browser would: a folder entry.
+  await page.evaluate(() => {
+    const file = (name: string) => ({isDirectory: false, isFile: true, name, file: (ok: (f: File) => void) => ok(new File(['x'], name, {type: 'image/jpeg'}))});
+    const dir = (name: string, children: unknown[]) => ({
+      isDirectory: true,
+      isFile: false,
+      name,
+      createReader: () => {
+        let sent = false;
+        return {readEntries: (ok: (e: unknown[]) => void) => (sent ? ok([]) : ((sent = true), ok(children)))};
+      },
+    });
+    const folder = dir('Tatra autumn', [file('b.jpg'), file('readme.md'), dir('raw', [file('a.JPG')])]);
+    const event = new Event('drop', {bubbles: true, cancelable: true});
+    Object.defineProperty(event, 'dataTransfer', {value: {items: [{webkitGetAsEntry: () => folder}], types: ['Files']}});
+    document.body.dispatchEvent(event);
+  });
+  await expect(page.getByRole('textbox', {name: 'New gallery title'})).toHaveValue('Tatra autumn');
+  await expect(page.getByText('2 photos ready, to be named tatra-autumn-…')).toBeVisible();
+  await page.getByRole('button', {name: 'Clear'}).click();
+  await expect(page.getByText(/photos ready/)).toHaveCount(0);
 });
