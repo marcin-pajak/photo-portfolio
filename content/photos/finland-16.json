@@ -1,0 +1,44 @@
+{
+  "id": "finland-16",
+  "file": "finland-16.jpg",
+  "title": {
+    "en": "Green arc and purple pillars",
+    "pl": "Zielony łuk i fioletowe słupy"
+  },
+  "description": {
+    "en": "A green band of northern lights crosses the sky beside tall purple rays, reflected in a calm lake with an orange glow on the horizon.",
+    "pl": "Zielona wstęga zorzy polarnej przecina niebo obok wysokich fioletowych promieni, a wszystko odbija się w spokojnym jeziorze z pomarańczową poświatą na horyzoncie."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "finland",
+  "year": 2024,
+  "takenAt": "2024-08-12",
+  "color": "color",
+  "tags": [
+    "northern-lights",
+    "night",
+    "lake"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:55:12.894Z",
+  "image": {
+    "width": 3200,
+    "height": 2000,
+    "lqip": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAABQBACdASoYAA8APu1kq04ppaQiMAgBMB2JZgCdL1yB0UHHkobMrWeZkB1AAP7p87pykPSsRVdxYWDTkXd8l53rM0hwsz0rlSoSOUAGsABNSCsYQT2wCJu/lLWXsvNKnmJBVkNh1AwoP31vryQA/w3o562vGCcgAAA=",
+    "dominant": "#080818"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "12 mm",
+    "aperture": "f/2.8",
+    "shutter": "15 s",
+    "iso": 320
+  }
+}

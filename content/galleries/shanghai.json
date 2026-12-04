@@ -1,0 +1,27 @@
+{
+  "slug": "shanghai",
+  "title": {
+    "en": "Shanghai"
+  },
+  "description": {
+    "en": ""
+  },
+  "filter": {
+    "types": [],
+    "countries": [],
+    "tags": [],
+    "years": [],
+    "color": null,
+    "favorites": false
+  },
+  "include": [
+    "shanghai-1",
+    "shanghai-street",
+    "rush-hour-in-shanghai"
+  ],
+  "exclude": [],
+  "sort": "newest",
+  "pinned": [],
+  "order": 16,
+  "published": false
+}

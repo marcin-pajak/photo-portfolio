@@ -1,0 +1,45 @@
+{
+  "id": "iceland-4",
+  "file": "iceland-4.jpg",
+  "title": {
+    "en": "Sea stacks at dusk",
+    "pl": "Skalne iglice o zmierzchu"
+  },
+  "description": {
+    "en": "Two dark sea stacks stand offshore beyond blurred surf on a black sand beach, lit by a low warm sky.",
+    "pl": "Dwie ciemne iglice skalne stoją w morzu za rozmytą falą przyboju na czarnej plaży, w niskim, ciepłym świetle nieba."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "iceland",
+  "year": 2026,
+  "takenAt": "2026-07-25T23:48:46",
+  "color": "color",
+  "tags": [
+    "coast",
+    "seascape",
+    "sunset",
+    "minimal"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:55:27.170Z",
+  "image": {
+    "width": 3200,
+    "height": 1800,
+    "lqip": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAwBACdASoYAA0APu1iqU2ppaOiMAgBMB2JZQBV1mf9kzAa3wrQ76ZcewgA/oIRpPoUQug3ZOsK/51mljzej+n4IM5VAb8JkQTk8hVl6R9+BZk/rFKrD6ml/lPEw6NG1kmQsOsdhjlw22dszPPSQ1Lu06av1Xd8AAA=",
+    "dominant": "#080808"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS R5",
+    "lens": "RF24-105mm F4 L IS USM",
+    "focalLength": "58 mm",
+    "aperture": "f/10",
+    "shutter": "5 s",
+    "iso": 100
+  }
+}

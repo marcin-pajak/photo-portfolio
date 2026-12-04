@@ -1,0 +1,45 @@
+{
+  "id": "new-zealand-2",
+  "file": "new-zealand-2.jpg",
+  "title": {
+    "en": "Orange hat above crater lakes",
+    "pl": "Pomarańczowa czapka nad jeziorkami"
+  },
+  "description": {
+    "en": "Seen from behind, a person in an orange knitted hat and red backpack looks down at pale green pools in a volcanic valley.",
+    "pl": "Widziana od tyłu osoba w pomarańczowej wełnianej czapce i z czerwonym plecakiem patrzy w dół na bladozielone jeziorka w wulkanicznej dolinie."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "new-zealand",
+  "year": 2017,
+  "takenAt": "2017-03-05T22:24:08",
+  "color": "color",
+  "tags": [
+    "people",
+    "lake",
+    "mountains",
+    "volcano"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:56:42.649Z",
+  "image": {
+    "width": 3200,
+    "height": 1800,
+    "lqip": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAADwAwCdASoYAA0APu1iqU2ppaOiMAgBMB2JZACdMoACT9b67ORPJqgAAP7NxwsdQAe+9nt5tgelNZZ0G49a8PlQL4U2N3OlhBgQN6kqmEr9alK0wPL/Z1OfjVD9FhmYWXTQ6hDLAkDTGWwGC6yTib+V25NBTeTYBF9avn4gAAA=",
+    "dominant": "#685848"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "12 mm",
+    "aperture": "f/10",
+    "shutter": "1/160 s",
+    "iso": 200
+  }
+}

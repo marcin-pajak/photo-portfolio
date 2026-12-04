@@ -1,0 +1,43 @@
+{
+  "id": "canada-1",
+  "file": "canada-1.jpg",
+  "title": {
+    "en": "Frozen lake under snowy cliffs",
+    "pl": "Zamarznięte jezioro pod ośnieżonymi ścianami"
+  },
+  "description": {
+    "en": "Snow falls on a half-frozen lake beneath steep rock walls whose tops disappear into low cloud.",
+    "pl": "Śnieg pada na na wpół zamarznięte jezioro u stóp stromych skalnych ścian, których szczyty giną w niskich chmurach."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "canada",
+  "color": "color",
+  "tags": [
+    "lake",
+    "mountains",
+    "winter",
+    "fog"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:54:42.881Z",
+  "image": {
+    "width": 2400,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAAAwBQCdASoSABgAPu1srFEppiQiqAqpMB2JZwDMWBEcI/sOgrTF9B4gnSpKf1sgBDBH4AD+6nbkgVJAOtA1gAh4eNtMDlzC18llMZY6/3msr2mygrVEFBqnNE+GG2KSjQk1bGhc+hRNqaZO4jLH1tDP5C6aw1BeaPgMaRtMRgxeqeuHFnGIFUYwBkLECGbpQh9K8vNqU0Z4rv8JXCKEgAAA",
+    "dominant": "#d8e8e8"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "17 mm",
+    "aperture": "f/11",
+    "shutter": "1/250 s",
+    "iso": 200
+  }
+}

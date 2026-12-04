@@ -1,0 +1,25 @@
+{
+  "slug": "canada",
+  "title": {
+    "en": "Canada"
+  },
+  "description": {
+    "en": ""
+  },
+  "filter": {
+    "types": [],
+    "countries": [],
+    "tags": [],
+    "years": [],
+    "color": null,
+    "favorites": false
+  },
+  "include": [
+    "canada-1"
+  ],
+  "exclude": [],
+  "sort": "newest",
+  "pinned": [],
+  "order": 7,
+  "published": false
+}

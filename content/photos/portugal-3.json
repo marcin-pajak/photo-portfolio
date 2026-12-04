@@ -1,0 +1,42 @@
+{
+  "id": "portugal-3",
+  "file": "portugal-3.jpg",
+  "title": {
+    "en": "Ruined arch against clouds",
+    "pl": "Łuk ruin na tle chmur"
+  },
+  "description": {
+    "en": "A tall pointed window opening in a roofless stone wall frames bare arches and a sky of bright clouds.",
+    "pl": "Wysoki, ostrołukowy otwór okienny w kamiennym murze bez dachu obramowuje nagie łuki i niebo pełne jasnych chmur."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "portugal",
+  "year": 2018,
+  "takenAt": "2018-11-05T23:23:08",
+  "color": "bw",
+  "tags": [
+    "architecture"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:57:20.400Z",
+  "image": {
+    "width": 2400,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRs4AAABXRUJQVlA4IMIAAABQBQCdASoSABgAPu1ur1IppiQiqAgBMB2JaQAIEC6fCVXX5pGFRSgIO0TBUFreOqFSoqAA/eO9gVi/Xa37c/4ykdAeiTQx2t5H6fakZPCaQLaFw+bTyYJcq6JLwHoWVu54Rr8ApX86GNW3vfw1YOYG+kyFIFt76Y/awp7IMjljnN59C6nd+oFg7FR4DUjfMdBnn0KkCAeQjdSiazUVq7Vu0NlZ6TyIxNt5l6HR0lmi1Uvl7oGfeT6ZuY4cmX8TFUgAAA==",
+    "dominant": "#585858"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "25 mm",
+    "aperture": "f/13",
+    "shutter": "1/640 s",
+    "iso": 800
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "morocco-7",
+  "file": "morocco-7.jpg",
+  "title": {
+    "en": "Man on the fishing nets",
+    "pl": "Mężczyzna na sieciach rybackich"
+  },
+  "description": {
+    "en": "A bearded man in a cap and sunglasses sits on a heap of fishing nets with blue boats and a stone tower behind him, in full sun.",
+    "pl": "Brodaty mężczyzna w czapce i ciemnych okularach siedzi na stercie sieci rybackich, za nim niebieskie łodzie i kamienna baszta, w pełnym słońcu."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "morocco",
+  "year": 2018,
+  "takenAt": "2018-02-24T16:06:29",
+  "color": "color",
+  "tags": [
+    "people",
+    "harbour",
+    "coast"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:56:09.483Z",
+  "image": {
+    "width": 2400,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRg4BAABXRUJQVlA4IAIBAACwBQCdASoSABgAPu1ur1IppiQiqAgBMB2JYgC7MvIlsg4SB6xPhcw8MnUKCn4Ko5OXuOKP9QoA/sV5Tphtv5FSgWUvfIFagmBy2MH2DxS5iWpMMMP1wM4U4HgRYUpOtMKuA/KKXgWIcdrgDZ5/STxryMxq5fYKs4Vo2j23G0j+A/rrM5LJg15CiRkGdzpYs165l43jsi91ZvBrpcKpq1nOYhivFfsV4yDTVP2gGof26kEmr+qASR5BAG0iOopZlXGdXdbMwFhoe2ab3JHZY0x11Gi67BZaXHazvpLDpwZ8IvSl9H15JiSrPoa62uoRhnbWbyzSS4UdE0vRYJMNQW8AAAA=",
+    "dominant": "#080808"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "40 mm",
+    "aperture": "f/3.5",
+    "shutter": "1/1600 s",
+    "iso": 500
+  }
+}

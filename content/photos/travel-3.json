@@ -1,0 +1,45 @@
+{
+  "id": "travel-3",
+  "file": "travel-3.jpg",
+  "title": {
+    "en": "Pigeons over the market square",
+    "pl": "Gołębie nad rynkiem"
+  },
+  "description": {
+    "en": "People stroll across a cobbled square lined with old townhouses while pigeons fly through hazy backlight, in black and white.",
+    "pl": "Ludzie spacerują po brukowanym rynku otoczonym starymi kamienicami, a gołębie przelatują w zamglonym świetle pod słońce; zdjęcie czarno-białe."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "poland",
+  "year": 2016,
+  "takenAt": "2016-11-12T11:42:09",
+  "color": "bw",
+  "tags": [
+    "cities",
+    "street",
+    "people",
+    "architecture"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:57:56.720Z",
+  "image": {
+    "width": 3200,
+    "height": 2400,
+    "lqip": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAACQBACdASoYABIAPu1kqE2ppaOiMAgBMB2JaQAAUqN7KoQd6EIpAHby/WUVSHgA/uhKq81Wy9eUHWp2f3ls9TUxvd0XycGk2MGzbS7dqpDJyzsqrvU71GnC2eagemrlBBpFPpvPVvQ14f9ZdZzAE/EN9UG1zErRyJICfha2zy9OxioQEhgDnr1m5qQbRSLK4Rgg4/pf0SsruSFgAAA=",
+    "dominant": "#f8f8f8"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "25 mm",
+    "aperture": "f/2.8",
+    "shutter": "1/8000 s",
+    "iso": 1250
+  }
+}

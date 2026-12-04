@@ -22,10 +22,10 @@
     "cities",
     "people"
   ],
-  "favorite": false,
+  "favorite": true,
   "published": true,
   "showCamera": true,
-  "showSettings": false,
+  "showSettings": true,
   "print": false,
   "createdAt": "2026-12-03T14:34:55.834Z",
   "image": {

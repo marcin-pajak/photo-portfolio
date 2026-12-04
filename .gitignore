@@ -14,3 +14,6 @@ apps/e2e/demo/out
 # Full-size photos waiting to be imported; only web-sized masters are committed.
 new-images-*/
 photos-part-*/
+
+# Source folders dropped for import: full-size files stay out of git
+galleries to upload/

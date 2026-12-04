@@ -1,0 +1,43 @@
+{
+  "id": "poland-6",
+  "file": "poland-6.jpg",
+  "title": {
+    "en": "Lone hiker on the ridge",
+    "pl": "Samotny wędrowiec na grani"
+  },
+  "description": {
+    "en": "A tiny figure walks a path along a green mountain ridge beneath a peak half in deep shadow, under a clear blue sky.",
+    "pl": "Maleńka postać idzie ścieżką po zielonej grani pod szczytem do połowy pogrążonym w głębokim cieniu, pod czystym błękitnym niebem."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "poland",
+  "year": 2023,
+  "takenAt": "2023-08-24T09:24:23",
+  "color": "color",
+  "tags": [
+    "mountains",
+    "people"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:57:10.644Z",
+  "image": {
+    "width": 3200,
+    "height": 1800,
+    "lqip": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAAAwBACdASoYAA0APu1iqU2ppaOiMAgBMB2JbACw7B7Asjxsu963LxD5vgAA/lvYUcZ9aowPq9N37JJ3cwWCm0vSGAmDB/IWdaEV1VVBNXj0piQP2EWZzzvinttHH7ELwYhO0iN7mBUf9bNdgL9gMYIdlpXNRujQaqZ3L0gzG8ujRVuwFmykpw6+LE1zFnjJ72R/NPr5W3UBJyCwpKAAAA==",
+    "dominant": "#080808"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "32 mm",
+    "aperture": "f/11",
+    "shutter": "1/60 s",
+    "iso": 400
+  }
+}

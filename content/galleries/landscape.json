@@ -1,0 +1,25 @@
+{
+  "slug": "landscape",
+  "title": {
+    "en": "Landscape"
+  },
+  "description": {
+    "en": ""
+  },
+  "filter": {
+    "types": [],
+    "countries": [],
+    "tags": [],
+    "years": [],
+    "color": null,
+    "favorites": false
+  },
+  "include": [
+    "landscape-1"
+  ],
+  "exclude": [],
+  "sort": "newest",
+  "pinned": [],
+  "order": 12,
+  "published": false
+}

@@ -1,0 +1,36 @@
+{
+  "id": "poland-4",
+  "file": "poland-4.jpg",
+  "title": {
+    "en": "Snowy peaks beyond the forest",
+    "pl": "Ośnieżone szczyty za lasem"
+  },
+  "description": {
+    "en": "Beyond dark spruce forest and patches of mist, a snow-covered mountain range stands under heavy clouds touched with warm light.",
+    "pl": "Za ciemnym świerkowym lasem i pasmami mgły wznosi się ośnieżone pasmo gór pod ciężkimi chmurami podbarwionymi ciepłym światłem."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "poland",
+  "year": 2025,
+  "takenAt": "2025-10-06",
+  "color": "color",
+  "tags": [
+    "mountains",
+    "forest",
+    "fog"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:57:06.928Z",
+  "image": {
+    "width": 3200,
+    "height": 1135,
+    "lqip": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAACwAwCdASoYAAgAPu1kqU2ppaQiMAgBMB2JZQDG9CG5+9blXJV8AAD+dbRErqXxJARE9gaj4DdWS1YOCGP220JSfGIZMLTZ0oi822yYvOyPgQgvoAAAAA==",
+    "dominant": "#181808"
+  }
+}

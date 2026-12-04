@@ -1,0 +1,44 @@
+{
+  "slug": "portugal",
+  "title": {
+    "en": "B&W Portugal",
+    "pl": "Czarno-biała Portugalia"
+  },
+  "description": {
+    "en": ""
+  },
+  "filter": {
+    "types": [],
+    "countries": [],
+    "tags": [],
+    "years": [],
+    "color": null,
+    "favorites": false
+  },
+  "include": [
+    "portugal-1",
+    "portugal-2",
+    "portugal-3",
+    "portugal-4",
+    "portugal-5",
+    "portugal-6",
+    "portugal-7",
+    "portugal-8",
+    "portugal-9",
+    "the-bookshop"
+  ],
+  "exclude": [],
+  "sort": "newest",
+  "pinned": [
+    "portugal-4",
+    "portugal-1",
+    "portugal-2",
+    "the-bookshop",
+    "portugal-8",
+    "portugal-9",
+    "portugal-6",
+    "portugal-5"
+  ],
+  "order": 15,
+  "published": true
+}

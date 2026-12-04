@@ -1,0 +1,28 @@
+{
+  "slug": "japan",
+  "title": {
+    "en": "Japan",
+    "pl": "Japonia"
+  },
+  "description": {
+    "en": ""
+  },
+  "filter": {
+    "types": [],
+    "countries": [],
+    "tags": [],
+    "years": [],
+    "color": null,
+    "favorites": false
+  },
+  "include": [
+    "japan-1",
+    "japan-2",
+    "a-quiet-street-in-kyoto"
+  ],
+  "exclude": [],
+  "sort": "newest",
+  "pinned": [],
+  "order": 11,
+  "published": false
+}

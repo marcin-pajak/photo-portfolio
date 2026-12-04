@@ -1,0 +1,44 @@
+{
+  "id": "new-zealand-3",
+  "file": "new-zealand-3.jpg",
+  "title": {
+    "en": "Blue lake among volcanic slopes",
+    "pl": "Niebieskie jezioro wśród wulkanicznych zboczy"
+  },
+  "description": {
+    "en": "A blue lake edged with reddish grass lies below ochre and dark volcanic slopes under a clear sky.",
+    "pl": "Niebieskie jezioro otoczone czerwonawą trawą leży u stóp ochrowych i ciemnych wulkanicznych zboczy pod bezchmurnym niebem."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "new-zealand",
+  "year": 2017,
+  "takenAt": "2017-03-05T23:05:18",
+  "color": "color",
+  "tags": [
+    "lake",
+    "mountains",
+    "volcano"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:56:44.535Z",
+  "image": {
+    "width": 3200,
+    "height": 1800,
+    "lqip": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAABwBACdASoYAA0APu1kqU2ppaQiMAgBMB2JZgCdMoMgpn/AaXQxjEA7iiA8BgD33J63FGesGxquaehGdLiLZGKyXBSdz4TehVSVhk83MmsZNGIbtMGYiaLlSvg/fpVyFDTKgY0Blq1L63hCXF5QKASdUG9+lM0fr7LQRiz8w6xDzAZ2Rbvq4mwA",
+    "dominant": "#88a8d8"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "12 mm",
+    "aperture": "f/8",
+    "shutter": "1/640 s",
+    "iso": 200
+  }
+}

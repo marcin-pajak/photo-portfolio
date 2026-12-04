@@ -1,0 +1,43 @@
+{
+  "id": "finland-5",
+  "file": "finland-5.jpg",
+  "title": {
+    "en": "Pink reflections among water lilies",
+    "pl": "Różowe odbicia wśród lilii wodnych"
+  },
+  "description": {
+    "en": "Bright pink clouds are reflected around a patch of water lily leaves on a glassy lake under a soft blue sky.",
+    "pl": "Jaskrawe różowe chmury odbijają się wokół kępy liści lilii wodnych na szklistym jeziorze pod łagodnie niebieskim niebem."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "finland",
+  "year": 2024,
+  "takenAt": "2024-08-12",
+  "color": "color",
+  "tags": [
+    "lake",
+    "sunset"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:54:59.639Z",
+  "image": {
+    "width": 3200,
+    "height": 2000,
+    "lqip": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAAAQBACdASoYAA8APu1krU6ppaSiMAgBMB2JYwCdMoMljEn5hWx7nGLqAAD+3/hZ/e8IShTMq/NQ1oqmCN0Ml/EnXWZ6qB10doSnqPSbEczSFeGrs0uNgm0Akr01pfkjk6D78Y37wYqYQBdowxBi93AA",
+    "dominant": "#f8e8e8"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "12 mm",
+    "aperture": "f/7.1",
+    "shutter": "30 s",
+    "iso": 320
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "new-zealand-5",
+  "file": "new-zealand-5.jpg",
+  "title": {
+    "en": "Yellow kayak on the beach",
+    "pl": "Żółty kajak na plaży"
+  },
+  "description": {
+    "en": "A yellow kayak rests on golden sand beside turquoise water, facing a forested headland on a sunny day.",
+    "pl": "Żółty kajak leży na złotym piasku nad turkusową wodą, naprzeciw zalesionego cypla w słoneczny dzień."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "new-zealand",
+  "year": 2017,
+  "takenAt": "2017-03-09T01:27:26",
+  "color": "color",
+  "tags": [
+    "coast",
+    "seascape",
+    "beach"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:56:48.187Z",
+  "image": {
+    "width": 3200,
+    "height": 1800,
+    "lqip": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAABwBACdASoYAA0APu1iqU2ppaOiMAgBMB2JagCdIE3J/gPKL/RuZxFwxxhYgAD+sWNLnD2N0UYD4dTDce5cuzlnDyBtl/gFEiPP5S2lKbz7OmTd2wuTXMpAepIaGER+AeG+vMDQWmuHsGTR3sijtr3H5sh99DCLZr+lTJtwNbncp6+YlAA=",
+    "dominant": "#e8b898"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "28 mm",
+    "aperture": "f/10",
+    "shutter": "1/500 s",
+    "iso": 200
+  }
+}

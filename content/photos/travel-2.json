@@ -1,0 +1,43 @@
+{
+  "id": "travel-2",
+  "file": "travel-2.jpg",
+  "title": {
+    "en": "Tracery shadows in the cloister",
+    "pl": "Cienie maswerków w krużganku"
+  },
+  "description": {
+    "en": "A person in a hooded parka leans against a sandstone pillar in a cloister where sunlight casts the window tracery onto the floor.",
+    "pl": "Osoba w kurtce z kapturem opiera się o filar z piaskowca w krużganku, gdzie słońce rzuca na posadzkę cienie okiennych maswerków."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "switzerland",
+  "year": 2020,
+  "takenAt": "2020-03-01",
+  "color": "color",
+  "tags": [
+    "architecture",
+    "people"
+  ],
+  "favorite": true,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:57:54.574Z",
+  "image": {
+    "width": 3200,
+    "height": 2400,
+    "lqip": "data:image/webp;base64,UklGRtoAAABXRUJQVlA4IM4AAABwBQCdASoYABIAPu1sq1EppaOiqAqpMB2JYwAIEC6WTia0ptgLTmLFX6YrPfDfozUiKMegAP7o2N2QDWtwaHFKRXxBK2kxY4g8JQKaK2978XA6LZMZr9gwY0NUa8n/XYkdHIUeJmsI/waeYooH9B6jvUvwZase+JnkSH7t7Xhxt6rEB2c9wAn2XP1BMx+cqPTk8bhf9MXriapApgTTdRMfdnQICj7MsToDhGw01jAI5cK/NgFqbyK/B038h0ESvrlUNgYmj3PYgzJLu6JQAA==",
+    "dominant": "#482818"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "12 mm",
+    "aperture": "f/5",
+    "shutter": "1/100 s",
+    "iso": 400
+  }
+}

@@ -1,6 +1,6 @@
 {
   "id": "golden-gate-at-golden-hour",
-  "file": "golden-gate-at-golden-hour.jpg",
+  "file": "golden-gate-at-golden-hour-2.jpg",
   "title": {
     "en": "Golden Gate at Golden Hour",
     "pl": "Golden Gate o złotej godzinie"
@@ -10,10 +10,12 @@
     "pl": "Most w ciepłym wieczornym świetle, widziany z cypla."
   },
   "types": [
-    "travel"
+    "landscape"
   ],
   "country": "united-states",
   "region": "San Francisco",
+  "year": 2017,
+  "takenAt": "2017-06-05",
   "color": "color",
   "tags": [
     "architecture",
@@ -27,9 +29,17 @@
   "print": false,
   "createdAt": "2026-12-03T14:34:55.446Z",
   "image": {
-    "width": 450,
-    "height": 600,
-    "lqip": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAABQBQCdASoSABgAPu1iqE2ppaOiMAgBMB2JYwC22f/gO77xhTRjpN/vuJkN1ipuEO925gAA/ucgK1TzN5cr7tGklXHaIHreU5SHrKfy1dsEoE0CQUKAIfzkua2HuMQDTp5mKZiDyDH5MQJeVD5qBFPj3uR3WrZQ3xCdJAQhrvtFvw10GfDUXRGSaaSG4ujCDsxXYuspgiywAA==",
+    "width": 2400,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAABwBQCdASoSABgAPu1gqE4ppSOiMAgBMB2JYwC22f/gO7WhprY+8syK0XB3X6LMM6iPAYAAAP7nICtU8zeluHjLUwmgnVm2ePfhvK4lZT+IwTtVY+FcHqcu7gKBs5tpvdZ9k1vnEy0leTmdzQqtVq/xXweJSCvfsVhMRLOjSAfNkzw6+8C0ZtJBUEJpeI6vbaSU0AAA",
     "dominant": "#c8d8e8"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "40 mm",
+    "aperture": "f/11",
+    "shutter": "1/100 s",
+    "iso": 200
   }
 }

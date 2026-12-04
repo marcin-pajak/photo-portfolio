@@ -1,0 +1,44 @@
+{
+  "id": "netherlands-5",
+  "file": "netherlands-5.jpg",
+  "title": {
+    "en": "Canal houses at night",
+    "pl": "Kamienice nocą"
+  },
+  "description": {
+    "en": "Lit gabled houses and houseboats line a canal under a cloudy night sky, their lights reflected in calm water.",
+    "pl": "Oświetlone kamienice ze szczytami i barki mieszkalne stoją wzdłuż kanału pod zachmurzonym nocnym niebem, a ich światła odbijają się w spokojnej wodzie."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "netherlands",
+  "year": 2024,
+  "takenAt": "2024-10-17T20:55:04",
+  "color": "color",
+  "tags": [
+    "cities",
+    "architecture",
+    "night"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:56:26.874Z",
+  "image": {
+    "width": 3200,
+    "height": 2000,
+    "lqip": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAADwAwCdASoYAA8APu1iqk2ppaQiMAgBMB2JQBOkERhXCmDbYTpHPcmQAP7AMx+pwdZLUQDNPShRRjzh5bqp3144kzvVlBxcAKntsuss034ZmRRHtG396yJjb/gRMYvfjavO/qfXOlr82eg8yj1DqnIs8CJT3pp7dEPZFL4tBAVZAAAA",
+    "dominant": "#180818"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS R5",
+    "lens": "RF14-35mm F4 L IS USM",
+    "focalLength": "14 mm",
+    "aperture": "f/8",
+    "shutter": "13 s",
+    "iso": 400
+  }
+}

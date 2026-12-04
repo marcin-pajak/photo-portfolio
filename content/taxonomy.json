@@ -14,6 +14,13 @@
     }
   },
   "countries": {
+    "belgium": {
+      "en": "Belgium"
+    },
+    "canada": {
+      "en": "Canada",
+      "pl": "Kanada"
+    },
     "china": {
       "en": "China",
       "pl": "Chiny"
@@ -42,9 +49,17 @@
       "en": "Japan",
       "pl": "Japonia"
     },
+    "morocco": {
+      "en": "Morocco",
+      "pl": "Maroko"
+    },
     "netherlands": {
       "en": "Netherlands",
       "pl": "Holandia"
+    },
+    "new-zealand": {
+      "en": "New Zealand",
+      "pl": "Nowa Zelandia"
     },
     "poland": {
       "en": "Poland",
@@ -54,19 +69,38 @@
       "en": "Portugal",
       "pl": "Portugalia"
     },
+    "singapore": {
+      "en": "Singapore",
+      "pl": "Singapur"
+    },
+    "switzerland": {
+      "en": "Switzerland"
+    },
     "thailand": {
       "en": "Thailand",
       "pl": "Tajlandia"
     },
+    "united-kingdom": {
+      "en": "United Kingdom",
+      "pl": "Wielka Brytania"
+    },
     "united-states": {
-      "en": "United states",
+      "en": "United States",
       "pl": "Stany Zjednoczone"
+    },
+    "vietnam": {
+      "en": "Vietnam",
+      "pl": "Wietnam"
     }
   },
   "tags": {
     "aerial": {
       "en": "Aerial",
       "pl": "Z lotu ptaka"
+    },
+    "animals": {
+      "en": "Animals",
+      "pl": "Zwierzęta"
     },
     "architecture": {
       "en": "Architecture",
@@ -75,6 +109,14 @@
     "autumn": {
       "en": "Autumn",
       "pl": "Jesień"
+    },
+    "beach": {
+      "en": "Beach",
+      "pl": "Plaża"
+    },
+    "bridge": {
+      "en": "Bridge",
+      "pl": "Most"
     },
     "canyon": {
       "en": "Canyon",
@@ -108,6 +150,10 @@
       "en": "Glacier",
       "pl": "Lodowiec"
     },
+    "harbour": {
+      "en": "Harbour",
+      "pl": "Port"
+    },
     "lake": {
       "en": "Lake",
       "pl": "Jezioro"
@@ -124,9 +170,21 @@
       "en": "Night",
       "pl": "Noc"
     },
+    "northern-lights": {
+      "en": "Northern lights",
+      "pl": "Zorza polarna"
+    },
     "people": {
       "en": "People",
       "pl": "Ludzie"
+    },
+    "rice-terraces": {
+      "en": "Rice terraces",
+      "pl": "Tarasy ryżowe"
+    },
+    "river": {
+      "en": "River",
+      "pl": "Rzeka"
     },
     "seascape": {
       "en": "Seascape",
@@ -143,6 +201,10 @@
     "sunset": {
       "en": "Sunset",
       "pl": "Zachód słońca"
+    },
+    "volcano": {
+      "en": "Volcano",
+      "pl": "Wulkan"
     },
     "waterfall": {
       "en": "Waterfall",

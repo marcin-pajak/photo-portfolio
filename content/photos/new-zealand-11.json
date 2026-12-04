@@ -1,0 +1,43 @@
+{
+  "id": "new-zealand-11",
+  "file": "new-zealand-11.jpg",
+  "title": {
+    "en": "Blue lake below snowy peaks",
+    "pl": "Błękitne jezioro pod ośnieżonymi szczytami"
+  },
+  "description": {
+    "en": "A wide blue lake stretches from a rocky shore to a snow-covered mountain range on a clear, hazy day.",
+    "pl": "Rozległe błękitne jezioro ciągnie się od kamienistego brzegu po ośnieżone pasmo gór w pogodny, lekko zamglony dzień."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "new-zealand",
+  "year": 2017,
+  "takenAt": "2017-03-16T02:28:20",
+  "color": "color",
+  "tags": [
+    "lake",
+    "mountains"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:56:57.967Z",
+  "image": {
+    "width": 3200,
+    "height": 1800,
+    "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAABwBACdASoYAA0APu1iqk4ppaQiMAgBMB2JZgCdMoMYJn/Ae+iF80ZGGMs3wADN8rIfTgVor6JL62Nj2UOU88uSgEvmfwycZoWg0Dw+VitaGCcKWZ27JPZCsk4aCPZvmi4urkiupCS0IHKQAAA=",
+    "dominant": "#4888b8"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "24 mm",
+    "aperture": "f/11",
+    "shutter": "1/500 s",
+    "iso": 200
+  }
+}

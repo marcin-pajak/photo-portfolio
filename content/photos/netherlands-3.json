@@ -1,0 +1,44 @@
+{
+  "id": "netherlands-3",
+  "file": "netherlands-3.jpg",
+  "title": {
+    "en": "Moon over the canal houses",
+    "pl": "Księżyc nad kamienicami"
+  },
+  "description": {
+    "en": "A bright moon hangs in a clear night sky above a row of lit canal houses and moored boats, all mirrored in the water.",
+    "pl": "Jasny księżyc wisi na czystym nocnym niebie nad rzędem oświetlonych kamienic i zacumowanych łodzi, które odbijają się w wodzie."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "netherlands",
+  "year": 2024,
+  "takenAt": "2024-10-16T22:40:49",
+  "color": "color",
+  "tags": [
+    "cities",
+    "architecture",
+    "night"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:56:23.692Z",
+  "image": {
+    "width": 3200,
+    "height": 2134,
+    "lqip": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAADwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JbACdMoR4PoHh/gPFH49J3tFlY7yzocAA/vENsT9xHC9/2N3iDNktBe4C2SmjQHsxGWy+T3JYFBxIca3/JdFgE/G/+PwwUdYye4PORsHr29BzKJbdyDBNpe+9+Ulz7Lcv4kDQXDnzd4SRJQda7mnhMCBbR2Q2l0QAAA==",
+    "dominant": "#080808"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS R5",
+    "lens": "RF14-35mm F4 L IS USM",
+    "focalLength": "14 mm",
+    "aperture": "f/8",
+    "shutter": "20 s",
+    "iso": 400
+  }
+}

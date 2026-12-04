@@ -1,0 +1,44 @@
+{
+  "id": "portugal-5",
+  "file": "portugal-5.jpg",
+  "title": {
+    "en": "Path between concrete walls",
+    "pl": "Ścieżka między betonowymi ścianami"
+  },
+  "description": {
+    "en": "Through a gap between two concrete walls, three people walk along a curving waterside path under a cloudy sky.",
+    "pl": "W prześwicie między dwiema betonowymi ścianami troje ludzi idzie krętą ścieżką nad wodą, pod zachmurzonym niebem."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "portugal",
+  "year": 2018,
+  "takenAt": "2018-11-08T21:57:55",
+  "color": "bw",
+  "tags": [
+    "architecture",
+    "people",
+    "minimal"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:57:23.903Z",
+  "image": {
+    "width": 2400,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAABwBACdASoSABgAPu1qqU8ppiOiMBgIATAdiWkAACuk5tZi4CJOd9D3URWUAAD+0Z/eA9NfKaum1O0XtV7DuR8weziM4kq9MmHDPYS04aac2AY/YfBJ2ZxXO+I5iHq3Zn9s5CZxLGP7P0U8QidPfVQP0npx1Uvwq4AAAA==",
+    "dominant": "#383838"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "40 mm",
+    "aperture": "f/22",
+    "shutter": "1/125 s",
+    "iso": 1250
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "id": "bali-4",
+  "file": "bali-4.jpg",
+  "title": {
+    "en": "Bare tree over the village",
+    "pl": "Bezlistne drzewo nad wioską"
+  },
+  "description": {
+    "en": "A woman in a straw hat walks down a cobbled lane between thatched houses, past a large gnarled tree, under an overcast sky.",
+    "pl": "Kobieta w słomkowym kapeluszu idzie brukowaną dróżką między domami krytymi strzechą, obok dużego, powykręcanego drzewa, pod zachmurzonym niebem."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "indonesia",
+  "region": "Bali",
+  "year": 2018,
+  "takenAt": "2018-06-21T13:52:07",
+  "color": "color",
+  "tags": [
+    "countryside",
+    "people",
+    "architecture"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:54:40.141Z",
+  "image": {
+    "width": 2400,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAADQBACdASoSABgAPu1or1CppaQiqAqpMB2JZQC+SBEd870GtMTw/jMG2K1uA1xRgAD+0zDSSSZpUmf0yt2ltKSQOEWhpicuWaRYPAwg/MGOMi2GIQbaqWCJ08GI6d8S+SRNycQctdWgUxXozKeppfgrWS6szipXnDQYwe/YAAA=",
+    "dominant": "#c8c8c8"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "22 mm",
+    "aperture": "f/9",
+    "shutter": "1/200 s",
+    "iso": 320
+  }
+}

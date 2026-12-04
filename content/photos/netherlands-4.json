@@ -1,0 +1,45 @@
+{
+  "id": "netherlands-4",
+  "file": "netherlands-4.jpg",
+  "title": {
+    "en": "Tall ship under the moon",
+    "pl": "Żaglowiec pod księżycem"
+  },
+  "description": {
+    "en": "The moon shines between the masts of a tall ship moored beside a floodlit white building, with city lights reflected on the dark water.",
+    "pl": "Księżyc świeci między masztami żaglowca zacumowanego przy podświetlonym białym gmachu, a światła miasta odbijają się w ciemnej wodzie."
+  },
+  "types": [
+    "landscape",
+    "travel"
+  ],
+  "country": "netherlands",
+  "year": 2024,
+  "takenAt": "2024-10-17T19:56:57",
+  "color": "color",
+  "tags": [
+    "cities",
+    "architecture",
+    "night"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:56:25.109Z",
+  "image": {
+    "width": 3200,
+    "height": 1800,
+    "lqip": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAADQAwCdASoYAA0APu1iqk4ppaQiMAgBMB2JYwC7ABhe4m4utvRJUsgA/uv/JKWItSuSgbcNv8/VymqFVnzxVpSPgEGHMSH4Ifg8qWepFRR/29oEitq6+GInX0m/6UvXjBIFcgAA",
+    "dominant": "#080808"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS R5",
+    "lens": "RF14-35mm F4 L IS USM",
+    "focalLength": "18 mm",
+    "aperture": "f/9",
+    "shutter": "10 s",
+    "iso": 125
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "iceland-3",
+  "file": "iceland-3.jpg",
+  "title": {
+    "en": "Ash-streaked glacier ice",
+    "pl": "Lodowiec w smugach popiołu"
+  },
+  "description": {
+    "en": "Ridges of glacier ice streaked with dark grit and cut by a crevasse stretch away under a heavy, broken sky.",
+    "pl": "Grzbiety lodowcowego lodu poznaczone ciemnym pyłem i przecięte szczeliną ciągną się w dal pod ciężkim, poszarpanym niebem."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "iceland",
+  "year": 2026,
+  "takenAt": "2026-07-27T19:02:27",
+  "color": "color",
+  "tags": [
+    "glacier"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:55:25.957Z",
+  "image": {
+    "width": 3200,
+    "height": 2135,
+    "lqip": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAADQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZwC7AywYYA3f8vQzXxirI0fcqTb0AAD+qdNee+KZHX9agYN1mbs44WuKawydw+OCxNm/FaqGyJUO7pMa6JgrYcV/gjmtkYyw52LUbHTvLXgCjX+7u+J+8MxSea0R7XnSvYuTLWFpMFaU9gAAAA==",
+    "dominant": "#787888"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS R5",
+    "lens": "RF24-105mm F4 L IS USM",
+    "focalLength": "24 mm",
+    "aperture": "f/11",
+    "shutter": "1/640 s",
+    "iso": 200
+  }
+}

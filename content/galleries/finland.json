@@ -1,0 +1,43 @@
+{
+  "slug": "finland",
+  "title": {
+    "en": "Finland",
+    "pl": "Finlandia"
+  },
+  "description": {
+    "en": ""
+  },
+  "cover": "a-summer-night-in-finland",
+  "filter": {
+    "types": [],
+    "countries": [],
+    "tags": [],
+    "years": [],
+    "color": null,
+    "favorites": false
+  },
+  "include": [
+    "finland-1",
+    "finland-5",
+    "finland-11",
+    "finland-13",
+    "finland-16",
+    "finland-20",
+    "a-summer-night-in-finland",
+    "northern-lights-over-the-lake"
+  ],
+  "exclude": [],
+  "sort": "newest",
+  "pinned": [
+    "a-summer-night-in-finland",
+    "finland-16",
+    "finland-13",
+    "finland-5",
+    "northern-lights-over-the-lake",
+    "finland-1",
+    "finland-11",
+    "finland-20"
+  ],
+  "order": 8,
+  "published": true
+}

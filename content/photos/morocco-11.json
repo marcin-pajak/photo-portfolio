@@ -1,0 +1,44 @@
+{
+  "id": "morocco-11",
+  "file": "morocco-11.jpg",
+  "title": {
+    "en": "Donkey cart in the alley",
+    "pl": "Wózek z osłem w zaułku"
+  },
+  "description": {
+    "en": "A donkey harnessed to a loaded cart stands in a narrow alley between plastered walls, in soft even light.",
+    "pl": "Osioł zaprzężony do załadowanego wózka stoi w wąskim zaułku między tynkowanymi murami, w miękkim, równym świetle."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "morocco",
+  "year": 2018,
+  "takenAt": "2018-02-25T12:09:45",
+  "color": "bw",
+  "tags": [
+    "street",
+    "cities",
+    "animals"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:56:17.868Z",
+  "image": {
+    "width": 2400,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAAAwBQCdASoSABgAPu1sq1EppaOiqAqpMB2JaQAALE2ZCn2Yu80oEAq9a1ohqZ6d3wmqAAD+ykQlUdk//Rk9ABMr5E5j2PzwIPMi7nW6F49DHGXcGKDsKlP9u+GeCb0K0XXnU3QYEDcuc5VPVjXXuDGl9r7uzmbA+QM7njD2KUzZ7NDsIAyX8tiq52QMTbJ0S/Q20Kjbox8GbVF+athsHxS3S6W7KgAA",
+    "dominant": "#989898"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "40 mm",
+    "aperture": "f/4.5",
+    "shutter": "1/100 s",
+    "iso": 1000
+  }
+}

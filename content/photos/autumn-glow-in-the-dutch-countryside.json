@@ -6,12 +6,11 @@
     "pl": "Jesienny blask na holenderskiej wsi"
   },
   "description": {
-    "en": "A row of wooden houses and one orange tree, reflected in the river.",
-    "pl": "Rząd drewnianych domów i jedno pomarańczowe drzewo, odbite w rzece."
+    "en": "A row of wooden houses and one orange tree.",
+    "pl": "Rząd drewnianych domów i jedno pomarańczowe drzewo."
   },
   "types": [
-    "landscape",
-    "travel"
+    "landscape"
   ],
   "country": "netherlands",
   "region": "Zaanse Schans",
@@ -26,7 +25,7 @@
   "favorite": true,
   "published": true,
   "showCamera": true,
-  "showSettings": false,
+  "showSettings": true,
   "print": false,
   "createdAt": "2026-12-03T14:35:14.210Z",
   "image": {

@@ -1,0 +1,45 @@
+{
+  "id": "vietnam-6",
+  "file": "vietnam-6.jpg",
+  "title": {
+    "en": "Village path in mist",
+    "pl": "Wiejska ścieżka we mgle"
+  },
+  "description": {
+    "en": "A concrete path winds between tin-roofed houses towards two dogs, with misty mountains beyond under a grey sky.",
+    "pl": "Betonowa ścieżka wije się między domami krytymi blachą w stronę dwóch psów, dalej zamglone góry pod szarym niebem."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "vietnam",
+  "year": 2019,
+  "takenAt": "2019-11-10T16:35:54",
+  "color": "color",
+  "tags": [
+    "countryside",
+    "mountains",
+    "fog",
+    "animals"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:58:37.252Z",
+  "image": {
+    "width": 2400,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAADQBQCdASoSABgAPu1qqU8ppiOiMBgIATAdiWcAtiX/4B6JN8iMQLpan/D3Bi0irPCm7lqCdEIAAP7hdSBD8Bvq0f6lEHne+xRclrVOqdlbGUn9xPia0njs/7f6oPwdUktk4mHBw/t+Zs2zVc4g2oQewt69JZq/mM7hAw36MvBPAKvxLmWACVWOJ/kbnRzB7QbjXHJKcdz+M0Fph8MkMMExAKpnARJAitMWpPE3SoAAAA==",
+    "dominant": "#d8d8d8"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "19 mm",
+    "aperture": "f/5",
+    "shutter": "1/60 s",
+    "iso": 640
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "slug": "morocco",
+  "title": {
+    "en": "Morocco"
+  },
+  "description": {
+    "en": ""
+  },
+  "cover": "red-wall",
+  "filter": {
+    "types": [],
+    "countries": [],
+    "tags": [],
+    "years": [],
+    "color": null,
+    "favorites": false
+  },
+  "include": [
+    "morocco-1",
+    "morocco-2",
+    "morocco-3",
+    "morocco-4",
+    "morocco-5",
+    "morocco-6",
+    "morocco-7",
+    "morocco-8",
+    "morocco-9",
+    "morocco-10",
+    "morocco-11",
+    "red-wall"
+  ],
+  "exclude": [],
+  "sort": "newest",
+  "pinned": [
+    "morocco-1",
+    "red-wall",
+    "morocco-4",
+    "morocco-10",
+    "morocco-9",
+    "morocco-8",
+    "morocco-7",
+    "morocco-6",
+    "morocco-5",
+    "morocco-3",
+    "morocco-2",
+    "morocco-11"
+  ],
+  "order": 13,
+  "published": true
+}

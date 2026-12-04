@@ -444,6 +444,9 @@
 }
 .explorer__pages ul {
   display: flex;
+  /* More pages than fit on a phone go onto a second line instead of widening the page. */
+  flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
   gap: var(--spacing-2);
   margin: 0;

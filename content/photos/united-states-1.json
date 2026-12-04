@@ -1,0 +1,42 @@
+{
+  "id": "united-states-1",
+  "file": "united-states-1.jpg",
+  "title": {
+    "en": "Domed capitol on the hill",
+    "pl": "Kapitol z kopułą na wzgórzu"
+  },
+  "description": {
+    "en": "Curving steps lead up a lawn to a domed, colonnaded capitol building under a dark sky with bright clouds, in black and white.",
+    "pl": "Łukowate schody prowadzą przez trawnik do gmachu kapitolu z kopułą i kolumnadą, pod ciemnym niebem z jasnymi chmurami, w czerni i bieli."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "united-states",
+  "year": 2017,
+  "takenAt": "2017-06-17",
+  "color": "bw",
+  "tags": [
+    "architecture"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:58:05.040Z",
+  "image": {
+    "width": 3200,
+    "height": 2400,
+    "lqip": "data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAADwBACdASoYABIAPu1oqU+ppaOiKA1RMB2JaQAOcAFm+LrUfsvvET1iVne6+u7LZAAA/omJEP1PC5bKVXlCjk80G3bHTdhfzTk7K11vbnmvr3buaaiyK6k4XmBqzVMo7UZqQDiW4JeMoZey56V7tOMhKkZ28NM36ECXuEhgBv3DNpD8+RXhkffzTf0ocQQa90okfO8mjOoSN8A1KVtuue4S7T0FcwdtEYneQAAA",
+    "dominant": "#383838"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "12 mm",
+    "aperture": "f/10",
+    "shutter": "1/400 s",
+    "iso": 200
+  }
+}

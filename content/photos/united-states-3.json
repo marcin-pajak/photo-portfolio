@@ -1,0 +1,44 @@
+{
+  "id": "united-states-3",
+  "file": "united-states-3.jpg",
+  "title": {
+    "en": "Crossing in hard light",
+    "pl": "Przejście w ostrym słońcu"
+  },
+  "description": {
+    "en": "People cross an intersection on a sloping street lined with shop signs and overhead wires, in black and white under a midday sun.",
+    "pl": "Ludzie przechodzą przez skrzyżowanie na pochyłej ulicy pełnej szyldów i przewodów, w czerni i bieli, w południowym słońcu."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "united-states",
+  "year": 2017,
+  "takenAt": "2017-06-04T22:46:17",
+  "color": "bw",
+  "tags": [
+    "cities",
+    "street",
+    "people"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:58:09.470Z",
+  "image": {
+    "width": 2400,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAAAwBQCdASoSABgAPu1iqk2ppaQiMAgBMB2JaQAFEALdCWDMMde25WNrNOc8SDwsd+z6AADxdRTlmYy9FrJhTrrDqBO4NKZhHig1pdhdwZNOSkgSxatnl0XzJ7p/O2Yb4ThOFOQvW/5GQIfDcFZ7PvgzxdummoJTP7Kfh4ZROkuKOqILx28MTy5qXTrYBIQveAAAAA==",
+    "dominant": "#787878"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "28 mm",
+    "aperture": "f/13",
+    "shutter": "1/2000 s",
+    "iso": 1600
+  }
+}

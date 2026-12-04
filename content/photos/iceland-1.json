@@ -1,0 +1,44 @@
+{
+  "id": "iceland-1",
+  "file": "iceland-1.jpg",
+  "title": {
+    "en": "Sea arch beyond the surf",
+    "pl": "Skalny łuk za falami"
+  },
+  "description": {
+    "en": "Blurred waves wash a black sand beach in front of a dark headland with a sea arch and a small lighthouse, under a warm dusky sky.",
+    "pl": "Rozmyte fale obmywają czarną plażę przed ciemnym cyplem ze skalnym łukiem i małą latarnią morską, pod ciepłym niebem o zmierzchu."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "iceland",
+  "year": 2026,
+  "takenAt": "2026-07-25T23:45:39",
+  "color": "color",
+  "tags": [
+    "coast",
+    "seascape",
+    "sunset"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:55:21.782Z",
+  "image": {
+    "width": 3200,
+    "height": 1696,
+    "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAADwAwCdASoYAA0APu1kqU2ppaQiMAgBMB2JZQCdACFsgg9tfSPJ80QgAP67zkBmcHaqxE9wSu8MayDyRxMXAxgD2WAelGnnP6VBdTfAQm41afyCC6s63fQkRyIODyDl5iWr/0gL6m/1g5kAAAA=",
+    "dominant": "#282828"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS R5",
+    "lens": "RF24-105mm F4 L IS USM",
+    "focalLength": "105 mm",
+    "aperture": "f/10",
+    "shutter": "4 s",
+    "iso": 100
+  }
+}

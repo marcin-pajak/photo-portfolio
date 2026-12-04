@@ -1,0 +1,42 @@
+{
+  "id": "poland-7",
+  "file": "poland-7.jpg",
+  "title": {
+    "en": "Trail along the ridge",
+    "pl": "Szlak wzdłuż grani"
+  },
+  "description": {
+    "en": "A pale trail winds along a bare mountain ridge.",
+    "pl": "Jasny szlak wije się po nagiej górskiej grani."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "poland",
+  "year": 2023,
+  "takenAt": "2023-08-24T10:12:43",
+  "color": "bw",
+  "tags": [
+    "mountains"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:57:12.146Z",
+  "image": {
+    "width": 3200,
+    "height": 2000,
+    "lqip": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAAAQBACdASoYAA8APu1iqU2ppaOiMAgBMB2JaQAAUvfurGtI4pI69JDGAAD+QP/NU7N+EWW2Kbb0jIcZrsn6VRDXhQ6swqKxwy4CsRjfbGV6+8IbHr5qoIgrffvyOTgl1qptdHqelBICZjBRyAGMbn2vgAA=",
+    "dominant": "#080808"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "12 mm",
+    "aperture": "f/11",
+    "shutter": "1/250 s",
+    "iso": 400
+  }
+}

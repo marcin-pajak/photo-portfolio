@@ -1,0 +1,45 @@
+{
+  "id": "morocco-5",
+  "file": "morocco-5.jpg",
+  "title": {
+    "en": "Woman in a narrow street",
+    "pl": "Kobieta w wąskiej uliczce"
+  },
+  "description": {
+    "en": "A woman walks away down a paved street between tall whitewashed buildings, under a pale overcast sky.",
+    "pl": "Kobieta oddala się brukowaną uliczką między wysokimi, bielonymi kamienicami, pod bladym, zachmurzonym niebem."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "morocco",
+  "year": 2018,
+  "takenAt": "2018-02-24T10:47:39",
+  "color": "bw",
+  "tags": [
+    "street",
+    "people",
+    "cities",
+    "architecture"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:56:05.394Z",
+  "image": {
+    "width": 2400,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAACwBACdASoSABgAPu1sqlEppaOiqAqpMB2JaQAAKOTcAvEMQuNJeH0wMC2Fj9GAAP6aEOApPPkfxO9M53ewc7VKwG5TSKPrMb/odWqkMHXIMZONxQeZ3oWYBIGJMjKYl8ldXnv1N2+bMK91z4A9nWbfSZU7p91SApIn+v7VqWJEvIWTfWbu6lAjg7SFteEJAAAAAA==",
+    "dominant": "#888888"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "12 mm",
+    "aperture": "f/11",
+    "shutter": "1/250 s",
+    "iso": 640
+  }
+}

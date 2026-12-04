@@ -1,0 +1,54 @@
+{
+  "slug": "travel",
+  "title": {
+    "en": "Travel Photos",
+    "pl": "Fotografia Podróżnicza"
+  },
+  "description": {
+    "en": ""
+  },
+  "cover": "rush-hour-in-shanghai",
+  "filter": {
+    "types": [],
+    "countries": [],
+    "tags": [],
+    "years": [],
+    "color": null,
+    "favorites": false
+  },
+  "include": [
+    "travel-1",
+    "travel-2",
+    "travel-3",
+    "vietnam-7",
+    "united-states-4",
+    "bali-4",
+    "the-temple-gate",
+    "above-zion",
+    "slot-canyon",
+    "rush-hour-in-shanghai",
+    "shanghai-street",
+    "red-wall",
+    "under-the-cloud",
+    "cloister-light"
+  ],
+  "exclude": [],
+  "sort": "newest",
+  "pinned": [
+    "rush-hour-in-shanghai",
+    "the-temple-gate",
+    "bali-4",
+    "united-states-4",
+    "shanghai-street",
+    "vietnam-7",
+    "travel-1",
+    "red-wall",
+    "under-the-cloud",
+    "above-zion",
+    "slot-canyon",
+    "travel-3",
+    "travel-2"
+  ],
+  "order": 19,
+  "published": true
+}

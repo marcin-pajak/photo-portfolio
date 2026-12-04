@@ -1,0 +1,45 @@
+{
+  "id": "bali-2",
+  "file": "bali-2.jpg",
+  "title": {
+    "en": "Waterfall in the jungle",
+    "pl": "Wodospad w dżungli"
+  },
+  "description": {
+    "en": "A waterfall pours down dark rock between dense greenery, with a small figure standing at a bamboo railing at the top.",
+    "pl": "Wodospad spada po ciemnej skale wśród gęstej zieleni, a na górze przy bambusowej barierce stoi drobna postać."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "indonesia",
+  "region": "Bali",
+  "year": 2018,
+  "takenAt": "2018-06-17T16:28:55",
+  "color": "color",
+  "tags": [
+    "waterfall",
+    "forest",
+    "people"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:54:35.828Z",
+  "image": {
+    "width": 2400,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAABQBACdASoSABgAPu1mqk8ppaOiKA1RMB2JQBllgYubxn9QzOT7N1r29mgAAP7uoZifyA+oUugZhi5w3/EGqaK4TALzy+wYmOK8PVq3QBiXMMnW4DnQMVTNoLvLrQ9RHI6MtdKTzUQjlYVM18TbWDw+bRIzLmuRKQXIAYJ9FjLFfcV7a+ybSzAuCHh3L/I+fMde3T0ApZmcjLPvMjeyOF6GUERDAAAA",
+    "dominant": "#080808"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "40 mm",
+    "aperture": "f/9",
+    "shutter": "1/60 s",
+    "iso": 250
+  }
+}

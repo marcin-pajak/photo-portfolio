@@ -1,0 +1,45 @@
+{
+  "id": "dolomites-3",
+  "file": "dolomites-3.jpg",
+  "title": {
+    "en": "Evening light across the valley",
+    "pl": "Wieczorne światło nad doliną"
+  },
+  "description": {
+    "en": "A wide view over an autumn valley with a winding road to rocky peaks touched by warm low light under grey clouds.",
+    "pl": "Szeroki widok na jesienną dolinę z krętą drogą i skaliste szczyty muśnięte ciepłym, niskim światłem pod szarymi chmurami."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "italy",
+  "region": "Dolomites",
+  "year": 2026,
+  "takenAt": "2026-10-19T18:00:24",
+  "color": "color",
+  "tags": [
+    "mountains",
+    "autumn",
+    "sunset"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:54:49.829Z",
+  "image": {
+    "width": 3200,
+    "height": 1450,
+    "lqip": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAABwAwCdASoYAAsAPu1kq04ppaQiMAgBMB2JZQC7ACEMHL9XsRAA4etR8F82Xnrhabw+RGmQ7rL/H2h+mPdAcMlwRPnq751UuFsy40L/SWlyyY2/hxKMlQ6rB2Ks6lWC3TOyPGZGbf/jAAAA",
+    "dominant": "#281818"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS R5",
+    "lens": "RF14-35mm F4 L IS USM",
+    "focalLength": "27 mm",
+    "aperture": "f/11",
+    "shutter": "1/8 s",
+    "iso": 100
+  }
+}

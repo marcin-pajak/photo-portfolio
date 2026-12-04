@@ -1,0 +1,43 @@
+{
+  "id": "new-zealand-1",
+  "file": "new-zealand-1.jpg",
+  "title": {
+    "en": "Volcanic cone above lava rocks",
+    "pl": "Stożek wulkanu nad polem lawy"
+  },
+  "description": {
+    "en": "A steep volcanic cone with red and grey slopes rises above dark lava rocks and tufts of golden grass under an overcast sky.",
+    "pl": "Stromy stożek wulkanu o czerwono-szarych zboczach wznosi się nad ciemnymi skałami lawowymi i kępami złotej trawy pod zachmurzonym niebem."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "new-zealand",
+  "year": 2017,
+  "takenAt": "2017-03-05T21:33:18",
+  "color": "color",
+  "tags": [
+    "mountains",
+    "volcano"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:56:40.410Z",
+  "image": {
+    "width": 2400,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAABQBQCdASoSABgAPu1mrE+ppSQiMBgIATAdiWUAxOn/4B6HH6DAWHOZeGRW2trl5cKLS8AA/u0+iZQj9KoPCsuwLpnVar8mOnSOcIRnbiZ6qhlXZGpAB7OZzkSAOqArrta5QlaPh6WeWn8RXRjo1RQHbfZG+ddMoz437epdnqAabShwQnHoHvhsi+QjdM6Z4IpUJsjz0nreQRxogM6gG51EAAA=",
+    "dominant": "#e8e8e8"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "18 mm",
+    "aperture": "f/10",
+    "shutter": "1/80 s",
+    "iso": 200
+  }
+}

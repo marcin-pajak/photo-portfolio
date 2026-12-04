@@ -1,0 +1,43 @@
+{
+  "id": "italy-4",
+  "file": "italy-4.jpg",
+  "title": {
+    "en": "Rolling fields in warm light",
+    "pl": "Faliste pola w ciepłym świetle"
+  },
+  "description": {
+    "en": "Green rolling hills with scattered olive trees and lines of cypresses stretch towards hazy mountains in low, warm light.",
+    "pl": "Zielone, faliste wzgórza z pojedynczymi drzewami oliwnymi i szpalerami cyprysów ciągną się ku zamglonym górom w niskim, ciepłym świetle."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "italy",
+  "year": 2023,
+  "takenAt": "2023-05-09T06:49:30",
+  "color": "color",
+  "tags": [
+    "countryside",
+    "sunrise"
+  ],
+  "favorite": true,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:55:34.736Z",
+  "image": {
+    "width": 3200,
+    "height": 1749,
+    "lqip": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAADwAwCdASoYAA0APu1iqU2ppaQiMAgBMB2JagCdMoMrZEITwwFTVa+cAP7ne/QMXycOXm8xu5bCHTEYOPRbTU3J+Qa4/GQq4kp90+q3MX8xFJCvQNEsyYYb+SbXWpLQELHOyi2uPgcJ8dQJYv3IlHKYV0XqOylEWEjA8CgHUAA=",
+    "dominant": "#e8d8d8"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "21 mm",
+    "aperture": "f/11",
+    "shutter": "1/30 s",
+    "iso": 200
+  }
+}

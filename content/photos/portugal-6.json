@@ -1,0 +1,45 @@
+{
+  "id": "portugal-6",
+  "file": "portugal-6.jpg",
+  "title": {
+    "en": "Lone walker going downhill",
+    "pl": "Samotny przechodzień w dół ulicy"
+  },
+  "description": {
+    "en": "A man walks down a cobbled street past an ornate tiled facade, framed by dark house walls on both sides.",
+    "pl": "Mężczyzna schodzi brukowaną ulicą obok bogato zdobionej fasady z kafli, w ramie ciemnych ścian domów po obu stronach."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "portugal",
+  "year": 2018,
+  "takenAt": "2018-11-10T20:08:21",
+  "color": "bw",
+  "tags": [
+    "street",
+    "people",
+    "cities",
+    "architecture"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:57:25.927Z",
+  "image": {
+    "width": 2400,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAAAwBQCdASoSABgAPu1qrVCppaQiqAqpMB2JaQAD5nkLyahUl6lp9xWcusgQnfzZV+PkAAD+8qOkttwPF2r2brLgMbdMCM4A0KkynllUM7YAOOvEUv+dkjUNQfoaQITCrO0Kx6MaNdUfbu7ljZAHURQfEr/278OfWxaushFQzO3Rfm87gkayZnWhYauBVRYGacz8GUBiZal/BQJ4AAA=",
+    "dominant": "#080808"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "40 mm",
+    "aperture": "f/5.6",
+    "shutter": "1/400 s",
+    "iso": 800
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "id": "portugal-2",
+  "file": "portugal-2.jpg",
+  "title": {
+    "en": "Tuk-tuks on a cobbled street",
+    "pl": "Tuk-tuki na brukowanej ulicy"
+  },
+  "description": {
+    "en": "A man in a suit walks down the middle of a cobbled street between parked tuk-tuks and tall facades, in afternoon sun.",
+    "pl": "Mężczyzna w garniturze idzie środkiem brukowanej ulicy między zaparkowanymi tuk-tukami i wysokimi fasadami, w popołudniowym słońcu."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "portugal",
+  "year": 2018,
+  "takenAt": "2018-11-05T21:51:53",
+  "color": "bw",
+  "tags": [
+    "street",
+    "people",
+    "cities",
+    "architecture"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:57:18.501Z",
+  "image": {
+    "width": 2400,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAAAwBQCdASoSABgAPu1ur1IppiQiqAgBMB2JaQAFEAFEEmLKqGhjx7VeIXin+tA/bz5fIAD+AEk+XuNBwMDRGC7toGJgCKwZuiVjxmuPOoTGieurRhuNn8StU4wVrSH3AdeIoRCTZwYNzlq4n7EkPELaSxjx36w0/llrsFs74kaY2bb1DoLbUs7Ga9ALKKnvKUBTz7HGbJFneuDHKVhMm/yqhpnklD4YFoLQDmtTxZPMyBwAAAA=",
+    "dominant": "#585858"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "40 mm",
+    "aperture": "f/8",
+    "shutter": "1/1250 s",
+    "iso": 800
+  }
+}

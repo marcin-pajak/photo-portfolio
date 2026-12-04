@@ -1,0 +1,45 @@
+{
+  "id": "netherlands-1",
+  "file": "netherlands-1.jpg",
+  "title": {
+    "en": "Sunburst over the canal",
+    "pl": "Słońce nad kanałem"
+  },
+  "description": {
+    "en": "The low sun breaks through a tree beside tall canal houses, with golden autumn leaves and dark reflections on still water.",
+    "pl": "Niskie słońce przebija się przez drzewo obok wysokich kamienic nad kanałem, a złote jesienne liście i ciemne odbicia kładą się na spokojnej wodzie."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "netherlands",
+  "year": 2024,
+  "takenAt": "2024-10-05T08:45:51",
+  "color": "color",
+  "tags": [
+    "cities",
+    "architecture",
+    "autumn",
+    "sunrise"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:56:20.588Z",
+  "image": {
+    "width": 3200,
+    "height": 2136,
+    "lqip": "data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAACQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZACdH8G6AARJltSsh4aB6NRHEQAA/tyEkbeYTqKLConH1Qn5MY7oRFb4vnL6nL6XFNpzt3U7b04D1YOWKVhpebZ1H/UkxCOB1g+u52ObhLuIkB1vz/PMUMPgRNf1sn5Nv7ydFLqrP1Ran++0W2dDEaS8WCeMWA/XpiLW/RKKqtoI6uWzT58GhhZtbjO762/JIAAA",
+    "dominant": "#080808"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS R5",
+    "lens": "RF14-35mm F4 L IS USM",
+    "focalLength": "14 mm",
+    "aperture": "f/18",
+    "shutter": "13 s",
+    "iso": 50
+  }
+}

@@ -10,7 +10,9 @@
   },
   "cover": "an-island-in-the-fog",
   "filter": {
-    "types": [],
+    "types": [
+      "landscape"
+    ],
     "countries": [
       "poland"
     ],

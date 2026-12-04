@@ -1,0 +1,45 @@
+{
+  "id": "poland-8",
+  "file": "poland-8.jpg",
+  "title": {
+    "en": "Resting by the mountain lake",
+    "pl": "Odpoczynek nad górskim stawem"
+  },
+  "description": {
+    "en": "A person sits on the rocky shore of a still mountain lake while low cloud hides the slopes above.",
+    "pl": "Odpoczynek na kamienistym brzegu spokojnego górskiego stawu."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "poland",
+  "year": 2022,
+  "takenAt": "2022-08-24T10:06:27",
+  "color": "color",
+  "tags": [
+    "mountains",
+    "lake",
+    "fog",
+    "people"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:57:13.788Z",
+  "image": {
+    "width": 3200,
+    "height": 1800,
+    "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAADwAwCdASoYAA0APu1iqU2ppaQiMAgBMB2JZQC7AB6R4HLu05G7auxYAPuknwoPOIx/n2VY5Bkmgcy4IifyJGbUpbSQ7y/QNQ8toDtVP1FMbJtdGFTZb2092pWUGkSPvK0SVFp+mhG8NAPAAAA=",
+    "dominant": "#c8c8d8"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "12 mm",
+    "aperture": "f/11",
+    "shutter": "1/800 s",
+    "iso": 800
+  }
+}

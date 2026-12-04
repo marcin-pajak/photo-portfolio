@@ -1,0 +1,46 @@
+{
+  "id": "netherlands-9",
+  "file": "netherlands-9.jpg",
+  "title": {
+    "en": "Frozen canal with skaters",
+    "pl": "Zamarznięty kanał z łyżwiarzami"
+  },
+  "description": {
+    "en": "People skate and walk on the ice of a canal lined with houseboats and gabled houses, with a church tower in the distance on a bright winter day.",
+    "pl": "Ludzie jeżdżą na łyżwach i spacerują po lodzie kanału, przy którym stoją barki mieszkalne i kamienice, a w oddali widać wieżę kościoła w jasny zimowy dzień."
+  },
+  "types": [
+    "landscape",
+    "travel"
+  ],
+  "country": "netherlands",
+  "year": 2021,
+  "takenAt": "2021-02-14T13:03:03",
+  "color": "color",
+  "tags": [
+    "cities",
+    "architecture",
+    "winter",
+    "people"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:56:35.005Z",
+  "image": {
+    "width": 3200,
+    "height": 2400,
+    "lqip": "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAAAwBQCdASoYABIAPu1orlCppaQiqAqpMB2JZQC1CHABhJLKMNn10SjqveOzVELd8+wqAAD+ZiYO1oaj8TbhiYNi1mnMAoUKw9b+yPp+H2ie+YsireC5n+lpVJmhASj8IN/7gRCpSEp+aUvNf5gZ8gJTjIAVGDmGY+Bx+xUbBUKQITGCbFRpHz9MpxJN4LmJiAjIDK9cGKnskeitq9qgdigQAAA=",
+    "dominant": "#080808"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "12 mm",
+    "aperture": "f/13",
+    "shutter": "1/500 s",
+    "iso": 640
+  }
+}

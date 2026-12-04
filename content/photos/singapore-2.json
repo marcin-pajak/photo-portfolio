@@ -1,0 +1,45 @@
+{
+  "id": "singapore-2",
+  "file": "singapore-2.jpg",
+  "title": {
+    "en": "Back lane of air conditioners",
+    "pl": "Zaułek pełen klimatyzatorów"
+  },
+  "description": {
+    "en": "A narrow back lane lined with air-conditioning units and ventilation ducts, with a few people, a parked car and office towers rising behind.",
+    "pl": "Wąski zaułek obwieszony klimatyzatorami i przewodami wentylacyjnymi, z kilkoma przechodniami, zaparkowanym autem i biurowcami w tle."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "singapore",
+  "year": 2018,
+  "takenAt": "2018-06-14T13:08:36",
+  "color": "color",
+  "tags": [
+    "street",
+    "cities",
+    "architecture",
+    "people"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:57:39.026Z",
+  "image": {
+    "width": 2400,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRuAAAABXRUJQVlA4INQAAAAQBgCdASoSABgAPu1ur1IppiQiqAgBMB2JQBhutQLYEziFaWAz8aLBPcSvUt/1o2e+I+6GkzyH4AAA/Py8zUS9XWXTHP0vuW+cE1b6wUxWJvTsDPF6tX2NVhXja6pcZBopaYffEkxH2vzr3qQxHPMh/7P1mDtdH5ANP1/ilALp+88dmRR5Socpb7nZI8LqVvvZfJvrV/6vWylOfuMCf1ZXEoUOYub6eJ3ABjn/dPKQtQYj95ktoBKMiGxUB4kaiF8IvwytEFaAo+Z5slAqPzdS08AAAA==",
+    "dominant": "#282828"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "40 mm",
+    "aperture": "f/8",
+    "shutter": "1/100 s",
+    "iso": 200
+  }
+}

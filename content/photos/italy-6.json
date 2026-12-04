@@ -1,0 +1,43 @@
+{
+  "id": "italy-6",
+  "file": "italy-6.jpg",
+  "title": {
+    "en": "Stream through the ferns",
+    "pl": "Potok wśród paproci"
+  },
+  "description": {
+    "en": "A forest stream drops over mossy rocks between ferns and grass, the water smoothed by a long exposure.",
+    "pl": "Leśny potok spływa po omszałych kamieniach między paprociami i trawą, a długi czas naświetlania wygładza wodę."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "italy",
+  "year": 2023,
+  "takenAt": "2023-05-26T08:06:30",
+  "color": "color",
+  "tags": [
+    "waterfall",
+    "forest"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:55:39.103Z",
+  "image": {
+    "width": 2400,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRswAAABXRUJQVlA4IMAAAAAwBQCdASoSABgAPu1sq1EppaOiqAqpMB2JZAC/aoAA6gdIcT+sfT6GWdNXsYfmpR3MyAD+5c10ZRswxYs2eHJQSNM1u8a5HrBzoTCPQrBp4/b3Fl04n8Wfe8tNo8TXIAA+1oVwHWidqut/kYOKfVYQbGydnPDCj5fBYLYn4+wnWw16hDW93redxXa7IkPV0uc/6vmOsx5SU/tVV5y+/h68Y2urv7PZnDL3RTA0f2ygUJUuQsxnEpqAKGAGP9HIAAA=",
+    "dominant": "#384808"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "13 mm",
+    "aperture": "f/8",
+    "shutter": "15 s",
+    "iso": 200
+  }
+}

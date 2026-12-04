@@ -1,0 +1,44 @@
+{
+  "id": "morocco-9",
+  "file": "morocco-9.jpg",
+  "title": {
+    "en": "Trawlers on the slipway",
+    "pl": "Kutry na pochylni"
+  },
+  "description": {
+    "en": "Two fishing vessels stand propped on dry land above a crowded quay with market umbrellas and nets, under a blue sky with gulls.",
+    "pl": "Dwa kutry stoją podparte na lądzie nad zatłoczonym nabrzeżem z parasolami i sieciami, pod błękitnym niebem pełnym mew."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "morocco",
+  "year": 2018,
+  "takenAt": "2018-02-24T16:11:49",
+  "color": "color",
+  "tags": [
+    "harbour",
+    "people",
+    "coast"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:56:13.948Z",
+  "image": {
+    "width": 3200,
+    "height": 2400,
+    "lqip": "data:image/webp;base64,UklGRtYAAABXRUJQVlA4IMoAAADQBQCdASoYABIAPu1srVCppaQiqAqpMB2JYgC7OUAb4APHKqqJiQVn9nQz2c/bG3Fp8/JGIhvgAP5aAg874vJVpeowB6ZqTCF7o1cgGvCi5VxmA61u+Rih5T8XvJ/yWxJvDxw5o7QJMgii3tJi48I3Cyml0+yR/Hs0MggRrfAYG3a+IwYYqFJQd6UXe3UK09Trb4lcdA1+3Y13eKROKNSxPeNykue9r0UeEIEkHmd/YYT3cja1JVmtGlai8HxjxW1gwZHNU5z26sAA",
+    "dominant": "#88b8d8"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "29 mm",
+    "aperture": "f/7.1",
+    "shutter": "1/400 s",
+    "iso": 500
+  }
+}

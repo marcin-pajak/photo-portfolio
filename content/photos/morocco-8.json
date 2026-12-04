@@ -1,0 +1,44 @@
+{
+  "id": "morocco-8",
+  "file": "morocco-8.jpg",
+  "title": {
+    "en": "Gulls over the shipyard",
+    "pl": "Mewy nad stocznią"
+  },
+  "description": {
+    "en": "A fishing vessel on wooden supports towers over a crowd on the quay while gulls circle in a bright, lightly clouded sky.",
+    "pl": "Kuter na drewnianych podporach góruje nad tłumem na nabrzeżu, a mewy krążą po jasnym, lekko zachmurzonym niebie."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "morocco",
+  "year": 2018,
+  "takenAt": "2018-02-24T16:11:23",
+  "color": "bw",
+  "tags": [
+    "harbour",
+    "people",
+    "coast"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:56:11.529Z",
+  "image": {
+    "width": 3200,
+    "height": 2400,
+    "lqip": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAAAQBQCdASoYABIAPu1srFEppaQiqAqpMB2JaQAALn95aPddKa+ekcEpBk+loHpzEiMAAP6xT2iRMxGEQJIXCnTpPF1CqFooWP/1FSmUvdDn1up4xLS64ByaDtXkrqgv3tS8Zk0gbdkjnWxOE/Ai5lZnOGUJA4y5fPjiQFCCHIsDk9L33oa2gWAeDTpnxQTwslZD/A6F23+8Sw/uAAAAAA==",
+    "dominant": "#c8c8c8"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "32 mm",
+    "aperture": "f/5",
+    "shutter": "1/1250 s",
+    "iso": 500
+  }
+}

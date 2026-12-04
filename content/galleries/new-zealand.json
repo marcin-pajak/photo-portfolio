@@ -1,0 +1,49 @@
+{
+  "slug": "new-zealand",
+  "title": {
+    "en": "New Zealand",
+    "pl": "Nowa Zelandia"
+  },
+  "description": {
+    "en": ""
+  },
+  "cover": "new-zealand-8",
+  "filter": {
+    "types": [],
+    "countries": [],
+    "tags": [],
+    "years": [],
+    "color": null,
+    "favorites": false
+  },
+  "include": [
+    "new-zealand-1",
+    "new-zealand-2",
+    "new-zealand-3",
+    "new-zealand-4",
+    "new-zealand-5",
+    "new-zealand-6",
+    "new-zealand-7",
+    "new-zealand-8",
+    "new-zealand-9",
+    "new-zealand-10",
+    "new-zealand-11",
+    "new-zealand-12"
+  ],
+  "exclude": [],
+  "sort": "newest",
+  "pinned": [
+    "new-zealand-6",
+    "new-zealand-10",
+    "new-zealand-8",
+    "new-zealand-12",
+    "new-zealand-7",
+    "new-zealand-11",
+    "new-zealand-9",
+    "new-zealand-5",
+    "new-zealand-3",
+    "new-zealand-4"
+  ],
+  "order": 14,
+  "published": true
+}

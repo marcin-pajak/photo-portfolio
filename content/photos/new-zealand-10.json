@@ -1,0 +1,45 @@
+{
+  "id": "new-zealand-10",
+  "file": "new-zealand-10.jpg",
+  "title": {
+    "en": "Low sun over wet sand",
+    "pl": "Niskie słońce nad mokrym piaskiem"
+  },
+  "description": {
+    "en": "Waves wash over a dark beach while the low sun paints the wet sand and thin clouds orange.",
+    "pl": "Fale obmywają ciemną plażę, a niskie słońce barwi mokry piasek i cienkie chmury na pomarańczowo."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "new-zealand",
+  "year": 2017,
+  "takenAt": "2017-03-15T19:50:09",
+  "color": "color",
+  "tags": [
+    "coast",
+    "seascape",
+    "sunset",
+    "beach"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:56:56.282Z",
+  "image": {
+    "width": 3200,
+    "height": 1800,
+    "lqip": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAAAQBACdASoYAA0APu1iqk2ppaQiMAgBMB2JQBOj+ABXd3L44I2HE7V6QAD+ggjltJxdn8+3YmLkTscs3FwjzBrCgi0VVwoT35SwRHi7oEa4Fw9UkQbT6kTBDBrBNBv+WJqEs5MyGy0RdR11jfzf1Wj27WYDgHi4P0b2Mnvn5gAAAA==",
+    "dominant": "#080808"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "12 mm",
+    "aperture": "f/9",
+    "shutter": "1/10 s",
+    "iso": 200
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "thailand-4",
+  "file": "thailand-4.jpg",
+  "title": {
+    "en": "Guardians at the temple gate",
+    "pl": "Strażnicy przy bramie świątyni"
+  },
+  "description": {
+    "en": "A woman walks along a paved path lined with clipped shrubs, away from a temple building flanked by two giant colourful guardian statues, under a clear sky.",
+    "pl": "Kobieta idzie brukowaną alejką wśród przystrzyżonych krzewów, a za nią stoi budynek świątyni z dwoma olbrzymimi, kolorowymi posągami strażników, pod bezchmurnym niebem."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "thailand",
+  "year": 2017,
+  "takenAt": "2017-03-03T02:47:12",
+  "color": "color",
+  "tags": [
+    "architecture",
+    "people"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:57:47.155Z",
+  "image": {
+    "width": 2400,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRtQAAABXRUJQVlA4IMgAAADQBQCdASoSABgAPu1ur1IppiQiqAgBMB2JYgCdHX/Z/8AqhLvF4/FzD2+9Lt58kC6DG+ay8lRoAPGxpLvWo34D8t5csMj1xcJiFvejcFuVWdGKzhZ/g9mcrtYGl5Eok+38Oz4CKKmtmc1mIS5PQHtzNYBbvHBV1y6cNEj/XRTukHqD9z+5nwhtDh9mPwrEtgyJU9ObMm2pdfm4UjGNoY16xEBpABhE0vG4D8Qi55QXQNvDFYGTX6pKexJJ/TdgJ+nDMDsn9mAAAA==",
+    "dominant": "#685858"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "12 mm",
+    "aperture": "f/10",
+    "shutter": "1/1000 s",
+    "iso": 640
+  }
+}

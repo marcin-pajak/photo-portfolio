@@ -1,0 +1,44 @@
+{
+  "id": "japan-1",
+  "file": "japan-1.jpg",
+  "title": {
+    "en": "Sweeping the shrine courtyard",
+    "pl": "Zamiatanie dziedzińca świątyni"
+  },
+  "description": {
+    "en": "A man in white and turquoise robes sweeps a gravel courtyard with a broom, between mossy stone lanterns and trees in bright sunlight.",
+    "pl": "Mężczyzna w biało-turkusowym stroju zamiata miotłą żwirowy dziedziniec, między omszałymi kamiennymi latarniami i drzewami w ostrym słońcu."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "japan",
+  "year": 2016,
+  "takenAt": "2016-04-14T14:47:48",
+  "color": "color",
+  "tags": [
+    "architecture",
+    "people",
+    "forest"
+  ],
+  "favorite": true,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:55:51.160Z",
+  "image": {
+    "width": 3200,
+    "height": 2400,
+    "lqip": "data:image/webp;base64,UklGRsYAAABXRUJQVlA4ILoAAADwBACdASoYABIAPu1qrVEppaQiqAqpMB2JYwCdMuJEXB/tyEtF9CKzW1RZodjQMQAA/tJiBaeOTEtd8IzK4qXiQ0xK/Dn89hdEOCOXh4OV61KtnZ9z673RyU9u2ZUEMdMmFpJNLpP3fxdC9XqfNZrdk0wDaNCxg7P3v2C/Ph0Tf1DN3oqFYYbnk9d4lFmd+VBOg0lOTgwwGDchVYgxB8z2fjH0do/nF4PGHODWHn97Aagr5ELZkOoAAAA=",
+    "dominant": "#181818"
+  },
+  "exif": {
+    "camera": "Apple iPhone 6",
+    "lens": "iPhone 6 back camera 4.15mm f/2.2",
+    "focalLength": "4 mm",
+    "aperture": "f/2.2",
+    "shutter": "1/608 s",
+    "iso": 32
+  }
+}

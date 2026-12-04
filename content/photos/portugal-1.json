@@ -1,0 +1,44 @@
+{
+  "id": "portugal-1",
+  "file": "portugal-1.jpg",
+  "title": {
+    "en": "Dome above the rooftops",
+    "pl": "Kopuła nad dachami"
+  },
+  "description": {
+    "en": "A woman leans on a stone wall at a viewpoint in front of a large white domed building above tiled roofs, with water behind and dramatic clouds.",
+    "pl": "Kobieta opiera się o kamienny mur na punkcie widokowym przed dużą białą budowlą z kopułą nad dachami z dachówki, w tle woda i dramatyczne chmury."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "portugal",
+  "year": 2018,
+  "takenAt": "2018-11-05T19:24:59",
+  "color": "bw",
+  "tags": [
+    "architecture",
+    "people",
+    "cities"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:57:16.356Z",
+  "image": {
+    "width": 2400,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRsQAAABXRUJQVlA4ILgAAAAQBQCdASoSABgAPu1ur1IppiQiqAgBMB2JaQAAI2LP7DoquOYFk4nbP4lbLw/bpa5AAP7unwYsV4mvA4ls0R+vDxHaUaZ1qGIL1c4a8KabsXKd9aG8u4QsmQpeKrwwa+SfTGSYyYrLXqwtZKrXsdfFY2uZ6EXRJsi3Rzq1nXxID108kIjHlbZBCWMXFkxmXLrLfT9zThF0JgVtngJiDqEhat8g74LlSHbwqLQEdBcOnc+fOG9rwAAA",
+    "dominant": "#080808"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "24 mm",
+    "aperture": "f/11",
+    "shutter": "1/1250 s",
+    "iso": 800
+  }
+}

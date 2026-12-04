@@ -1,0 +1,43 @@
+{
+  "id": "vietnam-1",
+  "file": "vietnam-1.jpg",
+  "title": {
+    "en": "Motorbike below the cliffs",
+    "pl": "Motocykl pod skałami"
+  },
+  "description": {
+    "en": "A man rides a motorbike away along a narrow concrete road beneath overgrown rocky cliffs, in warm low light.",
+    "pl": "Mężczyzna odjeżdża na motocyklu wąską betonową drogą pod porośniętymi skałami, w ciepłym, niskim świetle."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "vietnam",
+  "year": 2019,
+  "takenAt": "2019-11-05T15:54:56",
+  "color": "color",
+  "tags": [
+    "countryside",
+    "people"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:58:24.902Z",
+  "image": {
+    "width": 2400,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAAAwBQCdASoSABgAPu1qrlCppaQiqAqpMB2JYwC/7BG5F8PO4E4uDcQlo+FClmVZ0CpmkAD+42bzzZZZ1+eG9IVyaJ6iAjANCIUTLWrrLzCRMQE4dnR7sJg93zZYNUMy77rxbwEd8HXYPe/hA6BYxUQNpL7Jru3H4IYPcvsznQHswK8j0E4gvpfZ1PzlRG0DjpjpKGUzTG4AAA==",
+    "dominant": "#a8a8a8"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "40 mm",
+    "aperture": "f/8",
+    "shutter": "1/640 s",
+    "iso": 500
+  }
+}

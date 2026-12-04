@@ -1,0 +1,43 @@
+{
+  "id": "japan-2",
+  "file": "japan-2.jpg",
+  "title": {
+    "en": "Among the orange torii gates",
+    "pl": "Wśród pomarańczowych bram torii"
+  },
+  "description": {
+    "en": "A woman stands on a stone path running through a tunnel of closely set orange torii gates.",
+    "pl": "Kobieta stoi na kamiennej ścieżce biegnącej tunelem z gęsto ustawionych pomarańczowych bram torii."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "japan",
+  "year": 2016,
+  "takenAt": "2016-04-18T08:03:53",
+  "color": "color",
+  "tags": [
+    "architecture",
+    "people"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": true,
+  "print": false,
+  "createdAt": "2026-12-04T20:55:53.051Z",
+  "image": {
+    "width": 2400,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAABQBQCdASoSABgAPu1ep06ppKMiMBgMATAdiWwAuwAPOn/9BIoBIJasmH0sFBEcasx9eQAA/tqmEUCtFMBE3UJizWO2DjmbupiKq62lV3mp4LiXpnV6XsLtiy5nPZSuz9Mn9nT+aTWqt4yl0qL91yozh/hhGnTO7rG4wZ4EePMNt/iG2xZ/oVlI8JaKmWlYIxFbhyzSYQnUAA==",
+    "dominant": "#c83818"
+  },
+  "exif": {
+    "camera": "Apple iPhone 6",
+    "lens": "iPhone 6 back camera 4.15mm f/2.2",
+    "focalLength": "4 mm",
+    "aperture": "f/2.2",
+    "shutter": "1/30 s",
+    "iso": 200
+  }
+}

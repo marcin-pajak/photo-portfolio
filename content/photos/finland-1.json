@@ -1,0 +1,43 @@
+{
+  "id": "finland-1",
+  "file": "finland-1.jpg",
+  "title": {
+    "en": "Rings on the water",
+    "pl": "Kręgi na wodzie"
+  },
+  "description": {
+    "en": "Concentric rings widen on an otherwise calm lake under a pale sky with pink clouds, with reeds in the foreground and boulders to the right.",
+    "pl": "Koncentryczne kręgi rozszerzają się na spokojnym poza tym jeziorze pod bladym niebem z różowymi chmurami, z trzcinami na pierwszym planie i głazami po prawej."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "finland",
+  "year": 2024,
+  "takenAt": "2024-08-12",
+  "color": "color",
+  "tags": [
+    "lake",
+    "sunset"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:54:55.126Z",
+  "image": {
+    "width": 3200,
+    "height": 2000,
+    "lqip": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAACwAwCdASoYAA8ALrV2u12jqampiYC0SxgE6ZQANTD9st2G5vudgAD+563hyd8vMSPt1wslBp+DyvuY446yUAfeBzrMd/VarHyDTL9F66SkISpVeEGfQzhaS9yQy3CValRsRtwA",
+    "dominant": "#181828"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "12 mm",
+    "aperture": "f/8",
+    "shutter": "1/40 s",
+    "iso": 320
+  }
+}

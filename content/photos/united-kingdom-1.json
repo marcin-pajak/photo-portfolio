@@ -1,0 +1,45 @@
+{
+  "id": "united-kingdom-1",
+  "file": "united-kingdom-1.jpg",
+  "title": {
+    "en": "Guards in bearskin hats",
+    "pl": "Gwardziści w futrzanych czapach"
+  },
+  "description": {
+    "en": "Two guards in red tunics and bearskin hats walk along a brick wall while a woman in a dark coat glances back, with fallen leaves on the pavement.",
+    "pl": "Dwóch gwardzistów w czerwonych kurtkach i futrzanych czapach idzie wzdłuż ceglanego muru, a kobieta w ciemnym płaszczu ogląda się za siebie; na chodniku leżą opadłe liście."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "united-kingdom",
+  "year": 2018,
+  "takenAt": "2018-10-13T23:53:18",
+  "color": "color",
+  "tags": [
+    "street",
+    "people",
+    "cities",
+    "autumn"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:58:00.048Z",
+  "image": {
+    "width": 2400,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAACwBACdASoSABgAPu1mq0+ppSOiMBgIATAdiWIAtOgM3EI/IXt27JEL9Tw+fCAAAP5CCsGvBM87RyUyP7kNLrdHxHUilVScH0Jpq6Kq8lo9RAEDdsF0KWOqENdMSLyJLrVB6c2pFZ9LjmX3UILjRnmyLXPoWSUV2PSWr18IYkUuzl7pkUsCDQvQaotSCS5f0TqYn5gsEKh/rdt5UtdMvp8AAAA=",
+    "dominant": "#786858"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "21 mm",
+    "aperture": "f/2.8",
+    "shutter": "1/400 s",
+    "iso": 500
+  }
+}

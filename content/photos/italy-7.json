@@ -1,0 +1,42 @@
+{
+  "id": "italy-7",
+  "file": "italy-7.jpg",
+  "title": {
+    "en": "Rusted wheel in the ruins",
+    "pl": "Zardzewiałe koło w ruinach"
+  },
+  "description": {
+    "en": "A rusted iron wheel and moss-covered stone walls of an abandoned building overgrown with ferns and vines, lit from an opening above.",
+    "pl": "Zardzewiałe żelazne koło i omszałe kamienne mury opuszczonego budynku, zarośnięte paprociami i pnączami, oświetlone przez otwór u góry."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "italy",
+  "year": 2023,
+  "takenAt": "2023-05-27T07:04:27",
+  "color": "color",
+  "tags": [
+    "forest"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:55:41.634Z",
+  "image": {
+    "width": 3200,
+    "height": 2400,
+    "lqip": "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAAAQBQCdASoYABIAPu1ur1IppiQiqAgBMB2JQBibAgruAeNBE+NgDLnKz5Ig46qf4T2AAP6alB7gno60oJathgg4k5Da2War0mOh8fTk5Pm919VebewteudRNw5P3USQPdEhlqIpgyJEKn+TQn5l4n30XmITkhxgPh2E+1S4R+1wcxpo2RiABHzXBByk870SDNRbr5SNNaUif3BZxY1TfZjwAAA=",
+    "dominant": "#181808"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "17 mm",
+    "aperture": "f/2.8",
+    "shutter": "1.6 s",
+    "iso": 200
+  }
+}

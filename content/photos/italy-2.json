@@ -1,0 +1,44 @@
+{
+  "id": "italy-2",
+  "file": "italy-2.jpg",
+  "title": {
+    "en": "Cross between the cypresses",
+    "pl": "Krzyż między cyprysami"
+  },
+  "description": {
+    "en": "Silhouettes of tall cypresses and a roadside cross against an orange sky, with the sun low between the trunks.",
+    "pl": "Sylwetki wysokich cyprysów i przydrożnego krzyża na tle pomarańczowego nieba, ze słońcem nisko między pniami."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "italy",
+  "year": 2023,
+  "takenAt": "2023-05-09T06:13:41",
+  "color": "color",
+  "tags": [
+    "countryside",
+    "sunrise",
+    "minimal"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:55:31.093Z",
+  "image": {
+    "width": 3200,
+    "height": 2400,
+    "lqip": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAAAQBQCdASoYABIAPu1ur1IppiQiqAgBMB2JYgCdMuu9+gAAaECAxK2nRSOvoG9aOz+AAPpM/EUId90Wto49U9mNZUDUTq9+4XChXkd+Jpn6oM0JhZywxxz7nDdOjzAh3ytnbHlF9NifnibKhKjArA5IL5MiP5cHxlJewvR8wXKYZmS4x99PER1KJuB79GEpCBB7+Mh4DYJzo5esb/U21zrMtCFmu7WAAAA=",
+    "dominant": "#080808"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "28 mm",
+    "aperture": "f/11",
+    "shutter": "1/60 s",
+    "iso": 200
+  }
+}

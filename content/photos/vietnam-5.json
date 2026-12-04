@@ -1,0 +1,45 @@
+{
+  "id": "vietnam-5",
+  "file": "vietnam-5.jpg",
+  "title": {
+    "en": "Buffalo on misty terraces",
+    "pl": "Bawoły na zamglonych tarasach"
+  },
+  "description": {
+    "en": "Water buffalo graze and rest on a grassy bank in front of terraced slopes fading into fog.",
+    "pl": "Bawoły wodne pasą się i odpoczywają na trawiastej skarpie przed tarasowymi zboczami niknącymi we mgle."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "vietnam",
+  "year": 2019,
+  "takenAt": "2019-11-10T11:25:39",
+  "color": "bw",
+  "tags": [
+    "countryside",
+    "fog",
+    "animals",
+    "rice-terraces"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:58:34.573Z",
+  "image": {
+    "width": 3200,
+    "height": 1800,
+    "lqip": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAADwAwCdASoYAA0APu1mqk2ppaQiMAgBMB2JaQAAW9aWgB/m6DWlMQwAAP7ThJ0WWDXwGvYrUG0nweidRj++IZyOMxoesjrXYb/r+1fUsTUdU80kaxtt8N1H5rlEQxX5Rw8wdprujDyW0GAA",
+    "dominant": "#d8d8d8"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "32 mm",
+    "aperture": "f/5.6",
+    "shutter": "1/250 s",
+    "iso": 640
+  }
+}

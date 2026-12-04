@@ -1,0 +1,43 @@
+{
+  "id": "united-states-5",
+  "file": "united-states-5.jpg",
+  "title": {
+    "en": "Pier boards and the pyramid",
+    "pl": "Deski molo i piramida"
+  },
+  "description": {
+    "en": "Seen from the level of weathered pier boards, rows of lamp posts lead towards the Transamerica Pyramid under a clear sky.",
+    "pl": "Z poziomu spękanych desek molo rzędy latarni prowadzą wzrok ku wieżowcowi Transamerica Pyramid pod czystym niebem."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "united-states",
+  "year": 2017,
+  "takenAt": "2017-06-04T23:58:10",
+  "color": "color",
+  "tags": [
+    "cities",
+    "architecture"
+  ],
+  "favorite": false,
+  "published": true,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:58:13.330Z",
+  "image": {
+    "width": 2400,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAADwBACdASoSABgAPu1qrVCppaQiqAqpMB2JYwCxH1XvQAxI+nn+OuiXUNkmXBEBFAAA/sP9rbuv0EYwqpdQN3dPrk4a2S8xYtAIWJnCUe2nIQZKUbXw1AEH6FMNCZbCO75LJo40CAiY4xrrKoM1VtdGtjIWABBPC5t5A4/kSIq7/8gvE3sjhVEXXJ0yRLFGuA9DFdOr1detV4ugpRVqYbJR+hcdCYbuQmgAAA==",
+    "dominant": "#b8d8f8"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "23 mm",
+    "aperture": "f/10",
+    "shutter": "1/2500 s",
+    "iso": 1600
+  }
+}
