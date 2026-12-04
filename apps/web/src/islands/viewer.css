@@ -140,7 +140,15 @@
   transition:
     background-color var(--duration-fast),
     opacity var(--duration-fast),
-    scale var(--duration-fast);
+    width var(--duration-fast),
+    height var(--duration-fast),
+    margin var(--duration-fast);
+}
+.viewer__nav svg,
+.viewer__close svg {
+  transition:
+    width var(--duration-fast),
+    height var(--duration-fast);
 }
 .viewer__nav::before,
 .viewer__close::before {
@@ -154,7 +162,20 @@
 .viewer__nav:hover:not(:disabled),
 .viewer__close:hover {
   --edge: var(--color-text-primary);
-  scale: 1.06;
+  /*
+   * The button grows, as a real change of size rather than a scale: scaling a
+   * clipped button makes browsers stretch its picture instead of redrawing
+   * it, and the icon goes soft. The negative margin keeps it centred on the
+   * same spot, and whole pixels keep its edges crisp.
+   */
+  width: 3.25rem;
+  height: 3.25rem;
+  margin: -0.125rem;
+}
+.viewer__nav:hover:not(:disabled) svg,
+.viewer__close:hover svg {
+  width: 22px;
+  height: 22px;
 }
 /* The clip would cut off an outline, so focus thickens and colours the edge. */
 .viewer__nav:focus-visible,
@@ -216,8 +237,8 @@
 }
 .viewer__nav {
   position: absolute;
-  top: 50%;
-  translate: 0 -50%;
+  /* Centred by position, not by a transform: a shifted layer can land between pixels and blur. */
+  top: calc(50% - 1.5rem);
 }
 .viewer__nav--prev {
   left: clamp(0.5rem, 1.5vw, 1.25rem);
@@ -261,6 +282,29 @@
   box-shadow: none;
 }
 
+/*
+ * Full screen is for the photograph: its buttons fade out until they are
+ * looked for. `data-controls` is set while they should show (see
+ * lib/quiet-controls.ts). Without JavaScript there is no full screen at all,
+ * so nothing here can strand a visitor.
+ */
+.viewer[data-full] .viewer__nav {
+  transition:
+    opacity 240ms ease,
+    background-color var(--duration-fast),
+    width var(--duration-fast),
+    height var(--duration-fast),
+    margin var(--duration-fast);
+}
+.viewer[data-full]:not([data-controls]) .viewer__nav {
+  opacity: 0;
+  /* A tap or click where a button was reaches the photo instead. */
+  pointer-events: none;
+}
+/* The pointer rests too, until it moves. */
+.viewer[data-full]:not([data-controls]) .viewer__slide {
+  cursor: none;
+}
 /* ── Sidebar ────────────────────────────────────────────────────────── */
 
 .viewer__side {

@@ -74,6 +74,11 @@ details and gives the photo the whole screen on a dark ground. It is a layout ch
 that works everywhere (iPhones have no full-screen mode for web pages); where the
 browser does offer one, it is switched on too. Escape leaves full screen first and
 closes the dialog on the next press.
+In full screen the buttons fade out so only the photograph is left. They show for a
+moment on entering, come back when the mouse moves (and stay while it rests on one)
+or when Tab is pressed (and stay while the keyboard is on them), and go at once when
+an arrow key turns the page. The mouse pointer hides with them. Faded buttons remain
+for assistive technology; a tap where one was reaches the photo instead (`lib/quiet-controls.ts`).
 The photo's own page has the same full-screen view (a small script and a native
 dialog; that page uses no framework code). Its arrows, the arrow keys and a swipe load
 the neighbouring photo's page with `#full` in the address, so full screen carries over
