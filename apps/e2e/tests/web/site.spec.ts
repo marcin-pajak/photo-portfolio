@@ -422,6 +422,29 @@ test.describe('pages', () => {
     expect(await (await page.request.get('/en/photos/?show=all')).text()).not.toContain(`/photos/${id}/`);
   });
 
+  test('photographs do not offer the browser menu or dragging; everything else does', async ({page}) => {
+    // What a right click or a drag does by default, on the element at a selector.
+    const allowed = (selector: string, type: 'contextmenu' | 'dragstart') =>
+      page.locator(selector).first().evaluate((el, t) => el.dispatchEvent(new MouseEvent(t, {bubbles: true, cancelable: true})), type);
+    await page.goto(`/en/photos/${photos[0]!.id}/`);
+    expect(await allowed('.photo-view__image img', 'contextmenu')).toBe(false);
+    expect(await allowed('.photo-view__image img', 'dragstart')).toBe(false);
+    expect(await allowed('.photo-view__info h1', 'contextmenu')).toBe(true); // text keeps its menu (copy, look up)
+    expect(await allowed('nav.pager a', 'contextmenu')).toBe(true);
+    await page.goto('/en/photos/');
+    await expect(page.locator('.masonry[data-ready]')).toBeVisible();
+    expect(await allowed('.masonry__link img', 'contextmenu')).toBe(false);
+    // The link around a tile still opens in a new tab with a modified click (covered in the dialog tests),
+    // and a menu asked for from the keyboard arrives on the link itself, which is left alone.
+    expect(await allowed('.masonry__link', 'contextmenu')).toBe(true);
+    await page.locator('.masonry__link').first().click();
+    await expect(page.locator('dialog.is-settled')).toBeVisible();
+    expect(await allowed('dialog .viewer__pic img', 'contextmenu')).toBe(false);
+    await page.goto('/en/');
+    expect(await allowed('.hero__canvas', 'contextmenu')).toBe(false);
+    expect(await allowed('.hero__links a', 'contextmenu')).toBe(true);
+  });
+
   test('unknown URLs get the 404 page', async ({page}) => {
     const res = await page.goto('/en/nope/');
     expect(res?.status()).toBe(404);
