@@ -10,6 +10,7 @@
     "admin": "pnpm --filter @portfolio/admin dev",
     "images": "pnpm --filter @portfolio/content images",
     "gallery:import": "pnpm --filter @portfolio/admin import-gallery",
+    "gallery:prefill": "pnpm --filter @portfolio/admin prefill-gallery",
     "build": "pnpm images && pnpm --filter @portfolio/web build",
     "preview": "pnpm --filter @portfolio/web preview",
     "typecheck": "pnpm -r typecheck",

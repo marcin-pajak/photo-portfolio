@@ -36,7 +36,7 @@ pnpm check    # types, unit and API tests, production build, browser and accessi
 - After editing `packages/theme/src/portfolio.ts`, run `pnpm --filter @portfolio/theme build` and commit the generated files.
 - Renditions in `apps/web/public/media` are build products (`pnpm images`); never commit them.
 - The back panel writes to `content/`. Tests must use a temporary content directory, never the real one.
-- To bring a folder of photos in as a gallery, use `pnpm gallery:import <folder>` (Claude Code: the `import-gallery` skill). It is the same code as the back panel's Upload screen; do not write import scripts by hand.
+- To bring a folder of photos in as a gallery, use `pnpm gallery:import <folder>` (Claude Code: the `import-gallery` skill). It is the same code as the back panel's Upload screen; do not write import scripts by hand. Suggested titles, descriptions and tags go in with `pnpm gallery:prefill`, not by editing the JSON files.
 - Open findings and known gaps live in `docs/decisions.md`; update it when one is fixed.
 
 <!-- ASTRYX:START -->
