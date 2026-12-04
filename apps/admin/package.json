@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "tsx server/index.ts",
     "dev:test": "tsx scripts/dev-test.ts",
+    "import-gallery": "tsx scripts/import-gallery.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
