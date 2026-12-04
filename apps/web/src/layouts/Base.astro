@@ -85,17 +85,17 @@ const isCurrent = (path: string) => pathname.startsWith(href(lang, path));
       if (Math.random() < 0.5) document.documentElement.dataset.pebble = 'a';
     </script>
     {/*
-      A deterrent, not a lock: on a photograph the browser's menu (with "Save
-      image") and dragging the picture out are switched off. Anyone determined
-      can still take a screenshot or find the file, and the site only ever
-      serves web-sized copies, never the originals. Links around a photograph
-      keep working with Ctrl/Cmd-click and the keyboard's menu key.
+      A deterrent, not a lock: on a photograph shown large (its own page, the
+      dialog, full screen) the browser's menu with "Save image" and dragging
+      the picture out are switched off. Anyone determined can still take a
+      screenshot or find the file, and the site only ever serves web-sized
+      copies, never the originals. Thumbnails in grids are links and keep
+      their menu ("Open in new tab").
     */}
     <script is:inline>
       for (const type of ['contextmenu', 'dragstart']) {
         document.addEventListener(type, (e) => {
-          const el = e.target instanceof Element ? e.target : null;
-          if (el && (el.closest('.pic') || (el.closest('.hero') && !el.closest('a, button')))) e.preventDefault();
+          if (e.target instanceof Element && e.target.closest('.viewer__pic, .photo-view__image .pic')) e.preventDefault();
         });
       }
     </script>

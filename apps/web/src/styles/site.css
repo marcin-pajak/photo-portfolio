@@ -721,7 +721,10 @@ main {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  /* With the script in the layout: no "Save image" sheet on a long press (iPhone), no dragging the picture out. */
+}
+/* A photograph shown large: with the script in the layout, no "Save image" sheet on a long press (iPhone) and no dragging the picture out. */
+.viewer__pic img,
+.photo-view__image .pic img {
   -webkit-touch-callout: none;
   -webkit-user-drag: none;
   user-select: none;
