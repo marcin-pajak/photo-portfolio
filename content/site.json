@@ -4,7 +4,7 @@
     "en": "Landscape and travel photography",
     "pl": "Fotografia krajobrazowa i podróżnicza"
   },
-  "url": "http://localhost:4321",
+  "url": "https://marcin-pajak.pl",
   "home": {
     "photo": "lighthouse-kea",
     "quote": {
@@ -25,7 +25,7 @@
     }
   },
   "contact": {
-    "email": "hello@example.com",
+    "email": "kontakt@marcin-pajak.pl",
     "instagram": "@slidek21",
     "fivehundredpx": "https://500px.com/p/slidek21"
   }

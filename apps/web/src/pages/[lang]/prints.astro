@@ -12,7 +12,8 @@ import {href, langPaths, ui} from '../../i18n/ui';
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
 const t = ui(lang);
-const {cards, taxonomy} = content();
+const {cards, taxonomy, site} = content();
+const hasContact = !!(site.contact.email || site.contact.instagram || site.contact.fivehundredpx);
 const prints = cards.filter((p) => p.print);
 ---
 
@@ -29,6 +30,8 @@ const prints = cards.filter((p) => p.print);
       ) : (
         <div class="prose">
           <p>{t.prints.body}</p>
+          {/* "Contact me directly": the contact details are on the About page. */}
+          {hasContact && <p><a class="arrow-link" href={`${href(lang, '/about/')}#contact-heading`}>{t.about.contact}</a></p>}
           <p><a class="arrow-link" href={href(lang, '/photos/')}>{t.home.viewPhotos}</a></p>
         </div>
       )
