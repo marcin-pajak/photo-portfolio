@@ -410,6 +410,18 @@ test.describe('pages', () => {
     }
   });
 
+  test('a hidden About photo shows on About only: no page of its own, not in Photos or the sitemap', async ({page}) => {
+    const id: string | undefined = site.about?.photo;
+    test.skip(!id || photos.some((p) => p.id === id), 'the About photo is a published one');
+    await page.goto('/en/about/');
+    const img = page.locator('.about__photo.organic img');
+    await expect(img).toBeVisible();
+    await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
+    expect((await page.request.get(`/en/photos/${id}/`)).status()).toBe(404);
+    expect(await (await page.request.get('/sitemap-0.xml')).text()).not.toContain(`/photos/${id}/`);
+    expect(await (await page.request.get('/en/photos/?show=all')).text()).not.toContain(`/photos/${id}/`);
+  });
+
   test('unknown URLs get the 404 page', async ({page}) => {
     const res = await page.goto('/en/nope/');
     expect(res?.status()).toBe(404);

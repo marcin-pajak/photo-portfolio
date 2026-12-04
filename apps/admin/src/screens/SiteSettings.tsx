@@ -98,7 +98,13 @@ export function SiteSettings() {
       <Card padding={6}>
         <VStack gap={4}>
           <GroupTitle title="About page" hint="Blank lines separate paragraphs." />
-          <PhotoList label="About photo" photos={published} value={draft.about.photo ? [draft.about.photo] : []} onChange={(ids) => setAbout({photo: ids[0]})} />
+          <PhotoList
+            label="About photo"
+            hint="A hidden photo can be used: it then shows on the About page only, not in Photos. Handy for a portrait."
+            photos={photos.data ?? []}
+            value={draft.about.photo ? [draft.about.photo] : []}
+            onChange={(ids) => setAbout({photo: ids[0]})}
+          />
           <LocalizedField label="Heading" path="about.heading" value={draft.about.heading} onChange={(heading) => setAbout({heading})} errors={errors} />
           <LocalizedField label="Text" path="about.body" value={draft.about.body} onChange={(body) => setAbout({body})} errors={errors} multiline rows={8} />
         </VStack>

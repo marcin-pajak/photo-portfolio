@@ -3,14 +3,17 @@ import {localize, type Lang} from '@portfolio/content/client';
 import Base from '../../layouts/Base.astro';
 import Picture from '../../components/Picture.astro';
 import OrganicRule from '../../components/OrganicRule.astro';
+import {getPhoto} from '@portfolio/content/repo';
 import {content} from '../../lib/content';
 import {langPaths, ui} from '../../i18n/ui';
 
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
 const t = ui(lang);
-const {site, byId} = content();
-const photo = site.about.photo ? byId.get(site.about.photo) : undefined;
+const {site} = content();
+// The About photo may be a hidden one: a portrait belongs here, not in the archive.
+// Hidden, it has no page of its own and is in no list; this page is its only place.
+const photo = site.about.photo ? getPhoto(site.about.photo) : undefined;
 const heading = localize(site.about.heading, lang) || t.about.title;
 const paragraphs = localize(site.about.body, lang).split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
 // Accepts "@handle", "handle" or a full profile link.
