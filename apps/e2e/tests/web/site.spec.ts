@@ -16,13 +16,18 @@ test.describe('home', () => {
 
   test('home: the pointer is a pebble over the photo while the photo reacts to it, and a hand over links', async ({page}) => {
     await page.goto('/en/');
-    const hero = page.locator('.hero');
-    const cursor = () => hero.evaluate((el) => getComputedStyle(el).cursor);
+    // Each state is set and read in one step in the page, so the effect's own
+    // start-up (which sets the same mark whenever it is ready) cannot slip in between.
+    const cursorWhen = (ready: boolean) =>
+      page.evaluate((on) => {
+        const canvas = document.querySelector('.hero__canvas')!;
+        if (on) canvas.setAttribute('data-ready', 'true');
+        else canvas.removeAttribute('data-ready');
+        return getComputedStyle(document.querySelector('.hero')!).cursor;
+      }, ready);
     // Before the effect is running (or where it never runs) the pointer is the ordinary one.
-    await page.locator('.hero__canvas').evaluate((el) => el.removeAttribute('data-ready'));
-    expect(await cursor()).toBe('auto');
-    await page.locator('.hero__canvas').evaluate((el) => el.setAttribute('data-ready', 'true'));
-    expect(await cursor()).toMatch(/^url\("data:image\/svg\+xml.*"\) 12 12, auto$/);
+    expect(await cursorWhen(false)).toBe('auto');
+    expect(await cursorWhen(true)).toMatch(/^url\("data:image\/svg\+xml.*"\) 12 12, auto$/);
     for (const link of await page.locator('.hero a').all()) expect(await link.evaluate((el) => getComputedStyle(el).cursor)).toBe('pointer');
     // The header above the photo is not part of it.
     expect(await page.getByRole('navigation', {name: 'Main'}).getByRole('link', {name: 'About'}).evaluate((el) => getComputedStyle(el).cursor)).toBe('pointer');
@@ -230,6 +235,22 @@ test.describe('pages', () => {
     await expect(page.locator('.photo-view img')).toHaveAttribute('alt', p.title.en);
     await expect(page.locator('.chip').first()).toBeVisible();
     await expect(page.locator('.credit')).toHaveCount(p.credit?.author ? 1 : 0);
+  });
+
+  test('a favourite says so on its page and links to the Favourites view; other photos do not', async ({page}) => {
+    const favourite = photos.find((p) => p.favorite);
+    const other = photos.find((p) => !p.favorite);
+    test.skip(!favourite || !other, 'needs a favourite and a photo that is not one');
+    await page.goto(`/en/photos/${favourite!.id}/`);
+    const note = page.locator('.favourite-note');
+    await expect(note).toHaveText('A favourite');
+    await note.getByRole('link').click();
+    await expect(page).toHaveURL(/\/en\/photos\/$/);
+    await expect(page.getByRole('radio', {name: /^Favourites/})).toBeChecked();
+    await page.goto(`/pl/photos/${favourite!.id}/`);
+    await expect(page.locator('.favourite-note')).toHaveText('Ulubione');
+    await page.goto(`/en/photos/${other!.id}/`);
+    await expect(page.locator('.favourite-note')).toHaveCount(0);
   });
 
   test('a photo page can show its photo full screen, from the button or the photo itself', async ({page}) => {
