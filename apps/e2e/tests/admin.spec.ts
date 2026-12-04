@@ -203,6 +203,53 @@ test('arranges the photos of a gallery by hand, and goes back to the sort order'
   await expect.poll(() => readJson('galleries', `${slug}.json`).pinned).toEqual([]);
 });
 
+test('reviews a hidden gallery photo by photo, then publishes everything at once', async ({request}) => {
+  // A set that was brought in but not confirmed: two hidden photos in a hidden gallery.
+  const sample = await (await request.get(`${ADMIN}/media/morskie-oko/1280.jpg`)).body();
+  const ids: string[] = [];
+  for (const name of [`Review a ${run}.jpg`, `Review b ${run}.jpg`]) {
+    const res = await request.post(`${ADMIN}/api/photos`, {multipart: {file: {name, mimeType: 'image/jpeg', buffer: sample}}});
+    expect(res.status()).toBe(201);
+    ids.push((await res.json()).id);
+  }
+  const slug = `review-${run}`;
+  expect((await request.post(`${ADMIN}/api/galleries`, {data: {slug, title: {en: `Review ${run}`}, include: ids, sort: 'title', published: false}})).status()).toBe(201);
+
+  await page.goto(`/#/galleries/${slug}`);
+  await expect(page.getByText('Hidden gallery')).toBeVisible();
+  // Hidden photos are part of the gallery here, faded.
+  await expect(page.getByRole('list', {name: 'Gallery preview'}).getByRole('listitem')).toHaveCount(2);
+  await page.getByRole('button', {name: 'Review photos'}).click();
+  await expect(page).toHaveURL(new RegExp(`#/galleries/${slug}/review/${ids[0]}$`));
+  await expect(page.getByText('photo 1 of 2')).toBeVisible();
+  await expect(page.getByRole('list', {name: 'Photos in this gallery'}).getByRole('listitem')).toHaveCount(2);
+
+  // First photo: a title, then the keyboard shortcut.
+  await page.getByRole('textbox', {name: 'Title (English)'}).fill(`First light ${run}`);
+  await page.getByRole('textbox', {name: 'Title (English)'}).press('ControlOrMeta+Enter');
+  await expect(page).toHaveURL(new RegExp(`/review/${ids[1]}$`));
+  await expect(page.getByText('photo 2 of 2')).toBeVisible();
+  expect(readJson('photos', `${ids[0]}.json`)).toMatchObject({title: {en: `First light ${run}`}, published: false});
+
+  // Back and forth without saving, then the last photo ends in the gallery.
+  await page.getByRole('button', {name: 'Previous'}).click();
+  await expect(page.getByText('photo 1 of 2')).toBeVisible();
+  await page.getByRole('button', {name: 'Skip'}).click();
+  await expect(page.getByText('photo 2 of 2')).toBeVisible();
+  await page.getByRole('textbox', {name: 'Title (English)'}).fill(`Second light ${run}`);
+  await page.getByRole('button', {name: 'Save and finish'}).click();
+  await expect(page).toHaveURL(new RegExp(`#/galleries/${slug}$`));
+
+  await page.getByRole('button', {name: 'Publish gallery and 2 hidden photos'}).click();
+  const dialog = page.getByRole('alertdialog');
+  await expect(dialog).toContainText('2 hidden photos go live, and so does the gallery');
+  await dialog.getByRole('button', {name: 'Publish'}).click();
+  await expect(toast(/Published 2 photos/)).toBeVisible();
+  await expect(page.getByText('Hidden gallery')).toHaveCount(0);
+  expect(readJson('galleries', `${slug}.json`).published).toBe(true);
+  for (const id of ids) expect(readJson('photos', `${id}.json`).published).toBe(true);
+});
+
 test('edits a category label', async () => {
   await page.goto('/#/categories');
   await page.getByRole('radio', {name: /^Countries/}).click();
