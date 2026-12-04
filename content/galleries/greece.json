@@ -1,0 +1,26 @@
+{
+  "slug": "greece",
+  "title": {
+    "en": "Greece"
+  },
+  "description": {
+    "en": ""
+  },
+  "filter": {
+    "types": [],
+    "countries": [],
+    "tags": [],
+    "years": [],
+    "color": null,
+    "favorites": false
+  },
+  "include": [
+    "greece-1",
+    "stoa-of-attalos"
+  ],
+  "exclude": [],
+  "sort": "newest",
+  "pinned": [],
+  "order": 9,
+  "published": false
+}

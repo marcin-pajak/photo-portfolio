@@ -1,0 +1,30 @@
+{
+  "slug": "bali",
+  "title": {
+    "en": "Bali"
+  },
+  "description": {
+    "en": ""
+  },
+  "filter": {
+    "types": [],
+    "countries": [],
+    "tags": [],
+    "years": [],
+    "color": null,
+    "favorites": false
+  },
+  "include": [
+    "bali-1",
+    "bali-2",
+    "bali-3",
+    "bali-4",
+    "the-temple-gate",
+    "village-path"
+  ],
+  "exclude": [],
+  "sort": "newest",
+  "pinned": [],
+  "order": 6,
+  "published": false
+}

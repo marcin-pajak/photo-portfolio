@@ -1,0 +1,43 @@
+{
+  "id": "morocco-3",
+  "file": "morocco-3.jpg",
+  "title": {
+    "en": "Warm light under arches",
+    "pl": "Ciepłe światło pod łukami"
+  },
+  "description": {
+    "en": "A person in a hood stands by a column inside an old arcaded room, where warm orange light falls into deep shadow.",
+    "pl": "Postać w kapturze stoi przy kolumnie w starym wnętrzu z arkadami, gdzie ciepłe, pomarańczowe światło wpada w głęboki cień."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "morocco",
+  "year": 2018,
+  "takenAt": "2018-02-23T11:50:27",
+  "color": "color",
+  "tags": [
+    "architecture",
+    "people"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:56:01.780Z",
+  "image": {
+    "width": 2400,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAADQAwCdASoSABgAPu1kqk2ppaQiMAgBMB2JYwDE+SADA18js5c14oAA/vC92vF988vs9PiXuM+11y9FCNzoe9SYr8M0w852ANPbocZdpEP8LT15cvN51ko6KOgnC/lEEFXtXRgA",
+    "dominant": "#081818"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "12 mm",
+    "aperture": "f/2.8",
+    "shutter": "1/25 s",
+    "iso": 640
+  }
+}

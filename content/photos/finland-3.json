@@ -1,0 +1,41 @@
+{
+  "id": "finland-3",
+  "file": "finland-3.jpg",
+  "title": {
+    "en": "Boulders and reeds at dusk",
+    "pl": "Głazy i trzciny o zmierzchu"
+  },
+  "description": {
+    "en": "Gentle ripples cross a lake with thin reeds in the foreground and two boulders to the right, under pink and violet clouds.",
+    "pl": "Łagodne zmarszczki przebiegają po jeziorze z cienkimi trzcinami na pierwszym planie i dwoma głazami po prawej, pod różowo-fioletowymi chmurami."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "finland",
+  "color": "color",
+  "tags": [
+    "lake",
+    "sunset"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:54:57.401Z",
+  "image": {
+    "width": 3200,
+    "height": 2000,
+    "lqip": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAADQAwCdASoYAA8APu1iqU2ppaOiMAgBMB2JYwCdIMgDAoq2sJmF4oAA/t/4gqIT2/pKe32/1Y2h0O0zcFa80yIiNpqNEtGLd5EM6ha9IocwFAl1cPcSQXsAJ71ETuR9iLn4AA==",
+    "dominant": "#282838"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "12 mm",
+    "aperture": "f/7.1",
+    "shutter": "1/40 s",
+    "iso": 320
+  }
+}

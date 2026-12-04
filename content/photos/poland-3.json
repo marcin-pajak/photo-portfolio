@@ -1,0 +1,34 @@
+{
+  "id": "poland-3",
+  "file": "poland-3.jpg",
+  "title": {
+    "en": "River bend below the cliffs",
+    "pl": "Zakole rzeki pod skałami"
+  },
+  "description": {
+    "en": "A river curves past pale limestone cliffs on a wooded hill, with thin mist over the valley and warm light on the clouds.",
+    "pl": "Rzeka zakręca u stóp jasnych wapiennych skał na zalesionym wzgórzu, nad doliną unosi się lekka mgła, a chmury rozjaśnia ciepłe światło."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "poland",
+  "color": "color",
+  "tags": [
+    "forest",
+    "fog",
+    "river"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:57:05.427Z",
+  "image": {
+    "width": 3200,
+    "height": 1940,
+    "lqip": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAABQBACdASoYAA8APu1iqU2ppaOiMAgBMB2JZQCdAywBtclpQZTLz4JAClu4APx5Kn1KymCz/1je78KMl0opX3ZdgAX2jvwAfwIpf3qgJOHjRJOxBpwbtU8MPLQOa+D5EnLDgOrnEGXdDxdpW7pBmEhCb9NgfIG/EyKAAA==",
+    "dominant": "#080808"
+  }
+}

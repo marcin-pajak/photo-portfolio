@@ -1,0 +1,44 @@
+{
+  "id": "portugal-8",
+  "file": "portugal-8.jpg",
+  "title": {
+    "en": "Crowd by the tall windows",
+    "pl": "Tłum przy wysokich oknach"
+  },
+  "description": {
+    "en": "Visitors crowd behind a carved wooden balustrade, silhouetted against tall windows, many holding up their phones.",
+    "pl": "Zwiedzający tłoczą się za rzeźbioną drewnianą balustradą na tle wysokich okien, wielu z uniesionymi telefonami."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "portugal",
+  "year": 2018,
+  "takenAt": "2018-11-10T21:34:09",
+  "color": "bw",
+  "tags": [
+    "architecture",
+    "people",
+    "cities"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:57:29.868Z",
+  "image": {
+    "width": 3200,
+    "height": 2470,
+    "lqip": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAABwBACdASoYABIAPu1osFAppaSiqAqpMB2JaQAALap1189Tnh5BL1sZ7xtNsAD+7SAIJzNFGEgSMN3ma3GRIhUnuADe/INJlxr1o45sTCcnK0O1NjNZH68AkPZ8qIXVwQMCHo5EE7YWY237AA4ZWcIMqYEW+qYz4OXxAsEOayXl/Yiw8Ni4VX8u6PnQGckMiPDNsQZgAAA=",
+    "dominant": "#080808"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "40 mm",
+    "aperture": "f/5",
+    "shutter": "1/125 s",
+    "iso": 1250
+  }
+}

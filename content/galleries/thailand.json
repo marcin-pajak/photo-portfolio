@@ -1,0 +1,29 @@
+{
+  "slug": "thailand",
+  "title": {
+    "en": "Thailand"
+  },
+  "description": {
+    "en": ""
+  },
+  "filter": {
+    "types": [],
+    "countries": [],
+    "tags": [],
+    "years": [],
+    "color": null,
+    "favorites": false
+  },
+  "include": [
+    "thailand-1",
+    "thailand-2",
+    "thailand-3",
+    "thailand-4",
+    "thailand-5"
+  ],
+  "exclude": [],
+  "sort": "newest",
+  "pinned": [],
+  "order": 18,
+  "published": false
+}

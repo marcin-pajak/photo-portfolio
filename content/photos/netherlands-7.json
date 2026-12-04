@@ -1,0 +1,45 @@
+{
+  "id": "netherlands-7",
+  "file": "netherlands-7.jpg",
+  "title": {
+    "en": "Morning light on the canal",
+    "pl": "Poranne światło na kanale"
+  },
+  "description": {
+    "en": "The sun shines low between trees at a canal bend while a small boat leaves ripples on the water in front of tall brick houses.",
+    "pl": "Słońce świeci nisko między drzewami na zakolu kanału, a mała łódka zostawia zmarszczki na wodzie przed wysokimi ceglanymi kamienicami."
+  },
+  "types": [
+    "landscape",
+    "travel"
+  ],
+  "country": "netherlands",
+  "year": 2024,
+  "takenAt": "2024-10-04T08:33:33",
+  "color": "color",
+  "tags": [
+    "cities",
+    "architecture",
+    "sunrise"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:56:30.959Z",
+  "image": {
+    "width": 3200,
+    "height": 2134,
+    "lqip": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAADwAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JQBOgAwv8aVjf9EsNbHJgAP3Ddy0aGb7Nh/90+N/pwz+G1j/AYmJBOK7wJgC3QVLAXvm6nACWVhnjtZL5FGIg3+W8SWvxJ/iC6wZrS/PuwxLMHCDzm27xDvlzBACtj+Kk8mvzfNfLs6HRY9meIKO7AkFAG1m66OAAAA==",
+    "dominant": "#080808"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS R5",
+    "lens": "RF14-35mm F4 L IS USM",
+    "focalLength": "14 mm",
+    "aperture": "f/16",
+    "shutter": "1/13 s",
+    "iso": 100
+  }
+}

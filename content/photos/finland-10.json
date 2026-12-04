@@ -1,0 +1,43 @@
+{
+  "id": "finland-10",
+  "file": "finland-10.jpg",
+  "title": {
+    "en": "Headlamp on the jetty",
+    "pl": "Czołówka na pomoście"
+  },
+  "description": {
+    "en": "A person wearing a headlamp stands at the end of a wooden jetty facing a lake where green aurora and the lights of the far shore are reflected.",
+    "pl": "Człowiek z czołówką stoi na końcu drewnianego pomostu, zwrócony ku jezioru, w którym odbijają się zielona zorza i światła drugiego brzegu."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "finland",
+  "color": "color",
+  "tags": [
+    "northern-lights",
+    "night",
+    "lake",
+    "people"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:55:06.017Z",
+  "image": {
+    "width": 3200,
+    "height": 2000,
+    "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAAAQBACdASoYAA8APu1iqk4ppaQiMAgBMB2JYwCxC8ACs446BR72fnm1VAD+eRuwG/iI90/dggLCf2/rvxcMQdIIyKu8iCc3zVvVzQI1VBAizfuTQJyhd+tjVr3l3MfP72IioFoJaLYBFrIFwAA=",
+    "dominant": "#080808"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "12 mm",
+    "aperture": "f/2.8",
+    "shutter": "5 s",
+    "iso": 800
+  }
+}

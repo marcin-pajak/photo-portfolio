@@ -1,0 +1,45 @@
+{
+  "id": "morocco-10",
+  "file": "morocco-10.jpg",
+  "title": {
+    "en": "Boats below the stone tower",
+    "pl": "Łodzie pod kamienną basztą"
+  },
+  "description": {
+    "en": "People work around wooden boats pulled ashore in front of a stone tower, with gulls overhead and bright backlight.",
+    "pl": "Ludzie krzątają się przy drewnianych łodziach wyciągniętych na brzeg przed kamienną basztą, nad nimi mewy, a wszystko w ostrym świetle pod słońce."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "morocco",
+  "year": 2018,
+  "takenAt": "2018-02-24T16:37:55",
+  "color": "bw",
+  "tags": [
+    "harbour",
+    "people",
+    "architecture",
+    "coast"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:56:15.604Z",
+  "image": {
+    "width": 2400,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAAAwBQCdASoSABgAPuVio02pJaMiMAwBIByJaQAAW+1ps1fTWojaKe9JFdbp4TtE/H5cAAD+83JDq8/2lMlv5INuYcQC+rfPGqeBs2bgL2AbEqlw9FiYkfj8wXpt/gVNiQEWbOga/O2O9tIiONGdTkUygOT8gXmB5yNBad6PFJCvqc7wVIpPfcR8OJUOpSN7+hfGfmWXyjP6a1iQsDHxocpdAAA=",
+    "dominant": "#f8f8f8"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "38 mm",
+    "aperture": "f/5",
+    "shutter": "1/1250 s",
+    "iso": 500
+  }
+}

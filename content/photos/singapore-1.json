@@ -1,0 +1,44 @@
+{
+  "id": "singapore-1",
+  "file": "singapore-1.jpg",
+  "title": {
+    "en": "Skyline across the bay",
+    "pl": "Wieżowce po drugiej stronie zatoki"
+  },
+  "description": {
+    "en": "A white lotus-shaped building and lit skyscrapers at night, their coloured lights reflected in the still water of the bay.",
+    "pl": "Biały budynek w kształcie lotosu i rozświetlone nocą wieżowce, których kolorowe światła odbijają się w spokojnej wodzie zatoki."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "singapore",
+  "year": 2018,
+  "takenAt": "2018-06-13T20:24:00",
+  "color": "color",
+  "tags": [
+    "night",
+    "cities",
+    "architecture"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:57:36.907Z",
+  "image": {
+    "width": 3200,
+    "height": 2400,
+    "lqip": "data:image/webp;base64,UklGRtQAAABXRUJQVlA4IMgAAAAQBgCdASoYABIAPu1mqk8ppaOiKA1RMB2JZQDKMyQOBbVWmAAKcrHWKeuiZUqWDD8wjKjzPS1ErAAA/vQqjcPJBF9Gfxc4sYYfinKzYUAxyfCf7dcsnjBkAX2fxobIe/oajMS+TeNjp74p9TQuXmEKV9H/YDCdT3jIsNB+0spnTr6P9LGXLqq6tP9Jb4if9PXmaOGVftFQiBxc6DT/Q97luedIkvw0F+ih64ixrCErvKwjFP49KEV9TYB68fFblRAbOevZ8egAAA==",
+    "dominant": "#080808"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "15 mm",
+    "aperture": "f/14",
+    "shutter": "1 s",
+    "iso": 2000
+  }
+}

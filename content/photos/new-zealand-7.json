@@ -1,0 +1,43 @@
+{
+  "id": "new-zealand-7",
+  "file": "new-zealand-7.jpg",
+  "title": {
+    "en": "Wide waterfall under clouds",
+    "pl": "Szeroki wodospad pod chmurami"
+  },
+  "description": {
+    "en": "A broad waterfall, smoothed by a long exposure, drops over a rock ledge behind rounded boulders under a cloudy sky.",
+    "pl": "Szeroki wodospad, wygładzony długim czasem naświetlania, spada z kamiennego progu za obłymi głazami pod zachmurzonym niebem."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "new-zealand",
+  "year": 2017,
+  "takenAt": "2017-03-09T19:45:17",
+  "color": "color",
+  "tags": [
+    "waterfall",
+    "forest"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:56:50.946Z",
+  "image": {
+    "width": 3200,
+    "height": 1849,
+    "lqip": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAADwAwCdASoYAA4APu1iqU2ppaOiMAgBMB2JZQAAYZya68WdPo+j/YdsAP68mwdNLenBDxPFeCmgnntmamgCZwQoCDH06oqTUXoYYq/Yo8kysi3VPG54QuJYxpeKntdMdkzKLGajj+winurp+yisxoLxFk3TwmMNwWDLvhI3pzZdvJhMshGbiCNkqaFku/Y8LEkIOvdSAAA=",
+    "dominant": "#c8d8e8"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "17 mm",
+    "aperture": "f/22",
+    "shutter": "13 s",
+    "iso": 200
+  }
+}

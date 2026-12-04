@@ -1,0 +1,44 @@
+{
+  "id": "italy-10",
+  "file": "italy-10.jpg",
+  "title": {
+    "en": "Woman by the green door",
+    "pl": "Kobieta przy zielonych drzwiach"
+  },
+  "description": {
+    "en": "A woman in a blue jacket stands in front of a green wooden door in a stone wall, framed by a dark, narrow passage.",
+    "pl": "Kobieta w niebieskiej kurtce stoi przed zielonymi drewnianymi drzwiami w kamiennym murze, widziana z ciemnego, wąskiego przejścia."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "italy",
+  "year": 2023,
+  "takenAt": "2023-04-11T10:14:06",
+  "color": "color",
+  "tags": [
+    "street",
+    "people",
+    "architecture"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:55:47.880Z",
+  "image": {
+    "width": 2400,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAAAwBACdASoSABgAPu1oq0+ppiOiMBgIATAdiWMAwoAMd9D0QqkPU/tONwAA/vQy9DQH7luh2LtDRSmYGl1YeSFK/RfRsVHljecJ5xKq4cUcEHHpizE1Udl/Q2gyDaCMeQWPvqcQCLRwheuCVSKhJ+1Tp2s682gNt4tyn2T3ImFOVPLBYHAAAA==",
+    "dominant": "#080808"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "19 mm",
+    "aperture": "f/6.3",
+    "shutter": "1/40 s",
+    "iso": 640
+  }
+}

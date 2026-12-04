@@ -1,0 +1,45 @@
+{
+  "id": "netherlands-6",
+  "file": "netherlands-6.jpg",
+  "title": {
+    "en": "Misty morning on the canal",
+    "pl": "Mglisty poranek nad kanałem"
+  },
+  "description": {
+    "en": "Street lamps glow along a canal lined with brick gabled houses and moored barges in blue morning mist, with pale flowers in the foreground.",
+    "pl": "Latarnie świecą wzdłuż kanału z ceglanymi kamienicami i zacumowanymi barkami w niebieskiej porannej mgle, a na pierwszym planie widać jasne kwiaty."
+  },
+  "types": [
+    "landscape",
+    "travel"
+  ],
+  "country": "netherlands",
+  "year": 2024,
+  "takenAt": "2024-10-18T07:59:16",
+  "color": "color",
+  "tags": [
+    "cities",
+    "architecture",
+    "fog"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:56:28.577Z",
+  "image": {
+    "width": 3200,
+    "height": 1800,
+    "lqip": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAABQBACdASoYAA0APu1kqU2ppaQiMAgBMB2JYwCdIDZC4t1mtZj4uVFqgBXyAPjSMs8Vmd7BOCcxeNSID/8vf75hJ/L5HCL56G6L0ZnULzzZUj5J/nKz1QBlvM3mLidPoTgwuVskuz8mPQ4EVRDMCxov7yq3OysIc6rs2eEEexN8/byaYOkgAA==",
+    "dominant": "#080808"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS R5",
+    "lens": "RF14-35mm F4 L IS USM",
+    "focalLength": "14 mm",
+    "aperture": "f/11",
+    "shutter": "6 s",
+    "iso": 100
+  }
+}

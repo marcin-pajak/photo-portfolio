@@ -1,0 +1,44 @@
+{
+  "id": "united-states-7",
+  "file": "united-states-7.jpg",
+  "title": {
+    "en": "Sun through the bridge trusses",
+    "pl": "Słońce w kratownicy mostu"
+  },
+  "description": {
+    "en": "The setting sun flares through the steel trusses of a bridge above glowing water.",
+    "pl": "Zachodzące słońce przebłyskuje przez stalową kratownicę mostu nad lśniącą wodą."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "united-states",
+  "year": 2017,
+  "takenAt": "2017-06-05T04:17:52",
+  "color": "color",
+  "tags": [
+    "architecture",
+    "bridge",
+    "sunset"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:58:17.107Z",
+  "image": {
+    "width": 3200,
+    "height": 2400,
+    "lqip": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAAAQBQCdASoYABIAPu1qrVEppaQiqAqpMB2JQBajUAA1M5IIRC62ne1erxT/bPMnba7AAP6vHAJrdHyEwdLo2Sdb9YCRMsYoE7fSs4hSNCzUEd1JSmFWXp1MAqtbRmwsYyVTBHebrCnrQwgRwZwc1HcJGdmFYLYq39hr0uduVr1c9NfYG3Ek9yK0dphyM5m2CkrsW2ChwCq9NF+oAAA=",
+    "dominant": "#b8b8b8"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "40 mm",
+    "aperture": "f/11",
+    "shutter": "1/125 s",
+    "iso": 200
+  }
+}

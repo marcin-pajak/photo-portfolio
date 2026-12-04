@@ -1,0 +1,43 @@
+{
+  "id": "finland-14",
+  "file": "finland-14.jpg",
+  "title": {
+    "en": "Watching aurora from the jetty",
+    "pl": "Oglądanie zorzy z pomostu"
+  },
+  "description": {
+    "en": "A person sits at the end of a wooden jetty looking across the lake while green northern lights cover the starry sky.",
+    "pl": "Człowiek siedzi na końcu drewnianego pomostu i patrzy na jezioro, a zielona zorza polarna zasłania gwiaździste niebo."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "finland",
+  "color": "color",
+  "tags": [
+    "northern-lights",
+    "night",
+    "lake",
+    "people"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:55:10.761Z",
+  "image": {
+    "width": 2400,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAADwBACdASoSABgAPulkq02pJiQiMBgMASAdCUAXZmnvyASUpSedVqS2nUJVCal3KjgA/j8aK4TEJfGYnJmwL6fp+0vnYXTq3deo/2wqPCYYoKy0mZPRcJVxWRwt9VLg1kU4Zuzm0t2VvtVY92gAAA==",
+    "dominant": "#080808"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "14 mm",
+    "aperture": "f/2.8",
+    "shutter": "6 s",
+    "iso": 800
+  }
+}

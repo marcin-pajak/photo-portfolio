@@ -1,0 +1,42 @@
+{
+  "id": "italy-1",
+  "file": "italy-1.jpg",
+  "title": {
+    "en": "Giotto's bell tower in Florence",
+    "pl": "Dzwonnica Giotta we Florencji"
+  },
+  "description": {
+    "en": "The patterned marble bell tower and side of Florence cathedral seen at the end of a narrow street, in black and white under a cloudy sky.",
+    "pl": "Zdobiona marmurem dzwonnica i bok katedry we Florencji widziane u wylotu wąskiej ulicy, w czerni i bieli, pod zachmurzonym niebem."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "italy",
+  "color": "bw",
+  "tags": [
+    "architecture",
+    "cities",
+    "street"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:55:29.710Z",
+  "image": {
+    "width": 2400,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAACQBACdASoSABgAPu1sq1EppaOiqAqpMB2JaQAAHvldSWwt7Hm+akXi98NFDAAA/uml7itmglhAm0hwrWXU+SeIiFbZ1srVGfNa5JLANAI0S8gKRmAU5ePAVyUyUwLUY+pEXAK6F/TiYNDYRmF0DUcLc4UKcCnwqYBGAyu7cIZsnQh8H8WMKFUKbhKXkRUqH+QAAA==",
+    "dominant": "#181818"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "36 mm",
+    "aperture": "f/9",
+    "shutter": "1/250 s",
+    "iso": 640
+  }
+}

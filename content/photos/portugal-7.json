@@ -1,0 +1,45 @@
+{
+  "id": "portugal-7",
+  "file": "portugal-7.jpg",
+  "title": {
+    "en": "Man on a cobbled lane",
+    "pl": "Mężczyzna na brukowanej uliczce"
+  },
+  "description": {
+    "en": "A man in a flat cap stands on the pavement of a curving cobbled lane lined with old houses and iron balconies, in flat light.",
+    "pl": "Mężczyzna w kaszkiecie stoi na chodniku krętej, brukowanej uliczki wśród starych kamienic z żelaznymi balkonami, w płaskim świetle."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "portugal",
+  "year": 2018,
+  "takenAt": "2018-11-10T20:09:35",
+  "color": "bw",
+  "tags": [
+    "street",
+    "people",
+    "cities",
+    "architecture"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:57:28.166Z",
+  "image": {
+    "width": 2400,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAAAwBQCdASoSABgAPu1ur1IppiQiqAgBMB2JaQAFEz7zyJZL9kouQJ1SCL8rVlM6JTpXAAD+0W+buH3ytoFugP6fsCDcvagqN8NUNqz1RW9wbzxXCGCICNXVQwrFshzTrBckTbr0APNTZfuos+z4PNlGgoxtFDvU0qtFZ/6/6w7TssYGFGIahqHEt+32bLZSeUl0+yQpmmzwBcq5HZiJSQexq9JPcr8lxP2/J1TurK1ewAAAAAA=",
+    "dominant": "#b8b8b8"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "40 mm",
+    "aperture": "f/4.5",
+    "shutter": "1/320 s",
+    "iso": 800
+  }
+}

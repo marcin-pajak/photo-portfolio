@@ -1,0 +1,44 @@
+{
+  "id": "poland-1",
+  "file": "poland-1.jpg",
+  "title": {
+    "en": "Ridge above the fog",
+    "pl": "Grzbiet ponad mgłą"
+  },
+  "description": {
+    "en": "A grassy ridge with clumps of spruce rises out of a sea of fog under a red band of dawn sky.",
+    "pl": "Trawiasty grzbiet z kępami świerków wynurza się z morza mgieł pod czerwonym pasem nieba o świcie."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "poland",
+  "year": 2025,
+  "takenAt": "2025-10-03T06:39:52",
+  "color": "color",
+  "tags": [
+    "mountains",
+    "fog",
+    "sunrise"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:57:01.783Z",
+  "image": {
+    "width": 3200,
+    "height": 1734,
+    "lqip": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAABwBACdASoYAA0APu1iqk2ppaQiMAgBMB2JYwCdMoGv/gPM9nnN8ryK9vgcoADLSQY+JUcxw+uzDFQBtrw7rbTwcL0SkbPbB7/HW+KvTjqedIH6SyzjsJAZjbPSBTcX/jnI/bNn1nOetHZWddjTVQAAoO7pimCrFMESeRQ65aagUAAA",
+    "dominant": "#383828"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS R5",
+    "lens": "RF24-105mm F4 L IS USM",
+    "focalLength": "27 mm",
+    "aperture": "f/13",
+    "shutter": "1 s",
+    "iso": 100
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "slug": "portugal",
+  "title": {
+    "en": "Portugal"
+  },
+  "description": {
+    "en": ""
+  },
+  "filter": {
+    "types": [],
+    "countries": [],
+    "tags": [],
+    "years": [],
+    "color": null,
+    "favorites": false
+  },
+  "include": [
+    "portugal-1",
+    "portugal-2",
+    "portugal-3",
+    "portugal-4",
+    "portugal-5",
+    "portugal-6",
+    "portugal-7",
+    "portugal-8",
+    "portugal-9",
+    "the-bookshop"
+  ],
+  "exclude": [],
+  "sort": "newest",
+  "pinned": [],
+  "order": 15,
+  "published": false
+}

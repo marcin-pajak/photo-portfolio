@@ -1,0 +1,43 @@
+{
+  "id": "finland-13",
+  "file": "finland-13.jpg",
+  "title": {
+    "en": "Green curtains over the jetty",
+    "pl": "Zielone zasłony nad pomostem"
+  },
+  "description": {
+    "en": "Tall green curtains of northern lights rise over a lake with boulders near the shore, and a small seated figure watches from a wooden jetty.",
+    "pl": "Wysokie zielone zasłony zorzy polarnej wznoszą się nad jeziorem z głazami przy brzegu, a z drewnianego pomostu przygląda się im mała siedząca postać."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "finland",
+  "color": "color",
+  "tags": [
+    "northern-lights",
+    "night",
+    "lake",
+    "people"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:55:09.823Z",
+  "image": {
+    "width": 2400,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADQBACdASoSABgAPu1opk2ppqMiMBgMATAdiWIArAAQ5CLI6Cq7PCJq8v0Ux8GqYAD+2mC/0Jo8siCtYx6++IuVZB1w8a4m7T1vVOXNNN+tE7Yl+Z57gzfYrdp1Uer7tkm6jlWxgAA=",
+    "dominant": "#080808"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "14 mm",
+    "aperture": "f/2.8",
+    "shutter": "6 s",
+    "iso": 800
+  }
+}

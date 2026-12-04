@@ -1,0 +1,42 @@
+{
+  "id": "new-zealand-6",
+  "file": "new-zealand-6.jpg",
+  "title": {
+    "en": "Waterfall in pastel twilight",
+    "pl": "Wodospad w pastelowym półmroku"
+  },
+  "description": {
+    "en": "A waterfall pours over layered rock into a river with a pebble bank in front, under a soft pink and blue sky.",
+    "pl": "Wodospad spływa po warstwowych skałach do rzeki z kamienistym brzegiem na pierwszym planie, pod miękkim różowo-błękitnym niebem."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "new-zealand",
+  "year": 2017,
+  "takenAt": "2017-03-09T08:26:29",
+  "color": "color",
+  "tags": [
+    "waterfall"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:56:49.640Z",
+  "image": {
+    "width": 3200,
+    "height": 1800,
+    "lqip": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAACwAwCdASoYAA0APu1iqU2ppaOiMAgBMB2JZQC/OBsntKTlvexQAAD+wF9+HjxhMwDJQ7jAE5aQHRMVGzsqBFKKy+7AZAesHfNSej4GMNAqP8UeT8lGIR7v8gw4UPsNl49Wihso8XHEi52UwSoAC3QAb3AAAA==",
+    "dominant": "#383848"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "16 mm",
+    "aperture": "f/5",
+    "shutter": "1/1 s",
+    "iso": 200
+  }
+}

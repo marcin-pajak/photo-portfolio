@@ -1,0 +1,44 @@
+{
+  "id": "portugal-9",
+  "file": "portugal-9.jpg",
+  "title": {
+    "en": "Reading above the staircase",
+    "pl": "Lektura nad schodami"
+  },
+  "description": {
+    "en": "A woman reads a large book in an armchair above a carved wooden staircase crowded with visitors, among tall bookshelves and hanging lamps.",
+    "pl": "Kobieta czyta dużą książkę w fotelu nad rzeźbionymi drewnianymi schodami pełnymi zwiedzających, wśród wysokich regałów i wiszących lamp."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "portugal",
+  "year": 2018,
+  "takenAt": "2018-11-10T21:36:09",
+  "color": "bw",
+  "tags": [
+    "architecture",
+    "people",
+    "cities"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:57:31.418Z",
+  "image": {
+    "width": 2400,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAAAQBQCdASoSABgAPu1qqlEppaOiqAqpMB2JaQAIEAHPhYgPszAQVltoBtC/q0ZxdwjAAP7dgX9XhhaO6MdU61WD7FCch1Q5cXUQx3ja1MB+5v62A5TnsNEq6aqUikT5i973Xqfw9HuDLbmk1jC9ENAiLc1tnSA/x/mQqUCsSaRmIu2AWibaCgV7iEB9ZqOxE3PNTRpkAAAAAA==",
+    "dominant": "#080808"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "12 mm",
+    "aperture": "f/2.8",
+    "shutter": "1/125 s",
+    "iso": 1250
+  }
+}

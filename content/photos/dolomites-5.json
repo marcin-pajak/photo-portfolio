@@ -1,0 +1,45 @@
+{
+  "id": "dolomites-5",
+  "file": "dolomites-5.jpg",
+  "title": {
+    "en": "Hut under a burning sky",
+    "pl": "Chata pod płonącym niebem"
+  },
+  "description": {
+    "en": "A wooden hut stands in a brown meadow below a snow-dusted rocky peak, under a sky glowing orange and red.",
+    "pl": "Drewniana chata stoi na brunatnej łące pod przyprószonym śniegiem skalistym szczytem, a niebo płonie pomarańczem i czerwienią."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "italy",
+  "region": "Dolomites",
+  "year": 2026,
+  "takenAt": "2026-10-23T07:47:13",
+  "color": "color",
+  "tags": [
+    "mountains",
+    "sunrise",
+    "countryside"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:54:53.423Z",
+  "image": {
+    "width": 3200,
+    "height": 2134,
+    "lqip": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAABwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZgCdMoGv/gPIZxzZMuNRqx1EsAD+6TzWq9ZtVze9YFuRNhW/uImDMV4OGEOaCmiUBYcOM+ZnV7M396U4YVfqWgwc23QUlUXg/fwdw7NdcB/3srnKvPVlga9hfgkhrUsJUoLRGaNI31cAAAA=",
+    "dominant": "#281818"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS R5",
+    "lens": "RF14-35mm F4 L IS USM",
+    "focalLength": "16 mm",
+    "aperture": "f/13",
+    "shutter": "2.5 s",
+    "iso": 100
+  }
+}

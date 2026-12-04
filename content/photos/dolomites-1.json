@@ -1,0 +1,46 @@
+{
+  "id": "dolomites-1",
+  "file": "dolomites-1.jpg",
+  "title": {
+    "en": "Larches mirrored in the lake",
+    "pl": "Modrzewie odbite w jeziorze"
+  },
+  "description": {
+    "en": "Golden larches, a small hut and a rocky peak are reflected in a still mountain lake under a blue sky with thin clouds.",
+    "pl": "Złote modrzewie, mała chata i skalisty szczyt odbijają się w spokojnym górskim jeziorze pod błękitnym niebem z cienkimi chmurami."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "italy",
+  "region": "Dolomites",
+  "year": 2026,
+  "takenAt": "2026-10-19T09:12:39",
+  "color": "color",
+  "tags": [
+    "mountains",
+    "lake",
+    "autumn",
+    "forest"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:54:45.397Z",
+  "image": {
+    "width": 3200,
+    "height": 2134,
+    "lqip": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAADwAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JZgCdACEu3F8wFVzho3bAAP14QTUqXa8WV7fklcBOKrRWL3uRfUFKUstjT5q9Zmv6oZbq7y5S/AW022UEb+pczP6ugSdjFTxQK+s1It73SNkP2jSx0c0BIIzdBncD08qqlwJpSA92SEuYs+Gn8TOK4vPjZTeacJIbpKs/p/eBrdlLAPoagAAA",
+    "dominant": "#586888"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS R5",
+    "lens": "RF24-105mm F4 L IS USM",
+    "focalLength": "45 mm",
+    "aperture": "f/11",
+    "shutter": "1/60 s",
+    "iso": 100
+  }
+}

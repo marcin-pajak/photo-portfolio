@@ -1,0 +1,44 @@
+{
+  "id": "italy-8",
+  "file": "italy-8.jpg",
+  "title": {
+    "en": "Clock tower above the steps",
+    "pl": "Wieża zegarowa nad schodami"
+  },
+  "description": {
+    "en": "A stone town building with a clock tower and a wide flight of steps on which a single person sits, under a pale sky.",
+    "pl": "Kamienny miejski gmach z wieżą zegarową i szerokimi schodami, na których siedzi jedna osoba, pod bladym niebem."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "italy",
+  "year": 2023,
+  "takenAt": "2023-04-11T09:41:31",
+  "color": "color",
+  "tags": [
+    "architecture",
+    "cities",
+    "people"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:55:44.005Z",
+  "image": {
+    "width": 2400,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAACQBQCdASoSABgAPu1qq1EppaOiqAqpMB2JYwCsGuAAKHa3RSuMu/Wq9l512gfUQN3XsiA5AAD+WgPFU0fm947Sbj5rpi2sOUt5Upiwa4xGm5FlbXoeKV/baELwhn/3pKAMDDUUFuhiRVhFhCHEKzXqzxHCpf5viStyzdRA9wo/jccH+XIRHB+5IV7LzKG/W/HkXMCdUM50PrdfxliUGgvorqZ+6JMvA9rg1y4AAAA=",
+    "dominant": "#a8b8c8"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "12 mm",
+    "aperture": "f/9",
+    "shutter": "1/320 s",
+    "iso": 640
+  }
+}

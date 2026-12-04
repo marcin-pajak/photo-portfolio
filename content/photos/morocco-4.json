@@ -1,0 +1,43 @@
+{
+  "id": "morocco-4",
+  "file": "morocco-4.jpg",
+  "title": {
+    "en": "Figure among the columns",
+    "pl": "Postać między kolumnami"
+  },
+  "description": {
+    "en": "Seen through a dark arch, a person in a hood stands beside a column in a worn courtyard lit from above.",
+    "pl": "Widziana przez ciemny łuk postać w kapturze stoi przy kolumnie na zniszczonym dziedzińcu oświetlonym z góry."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "morocco",
+  "year": 2018,
+  "takenAt": "2018-02-23T11:50:30",
+  "color": "bw",
+  "tags": [
+    "architecture",
+    "people"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:56:03.379Z",
+  "image": {
+    "width": 2400,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAACwBACdASoSABgAPu1orE8ppiQiMBgIATAdiWkAAC51/9ZgUqZ3GxD9gWttQRQAAP7ymZKYd/UqKREMwekSaYOeGxlmWjfprEH1dAfJmJ7Qg0jM50dRmaNJALEjmDohhfjmAI6BjIuCwr1Kl8sSCPyYjFqwwPc4cCoAAA==",
+    "dominant": "#080808"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "12 mm",
+    "aperture": "f/2.8",
+    "shutter": "1/25 s",
+    "iso": 640
+  }
+}

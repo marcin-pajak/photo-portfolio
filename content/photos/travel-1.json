@@ -1,0 +1,42 @@
+{
+  "id": "travel-1",
+  "file": "travel-1.jpg",
+  "title": {
+    "en": "Yellow jacket on the bridge",
+    "pl": "Żółta kurtka na moście"
+  },
+  "description": {
+    "en": "A woman in a yellow jacket stands on an old brick arch bridge over a dark canal, with brick houses behind under a grey sky.",
+    "pl": "Kobieta w żółtej kurtce stoi na starym ceglanym moście łukowym nad ciemnym kanałem, na tle ceglanych domów i szarego nieba."
+  },
+  "types": [
+    "travel"
+  ],
+  "color": "color",
+  "tags": [
+    "architecture",
+    "bridge",
+    "people",
+    "cities"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:57:52.449Z",
+  "image": {
+    "width": 2400,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAAAwBQCdASoSABgAPu1sq1EppaOiqAqpMB2JZQC/7BEUfV9vv8vFXOfWAHBc6sqMEy9ROAD+61yBEVX/Aqpk9kog5nePJf/0QPv40A5giUQ6p1TCh93Ind6bBvFpyubB4GozfZ+/OAKpUJPwCRQB0y2vwsOZZ6deAaxwEWC0jNF0G3qPnkWGbhL++VD+Z9JA+e5qvhq/r2RboJ4wfNiqgAAA",
+    "dominant": "#080808"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "17 mm",
+    "aperture": "f/5",
+    "shutter": "1/125 s",
+    "iso": 400
+  }
+}

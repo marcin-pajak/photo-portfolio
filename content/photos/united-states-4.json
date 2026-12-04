@@ -1,0 +1,44 @@
+{
+  "id": "united-states-4",
+  "file": "united-states-4.jpg",
+  "title": {
+    "en": "Streetcars below the clock tower",
+    "pl": "Tramwaje pod wieżą zegarową"
+  },
+  "description": {
+    "en": "Two vintage streetcars pass on a sunny street that ends at a white clock tower.",
+    "pl": "Dwa zabytkowe tramwaje mijają się na słonecznej ulicy zamkniętej białą wieżą zegarową."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "united-states",
+  "year": 2017,
+  "takenAt": "2017-06-04T23:07:13",
+  "color": "color",
+  "tags": [
+    "cities",
+    "street",
+    "architecture"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:58:11.596Z",
+  "image": {
+    "width": 2400,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRsYAAABXRUJQVlA4ILoAAABwBQCdASoSABgAPu1ipk6ppSMiMBgMATAdiUAWoRegK4fri4M9idU8vpfsXqPuKBillAIAAP7qLDt2pJgw7yAt2hO++3fQB0Dzs4N+JC3Jwg/8jl5DE/2cWMAplwF+NkXohC3TA9GI98UoFk35YfGKlltD5ZEJp+MfVRv+ti3pSGRhOx2B1UnmRMGoyJWGMJVNMXCGHqc7NnRkphy3KP5cs0COs3HIjEWtBz/6rtzXYjOF8hZi+QogAAA=",
+    "dominant": "#181818"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "40 mm",
+    "aperture": "f/13",
+    "shutter": "1/2000 s",
+    "iso": 1600
+  }
+}

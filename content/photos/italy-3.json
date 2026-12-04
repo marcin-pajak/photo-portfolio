@@ -1,0 +1,43 @@
+{
+  "id": "italy-3",
+  "file": "italy-3.jpg",
+  "title": {
+    "en": "Cypresses above the oat field",
+    "pl": "Cyprysy nad polem owsa"
+  },
+  "description": {
+    "en": "A small group of cypresses with a cross stands on a rise above a field of oats while the sun sits low on the horizon.",
+    "pl": "Kępa cyprysów z krzyżem stoi na wzniesieniu nad polem owsa, a słońce wisi nisko nad horyzontem."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "italy",
+  "year": 2023,
+  "takenAt": "2023-05-09T06:14:49",
+  "color": "color",
+  "tags": [
+    "countryside",
+    "sunrise"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:55:32.876Z",
+  "image": {
+    "width": 3200,
+    "height": 2400,
+    "lqip": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAAAQBACdASoYABIAPu1kq0+ppSOjMBgIATAdiWMAwNwNjg6bas+5rPR5AAD+0MKVA7HYwvVOU06B3MIReS/ZdMlCPqpmcYF3mzmGqrmqgdXJqQibRxa+hCTauB1U010n5AHZsfV3Riw+NCp3Oy5h2VbrYs8iwAAA",
+    "dominant": "#180808"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "12 mm",
+    "aperture": "f/11",
+    "shutter": "1/50 s",
+    "iso": 200
+  }
+}

@@ -1,6 +1,6 @@
 {
   "id": "a-polish-chapel",
-  "file": "a-polish-chapel.jpg",
+  "file": "a-polish-chapel-2.jpg",
   "title": {
     "en": "A Polish Chapel",
     "pl": "Polska kapliczka"
@@ -27,9 +27,9 @@
   "print": false,
   "createdAt": "2026-12-03T14:34:55.414Z",
   "image": {
-    "width": 1024,
-    "height": 510,
-    "lqip": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAADQAwCdASoYAAwAPu1kq04ppaQiMAgBMB2JZQAAW+XqfEysxtlCJQAA/VB3TDI6sIK6Nf/aQtw+s2DlBMyL7yjWIZNRamOsQkyAmrvDwWJl7SjcqqWQaKRP7sVboD/4wAA=",
+    "width": 3200,
+    "height": 1594,
+    "lqip": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAADwAwCdASoYAAwAPu1kqU2ppaQiMAgBMB2JZwDCgCHPQe57L/oAR4UAAP1Qd0w3Yg/oCyYjHxvFAv/Tk3TGKZ6G6cIrvyhR5sWaX5rw+xVG27LLRj40u4LOgdg7DCKEo+0+5fAA",
     "dominant": "#080808"
   }
 }

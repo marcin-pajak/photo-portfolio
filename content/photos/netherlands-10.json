@@ -1,0 +1,45 @@
+{
+  "id": "netherlands-10",
+  "file": "netherlands-10.jpg",
+  "title": {
+    "en": "Bridge over a quiet canal",
+    "pl": "Most nad cichym kanałem"
+  },
+  "description": {
+    "en": "Cyclists cross a low bridge over a tree-lined canal with moored boats and still reflections under a flat grey sky, in black and white.",
+    "pl": "Rowerzyści przejeżdżają przez niski most nad kanałem obsadzonym drzewami, z zacumowanymi łodziami i spokojnymi odbiciami pod płaskim szarym niebem; zdjęcie czarno-białe."
+  },
+  "types": [
+    "landscape",
+    "travel"
+  ],
+  "country": "netherlands",
+  "year": 2020,
+  "takenAt": "2020-06-14T07:08:49",
+  "color": "bw",
+  "tags": [
+    "cities",
+    "architecture",
+    "people"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:56:37.431Z",
+  "image": {
+    "width": 3200,
+    "height": 2400,
+    "lqip": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAAAQBQCdASoYABIAPu1ur1KppiQiqAgBMB2JaQAAJaHHUo/Jd6cMKl1nQdhq7clh4oYAAP5m1BcaMOjixeHWqj0/ITFLZDwTqRKDtH5iNziwmN8DEqsWeNDdv6gJebCmW3+LnBcJ6CdshAquzPVCDyes719+KoYT4hmavCvPHE2upIFZPMR6qzjz+bpu7t3AaqdoXN5eI3thW/A6N3EAAA==",
+    "dominant": "#e8e8e8"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "40 mm",
+    "aperture": "f/6.3",
+    "shutter": "1/250 s",
+    "iso": 400
+  }
+}

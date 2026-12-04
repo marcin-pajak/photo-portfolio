@@ -1,0 +1,41 @@
+{
+  "id": "finland-20",
+  "file": "finland-20.jpg",
+  "title": {
+    "en": "Orange afterglow over the lake",
+    "pl": "Pomarańczowa łuna nad jeziorem"
+  },
+  "description": {
+    "en": "Water lily leaves float on a still lake under streaks of orange cloud above a dark forested shore.",
+    "pl": "Liście lilii wodnych unoszą się na gładkim jeziorze pod pasmami pomarańczowych chmur nad ciemnym, zalesionym brzegiem."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "finland",
+  "color": "color",
+  "tags": [
+    "lake",
+    "sunset"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:55:17.147Z",
+  "image": {
+    "width": 3200,
+    "height": 1800,
+    "lqip": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAwBACdASoYAA0APu1yrU+pp6QiMAgBMB2JYwCdINo6AAcZcngqA0hQVCgA9j7q4frktsM3QGWChzuQjjJbeOFEgAa36HG+tR+t/BELHcofdhBUG5A4wGaysh9gP5ibCAAAAA==",
+    "dominant": "#080808"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "12 mm",
+    "aperture": "f/8",
+    "shutter": "5 s",
+    "iso": 200
+  }
+}

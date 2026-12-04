@@ -1,0 +1,44 @@
+{
+  "id": "iceland-2",
+  "file": "iceland-2.jpg",
+  "title": {
+    "en": "Sea stacks from above",
+    "pl": "Skalne iglice z góry"
+  },
+  "description": {
+    "en": "Jagged, moss-covered sea stacks rise from a calm grey-blue sea, seen from high above in soft light.",
+    "pl": "Poszarpane, omszałe iglice skalne wyrastają ze spokojnego szaroniebieskiego morza, widziane z wysoka w miękkim świetle."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "iceland",
+  "year": 2026,
+  "takenAt": "2026-07-26T00:46:45",
+  "color": "color",
+  "tags": [
+    "coast",
+    "seascape",
+    "minimal"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:55:23.501Z",
+  "image": {
+    "width": 3200,
+    "height": 1997,
+    "lqip": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAAAwBACdASoYAA8APu1iqU2ppaOiMAgBMB2JZQCw7Bu0Fe3qimXfUrhEG4AA/ie091PQMv58wiy/vOB7Qu08Cbm5PFGruCSEcm4NUr+qlrEF5dFkOJrxvz/nrsCQEEyWcudnewivx8gC/n4nGe7CtXwRUXNU7o50MY6AAA==",
+    "dominant": "#98a8b8"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS R5",
+    "lens": "RF24-105mm F4 L IS USM",
+    "focalLength": "67 mm",
+    "aperture": "f/11",
+    "shutter": "1 s",
+    "iso": 100
+  }
+}

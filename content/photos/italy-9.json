@@ -1,0 +1,44 @@
+{
+  "id": "italy-9",
+  "file": "italy-9.jpg",
+  "title": {
+    "en": "Lane below the bell tower",
+    "pl": "Uliczka pod dzwonnicą"
+  },
+  "description": {
+    "en": "A woman walks along a narrow lane between weathered houses with green shutters, with a stone bell tower rising behind them in the sun.",
+    "pl": "Kobieta idzie wąską uliczką między starymi domami z zielonymi okiennicami, a za nimi w słońcu wznosi się kamienna dzwonnica."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "italy",
+  "year": 2023,
+  "takenAt": "2023-04-11T10:09:32",
+  "color": "color",
+  "tags": [
+    "street",
+    "people",
+    "architecture"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:55:45.895Z",
+  "image": {
+    "width": 2400,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAACQBACdASoSABgAPu1qrFEppaQqqAqpUB2JYwCw7ywAwbGUR15mCPHoXs6t4UAA/p9BxtJjpuYwwSmO1Cxfj5q5lbUzQZv9XjtMVI3r4A1Y1ixDKZhJnwQvxvbPl6/Rt3kcffwU+7KufVCIVfwJBbcZ3wMgA91dUY5DWWexiUFQFLOsqdQESzaGtqXvQCVdD4BG4ncTbxJfKKpy1Oc6N+w9Hm5BTizkAAA=",
+    "dominant": "#483828"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "12 mm",
+    "aperture": "f/8",
+    "shutter": "1/200 s",
+    "iso": 640
+  }
+}

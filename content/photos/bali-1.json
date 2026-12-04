@@ -1,0 +1,44 @@
+{
+  "id": "bali-1",
+  "file": "bali-1.jpg",
+  "title": {
+    "en": "Decorated street under palms",
+    "pl": "Przystrojona ulica pod palmami"
+  },
+  "description": {
+    "en": "Two women in sarongs walk along a street lined with palm trees, stone statues and tall decorated bamboo poles.",
+    "pl": "Dwie kobiety w sarongach idą ulicą wśród palm, kamiennych posągów i wysokich, ozdobionych bambusowych tyczek."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "indonesia",
+  "region": "Bali",
+  "year": 2018,
+  "takenAt": "2018-06-16T15:50:17",
+  "color": "color",
+  "tags": [
+    "street",
+    "people"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:54:33.443Z",
+  "image": {
+    "width": 2400,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRtgAAABXRUJQVlA4IMwAAACQBQCdASoSABgAPu1sq1EppaOiqAqpMB2JZAAD5jDdaebJulrpSg2+3mGgz+FNg9FtpMYeAAD+wjPotyWfyJFDWE7ALL2fcKlNLZ85n87i8LiyFfaDuD0/Ps3LzJLfuvh50dGq2qTr1sXGGxux2xTzvL7nQ+P0RrhAkHA2HtA5AqMdxgovr3lbehuEAkdQ5Q2X9cRv2LIrvWrg439e2VgdOwn80OSJ+uQ7GIMwQsUUakLSTr0EA7aMzW4WNumfaQHXWt6d0xXRqz+P2AA=",
+    "dominant": "#f8f8f8"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "36 mm",
+    "aperture": "f/14",
+    "shutter": "1/125 s",
+    "iso": 640
+  }
+}

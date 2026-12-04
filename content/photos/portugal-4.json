@@ -1,0 +1,44 @@
+{
+  "id": "portugal-4",
+  "file": "portugal-4.jpg",
+  "title": {
+    "en": "Iron tower above the street",
+    "pl": "Żelazna wieża nad ulicą"
+  },
+  "description": {
+    "en": "An ornate iron tower with a viewing platform rises between town houses at the end of a narrow street, against a bright sky.",
+    "pl": "Ozdobna żelazna wieża z platformą widokową wyrasta między kamienicami na końcu wąskiej ulicy, na tle jasnego nieba."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "portugal",
+  "year": 2018,
+  "takenAt": "2018-11-06T00:28:23",
+  "color": "bw",
+  "tags": [
+    "architecture",
+    "cities",
+    "street"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:57:22.290Z",
+  "image": {
+    "width": 2400,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAABwBQCdASoSABgAPu1sq1EppaOiqAqpMB2JaQATgCRA7AA9BIqpK4L3m6uOwxc1BJIOP6YAAP7pvSd6UYkhsV6iOrRjpJl7PNQEu7i3MD4msHZ0uwPrq6nVVggcSZm7IVYKzJQdd3uPClSe/tkKiHtVnZvOixOx3EjuS802HdGgmo/VAQpSY3ix9UCx3kgzCt4alZUErPBxxtUvSD1iNUnFn9QaJWrIcK9I2fFD0AAAAA==",
+    "dominant": "#181818"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "20 mm",
+    "aperture": "f/9",
+    "shutter": "1/320 s",
+    "iso": 800
+  }
+}

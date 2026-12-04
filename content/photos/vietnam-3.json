@@ -1,0 +1,45 @@
+{
+  "id": "vietnam-3",
+  "file": "vietnam-3.jpg",
+  "title": {
+    "en": "Buffalo by the paddy",
+    "pl": "Bawoły przy poletku ryżowym"
+  },
+  "description": {
+    "en": "Two water buffalo stand at the edge of a flooded paddy below wooden farmhouses and a hazy green hillside.",
+    "pl": "Dwa bawoły wodne stoją na skraju zalanego poletka ryżowego poniżej drewnianych zabudowań i zamglonego, zielonego zbocza."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "vietnam",
+  "year": 2019,
+  "takenAt": "2019-11-09T11:23:31",
+  "color": "color",
+  "tags": [
+    "countryside",
+    "mountains",
+    "animals",
+    "rice-terraces"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:58:30.162Z",
+  "image": {
+    "width": 2400,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAADQBACdASoSABgAPu1qrVEppaQiqAqpMB2JQAAD8H/Mj+mCyQAtzo259cWUsPjZGAD9k8unLxcQD8BYMCLLtg0cQ6VA2bBR93LPeq2QTRdkUgsLLwEe/qczURDDWBTQO2vt+Z29STSkXfvPF2XlKPw7Phl/EvHEVvpCjhiMu5N6y0hPRPMusEwC07Bh32sdAkXkcJvoRAMmVvB+k0K2WfHAO5KrwAAA",
+    "dominant": "#889898"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "35 mm",
+    "aperture": "f/4.5",
+    "shutter": "1/320 s",
+    "iso": 640
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "new-zealand-8",
+  "file": "new-zealand-8.jpg",
+  "title": {
+    "en": "Hiker on a tussock ridge",
+    "pl": "Wędrowiec na trawiastej grani"
+  },
+  "description": {
+    "en": "A lone hiker stands on a grassy ridge high above a blue lake winding between mountains in bright sunshine.",
+    "pl": "Samotny wędrowiec stoi na trawiastej grani wysoko nad błękitnym jeziorem wijącym się między górami, w pełnym słońcu."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "new-zealand",
+  "year": 2017,
+  "takenAt": "2017-03-14T01:06:42",
+  "color": "color",
+  "tags": [
+    "lake",
+    "mountains",
+    "people"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:56:52.956Z",
+  "image": {
+    "width": 3200,
+    "height": 1800,
+    "lqip": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAAAwBACdASoYAA0APu1iqU2ppaQiMAgBMB2JagCdMoADYrBx5qJ0ZvApDagA/rYUutvztLYwwfeWB4xsVUFx9MrXMGRO+jf86ekhRAwKLm9HxTl1uVBb4YuN33vYMumkWokHmpiCv2bxWlXQRDZo8Q04PfnB7I8taXkUiAtAc7nEAAAA",
+    "dominant": "#d8e8f8"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "12 mm",
+    "aperture": "f/10",
+    "shutter": "1/320 s",
+    "iso": 200
+  }
+}

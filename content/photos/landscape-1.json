@@ -1,0 +1,40 @@
+{
+  "id": "landscape-1",
+  "file": "landscape-1.jpg",
+  "title": {
+    "en": "Brick house by the water",
+    "pl": "Ceglany dom nad wodą"
+  },
+  "description": {
+    "en": "A red-brick house with a pointed turret and a terrace of white parasols is mirrored in dark, still water under a grey sky.",
+    "pl": "Dom z czerwonej cegły ze spiczastą wieżyczką i tarasem pod białymi parasolami odbija się w ciemnej, spokojnej wodzie pod szarym niebem."
+  },
+  "types": [
+    "landscape"
+  ],
+  "color": "color",
+  "tags": [
+    "architecture",
+    "lake"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:55:56.167Z",
+  "image": {
+    "width": 2400,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAAAQBQCdASoSABgAPu1grVAppSQisBgIATAdiWUfAAGfrCTK7pmftfbrxMf63E5GbBoAAP7nE4O9AnIrGpUGOADkbrPZxdVsUxHYev5wgqvuMX080i2PWVY1AXWmYCd7xF65P4NsDEJHqbObi5RJrVh4zdNYm5tLJr73AmxOxKn/CkAzTMff/pFwMC5LD+OamO+pGOxIuAA=",
+    "dominant": "#d8d8e8"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "19 mm",
+    "aperture": "f/5.6",
+    "shutter": "1/250 s",
+    "iso": 500
+  }
+}

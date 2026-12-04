@@ -1,0 +1,46 @@
+{
+  "id": "netherlands-8",
+  "file": "netherlands-8.jpg",
+  "title": {
+    "en": "Skaters below the church tower",
+    "pl": "Łyżwiarze pod wieżą kościoła"
+  },
+  "description": {
+    "en": "A few people skate on a frozen canal below a tall church tower, with bare trees and a pale winter sky.",
+    "pl": "Kilka osób jeździ na łyżwach po zamarzniętym kanale u stóp wysokiej wieży kościelnej, wśród bezlistnych drzew i pod bladym zimowym niebem."
+  },
+  "types": [
+    "landscape",
+    "travel"
+  ],
+  "country": "netherlands",
+  "year": 2021,
+  "takenAt": "2021-02-14T12:51:53",
+  "color": "color",
+  "tags": [
+    "cities",
+    "architecture",
+    "winter",
+    "people"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:56:32.867Z",
+  "image": {
+    "width": 2400,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAACwBACdASoSABgAPu1kq06ppaQiKA1RMB2JZQCo9BEOAx+qK2DxGubrG9DamNS4AP6xRgqW5rRk9v2JQHLmyk0dqrZXL/7ewgPN0auZVUGsetGKaUgHzd6QUHUhtjQbB/VqKZObM3IUu5IPY/1S0dDp7l3wtJW/PlHOVs/lXYT3hQR/USjw0SgFD2JvFi+Jah9P/DBmuUAAAA==",
+    "dominant": "#c8d8e8"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "15 mm",
+    "aperture": "f/14",
+    "shutter": "1/400 s",
+    "iso": 640
+  }
+}

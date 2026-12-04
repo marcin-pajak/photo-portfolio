@@ -1,0 +1,44 @@
+{
+  "id": "vietnam-2",
+  "file": "vietnam-2.jpg",
+  "title": {
+    "en": "Dirt road up the hill",
+    "pl": "Gruntowa droga pod górę"
+  },
+  "description": {
+    "en": "A person on foot and a motorbike follow a stony dirt road up a green terraced hillside under an overcast sky.",
+    "pl": "Pieszy i motocykl podążają kamienistą, gruntową drogą w górę zielonego, tarasowego zbocza pod zachmurzonym niebem."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "vietnam",
+  "year": 2019,
+  "takenAt": "2019-11-09T10:43:07",
+  "color": "color",
+  "tags": [
+    "countryside",
+    "people",
+    "mountains"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:58:27.524Z",
+  "image": {
+    "width": 2400,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAACwBQCdASoSABgAPu1epk6ppKMiMBgMATAdiWMAwO3/4B5maDt0Dn1G+aFwS0xDxz1Z6XrsiAAA/t7afWJbEZxcQDGDGSUfRVaLkanPB0e1bdhHCaleh0D6vPbaEYn00KrZfSQZBAKvf+f3ya5/6kPdWbjjVFbvPltbsNNV6LHpntvza5Wl3j3FLiylUs1YUp/bLRWvqI0CoXbAq3EuxRKzehqwChJxgoAAAA==",
+    "dominant": "#d8d8d8"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "40 mm",
+    "aperture": "f/4",
+    "shutter": "1/400 s",
+    "iso": 640
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "greece-1",
+  "file": "greece-1.jpg",
+  "title": {
+    "en": "White church below the mountain",
+    "pl": "Biały kościół pod górą"
+  },
+  "description": {
+    "en": "A whitewashed domed church with an arcade and a palm tree stands in the sun against a wooded mountainside, with a woman walking past.",
+    "pl": "Bielony kościół z kopułą, arkadami i palmą stoi w słońcu na tle zalesionego zbocza góry, a obok przechodzi kobieta."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "greece",
+  "color": "color",
+  "tags": [
+    "architecture",
+    "mountains",
+    "people"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:55:19.858Z",
+  "image": {
+    "width": 3200,
+    "height": 2400,
+    "lqip": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAACQBQCdASoYABIAPu1srlKppaQiqAgBMB2JYwCsM3JBtbozs24EuXYqfI4vk+fqiIJVCZ93QAD+gk4DIBo49fO+B+tkS4UD2I2kQOUltk6hBF+8Iau287zfe5r8FVAMCULMyHkoY6tmIKeERU3ah3chof1/sxFlYMOGQyigic8q7BrHNSmYY3AEAcGs/X/Tg6+vsnul16OgyLl84AAAAA==",
+    "dominant": "#788898"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "35 mm",
+    "aperture": "f/8",
+    "shutter": "1/1000 s",
+    "iso": 500
+  }
+}

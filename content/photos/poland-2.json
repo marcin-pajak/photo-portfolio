@@ -1,0 +1,33 @@
+{
+  "id": "poland-2",
+  "file": "poland-2.jpg",
+  "title": {
+    "en": "Fields below the snowy peaks",
+    "pl": "Pola pod ośnieżonymi szczytami"
+  },
+  "description": {
+    "en": "Sunlit green fields and a strip of ploughed earth lead towards dark wooded hills and a snow-covered mountain range under a dark sky.",
+    "pl": "Oświetlone słońcem zielone pola i pas zaoranej ziemi prowadzą ku ciemnym, zalesionym wzgórzom i ośnieżonemu pasmu gór pod ciemnym niebem."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "poland",
+  "color": "color",
+  "tags": [
+    "mountains",
+    "countryside"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:57:03.363Z",
+  "image": {
+    "width": 3200,
+    "height": 1345,
+    "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAABwBACdASoYAAoAPu1kqU4ppaOiMAgBMB2JagCdO/7AxOFTorTvPR0Gz/zwgAD+zGoDmmHnkQUEXqAHPYW7SpMdnJnzPXE2m7h6eSgsSFDsSCEnq2Vg1Ofas2INsbu21COg54/gF1IWYPxxaAA=",
+    "dominant": "#181818"
+  }
+}

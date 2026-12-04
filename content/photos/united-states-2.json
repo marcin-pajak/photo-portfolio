@@ -1,0 +1,40 @@
+{
+  "id": "united-states-2",
+  "file": "united-states-2.jpg",
+  "title": {
+    "en": "Dead trees on mineral terraces",
+    "pl": "Martwe drzewa na mineralnych tarasach"
+  },
+  "description": {
+    "en": "Bare dead trees stand on white mineral terraces above orange and ochre pools, with snow-dusted mountains under a blue sky with scattered clouds.",
+    "pl": "Nagie, martwe drzewa stoją na białych mineralnych tarasach nad pomarańczowo-ochrowymi rozlewiskami, a w tle widać przyprószone śniegiem góry pod błękitnym niebem z obłokami."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "united-states",
+  "color": "color",
+  "tags": [
+    "mountains"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:58:07.469Z",
+  "image": {
+    "width": 2400,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRsoAAABXRUJQVlA4IL4AAABwBQCdASoSABgAPu1ur1IppiQiqAgBMB2JQBOmUDX/wDYuAjWJ0xYMmNwnPWQ2DXQHybfYAPsfoSPzJd+7fGMgfttHzwH2S4dUcp4Fj5NtljWRV/B6i8hEi1bscWTmeWJTxIbrr0k8fRA6ulMJm3pQRjAhWjIqs2GGTFTFEimYTfeXCjO0VIbNiM79aajJczeT8E0RzKt1hbtFbeNepYVUYq2Py9XzpFfVbW7a3IabDGQkOuMEda//95P0YAAA",
+    "dominant": "#a89878"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "12 mm",
+    "aperture": "f/10",
+    "shutter": "1/640 s",
+    "iso": 200
+  }
+}

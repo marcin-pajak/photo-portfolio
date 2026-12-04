@@ -1,0 +1,43 @@
+{
+  "id": "new-zealand-4",
+  "file": "new-zealand-4.jpg",
+  "title": {
+    "en": "Trail towards the red crater",
+    "pl": "Szlak w stronę czerwonego krateru"
+  },
+  "description": {
+    "en": "A footpath with small figures of hikers crosses a barren plain towards volcanic cones streaked with red and ochre under thin clouds.",
+    "pl": "Ścieżka z drobnymi sylwetkami wędrowców przecina jałową równinę w stronę stożków wulkanicznych w smugach czerwieni i ochry, pod cienkimi chmurami."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "new-zealand",
+  "year": 2017,
+  "takenAt": "2017-03-05T23:21:49",
+  "color": "color",
+  "tags": [
+    "mountains",
+    "volcano"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:56:46.446Z",
+  "image": {
+    "width": 3200,
+    "height": 1800,
+    "lqip": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAABQBACdASoYAA0APu1kqU2ppaOiMAgBMB2JQBOmUGQ6iTib28P8zdtzirrgAPzLncLPIwXmzenObUMhKkEhYTgAcGSGeV2rilPD4imCaf0l9s8dzuFp7KHlzQZ/lYfODO7KmEj6yn7isqKAroPWJBtQSuTsohH2jG6DxMvYg/6Q9sjLAAA=",
+    "dominant": "#886858"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "27 mm",
+    "aperture": "f/8",
+    "shutter": "1/800 s",
+    "iso": 200
+  }
+}

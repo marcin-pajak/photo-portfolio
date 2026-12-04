@@ -1,0 +1,43 @@
+{
+  "id": "united-states-8",
+  "file": "united-states-8.jpg",
+  "title": {
+    "en": "Among giant sequoias",
+    "pl": "Wśród olbrzymich sekwoi"
+  },
+  "description": {
+    "en": "Huge red sequoia trunks tower over a sunlit forest path where a few visitors look tiny beside them.",
+    "pl": "Ogromne czerwone pnie sekwoi górują nad nasłonecznioną leśną ścieżką, na której kilku zwiedzających wygląda przy nich na maleńkich."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "united-states",
+  "year": 2017,
+  "takenAt": "2017-06-14T21:05:29",
+  "color": "color",
+  "tags": [
+    "forest",
+    "people"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:58:19.832Z",
+  "image": {
+    "width": 2400,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAACQBACdASoSABgAPu1ur1IppiQiqAgBMB2JQBOgAhnLMWrzjj85JqvVkOvgCygA/unaBJXiH9A6EO6ATwpF9AwAm7HnMBMNp888WdHfUSek+9HBCExb3jIZz2SJwgf5L2IdxePwULbZ6h8Qma87QEj+dxKvNMIM4xOuUO4CKg9n4vWER200mOV0TGcvgM2d/3rX+yKHO+QTAg8c8DROEDfnAMtQAA==",
+    "dominant": "#281808"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "23 mm",
+    "aperture": "f/5.6",
+    "shutter": "1/80 s",
+    "iso": 200
+  }
+}

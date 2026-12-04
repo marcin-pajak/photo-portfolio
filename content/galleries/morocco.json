@@ -1,0 +1,36 @@
+{
+  "slug": "morocco",
+  "title": {
+    "en": "Morocco"
+  },
+  "description": {
+    "en": ""
+  },
+  "filter": {
+    "types": [],
+    "countries": [],
+    "tags": [],
+    "years": [],
+    "color": null,
+    "favorites": false
+  },
+  "include": [
+    "morocco-1",
+    "morocco-2",
+    "morocco-3",
+    "morocco-4",
+    "morocco-5",
+    "morocco-6",
+    "morocco-7",
+    "morocco-8",
+    "morocco-9",
+    "morocco-10",
+    "morocco-11",
+    "red-wall"
+  ],
+  "exclude": [],
+  "sort": "newest",
+  "pinned": [],
+  "order": 13,
+  "published": false
+}

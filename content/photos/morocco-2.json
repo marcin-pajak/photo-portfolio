@@ -1,0 +1,44 @@
+{
+  "id": "morocco-2",
+  "file": "morocco-2.jpg",
+  "title": {
+    "en": "Sunlit door between shadows",
+    "pl": "Słoneczne drzwi wśród cieni"
+  },
+  "description": {
+    "en": "A woman stands in front of a studded door in a stone wall, caught in a shaft of hard sunlight between deep shadows.",
+    "pl": "Kobieta stoi przed nabijanymi ćwiekami drzwiami w kamiennym murze, w smudze ostrego słońca pomiędzy głębokimi cieniami."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "morocco",
+  "year": 2018,
+  "takenAt": "2018-02-23T11:16:29",
+  "color": "bw",
+  "tags": [
+    "architecture",
+    "people",
+    "street"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:56:00.274Z",
+  "image": {
+    "width": 2400,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAACwBACdASoSABgAPu1oqk+ppiOiKA1RMB2JaQAALFdQZwoXQqA80Koi/9R2TPmAAPl0pEYzJRapj7dnQTbxsbCGUb/cCBWG4oMd4UCDZ/Vz9u6aGZB4c+bBzZJAQgtUhFBWACHE2aYleoGRaB6fvKGFgfcQLA7fk2VOwz/NU5k7Jm+8OSi9JY7mD0JJ/dpoTkTqRSMBWAQAAA==",
+    "dominant": "#080808"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "14 mm",
+    "aperture": "f/5.6",
+    "shutter": "1/800 s",
+    "iso": 200
+  }
+}

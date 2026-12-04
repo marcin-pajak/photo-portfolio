@@ -1,0 +1,26 @@
+{
+  "slug": "singapore",
+  "title": {
+    "en": "Singapore"
+  },
+  "description": {
+    "en": ""
+  },
+  "filter": {
+    "types": [],
+    "countries": [],
+    "tags": [],
+    "years": [],
+    "color": null,
+    "favorites": false
+  },
+  "include": [
+    "singapore-1",
+    "singapore-2"
+  ],
+  "exclude": [],
+  "sort": "newest",
+  "pinned": [],
+  "order": 17,
+  "published": false
+}

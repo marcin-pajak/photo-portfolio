@@ -1,0 +1,45 @@
+{
+  "id": "netherlands-2",
+  "file": "netherlands-2.jpg",
+  "title": {
+    "en": "Jetty and the tall ship",
+    "pl": "Pomost i żaglowiec"
+  },
+  "description": {
+    "en": "A wooden jetty points across glassy water towards a three-masted ship and a large pale building under a heavy overcast sky, in black and white.",
+    "pl": "Drewniany pomost prowadzi wzrok po gładkiej wodzie ku trójmasztowemu żaglowcowi i dużemu jasnemu gmachowi pod ciężkim, zachmurzonym niebem; zdjęcie czarno-białe."
+  },
+  "types": [
+    "landscape",
+    "travel"
+  ],
+  "country": "netherlands",
+  "year": 2024,
+  "takenAt": "2024-10-12T08:11:48",
+  "color": "bw",
+  "tags": [
+    "cities",
+    "architecture",
+    "minimal"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:56:21.790Z",
+  "image": {
+    "width": 3200,
+    "height": 1800,
+    "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAABwAwCdASoYAA0APu1iqU2ppaQiMAgBMB2JaQAAWxDNy/Wm3kAA9bArJtHkQQgTWKVOi9fM7YTIjGiGXTZ2GtiR3pWT/0elS+M7Bm6mWHuQWz25Xrio6lu9JpiIBf/bahDnboiQjoKyCaQAAAA=",
+    "dominant": "#787878"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS R5",
+    "lens": "RF14-35mm F4 L IS USM",
+    "focalLength": "14 mm",
+    "aperture": "f/10",
+    "shutter": "110 s",
+    "iso": 50
+  }
+}

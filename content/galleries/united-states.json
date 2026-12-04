@@ -1,0 +1,34 @@
+{
+  "slug": "united-states",
+  "title": {
+    "en": "United States"
+  },
+  "description": {
+    "en": ""
+  },
+  "filter": {
+    "types": [],
+    "countries": [],
+    "tags": [],
+    "years": [],
+    "color": null,
+    "favorites": false
+  },
+  "include": [
+    "united-states-1",
+    "united-states-2",
+    "united-states-3",
+    "united-states-4",
+    "united-states-5",
+    "united-states-6",
+    "united-states-7",
+    "united-states-8",
+    "united-states-9",
+    "golden-gate-at-golden-hour"
+  ],
+  "exclude": [],
+  "sort": "newest",
+  "pinned": [],
+  "order": 21,
+  "published": false
+}

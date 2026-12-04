@@ -1,0 +1,44 @@
+{
+  "id": "dolomites-4",
+  "file": "dolomites-4.jpg",
+  "title": {
+    "en": "Path to the rock towers",
+    "pl": "Ścieżka do skalnych wież"
+  },
+  "description": {
+    "en": "A path winds up a grassy slope to a group of rock towers under dark, streaked storm clouds.",
+    "pl": "Ścieżka wije się po trawiastym zboczu ku grupie skalnych wież pod ciemnymi, rozmytymi chmurami burzowymi."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "italy",
+  "region": "Dolomites",
+  "year": 2026,
+  "takenAt": "2026-10-20T07:19:12",
+  "color": "color",
+  "tags": [
+    "mountains",
+    "autumn"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:54:51.330Z",
+  "image": {
+    "width": 3200,
+    "height": 1800,
+    "lqip": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAACwAwCdASoYAA0APu1kqk4ppaQiMAgBMB2JZQCsABhnUI+n9ftrAAD+7qGOMe1NYXA33OfGzT9zojuIeYYPzLHdeiWAPp89H2VNHAYvN2zpoKBb9hzTXZxo8ZnMLSMFQAA=",
+    "dominant": "#282838"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS R5",
+    "lens": "RF14-35mm F4 L IS USM",
+    "focalLength": "15 mm",
+    "aperture": "f/8",
+    "shutter": "30 s",
+    "iso": 800
+  }
+}

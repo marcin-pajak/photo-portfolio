@@ -1,0 +1,34 @@
+{
+  "id": "poland-5",
+  "file": "poland-5.jpg",
+  "title": {
+    "en": "Mist around the wooded rock",
+    "pl": "Mgła wokół zalesionej skały"
+  },
+  "description": {
+    "en": "Low mist drifts around a wooded hill with limestone cliffs above a river bend, under a layered cloudy sky.",
+    "pl": "Niska mgła snuje się wokół zalesionego wzgórza z wapiennymi skałami nad zakolem rzeki, pod warstwami chmur."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "poland",
+  "color": "color",
+  "tags": [
+    "forest",
+    "fog",
+    "river"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:57:08.725Z",
+  "image": {
+    "width": 3200,
+    "height": 1758,
+    "lqip": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAACwAwCdASoYAA0APu1kqU2ppaQiMAgBMB2JZQDE2B58CydsaTFAcADONakQxVbOtw7TnLvmDyhtXmi26yqV/6XomnAIMCNga1zGuX+K3ZKx52HlJzylxYcMy9h2FmasqnDaAJrUgAA=",
+    "dominant": "#181808"
+  }
+}

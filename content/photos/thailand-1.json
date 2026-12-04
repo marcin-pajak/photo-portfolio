@@ -1,0 +1,43 @@
+{
+  "id": "thailand-1",
+  "file": "thailand-1.jpg",
+  "title": {
+    "en": "Palm beach under heavy clouds",
+    "pl": "Palmowa plaża pod ciężkimi chmurami"
+  },
+  "description": {
+    "en": "A sandy beach with tall palms, thatched roofs and limestone cliffs behind, seen from the water under a cloudy sky.",
+    "pl": "Piaszczysta plaża z wysokimi palmami, dachami krytymi strzechą i wapiennymi klifami w tle, widziana z wody pod zachmurzonym niebem."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "thailand",
+  "year": 2025,
+  "takenAt": "2025-03-13T01:45:52",
+  "color": "color",
+  "tags": [
+    "coast",
+    "seascape"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:57:41.201Z",
+  "image": {
+    "width": 3200,
+    "height": 1542,
+    "lqip": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAADQAwCdASoYAAwAPu1kqU2ppaQiMAgBMB2JZQC7AB6F4pIUe/lyWAAA/Zzw2W3TW2C2s2g0xALRms07s6trqgVXVsssfJxsWjv2cQDHqIQZtiLmwlq3vgne1daWhdmUogdXuIcNRWQGSxAA",
+    "dominant": "#9898a8"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS R5",
+    "lens": "RF14-35mm F4 L IS USM",
+    "focalLength": "21 mm",
+    "aperture": "f/9",
+    "shutter": "1/3 s",
+    "iso": 100
+  }
+}

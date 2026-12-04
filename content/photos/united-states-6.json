@@ -1,0 +1,45 @@
+{
+  "id": "united-states-6",
+  "file": "united-states-6.jpg",
+  "title": {
+    "en": "Golden Gate tower at dusk",
+    "pl": "Wieża Golden Gate o zmierzchu"
+  },
+  "description": {
+    "en": "The towers of the Golden Gate Bridge line up above a path through golden grass in warm evening light.",
+    "pl": "Wieże mostu Golden Gate ustawiają się w jednej linii nad ścieżką wśród złotych traw, w ciepłym wieczornym świetle."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "united-states",
+  "year": 2017,
+  "takenAt": "2017-06-05T03:59:35",
+  "color": "color",
+  "tags": [
+    "architecture",
+    "bridge",
+    "coast",
+    "sunset"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:58:15.246Z",
+  "image": {
+    "width": 2400,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAACwBACdASoSABgAPuFap02opSOiMAwBEBwJQBOmarhpYA8EaN5iCgELQR4DsDdAAP6QZkaU67T3k1wsHaB99FoXTiUcnzaGEAVYZVQhZAbWJu9EcjRm2YHnYMFZBOepU6ubbgj+M+KwPKqc6vpTv8ca2sp3zaVgXnx0qV2KipVmfrWRKIAAAA==",
+    "dominant": "#88a8c8"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "40 mm",
+    "aperture": "f/11",
+    "shutter": "1/200 s",
+    "iso": 200
+  }
+}

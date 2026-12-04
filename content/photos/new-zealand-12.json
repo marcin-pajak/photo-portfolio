@@ -1,0 +1,43 @@
+{
+  "id": "new-zealand-12",
+  "file": "new-zealand-12.jpg",
+  "title": {
+    "en": "Rocks in rippled water",
+    "pl": "Głazy wśród zmarszczonej wody"
+  },
+  "description": {
+    "en": "Two rocks break the rippled surface of a blue lake, with snowy peaks far behind under a clear sky.",
+    "pl": "Dwa głazy wystają z pomarszczonej tafli błękitnego jeziora, a w oddali pod czystym niebem widać ośnieżone szczyty."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "new-zealand",
+  "year": 2017,
+  "takenAt": "2017-03-16T02:32:47",
+  "color": "color",
+  "tags": [
+    "lake",
+    "mountains"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:56:59.272Z",
+  "image": {
+    "width": 3200,
+    "height": 1800,
+    "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAACwAwCdASoYAA0APu1iqk4ppaQiMAgBMB2JQBOgBDsvC9pVD9kjQAD93f+gf+IKOpUKopOKV8l+l4t0XRHlRQlv3KwZanf3uWJUoh1/y0mQVbdAm9/1eT6Cqu1chEL7JmqPrrW+0Y6RbeAOgAA=",
+    "dominant": "#78a8c8"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "20 mm",
+    "aperture": "f/11",
+    "shutter": "1/500 s",
+    "iso": 200
+  }
+}

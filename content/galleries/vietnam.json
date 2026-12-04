@@ -1,0 +1,31 @@
+{
+  "slug": "vietnam",
+  "title": {
+    "en": "Vietnam"
+  },
+  "description": {
+    "en": ""
+  },
+  "filter": {
+    "types": [],
+    "countries": [],
+    "tags": [],
+    "years": [],
+    "color": null,
+    "favorites": false
+  },
+  "include": [
+    "vietnam-1",
+    "vietnam-2",
+    "vietnam-3",
+    "vietnam-4",
+    "vietnam-5",
+    "vietnam-6",
+    "vietnam-7"
+  ],
+  "exclude": [],
+  "sort": "newest",
+  "pinned": [],
+  "order": 22,
+  "published": false
+}

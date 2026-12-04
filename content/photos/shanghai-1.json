@@ -1,0 +1,45 @@
+{
+  "id": "shanghai-1",
+  "file": "shanghai-1.jpg",
+  "title": {
+    "en": "Scooters under the wires",
+    "pl": "Skutery pod plątaniną kabli"
+  },
+  "description": {
+    "en": "Cyclists and scooter riders move along a street of old houses with shop signs, laundry and overhead cables, with a high-rise in the haze behind.",
+    "pl": "Rowerzyści i skutery jadą ulicą wśród starych domów z szyldami, praniem i kablami nad głową, a w tle we mgle stoi wieżowiec."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "china",
+  "region": "Shanghai",
+  "year": 2018,
+  "takenAt": "2018-06-12T13:36:52",
+  "color": "color",
+  "tags": [
+    "street",
+    "cities",
+    "people"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:57:34.216Z",
+  "image": {
+    "width": 2400,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAABQBQCdASoSABgAPu1sq1EppaOiqAqpMB2JZwDDNA8lZ0k1b7KGAdCxOsw/Hm2ZBtLHFDgA+XxpaYxLYiNEA/HvNH3W0wlgvRFg/F1Z7fcWcJ5pPP2T2S/C1940KE1+Xyj0k06ZlDCzpy8Z2U0H2bE2R+dxOMlOU1ioKCpZQcrwRIzc5f5QPW0LvZExQvrPHkafbR5jcBta6YfK1EnoyP209B9KU+5Pv3azx/Ro3jeAAA==",
+    "dominant": "#f8f8f8"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "30 mm",
+    "aperture": "f/9",
+    "shutter": "1/80 s",
+    "iso": 200
+  }
+}

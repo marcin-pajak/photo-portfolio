@@ -1,0 +1,45 @@
+{
+  "id": "morocco-1",
+  "file": "morocco-1.jpg",
+  "title": {
+    "en": "Rooftop between the pillars",
+    "pl": "Taras między filarami"
+  },
+  "description": {
+    "en": "A woman leans on a rooftop wall framed by brick pillars and wooden beams, with city roofs and distant mountains behind her in low sun.",
+    "pl": "Kobieta opiera się o murek tarasu w ramie z ceglanych filarów i drewnianych belek, za nią dachy miasta i odległe góry w niskim słońcu."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "morocco",
+  "year": 2018,
+  "takenAt": "2018-02-21T18:00:04",
+  "color": "bw",
+  "tags": [
+    "architecture",
+    "people",
+    "cities",
+    "mountains"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:55:58.367Z",
+  "image": {
+    "width": 2400,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAADwBACdASoSABgAPu1sqVGppaOiqAqpMB2JaQAAKbfoueoQK10bVuOCB/KT3xq5pOAA/uzQrMhF5F1O3Lmc4TfbB9aVihe/2QPgIv2RFD0t8neqOJQzIQY+bOd1NgfU5TftOaD37T+PHLiN6zL0jN8NWx6JLr+y/qqy/X9rOjpm9A5NANqVoKL/bq5xgU/EZmQ7L1qxT01C0NTBUAnqziuWKdXOIOvf8AAAAA==",
+    "dominant": "#282828"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "19 mm",
+    "aperture": "f/4.5",
+    "shutter": "1/800 s",
+    "iso": 200
+  }
+}

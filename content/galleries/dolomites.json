@@ -24,12 +24,18 @@
     "autumn-tarn",
     "cinque-torri",
     "alpe-di-siusi",
-    "the-dolomites-highlights"
+    "the-dolomites-highlights",
+    "dolomites-1",
+    "dolomites-2",
+    "dolomites-3",
+    "dolomites-4",
+    "dolomites-5"
   ],
   "exclude": [],
   "sort": "newest",
   "pinned": [
-    "beyond-the-seven-mountains"
+    "beyond-the-seven-mountains",
+    "autumn-tarn"
   ],
   "order": 0,
   "published": true

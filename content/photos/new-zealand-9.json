@@ -1,0 +1,43 @@
+{
+  "id": "new-zealand-9",
+  "file": "new-zealand-9.jpg",
+  "title": {
+    "en": "Seal on a grassy clifftop",
+    "pl": "Foka na trawiastym klifie"
+  },
+  "description": {
+    "en": "A seal scratches itself on a grassy clifftop above the open sea in warm, low light.",
+    "pl": "Foka drapie się na trawiastym szczycie klifu nad otwartym morzem, w ciepłym, niskim świetle."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "new-zealand",
+  "year": 2017,
+  "takenAt": "2017-03-15T07:12:33",
+  "color": "color",
+  "tags": [
+    "coast",
+    "animals"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:56:55.005Z",
+  "image": {
+    "width": 3200,
+    "height": 1800,
+    "lqip": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAAAQBACdASoYAA0APu1iqU2ppaOiMAgBMB2JagCdMoGv/gPG3iSI3mnZDAD+sj2w1/9WcESVhts5/AJZzYXgQoBtiv3480PCKDsfPq/wCmESn/QwIm9urH2zUbd8Rk/N3lK6Xp91EbQzVvcojDvg5tDdHUYmBAAA",
+    "dominant": "#e8e8e8"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "40 mm",
+    "aperture": "f/8",
+    "shutter": "1/160 s",
+    "iso": 200
+  }
+}

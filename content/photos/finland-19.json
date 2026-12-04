@@ -1,0 +1,41 @@
+{
+  "id": "finland-19",
+  "file": "finland-19.jpg",
+  "title": {
+    "en": "Blue hour over water lilies",
+    "pl": "Niebieska godzina nad liliami wodnymi"
+  },
+  "description": {
+    "en": "Patches of water lily leaves lie on smooth, deep blue water while a thin band of orange cloud lingers above the far shore.",
+    "pl": "Kępy liści lilii wodnych leżą na gładkiej, ciemnoniebieskiej wodzie, a nad dalekim brzegiem tli się wąski pas pomarańczowych chmur."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "finland",
+  "color": "color",
+  "tags": [
+    "lake",
+    "sunset"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:55:16.126Z",
+  "image": {
+    "width": 3200,
+    "height": 1800,
+    "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAAAwBACdASoYAA0APu1mqk2ppaQiMAgBMB2JQBOmUGMFlJAZk4mgzyc1oAAA/sBsiEapzQ1R+XP6Y+7ve3W36/L9Bf6YSfs4hdVdjAB+ukGSRNN82gLOxk9fcvOoUTPhzu4nQqhpIRdNXl4gAAA=",
+    "dominant": "#080818"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "12 mm",
+    "aperture": "f/8",
+    "shutter": "5 s",
+    "iso": 200
+  }
+}

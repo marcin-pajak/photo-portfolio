@@ -1,0 +1,43 @@
+{
+  "id": "thailand-3",
+  "file": "thailand-3.jpg",
+  "title": {
+    "en": "Boats on the tidal flat",
+    "pl": "Łodzie na odsłoniętym dnie"
+  },
+  "description": {
+    "en": "Silhouettes of boats rest on wet sand at low tide under a dark sky streaked with orange clouds.",
+    "pl": "Sylwetki łodzi stoją na mokrym piasku podczas odpływu, pod ciemnym niebem z pomarańczowymi smugami chmur."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "thailand",
+  "year": 2025,
+  "takenAt": "2025-03-18T01:06:11",
+  "color": "color",
+  "tags": [
+    "seascape",
+    "coast"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:57:44.318Z",
+  "image": {
+    "width": 3200,
+    "height": 1800,
+    "lqip": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAACwAwCdASoYAA0APu1Ct1apoqakGAEwHYljAFMAF4IC0LsAOtMQAAD+/KiXwOQuIaOu/M/g0rxr0J6Z9K2j8tu5PSNSgQDr8OfGnNovG8+cGD/eIAA=",
+    "dominant": "#080808"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS R5",
+    "lens": "RF14-35mm F4 L IS USM",
+    "focalLength": "14 mm",
+    "aperture": "f/10",
+    "shutter": "50 s",
+    "iso": 100
+  }
+}

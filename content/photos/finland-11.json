@@ -1,0 +1,43 @@
+{
+  "id": "finland-11",
+  "file": "finland-11.jpg",
+  "title": {
+    "en": "Aurora above an orange horizon",
+    "pl": "Zorza nad pomarańczowym horyzontem"
+  },
+  "description": {
+    "en": "Green northern lights hang over a strong orange glow on the horizon, both reflected in the lake beside a jetty with a standing figure.",
+    "pl": "Zielona zorza polarna wisi nad mocną pomarańczową łuną na horyzoncie, a jedno i drugie odbija się w jeziorze obok pomostu ze stojącą postacią."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "finland",
+  "color": "color",
+  "tags": [
+    "northern-lights",
+    "night",
+    "lake",
+    "people"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:55:07.228Z",
+  "image": {
+    "width": 3200,
+    "height": 2000,
+    "lqip": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAABwBACdASoYAA8APu1iqU2ppaOiMAgBMB2JYwCo9CPt0T3jx7PgEV9cy7xCAAD+7t0SHTWj2AwdHliLAg5eFfKeSqTuH0F4nIbLv4LxqsbDSFjTOdgnwsnefzAuAAAA",
+    "dominant": "#080808"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "12 mm",
+    "aperture": "f/2.8",
+    "shutter": "5 s",
+    "iso": 800
+  }
+}

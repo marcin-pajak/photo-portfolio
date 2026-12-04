@@ -1,0 +1,27 @@
+{
+  "slug": "travel",
+  "title": {
+    "en": "Travel"
+  },
+  "description": {
+    "en": ""
+  },
+  "filter": {
+    "types": [],
+    "countries": [],
+    "tags": [],
+    "years": [],
+    "color": null,
+    "favorites": false
+  },
+  "include": [
+    "travel-1",
+    "travel-2",
+    "travel-3"
+  ],
+  "exclude": [],
+  "sort": "newest",
+  "pinned": [],
+  "order": 19,
+  "published": false
+}

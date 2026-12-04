@@ -1,0 +1,44 @@
+{
+  "id": "united-kingdom-2",
+  "file": "united-kingdom-2.jpg",
+  "title": {
+    "en": "Black cab on the bend",
+    "pl": "Czarna taksówka na zakręcie"
+  },
+  "description": {
+    "en": "A black taxi rounds a bend in front of red-brick buildings with white stone details, lit by low, warm sunlight.",
+    "pl": "Czarna taksówka pokonuje zakręt przed budynkami z czerwonej cegły z białymi kamiennymi detalami, w niskim, ciepłym słońcu."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "united-kingdom",
+  "year": 2018,
+  "takenAt": "2018-10-14T00:15:10",
+  "color": "color",
+  "tags": [
+    "street",
+    "cities",
+    "architecture"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:58:02.743Z",
+  "image": {
+    "width": 2400,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAAAQBQCdASoSABgAPu1urlIppiQiqAgBMB2JZQC/OAxcBQ6V5NQZuaxEMXwEaxaC6AGYAP7qInILlXI5K0Q164HvfFOpARsVq0rO/JDQBnVKZ8l7XJcdrY5cg6g2LxtveuV5cCt5FHn5nrBGNsE9nJz1+VPDv0NcI8tn6feNL4geSpnUhU8gXbju+Kp7rJatgdcmeG7oWge+KxFuRQt//8BNjBVmFRWkyOPceLOqJMPOXVu/wAA=",
+    "dominant": "#686868"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "40 mm",
+    "aperture": "f/5",
+    "shutter": "1/200 s",
+    "iso": 500
+  }
+}

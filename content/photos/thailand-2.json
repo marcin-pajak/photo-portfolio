@@ -1,0 +1,44 @@
+{
+  "id": "thailand-2",
+  "file": "thailand-2.jpg",
+  "title": {
+    "en": "Sea stacks at twilight",
+    "pl": "Skalne wyspy o zmierzchu"
+  },
+  "description": {
+    "en": "Dark rocks in the foreground and steep rocky islets in the sea, with the water blurred by a long exposure under a pink and purple sky.",
+    "pl": "Ciemne skały na pierwszym planie i strome skaliste wysepki na morzu, z wodą rozmytą długim naświetlaniem pod różowo-fioletowym niebem."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "thailand",
+  "year": 2025,
+  "takenAt": "2025-03-17T13:51:47",
+  "color": "color",
+  "tags": [
+    "seascape",
+    "coast",
+    "sunset"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:57:42.891Z",
+  "image": {
+    "width": 3200,
+    "height": 1800,
+    "lqip": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAADQAwCdASoYAA0APu1iqk4ppaQiMAgBMB2JQBfnAw2Wp0/L9bYjrAAA/vQnRN/AipfAHsrGlscfF8zjBqKPBUq0vrMFvgDsSa+NH3KrTJueu0aT1Ef+mSlc7OjONNDuZ+IlSTlV9JazxMRlf4c4Lx1khvdQeNqgAAA=",
+    "dominant": "#080808"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS R5",
+    "lens": "RF14-35mm F4 L IS USM",
+    "focalLength": "14 mm",
+    "aperture": "f/9",
+    "shutter": "52 s",
+    "iso": 160
+  }
+}

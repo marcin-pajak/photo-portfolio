@@ -1,0 +1,44 @@
+{
+  "id": "vietnam-7",
+  "file": "vietnam-7.jpg",
+  "title": {
+    "en": "Railway between the houses",
+    "pl": "Tory między domami"
+  },
+  "description": {
+    "en": "A single railway track runs down a narrow street between houses hung with laundry and plants, in hazy light.",
+    "pl": "Pojedynczy tor kolejowy biegnie wąską ulicą między domami obwieszonymi praniem i roślinami, w zamglonym świetle."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "vietnam",
+  "year": 2019,
+  "takenAt": "2019-11-11T15:47:05",
+  "color": "color",
+  "tags": [
+    "street",
+    "cities",
+    "people"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:58:39.448Z",
+  "image": {
+    "width": 2400,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAACwBACdASoSABgAPu1ur1IppiQiqAgBMB2JZwAAL7+swNecjNOBZDMWg7N70ovAAP5BzWsgoZlsyXKu81ZqSCmdgIYIy2rQzIKfdk0fb9qGBYvnu4W4r6Hw6GqhEuZKS0WMLZ2tt1TntZIxVUdvnNK2l9yWVfbHOasBWhg3Tl2T+uEbdVpMHeIgaRWzZoemv/ZOA2Q4zUWQ9jg8AAA=",
+    "dominant": "#181818"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "40 mm",
+    "aperture": "f/2.8",
+    "shutter": "1/160 s",
+    "iso": 250
+  }
+}

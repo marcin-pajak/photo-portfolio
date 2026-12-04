@@ -1,0 +1,43 @@
+{
+  "id": "united-states-9",
+  "file": "united-states-9.jpg",
+  "title": {
+    "en": "Empire State between brick towers",
+    "pl": "Empire State między ceglanymi blokami"
+  },
+  "description": {
+    "en": "The Empire State Building shows in the gap between brick apartment blocks, seen over a steel bridge truss under an overcast sky, in black and white.",
+    "pl": "Empire State Building widać w prześwicie między ceglanymi blokami, ponad stalową kratownicą mostu i pod zachmurzonym niebem, w czerni i bieli."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "united-states",
+  "year": 2016,
+  "takenAt": "2016-09-09T09:49:42",
+  "color": "bw",
+  "tags": [
+    "cities",
+    "architecture"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:58:21.908Z",
+  "image": {
+    "width": 3200,
+    "height": 2400,
+    "lqip": "data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAADwBACdASoYABIAPu1oqk+ppiOiKA1RMB2JaQAALnFKB5Svh2G7JpsBNlvEAz6yUwAA/t6rzBWymVgMYmojgkXGcmmt3juPk8BxeFN4nHqmkKFQ1Wk0rCAFkXE2OFEG2mzk4vWdHuk8mZtZUoTdvzbANWrPGalzaalhDq/aL2/DLdEqHSIsehdakdIMn0U2689XdcpVKPU15ExHADdHQ3wnDS8x7UHuveAAAA==",
+    "dominant": "#d8d8d8"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "30 mm",
+    "aperture": "f/9",
+    "shutter": "1/250 s",
+    "iso": 200
+  }
+}

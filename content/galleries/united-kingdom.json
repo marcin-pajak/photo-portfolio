@@ -1,0 +1,26 @@
+{
+  "slug": "united-kingdom",
+  "title": {
+    "en": "United Kingdom"
+  },
+  "description": {
+    "en": ""
+  },
+  "filter": {
+    "types": [],
+    "countries": [],
+    "tags": [],
+    "years": [],
+    "color": null,
+    "favorites": false
+  },
+  "include": [
+    "united-kingdom-1",
+    "united-kingdom-2"
+  ],
+  "exclude": [],
+  "sort": "newest",
+  "pinned": [],
+  "order": 20,
+  "published": false
+}

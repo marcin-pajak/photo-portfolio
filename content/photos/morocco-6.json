@@ -1,0 +1,45 @@
+{
+  "id": "morocco-6",
+  "file": "morocco-6.jpg",
+  "title": {
+    "en": "Riders on the wet sand",
+    "pl": "Jeźdźcy na mokrym piasku"
+  },
+  "description": {
+    "en": "Three riders on horseback cross a wide beach, mirrored in the wet sand, with a white town on the horizon under a clear blue sky.",
+    "pl": "Troje jeźdźców na koniach przemierza szeroką plażę i odbija się w mokrym piasku, na horyzoncie białe miasto pod czystym, błękitnym niebem."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "morocco",
+  "year": 2018,
+  "takenAt": "2018-02-24T13:39:34",
+  "color": "color",
+  "tags": [
+    "coast",
+    "seascape",
+    "people",
+    "animals"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:56:07.268Z",
+  "image": {
+    "width": 3200,
+    "height": 2400,
+    "lqip": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAADQBACdASoYABIAPulkqk2pJaQiMBgMASAdCWIAnTLVRDX/4B6H8roqIBZ4ZsB0kAD+sR7A9UXZaHwa3F59QtoM7fg5+Urz2CVro1KIbGXWPeiZMf+BKKKsub+jt6CLrzV6nv3O813aPosp7UJeUZg6iEzlmQAA",
+    "dominant": "#98c8e8"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "40 mm",
+    "aperture": "f/7.1",
+    "shutter": "1/1000 s",
+    "iso": 400
+  }
+}

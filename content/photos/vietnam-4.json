@@ -1,0 +1,46 @@
+{
+  "id": "vietnam-4",
+  "file": "vietnam-4.jpg",
+  "title": {
+    "en": "Flooded terraces under cloud",
+    "pl": "Zalane tarasy pod chmurami"
+  },
+  "description": {
+    "en": "Flooded rice terraces curve below wooden houses on a hillside, with a buffalo and white ducks in the fields and low cloud over the valley.",
+    "pl": "Zalane tarasy ryżowe wiją się poniżej drewnianych domów na zboczu, na polach bawół i białe kaczki, a nad doliną niskie chmury."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "vietnam",
+  "year": 2019,
+  "takenAt": "2019-11-09T11:24:04",
+  "color": "color",
+  "tags": [
+    "countryside",
+    "mountains",
+    "fog",
+    "rice-terraces",
+    "animals"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:58:32.723Z",
+  "image": {
+    "width": 2400,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAABQBQCdASoSABgAPu1ep06ppKMiMBgMATAdiWUAy16ABSLXV6YCre/kvN9NbREf7aobUAAA/vOO5VSy4Bz6/szn6eszERHA571Sva0HQ84NA11yemAXrokf4BbLcZZ/hZPlS5KcwGLegi/yiM3NSWlLYhD3OewVc7QGF67QrONCmtj5XIAAAA==",
+    "dominant": "#d8d8d8"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "21 mm",
+    "aperture": "f/4.5",
+    "shutter": "1/250 s",
+    "iso": 640
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "thailand-5",
+  "file": "thailand-5.jpg",
+  "title": {
+    "en": "Marble temple through the doorway",
+    "pl": "Marmurowa świątynia w obramieniu wejścia"
+  },
+  "description": {
+    "en": "A temple with white marble walls, gilded gables and tiered red roofs, framed by an ornate doorway, with a few visitors in the courtyard on a sunny day.",
+    "pl": "Świątynia o ścianach z białego marmuru, ze złoconymi szczytami i piętrowymi czerwonymi dachami, widziana przez zdobione wejście, z kilkoma zwiedzającymi na dziedzińcu w słoneczny dzień."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "thailand",
+  "color": "color",
+  "tags": [
+    "architecture",
+    "people"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:57:49.510Z",
+  "image": {
+    "width": 2400,
+    "height": 3200,
+    "lqip": "data:image/webp;base64,UklGRs4AAABXRUJQVlA4IMIAAAAwBQCdASoSABgAPu1ur1IppiQiqAgBMB2JQBadAkbMNrNccEEOeM69FYernhKPZw8yAAD2pAsdPjjW51AbPdnXUVZINhlO5Dq3wqQyqm53J5JRSWCTDITwR7Jnhm2kbAPyimXv9O7N2LiK488R+PG6L0NxpQ+samiddU0MO0jgXYeZm8ue5WPeIKPiawNORmOh2jcazKDE5MHqqdvEBwJL7uM6cf7LAaCR1DtYibsXojO5e0FBFnIrpFbIck91sqVMAA==",
+    "dominant": "#c8b8a8"
+  }
+}

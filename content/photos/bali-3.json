@@ -1,0 +1,46 @@
+{
+  "id": "bali-3",
+  "file": "bali-3.jpg",
+  "title": {
+    "en": "Volcano above the black beach",
+    "pl": "Wulkan nad czarną plażą"
+  },
+  "description": {
+    "en": "Waves wash onto a dark sand beach while a cone-shaped volcano stands in the haze and the sun sinks behind the clouds.",
+    "pl": "Fale obmywają plażę z ciemnego piasku, w oddali we mgle stoi stożek wulkanu, a słońce chowa się za chmurami."
+  },
+  "types": [
+    "travel"
+  ],
+  "country": "indonesia",
+  "region": "Bali",
+  "year": 2018,
+  "takenAt": "2018-06-20T17:33:48",
+  "color": "color",
+  "tags": [
+    "coast",
+    "sunset",
+    "mountains",
+    "seascape"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:54:37.805Z",
+  "image": {
+    "width": 3200,
+    "height": 2400,
+    "lqip": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAAAwBQCdASoYABIAPu1srFEppaQiqAqpMB2JZQCqfTuBMUQ4Xr8k6q+UF1Fu21HOPICZAADKkhWhoub9q/loydrcGzmr+xQBgnjWtsqNIdJ9+gI4NRa/b9mp6BJPg+VqOF56KSKTgu8EYAxSkzr8NIY5paPZ0AFbF1EpEhaaRDN7Fknd8smwxVsJuYdRtY6yUs3p/uL1LtGWmduJmQxPeIrAzxJjH2hAAAA=",
+    "dominant": "#181818"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "12 mm",
+    "aperture": "f/8",
+    "shutter": "1/320 s",
+    "iso": 320
+  }
+}

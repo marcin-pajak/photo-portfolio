@@ -1,0 +1,42 @@
+{
+  "id": "finland-15",
+  "file": "finland-15.jpg",
+  "title": {
+    "en": "Violet sky full of stars",
+    "pl": "Fioletowe niebo pełne gwiazd"
+  },
+  "description": {
+    "en": "A violet aurora with faint green patches spreads across a starry sky above a quiet lake and the lights of the far shore.",
+    "pl": "Fioletowa zorza z bladymi zielonymi plamami rozlewa się po gwiaździstym niebie nad cichym jeziorem i światłami drugiego brzegu."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "finland",
+  "color": "color",
+  "tags": [
+    "northern-lights",
+    "night",
+    "lake"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:55:11.934Z",
+  "image": {
+    "width": 3200,
+    "height": 2000,
+    "lqip": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAwBACdASoYAA8APu1iqU2ppaQiMAgBMB2JaAC1CExDCXGwmpL17n3NNMAA/vDMk1omhOXKBjJ2tNeCVrW37VQ7vdC1HhFYwIQ7kT68U6efRD+S4F1HHAqdBv4bNW3LyP/fRMQAAAA=",
+    "dominant": "#180828"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "12 mm",
+    "aperture": "f/2.8",
+    "shutter": "8 s",
+    "iso": 640
+  }
+}

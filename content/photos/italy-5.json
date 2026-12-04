@@ -1,0 +1,43 @@
+{
+  "id": "italy-5",
+  "file": "italy-5.jpg",
+  "title": {
+    "en": "Ploughed hills in morning haze",
+    "pl": "Zaorane wzgórza w porannej mgiełce"
+  },
+  "description": {
+    "en": "Bare ploughed slopes give way to green fields, a row of cypresses and hazy hills on the horizon in soft morning light.",
+    "pl": "Nagie, zaorane zbocza przechodzą w zielone pola, rząd cyprysów i zamglone wzgórza na horyzoncie w miękkim porannym świetle."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "italy",
+  "year": 2023,
+  "takenAt": "2023-05-09T08:02:17",
+  "color": "color",
+  "tags": [
+    "countryside",
+    "fog"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:55:36.455Z",
+  "image": {
+    "width": 3200,
+    "height": 1657,
+    "lqip": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAACwAwCdASoYAAwAPu1iqU2ppaQiMAgBMB2JQBadBFIL9314PxZg2AD+34W5aKyCzCp4NaN8AaApU/5iEGxORFEv3OhttcDX+lfWLj91psAuJWCAJEwAAA==",
+    "dominant": "#d8d8d8"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "21 mm",
+    "aperture": "f/11",
+    "shutter": "1/60 s",
+    "iso": 200
+  }
+}

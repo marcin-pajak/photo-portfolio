@@ -1,0 +1,45 @@
+{
+  "id": "dolomites-2",
+  "file": "dolomites-2.jpg",
+  "title": {
+    "en": "Hiker among the boulders",
+    "pl": "Wędrowiec wśród głazów"
+  },
+  "description": {
+    "en": "A lone hiker crosses a slope of dry golden grass scattered with pale boulders, with rocky peaks and heavy clouds behind.",
+    "pl": "Samotny wędrowiec przecina zbocze porośnięte suchą złotą trawą i usiane jasnymi głazami, a w tle widać skaliste szczyty i ciężkie chmury."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "italy",
+  "region": "Dolomites",
+  "year": 2026,
+  "takenAt": "2026-10-19T17:47:59",
+  "color": "color",
+  "tags": [
+    "mountains",
+    "autumn",
+    "people"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:54:48.180Z",
+  "image": {
+    "width": 3200,
+    "height": 2254,
+    "lqip": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAABQBACdASoYABEAPu1or1CppaQiqAqpMB2JYwC7ABDFJrpiLc8tZUaRg2CAAPzLMgSXGAO9j6+rsqH/ISCge4KKFJHWrOFMLVX79Vmken/MOWxeWOwoySJ2wS/FHzkJLajD9Ul8TAbwEGwdbRU12FF8DAXqITyaLDa72c+7L73J8rlMS/XwWxjiqmaFVThuAAA=",
+    "dominant": "#584828"
+  },
+  "exif": {
+    "camera": "Canon Canon EOS R5",
+    "lens": "RF14-35mm F4 L IS USM",
+    "focalLength": "14 mm",
+    "aperture": "f/11",
+    "shutter": "1/8 s",
+    "iso": 100
+  }
+}

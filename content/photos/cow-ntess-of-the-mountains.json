@@ -1,6 +1,6 @@
 {
   "id": "cow-ntess-of-the-mountains",
-  "file": "cow-ntess-of-the-mountains.jpg",
+  "file": "cow-ntess-of-the-mountains-2.jpg",
   "title": {
     "en": "Cow-ntess of the Mountains",
     "pl": "Krowia hrabina gór"
@@ -26,9 +26,9 @@
   "print": false,
   "createdAt": "2026-12-03T14:34:55.364Z",
   "image": {
-    "width": 1024,
-    "height": 682,
-    "lqip": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAAAQBACdASoYABAAPu1kqU2ppaOiMAgBMB2JZAC06CKQg2cIrTCn/8EVkAD+JpoxDPIOI1ixv4pmOEpPhRdtLCQILVQH9ZrL7YqXqLRujd/o1uoanRS7/BpMfz5aVWQZehOhK0e/b89ZhrlrUTf8O2+YQYzigPQM4nYTHwGwAAA=",
+    "width": 3200,
+    "height": 2128,
+    "lqip": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAAAwBACdASoYABAAPu1iqk2ppaQiMAgBMB2JYgDImCKQWqHT0eri6eXOKQAA/iaSgKjNQuTcX6bSHIUvNJxAuY60Jr0Vj2+R/wQMkbdU48HCu+AGGJxPzdE5/ZKs9rep/bFd7XP9/Zx7Ssnu9ZyBZnjf9rnCw50Mb2dFQAeogAA=",
     "dominant": "#282828"
   }
 }

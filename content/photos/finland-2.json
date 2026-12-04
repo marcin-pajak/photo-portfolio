@@ -1,0 +1,41 @@
+{
+  "id": "finland-2",
+  "file": "finland-2.jpg",
+  "title": {
+    "en": "Ripples crossing the lake",
+    "pl": "Zmarszczki biegnące po jeziorze"
+  },
+  "description": {
+    "en": "Long ripples spread across the lake from a small dark shape on the surface, catching the pink of the clouds above.",
+    "pl": "Długie zmarszczki rozchodzą się po jeziorze od małego ciemnego kształtu na powierzchni i łapią róż chmur."
+  },
+  "types": [
+    "landscape"
+  ],
+  "country": "finland",
+  "color": "color",
+  "tags": [
+    "lake",
+    "sunset"
+  ],
+  "favorite": false,
+  "published": false,
+  "showCamera": true,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:54:56.246Z",
+  "image": {
+    "width": 3200,
+    "height": 2000,
+    "lqip": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAACwAwCdASoYAA8APu1iqk2ppaQiMAgBMB2JZQCsACIFep19e48LIAD+3/hg68VX7Mnn+sD/hY8KIVzTUWXI+GseefJB8ie4W3L6Dvz331sez2h+zeGz6bIP/aoFg1A7ur1RgFdEQAA=",
+    "dominant": "#181828"
+  },
+  "exif": {
+    "camera": "OLYMPUS IMAGING CORP. E-M5MarkII",
+    "lens": "OLYMPUS M.12-40mm F2.8",
+    "focalLength": "12 mm",
+    "aperture": "f/8",
+    "shutter": "1/40 s",
+    "iso": 320
+  }
+}
