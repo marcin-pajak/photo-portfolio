@@ -232,6 +232,22 @@ test.describe('pages', () => {
     await expect(page.locator('.credit')).toHaveCount(p.credit?.author ? 1 : 0);
   });
 
+  test('a favourite says so on its page and links to the Favourites view; other photos do not', async ({page}) => {
+    const favourite = photos.find((p) => p.favorite);
+    const other = photos.find((p) => !p.favorite);
+    test.skip(!favourite || !other, 'needs a favourite and a photo that is not one');
+    await page.goto(`/en/photos/${favourite!.id}/`);
+    const note = page.locator('.favourite-note');
+    await expect(note).toHaveText('A favourite');
+    await note.getByRole('link').click();
+    await expect(page).toHaveURL(/\/en\/photos\/$/);
+    await expect(page.getByRole('radio', {name: /^Favourites/})).toBeChecked();
+    await page.goto(`/pl/photos/${favourite!.id}/`);
+    await expect(page.locator('.favourite-note')).toHaveText('Ulubione');
+    await page.goto(`/en/photos/${other!.id}/`);
+    await expect(page.locator('.favourite-note')).toHaveCount(0);
+  });
+
   test('a photo page can show its photo full screen, from the button or the photo itself', async ({page}) => {
     const p = photos[0]!;
     await page.goto(`/en/photos/${p.id}/`);

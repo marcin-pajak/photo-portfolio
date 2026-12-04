@@ -39,6 +39,14 @@ export default function PhotoDetails({photo, lang, taxonomy, galleries = [], hea
   return (
     <div className="photo-view__info">
       <Heading id={headingId}>{title}</Heading>
+      {/* One of the owner's picks: says so, and leads to the rest of them (the Photos page opens on Favourites). */}
+      {photo.favorite && (
+        <p className="favourite-note">
+          <a className="quiet-link" href={base}>
+            {t.favourite}
+          </a>
+        </p>
+      )}
       {description && <p>{description}</p>}
       {facts.length > 0 && (
         <dl className="meta-list">

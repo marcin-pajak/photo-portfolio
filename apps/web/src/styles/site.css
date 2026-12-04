@@ -1273,6 +1273,29 @@ main {
   border-color: var(--color-text-primary);
 }
 
+/*
+ * "A favourite": a quiet line under the title with a green pebble, linking to
+ * the Favourites view. Green, so it can sit with the accent pebble of
+ * "Available as a print" without the two competing.
+ */
+.favourite-note {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  margin-top: calc(-1 * var(--spacing-2));
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+.favourite-note::before {
+  content: '';
+  flex: none;
+  width: 0.55em;
+  height: 0.5em;
+  border-radius: 58% 42% 55% 45% / 48% 60% 40% 52%;
+  background: var(--color-brand-green);
+}
+
 /* "Available as a print", marked with the accent pebble. */
 .print-note {
   display: flex;
