@@ -139,8 +139,7 @@
   isolation: isolate;
   transition:
     background-color var(--duration-fast),
-    opacity var(--duration-fast),
-    scale var(--duration-fast);
+    opacity var(--duration-fast);
 }
 .viewer__nav::before,
 .viewer__close::before {
@@ -153,8 +152,13 @@
 }
 .viewer__nav:hover:not(:disabled),
 .viewer__close:hover {
+  /*
+   * A darker, thicker edge. Not a scale: enlarging a clipped button by a
+   * fraction makes browsers stretch its picture instead of redrawing it, and
+   * the icon inside goes soft.
+   */
   --edge: var(--color-text-primary);
-  scale: 1.06;
+  --edge-width: 2.5px;
 }
 /* The clip would cut off an outline, so focus thickens and colours the edge. */
 .viewer__nav:focus-visible,
@@ -216,8 +220,8 @@
 }
 .viewer__nav {
   position: absolute;
-  top: 50%;
-  translate: 0 -50%;
+  /* Centred by position, not by a transform: a shifted layer can land between pixels and blur. */
+  top: calc(50% - 1.5rem);
 }
 .viewer__nav--prev {
   left: clamp(0.5rem, 1.5vw, 1.25rem);
@@ -270,8 +274,7 @@
 .viewer[data-full] .viewer__nav {
   transition:
     opacity 240ms ease,
-    background-color var(--duration-fast),
-    scale var(--duration-fast);
+    background-color var(--duration-fast);
 }
 .viewer[data-full]:not([data-controls]) .viewer__nav {
   opacity: 0;
