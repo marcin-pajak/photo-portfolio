@@ -214,6 +214,13 @@ details shared by the whole set (type, country, tags) are given once.
   they stay in it whatever its filter says.
 - **Shared details are a starting point:** they are written into each photo at upload;
   exceptions are edited per photo afterwards.
+- **One code path:** `pnpm gallery:import <folder>` does the same from the command line,
+  by calling the panel's own API in process (`apps/admin/server/import.ts`). An agent
+  uses that command (the `import-gallery` skill describes the steps around it: branch,
+  dry run, checks, pull request), so the result does not depend on who runs it. It
+  refuses to import into a gallery that already has photos unless told to append.
+  A skill plus a command was chosen over an MCP server: nothing to keep running, and
+  the same command works for a person in a terminal.
 
 ## 5. Handwritten quote without a font download or JavaScript
 
