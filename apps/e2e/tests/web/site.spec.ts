@@ -443,6 +443,30 @@ test.describe('pages', () => {
     expect(await (await page.request.get('/en/photos/?show=all')).text()).not.toContain(`/photos/${id}/`);
   });
 
+  test('a photograph shown large does not offer the browser menu or dragging; thumbnails and everything else do', async ({page}) => {
+    // What a right click or a drag does by default, on the element at a selector.
+    const allowed = (selector: string, type: 'contextmenu' | 'dragstart') =>
+      page.locator(selector).first().evaluate((el, t) => el.dispatchEvent(new MouseEvent(t, {bubbles: true, cancelable: true})), type);
+    await page.goto(`/en/photos/${photos[0]!.id}/`);
+    expect(await allowed('.photo-view__image img', 'contextmenu')).toBe(false);
+    expect(await allowed('.photo-view__image img', 'dragstart')).toBe(false);
+    expect(await allowed('dialog.photo-full img', 'contextmenu')).toBe(false); // its full-screen view
+    expect(await allowed('.photo-view__info h1', 'contextmenu')).toBe(true); // text keeps its menu (copy, look up)
+    await page.goto('/en/photos/');
+    await expect(page.locator('.masonry[data-ready]')).toBeVisible();
+    // A thumbnail is a link: its menu ("Open in new tab") stays.
+    expect(await allowed('.masonry__link img', 'contextmenu')).toBe(true);
+    await page.locator('.masonry__link').first().click();
+    await expect(page.locator('dialog.is-settled')).toBeVisible();
+    expect(await allowed('dialog .viewer__pic img', 'contextmenu')).toBe(false);
+    expect(await allowed('dialog .viewer__pic img', 'dragstart')).toBe(false);
+    // Gallery covers and the home photo are not large views of one photograph either.
+    await page.goto('/en/galleries/');
+    expect(await allowed('.gallery-card img', 'contextmenu')).toBe(true);
+    await page.goto('/en/');
+    expect(await allowed('.hero__canvas', 'contextmenu')).toBe(true);
+  });
+
   test('unknown URLs get the 404 page', async ({page}) => {
     const res = await page.goto('/en/nope/');
     expect(res?.status()).toBe(404);
