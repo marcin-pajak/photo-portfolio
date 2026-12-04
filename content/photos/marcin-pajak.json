@@ -1,0 +1,26 @@
+{
+  "id": "marcin-pajak",
+  "file": "marcin-pajak.png",
+  "title": {
+    "en": "Marcin Pająk",
+    "pl": "Marcin Pająk"
+  },
+  "description": {
+    "en": ""
+  },
+  "types": [],
+  "color": "color",
+  "tags": [],
+  "favorite": false,
+  "published": false,
+  "showCamera": false,
+  "showSettings": false,
+  "print": false,
+  "createdAt": "2026-12-04T20:24:36.780Z",
+  "image": {
+    "width": 1204,
+    "height": 1204,
+    "lqip": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAABwBQCdASoYABgAPu1qq08ppiOiMBgIATAdiUAZv+WEF+iesZEXSUjqlfDsn7ZO83pEFG+AAP3JPcI0+/o7XKq2VGLrwLO5cWsJ9mwI+nbqKvPXL30rtDg10FwiNGWrgVj9mpL4tTRnxmMCc8PM+unf8mvsXAdHQvHhXYhCZoLvZcU8x1/zvMXrUZsvMALTbYY8kzhzNoAAAA==",
+    "dominant": "#a8a8a8"
+  }
+}
