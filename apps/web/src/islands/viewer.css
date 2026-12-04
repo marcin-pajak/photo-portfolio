@@ -139,7 +139,16 @@
   isolation: isolate;
   transition:
     background-color var(--duration-fast),
-    opacity var(--duration-fast);
+    opacity var(--duration-fast),
+    width var(--duration-fast),
+    height var(--duration-fast),
+    margin var(--duration-fast);
+}
+.viewer__nav svg,
+.viewer__close svg {
+  transition:
+    width var(--duration-fast),
+    height var(--duration-fast);
 }
 .viewer__nav::before,
 .viewer__close::before {
@@ -152,13 +161,21 @@
 }
 .viewer__nav:hover:not(:disabled),
 .viewer__close:hover {
-  /*
-   * A darker, thicker edge. Not a scale: enlarging a clipped button by a
-   * fraction makes browsers stretch its picture instead of redrawing it, and
-   * the icon inside goes soft.
-   */
   --edge: var(--color-text-primary);
-  --edge-width: 2.5px;
+  /*
+   * The button grows, as a real change of size rather than a scale: scaling a
+   * clipped button makes browsers stretch its picture instead of redrawing
+   * it, and the icon goes soft. The negative margin keeps it centred on the
+   * same spot, and whole pixels keep its edges crisp.
+   */
+  width: 3.25rem;
+  height: 3.25rem;
+  margin: -0.125rem;
+}
+.viewer__nav:hover:not(:disabled) svg,
+.viewer__close:hover svg {
+  width: 22px;
+  height: 22px;
 }
 /* The clip would cut off an outline, so focus thickens and colours the edge. */
 .viewer__nav:focus-visible,
@@ -274,7 +291,10 @@
 .viewer[data-full] .viewer__nav {
   transition:
     opacity 240ms ease,
-    background-color var(--duration-fast);
+    background-color var(--duration-fast),
+    width var(--duration-fast),
+    height var(--duration-fast),
+    margin var(--duration-fast);
 }
 .viewer[data-full]:not([data-controls]) .viewer__nav {
   opacity: 0;
