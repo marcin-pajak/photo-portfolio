@@ -79,6 +79,8 @@ export const api = {
   gallery: (slug: string) => request<Gallery>('GET', `/api/galleries/${slug}`),
   createGallery: (g: unknown) => request<Gallery>('POST', '/api/galleries', g),
   saveGallery: (slug: string, g: unknown) => request<Gallery>('PUT', `/api/galleries/${slug}`, g),
+  /** Publishes the gallery and every hidden photo in it. */
+  publishGallery: (slug: string) => request<{gallery: Gallery; published: string[]}>('POST', `/api/galleries/${slug}/publish`),
   deleteGallery: (slug: string) => request<{ok: true}>('DELETE', `/api/galleries/${slug}`),
 
   taxonomy: () => request<Taxonomy>('GET', '/api/taxonomy'),

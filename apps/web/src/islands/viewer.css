@@ -67,7 +67,20 @@
   padding: clamp(0.75rem, 2.5vw, 2.5rem);
   /* The photo is sized against this box: see .viewer__pic. */
   container-type: size;
+}
+/*
+ * Sideways belongs to the swipe; up and down still scrolls the dialog. Set on
+ * everything inside as well: the photo is on its own layer while it moves, and
+ * iPhone does not always carry the stage's setting over to it.
+ */
+.viewer__stage,
+.viewer__stage * {
   touch-action: pan-y;
+}
+/* Full screen has nothing to scroll: every one-finger move is ours. Pinching still zooms. */
+.viewer[data-full] .viewer__stage,
+.viewer[data-full] .viewer__stage * {
+  touch-action: pinch-zoom;
 }
 /* The photo's holder: it is what a swipe drags sideways, and a tap on it toggles full screen. */
 .viewer__slide {

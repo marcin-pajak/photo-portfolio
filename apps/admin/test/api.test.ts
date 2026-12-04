@@ -138,6 +138,28 @@ describe('photos', () => {
 });
 
 describe('galleries, categories, site', () => {
+
+  it('publishes a gallery and every hidden photo in it in one step', async () => {
+    const a = await (await upload('/api/photos', 'batch a.jpg', await fixtureImage({width: 800, height: 600}))).json();
+    const b = await (await upload('/api/photos', 'batch b.jpg', await fixtureImage({width: 800, height: 600}))).json();
+    const outsider = await (await upload('/api/photos', 'not in the gallery.jpg', await fixtureImage({width: 800, height: 600}))).json();
+    await json('/api/galleries', 'POST', {slug: 'batch', title: {en: 'Batch'}, include: [a.id, b.id], published: false});
+    expect([a, b, outsider].map((p) => p.published)).toEqual([false, false, false]);
+
+    const res = await app.request('/api/galleries/batch/publish', {method: 'POST', headers: HOST});
+    expect(res.status).toBe(200);
+    const body = await res.json();
+    expect(body.published.sort()).toEqual([a.id, b.id].sort());
+    expect(body.gallery.published).toBe(true);
+    expect(read('galleries', 'batch.json').published).toBe(true);
+    expect(read('photos', `${a.id}.json`).published).toBe(true);
+    expect(read('photos', `${b.id}.json`).published).toBe(true);
+    // A hidden photo that is not in the gallery stays hidden.
+    expect(read('photos', `${outsider.id}.json`).published).toBe(false);
+    // Doing it again changes nothing.
+    expect((await (await app.request('/api/galleries/batch/publish', {method: 'POST', headers: HOST})).json()).published).toEqual([]);
+    expect((await app.request('/api/galleries/nowhere/publish', {method: 'POST', headers: HOST})).status).toBe(404);
+  });
   const gallery = {slug: 'tatra', title: {en: 'Tatra', pl: 'Tatry'}, filter: {countries: ['poland']}, include: ['morning-light-zakopane-2'], cover: 'morning-light-zakopane'};
 
   it('creates, refuses duplicates, renames and deletes a gallery', async () => {

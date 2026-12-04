@@ -81,6 +81,9 @@ from page to page and survives a reload; leaving full screen removes the marker.
 **Touch:** the photo follows the finger sideways and turns the page past a fifth of
 the screen's width, springing back otherwise and resisting at the ends of the set.
 A swipe may begin on the arrow buttons, which sit at the screen edges on a phone.
+A quick flick counts as well as a long drag. On iPhone a sideways touch is also held
+back from the browser on its first move (`lib/swipe.ts`), because `touch-action` alone
+did not stop Safari from taking slightly diagonal swipes as scrolling.
 A mouse drag does the same as a finger. On the photo's own page the photo can be
 swiped too, in the page and in full screen; there the swipe loads the neighbouring page.
 On a phone held sideways the photo gets the full height of the screen.
@@ -248,6 +251,21 @@ flight when the switch is read.
 
 No login, no hosting, no attack surface. The price is that publishing needs a
 commit and deploy from this machine. Phase 2 revisits this together with the database.
+
+## 7a. Reviewing and confirming a gallery
+
+A gallery brought in as a set is finished in two steps in the back panel.
+- **Review:** "Review photos" on a gallery opens the photo editor with the gallery as
+  its context: a strip of the gallery's photos, Previous and Skip, and "Save and next"
+  (also Ctrl or Cmd + Enter from any field). After the last photo it returns to the gallery.
+- **Confirm:** "Publish gallery and N hidden photos" publishes the gallery and every
+  hidden photo in it in one request. Photos outside the gallery are not touched.
+
+The gallery editor therefore shows hidden photos as part of the gallery (faded), in
+the preview and in the Order list; before, they were left out, so a set that was not
+yet published looked empty.
+**Cost:** with a saved filter, "publish" also publishes hidden photos that merely match
+the filter. The button and the dialog state the number first.
 
 ## 8. Originals are committed
 
