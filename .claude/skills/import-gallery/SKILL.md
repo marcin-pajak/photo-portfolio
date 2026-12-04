@@ -1,6 +1,6 @@
 ---
 name: import-gallery
-description: Bring a local folder of photos into the portfolio as a new hidden gallery, on a branch and through a pull request. Use when the owner points at a folder of photos and asks to import, add or upload it as a gallery.
+description: Bring a local folder of photos into the portfolio as a new hidden gallery, on a branch and through a pull request, optionally prefilled with suggested titles, descriptions and tags. Use when the owner points at a folder of photos and asks to import, add or upload it as a gallery.
 ---
 
 # Import a folder of photos as a gallery
@@ -29,15 +29,58 @@ What the command does:
    `pnpm gallery:import "<folder>" [--title "…"] [--type <type>]… [--country <country>] [--tag <tag>]… --dry-run`
 4. **Run it** without `--dry-run`. If it says the gallery already has photos, stop and ask
    whether to add after them (`--append`); never decide that yourself.
-5. **Do not publish and do not invent titles.** Everything stays hidden. Titles, descriptions,
-   order and publishing are the owner's, in the back panel: Galleries → the gallery →
-   "Review photos", then "Publish gallery and N hidden photos". Suggest titles only if asked,
-   and then as a list for the owner, not written into the files.
-6. **Check:** `pnpm check` must pass.
-7. **Commit and open a pull request** with the new `content/` files only (never
+5. **Offer to prefill** titles, descriptions and tags (see "Prefill" below) unless the owner
+   already said yes or no. One question, then carry on either way.
+6. **Do not publish.** Everything stays hidden. Final wording, order and publishing are the
+   owner's, in the back panel: Galleries → the gallery → "Review photos", then
+   "Publish gallery and N hidden photos".
+7. **Check:** `pnpm check` must pass.
+8. **Commit and open a pull request** with the new `content/` files only (never
    `apps/web/public/media`). In the description list the gallery, the number of photos and the
    shared details used, and say that everything is hidden until the owner publishes it.
-8. **Report** the gallery's panel address the command printed, and the PR link.
+9. **Report** the gallery's panel address the command printed, and the PR link. If you prefilled,
+   say that the texts are suggestions and list anything you were unsure of.
+
+## Prefill (optional): suggested titles, descriptions and tags
+
+The owner then tweaks instead of starting from blank fields. Suggestions go in through a
+command, never by editing the JSON files:
+
+1. `pnpm gallery:prefill <gallery> --list` prints JSON: each photo's `id`, a `view` file to look
+   at (about 1280px), what is known (date, country, tags), and the `vocabulary` of types,
+   countries and tags already used on the site. Photos with a `skip` reason need no suggestion.
+2. **Look at every photo** (read its `view` file) before writing about it. Do not describe a
+   photo from its neighbours or from the gallery name.
+3. Write one JSON file **outside the repository** (for example in the system temp folder), keyed by photo id:
+   ```json
+   {
+     "lofoten-1": {
+       "title": {"en": "Harbour at dusk", "pl": "Port o zmierzchu"},
+       "description": {"en": "Fishing huts under the last light.", "pl": "Chaty rybackie w ostatnim świetle."},
+       "tags": ["sea", "blue-hour"],
+       "region": "Reine"
+     }
+   }
+   ```
+4. `pnpm gallery:prefill <gallery> --apply <file>`. It writes onto hidden photos that still have
+   their upload title, adds tags to the ones already there, and skips the rest. Do not pass
+   `--overwrite` unless the owner asks to replace texts they wrote.
+
+How to write them:
+
+- **Title:** two to five words, sentence case, about what is in the frame ("First snow on the
+  ridge"), in English and Polish. No camera or lens names, no numbers, no "untitled", no
+  quotation marks. Titles within one gallery must differ.
+- **Description:** one plain sentence saying what is seen and, if evident, the light or
+  weather. English and Polish, the Polish written naturally rather than word for word.
+- **Tags:** up to five per photo, taken from `vocabulary.tags` wherever one fits; add a new
+  tag only for something clearly in the photo that no existing tag covers. Lower case.
+  Do not repeat the country or the photography type as a tag.
+- **Region:** only when the place is certain (the owner said so, or it is unmistakable).
+  Otherwise leave it out.
+- **Do not state what you cannot see or do not know:** no guessed place names, peaks, dates
+  or stories. When unsure, describe plainly what is visible and note the doubt in your report.
+- Leave country and photography type alone: they come from the shared details.
 
 ## If something fails
 

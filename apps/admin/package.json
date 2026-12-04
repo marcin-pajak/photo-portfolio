@@ -7,6 +7,7 @@
     "dev": "tsx server/index.ts",
     "dev:test": "tsx scripts/dev-test.ts",
     "import-gallery": "tsx scripts/import-gallery.ts",
+    "prefill-gallery": "tsx scripts/prefill-gallery.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },

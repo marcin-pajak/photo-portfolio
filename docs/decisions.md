@@ -221,6 +221,13 @@ details shared by the whole set (type, country, tags) are given once.
   refuses to import into a gallery that already has photos unless told to append.
   A skill plus a command was chosen over an MCP server: nothing to keep running, and
   the same command works for a person in a terminal.
+- **Prefill:** optionally, an agent suggests titles, descriptions and tags so the owner
+  tweaks rather than starts from blank fields. `pnpm gallery:prefill <gallery> --list`
+  gives it each photo to look at and the tags already in use; `--apply <file>` writes
+  its suggestions through the panel's API. Suggestions only go onto hidden photos that
+  still have their upload title, tags are added to the existing ones, and a file that
+  names a photo outside the gallery is refused whole. The wording itself is the one
+  part of an import that is not the same every time; the rules for it are in the skill.
 
 ## 5. Handwritten quote without a font download or JavaScript
 
