@@ -95,10 +95,12 @@ test('mobile: swiping the photo turns the page; short swipes and the ends of the
   await expect(page).toHaveURL(at(0));
   await swipe(page, 200, 172, y); // a nudge, not a swipe
   await expect(page).toHaveURL(at(0));
-  // A flick: much shorter than a fifth of the screen, but quick. It counts.
-  await swipe(page, 230, 150, y, 3);
+  // A flick: shorter than a fifth of the screen, but quick. It counts. One
+  // move only, so the test's own pace (slow in CI) does not turn it into a drag.
+  expect(70).toBeLessThan(Math.max(56, width * 0.2));
+  await swipe(page, 230, 160, y, 1);
   await expect(page).toHaveURL(at(1));
-  await swipe(page, 150, 230, y, 3);
+  await swipe(page, 160, 230, y, 1);
   await expect(page).toHaveURL(at(0));
   // A sideways swipe that starts a little diagonally is still a swipe, and is
   // kept from the browser: its default (scrolling) is refused.
