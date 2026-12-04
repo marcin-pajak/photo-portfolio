@@ -84,7 +84,7 @@ const en = {
   prints: {
     title: 'Prints',
     intro: 'Fine-art prints are in preparation.',
-    body: 'A small selection of photographs will be available as signed, limited-edition prints. Check back soon.',
+    body: 'A small selection of photographs will be available as signed prints soon. In the meantime, please contact me directly to order a print.',
     available: 'These photographs are available as prints.',
     ask: 'Sizes, paper and prices on request.',
   },
@@ -185,7 +185,7 @@ const pl: Dict = {
   prints: {
     title: 'Wydruki',
     intro: 'Wydruki kolekcjonerskie są w przygotowaniu.',
-    body: 'Niewielki wybór zdjęć będzie dostępny jako sygnowane odbitki w limitowanych edycjach. Zajrzyj tu wkrótce.',
+    body: 'Niewielki wybór zdjęć będzie wkrótce dostępny jako sygnowane odbitki. Tymczasem, aby zamówić odbitkę, proszę o bezpośredni kontakt.',
     available: 'Te zdjęcia są dostępne jako wydruki.',
     ask: 'Formaty, papier i ceny na zapytanie.',
   },
