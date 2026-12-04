@@ -304,12 +304,16 @@ export function createApp(): Hono {
   });
 
   // Confirms a gallery in one step: every hidden photo in it goes live, and so does the gallery.
-  app.post('/api/galleries/:slug/publish', (c) => {
+  // With {photosOnly: true} the gallery itself stays as it is: the photos join the
+  // archive while the gallery waits, for example until it has enough photos.
+  app.post('/api/galleries/:slug/publish', async (c) => {
     const gallery = getGallery(safeName(c.req.param('slug')));
     if (!gallery) throw new HttpError(404, 'Gallery not found');
+    const body = (await c.req.json().catch(() => ({}))) as {photosOnly?: unknown};
+    const photosOnly = body.photosOnly === true;
     const hidden = resolveGallery(gallery, listPhotos({includeUnpublished: true})).filter((p) => !p.published);
     for (const photo of hidden) savePhoto({...photo, published: true});
-    const saved = gallery.published ? gallery : saveGallery({...gallery, published: true});
+    const saved = gallery.published || photosOnly ? gallery : saveGallery({...gallery, published: true});
     return c.json({gallery: saved, published: hidden.map((p) => p.id)});
   });
 

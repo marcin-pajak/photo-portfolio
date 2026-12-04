@@ -139,6 +139,23 @@ describe('photos', () => {
 
 describe('galleries, categories, site', () => {
 
+  it('publishes the photos of a gallery and leaves the gallery hidden when asked', async () => {
+    const a = await (await upload('/api/photos', 'waiting a.jpg', await fixtureImage({width: 800, height: 600}))).json();
+    const b = await (await upload('/api/photos', 'waiting b.jpg', await fixtureImage({width: 800, height: 600}))).json();
+    await json('/api/galleries', 'POST', {slug: 'waiting', title: {en: 'Waiting'}, include: [a.id, b.id], published: false});
+    const res = await json('/api/galleries/waiting/publish', 'POST', {photosOnly: true});
+    expect(res.status).toBe(200);
+    const body = await res.json();
+    expect(body.published.sort()).toEqual([a.id, b.id].sort());
+    expect(body.gallery.published).toBe(false);
+    expect(read('galleries', 'waiting.json').published).toBe(false);
+    expect(read('photos', `${a.id}.json`).published).toBe(true);
+    expect(read('photos', `${b.id}.json`).published).toBe(true);
+    // Later the gallery itself is published the usual way; nothing is left to publish in it.
+    const later = await (await app.request('/api/galleries/waiting/publish', {method: 'POST', headers: HOST})).json();
+    expect(later).toMatchObject({published: [], gallery: {published: true}});
+  });
+
   it('publishes a gallery and every hidden photo in it in one step', async () => {
     const a = await (await upload('/api/photos', 'batch a.jpg', await fixtureImage({width: 800, height: 600}))).json();
     const b = await (await upload('/api/photos', 'batch b.jpg', await fixtureImage({width: 800, height: 600}))).json();

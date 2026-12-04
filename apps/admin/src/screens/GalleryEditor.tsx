@@ -54,7 +54,8 @@ export function GalleryEditor({slug}: {slug: string | undefined}) {
   const [order, setOrder] = useState('0');
   const [saving, setSaving] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
-  const [confirmPublish, setConfirmPublish] = useState(false);
+  // Which confirmation is open: everything, or the photos while the gallery stays hidden.
+  const [confirmPublish, setConfirmPublish] = useState<false | 'all' | 'photos'>(false);
 
   useEffect(() => {
     if (!loaded.data) return;
@@ -133,14 +134,17 @@ export function GalleryEditor({slug}: {slug: string | undefined}) {
 
   const publishLabel =
     hidden.length === 0 ? 'Publish gallery' : `Publish ${draft.published ? '' : 'gallery and '}${hidden.length} hidden ${hidden.length === 1 ? 'photo' : 'photos'}`;
-  const publishAll = async () => {
+  const photosWord = hidden.length === 1 ? 'photo' : 'photos';
+  const publishAll = async (photosOnly = false) => {
     setConfirmPublish(false);
     try {
-      const result = await api.publishGallery(slug!);
+      const result = await api.publishGallery(slug!, {photosOnly});
       setDraft(result.gallery);
       setSaved(result.gallery);
       photos.reload();
-      toast({body: `Published${result.published.length ? ` ${result.published.length} ${result.published.length === 1 ? 'photo' : 'photos'}` : ''}. Live on the next site build.`});
+      toast({
+        body: `Published${result.published.length ? ` ${result.published.length} ${result.published.length === 1 ? 'photo' : 'photos'}` : ''}. Live on the next site build.${photosOnly ? ' The gallery stays hidden.' : ''}`,
+      });
     } catch (err) {
       toast({body: errorMessage(err), type: 'error'});
     }
@@ -162,8 +166,12 @@ export function GalleryEditor({slug}: {slug: string | undefined}) {
           {!isNew && preview.length > 0 ? (
             <Button label="Review photos" variant="secondary" onClick={() => navigate(`/galleries/${slug}/review/${(hidden[0] ?? preview[0]!).id}`)} isDisabled={dirty} />
           ) : null}
+          {/* A gallery can wait (say, for more photos) while its photos already show in Photos. */}
+          {!isNew && hidden.length > 0 && !draft.published ? (
+            <Button label="Publish photos only" variant="secondary" onClick={() => setConfirmPublish('photos')} isDisabled={dirty || saving} />
+          ) : null}
           {!isNew && (hidden.length > 0 || !draft.published) ? (
-            <Button label={publishLabel} variant="secondary" onClick={() => setConfirmPublish(true)} isDisabled={dirty || saving} />
+            <Button label={publishLabel} variant="secondary" onClick={() => setConfirmPublish('all')} isDisabled={dirty || saving} />
           ) : null}
           <Button label={isNew ? 'Create gallery' : 'Save'} variant="primary" onClick={() => void save()} isLoading={saving} />
         </>
@@ -173,7 +181,11 @@ export function GalleryEditor({slug}: {slug: string | undefined}) {
         <Banner
           status="warning"
           title={!draft.published ? 'Hidden gallery' : 'Some photos are hidden'}
-          description={`${!draft.published ? 'This gallery is not on the site yet. ' : ''}${hidden.length > 0 ? `${hidden.length} of its ${preview.length} ${preview.length === 1 ? 'photo is' : 'photos are'} hidden. ` : ''}Review the photos, then publish everything in one step.${dirty ? ' Save your changes first.' : ''}`}
+          description={
+            hidden.length > 0
+              ? `${!draft.published ? 'This gallery is not on the site yet. ' : ''}${hidden.length} of its ${preview.length} ${preview.length === 1 ? 'photo is' : 'photos are'} hidden. Review the photos, then publish everything in one step${!draft.published ? ', or publish the photos and keep the gallery hidden for now' : ''}.${dirty ? ' Save your changes first.' : ''}`
+              : `This gallery is not on the site yet. ${preview.length > 0 ? `Its ${preview.length === 1 ? 'photo is' : `${preview.length} photos are`} published and ${preview.length === 1 ? 'shows' : 'show'} in Photos. ` : ''}Publish it when it is ready.${dirty ? ' Save your changes first.' : ''}`
+          }
           collapsible={false}
         />
       ) : null}
@@ -308,12 +320,20 @@ export function GalleryEditor({slug}: {slug: string | undefined}) {
       </div>
 
       <AlertDialog
-        isOpen={confirmPublish}
-        onOpenChange={setConfirmPublish}
+        isOpen={confirmPublish === 'all'}
+        onOpenChange={(open) => setConfirmPublish(open ? 'all' : false)}
         title={`${publishLabel}?`}
         description={`${hidden.length > 0 ? `${hidden.length} hidden ${hidden.length === 1 ? 'photo goes' : 'photos go'} live` : 'The gallery goes live'}${!draft.published && hidden.length > 0 ? ', and so does the gallery' : ''}, on the next site build.`}
         actionLabel="Publish"
         onAction={() => void publishAll()}
+      />
+      <AlertDialog
+        isOpen={confirmPublish === 'photos'}
+        onOpenChange={(open) => setConfirmPublish(open ? 'photos' : false)}
+        title={`Publish ${hidden.length} ${photosWord} and keep the gallery hidden?`}
+        description={`${hidden.length === 1 ? 'The photo goes' : `The ${hidden.length} photos go`} live on the next site build and ${hidden.length === 1 ? 'shows' : 'show'} in Photos. The gallery stays off the site until you publish it.`}
+        actionLabel="Publish photos"
+        onAction={() => void publishAll(true)}
       />
       <AlertDialog
         isOpen={confirmDelete}

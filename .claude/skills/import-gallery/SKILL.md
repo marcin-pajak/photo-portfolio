@@ -33,7 +33,8 @@ What the command does:
    already said yes or no. One question, then carry on either way.
 6. **Do not publish.** Everything stays hidden. Final wording, order and publishing are the
    owner's, in the back panel: Galleries → the gallery → "Review photos", then
-   "Publish gallery and N hidden photos".
+   "Publish gallery and N hidden photos", or "Publish photos only" to put the photos in the
+   archive while the gallery itself waits.
 7. **Check:** `pnpm check` must pass.
 8. **Commit and open a pull request** with the new `content/` files only (never
    `apps/web/public/media`). In the description list the gallery, the number of photos and the
