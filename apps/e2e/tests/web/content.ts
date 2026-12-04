@@ -44,7 +44,7 @@ const byTaken = (direction: 1 | -1) => (a: P, b: P) => {
 export const newest = [...photos].sort(byTaken(1));
 export const oldest = [...photos].sort(byTaken(-1));
 export const favourites = newest.filter((p) => p.favorite);
-export const PAGE_SIZE = 24;
+export const PAGE_SIZE = 36;
 
 /** The country with the most photos: a filter that is guaranteed to match. */
 export const topCountry = (() => {

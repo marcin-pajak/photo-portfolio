@@ -9,7 +9,7 @@
 import {EMPTY_FACETS, SORTS, localize, takenKey, type Lang, type PhotoCard} from './model.ts';
 import type {Facets, Gallery, Sort} from './schema.ts';
 
-export const PAGE_SIZE = 24;
+export const PAGE_SIZE = 36;
 
 export interface Query extends Facets {
   sort: Sort;
