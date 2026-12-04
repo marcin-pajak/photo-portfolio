@@ -52,7 +52,7 @@ describe('photos', () => {
     expect(photo.image.lqip).toMatch(/^data:image\/webp;base64,/);
     expect(existsSync(join(temp.content, 'originals', photo.file))).toBe(true);
     expect(read('photos', `${id}.json`).id).toBe(id);
-    expect(readdirSync(join(temp.media, id)).sort()).toEqual(['1280.avif', '1280.jpg', '1280.webp', '400.avif', '400.webp', '800.avif', '800.webp']);
+    expect(readdirSync(join(temp.media, id)).sort()).toEqual(['.source', '1280.avif', '1280.jpg', '1280.webp', '400.avif', '400.webp', '800.avif', '800.webp']); // .source: what they were made from
   });
 
   it('gives a second upload of the same name its own id and file', async () => {
@@ -118,7 +118,7 @@ describe('photos', () => {
     expect(photo.title.pl).toBe('Poranne światło');
     expect(existsSync(join(temp.content, 'originals', 'morning-light-zakopane.jpg'))).toBe(false);
     expect(existsSync(join(temp.content, 'originals', photo.file))).toBe(true);
-    expect(readdirSync(join(temp.media, id)).sort()).toEqual(['400.avif', '400.webp', '800.avif', '800.jpg', '800.webp']);
+    expect(readdirSync(join(temp.media, id)).sort()).toEqual(['.source', '400.avif', '400.webp', '800.avif', '800.jpg', '800.webp']);
   });
 
   it('serves renditions and blocks traversal', async () => {
