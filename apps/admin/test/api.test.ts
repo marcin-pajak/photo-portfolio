@@ -251,7 +251,9 @@ describe('galleries, categories, site', () => {
     const small = await fixtureImage({width: 900, height: 600});
     const kept = await (await upload('/api/photos', 'small.jpg', small)).json();
     expect(readFileSync(join(temp.content, 'originals', kept.file)).equals(small)).toBe(true);
-  });
+    // Resizing a 4800px photo into every web size takes about a second here and up
+    // to five on CI's two cores, which is vitest's default limit: give it room.
+  }, 30_000);
 
   it('uploads into a gallery: numbered names, shared details, added to the gallery', async () => {
     await json('/api/galleries', 'POST', {slug: 'lofoten', title: {en: 'Lofoten', pl: 'Lofoty'}, published: false});
