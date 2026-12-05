@@ -340,15 +340,27 @@
     order: 3;
     flex-basis: 100%;
   }
+  /* Less inset at the ends of the stroke: on the narrowest phones every pixel of the row is needed. */
+  .explorer__bar {
+    padding-inline: var(--spacing-2);
+  }
   .explorer__tabs {
     width: 100%;
+    min-width: 0;
   }
+  /*
+   * The two tabs share the row and may shrink below their text: a long label
+   * ("Wszystkie zdjęcia (177)" at 320px) then wraps onto two lines instead of
+   * pushing the page wider than the screen, which on iPhone zooms the whole
+   * page out and leaves empty space around it.
+   */
   .explorer__tab {
-    flex: 1;
+    flex: 1 1 0;
+    min-width: 0;
     padding-inline: var(--spacing-2);
     font-size: 0.875rem;
     text-align: center;
-    white-space: nowrap;
+    overflow-wrap: anywhere;
   }
   .filter:nth-child(even) .filter__panel {
     inset-inline: auto 0;

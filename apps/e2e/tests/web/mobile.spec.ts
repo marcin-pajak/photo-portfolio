@@ -1,5 +1,5 @@
 import {expect, test, type Page} from '@playwright/test';
-import {favourites, newest} from './content';
+import {favourites, galleries, newest} from './content';
 
 test('mobile: no horizontal scrolling on any main page', async ({page, isMobile}) => {
   test.skip(!isMobile, 'mobile layout check');
@@ -8,6 +8,22 @@ test('mobile: no horizontal scrolling on any main page', async ({page, isMobile}
     await page.waitForLoadState('load');
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow, `${path} overflows by ${overflow}px`).toBeLessThanOrEqual(0);
+  }
+});
+
+test('mobile: nothing is wider than the screen at 320px, in either language', async ({page, isMobile}) => {
+  test.skip(!isMobile, 'mobile layout check');
+  // 320px is an iPhone with zoomed display, and the width WCAG asks pages to reflow to.
+  // A page wider than the screen makes iPhone zoom the whole page out, leaving empty space around it.
+  await page.setViewportSize({width: 320, height: 640});
+  const gallery = galleries[0]!.slug;
+  for (const lang of ['en', 'pl']) {
+    for (const path of ['/', '/photos/', '/photos/?show=all', '/galleries/', `/galleries/${gallery}/`, `/photos/${newest[0]!.id}/`, '/about/', '/prints/']) {
+      await page.goto(`/${lang}${path}`);
+      await page.waitForLoadState('load');
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      expect(overflow, `/${lang}${path} overflows by ${overflow}px`).toBeLessThanOrEqual(0);
+    }
   }
 });
 
