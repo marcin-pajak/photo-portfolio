@@ -427,7 +427,8 @@ test.describe('pages', () => {
     const px: string | undefined = site.contact?.fivehundredpx;
     if (px) {
       const name = px.replace(/^https?:\/\/(www\.)?500px\.com\/(p\/)?/i, '').replace(/^@/, '').replace(/[/?#].*$/, '');
-      await expect(page.locator(`.about__contact a[href="https://500px.com/p/${name}"]`)).toHaveText(name);
+      // The visible text is the name; a note for screen readers follows it.
+      await expect(page.locator(`.about__contact a[href="https://500px.com/p/${name}"]`)).toHaveText(new RegExp(`^${name} `));
     }
   });
 
@@ -465,6 +466,31 @@ test.describe('pages', () => {
     expect(await allowed('.gallery-card img', 'contextmenu')).toBe(true);
     await page.goto('/en/');
     expect(await allowed('.hero__canvas', 'contextmenu')).toBe(true);
+  });
+
+  test('every link that leaves the site opens in a new tab and says so', async ({page}) => {
+    // Every page in the sitemap, as built. Links within the site are left as they are.
+    const sitemap = await (await page.request.get('/sitemap-0.xml')).text();
+    const paths = [...sitemap.matchAll(/<loc>https?:\/\/[^/]+(\/[^<]*)<\/loc>/g)].map((m) => m[1]!);
+    expect(paths.length).toBeGreaterThan(10);
+    const offenders: string[] = [];
+    let external = 0;
+    for (const path of paths) {
+      const html = await (await page.request.get(path)).text();
+      for (const [tag, href] of html.matchAll(/<a\b[^>]*\bhref="(https?:\/\/[^"]+)"[^>]*>/g)) {
+        external++;
+        if (!/\btarget="_blank"/.test(tag) || !/\brel="[^"]*\bnoopener\b/.test(tag)) offenders.push(`${path}: ${href}`);
+      }
+    }
+    expect(offenders).toEqual([]);
+    expect(external).toBeGreaterThan(0); // the About page links to Instagram and 500px
+
+    await page.goto('/en/about/');
+    const instagram = page.locator('.about__contact a[href^="https://www.instagram.com/"]');
+    await expect(instagram).toHaveAttribute('target', '_blank');
+    await expect(instagram).toHaveAccessibleName(/opens in a new tab/);
+    await page.goto('/pl/about/');
+    await expect(page.locator('.about__contact a[href^="https://500px.com/"]')).toHaveAccessibleName(/otwiera się w nowej karcie/);
   });
 
   test('unknown URLs get the 404 page', async ({page}) => {

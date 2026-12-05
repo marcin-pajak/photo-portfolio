@@ -7,6 +7,8 @@ import {LANGS, type Lang} from '@portfolio/content/client';
 const en = {
   langName: 'English',
   skip: 'Skip to content',
+  /** Read after a link that leaves the site and opens in a new tab. */
+  newTab: 'opens in a new tab',
   nav: {home: 'Home', photos: 'Photos', galleries: 'Galleries', prints: 'Prints', about: 'About', label: 'Main', menu: 'Menu'},
   language: 'Language',
   switchTo: 'Polski',
@@ -99,6 +101,7 @@ type Dict = typeof en;
 const pl: Dict = {
   langName: 'Polski',
   skip: 'Przejdź do treści',
+  newTab: 'otwiera się w nowej karcie',
   nav: {home: 'Start', photos: 'Zdjęcia', galleries: 'Galerie', prints: 'Wydruki', about: 'O mnie', label: 'Główna', menu: 'Menu'},
   language: 'Język',
   switchTo: 'English',
