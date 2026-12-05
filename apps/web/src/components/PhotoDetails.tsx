@@ -21,6 +21,8 @@ export interface PhotoDetailsProps {
 
 export default function PhotoDetails({photo, lang, taxonomy, galleries = [], heading: Heading = 'h1', headingId}: PhotoDetailsProps) {
   const t = ui(lang).photo;
+  // Links that leave the site open in a new tab, and say so to screen readers.
+  const newTab = <span className="visually-hidden"> ({ui(lang).newTab})</span>;
   const base = `/${lang}/photos/`;
   const title = localize(photo.title, lang);
   const description = localize(photo.description, lang);
@@ -110,8 +112,9 @@ export default function PhotoDetails({photo, lang, taxonomy, galleries = [], hea
             <>
               {' · '}
               {credit.licenseUrl ? (
-                <a className="text-link" href={credit.licenseUrl} rel="license noopener">
+                <a className="text-link" href={credit.licenseUrl} target="_blank" rel="license noopener noreferrer">
                   {credit.license}
+                  {newTab}
                 </a>
               ) : (
                 credit.license
@@ -121,8 +124,9 @@ export default function PhotoDetails({photo, lang, taxonomy, galleries = [], hea
           {credit.source && (
             <>
               {' · '}
-              <a className="text-link" href={credit.source} rel="noopener">
+              <a className="text-link" href={credit.source} target="_blank" rel="noopener noreferrer">
                 {t.source}
+                {newTab}
               </a>
             </>
           )}

@@ -75,13 +75,13 @@ const emailParts = {
               {instagram && (
                 <li>
                   <span>Instagram</span>
-                  <a class="quiet-link" href={`https://www.instagram.com/${instagram}/`} rel="me noopener">@{instagram}</a>
+                  <a class="quiet-link" href={`https://www.instagram.com/${instagram}/`} target="_blank" rel="me noopener noreferrer">@{instagram}<span class="visually-hidden"> ({t.newTab})</span></a>
                 </li>
               )}
               {fiveHundredPx && (
                 <li>
                   <span>500px</span>
-                  <a class="quiet-link" href={`https://500px.com/p/${fiveHundredPx}`} rel="me noopener">{fiveHundredPx}</a>
+                  <a class="quiet-link" href={`https://500px.com/p/${fiveHundredPx}`} target="_blank" rel="me noopener noreferrer">{fiveHundredPx}<span class="visually-hidden"> ({t.newTab})</span></a>
                 </li>
               )}
             </ul>
