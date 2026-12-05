@@ -1,0 +1,6 @@
+{
+  "name": "netlify-plugin-media-cache",
+  "private": true,
+  "type": "module",
+  "main": "index.js"
+}

@@ -284,6 +284,20 @@ yet published looked empty.
 **Cost:** with a saved filter, "publish" also publishes hidden photos that merely match
 the filter. The button and the dialog state the number first.
 
+## 7b. Hosting on Netlify
+
+The public site is built and served by Netlify (site `pajak-photos`), with a
+preview of every pull request. `netlify.toml` holds the build settings so they are
+reviewed like code: `pnpm build`, publish `apps/web/dist`, Node 24. Tests are not
+run there; GitHub Actions runs `pnpm check` on every pull request.
+**Resized photos between builds:** Netlify starts each build from a fresh checkout,
+and the resized photos are not in git, so every deploy resized all of them. A small
+local build plugin (`netlify/plugins/media-cache`) restores them from Netlify's build
+cache before the build and saves them after it; the fingerprints in each photo's
+folder decide what is resized again (see 8).
+**Free plan:** builds of a private repository run only for commits by the one Git
+identity linked to the Netlify account.
+
 ## 8. Originals are committed
 
 `content/originals` is in git, as web-sized masters (3200px on the long edge, about
