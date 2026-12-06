@@ -1,12 +1,14 @@
 /**
- * Turns a line of text into SVG outlines of a handwriting font at build
- * time, one path per glyph, so the page can "write" the quote stroke by
- * stroke with plain CSS — no font download and no JavaScript in the browser.
+ * Turns a line of text into SVG outlines of the quote's typeface (Fraunces
+ * Italic) at build time, one path per glyph, so the page can show the quote
+ * with plain CSS — no font download and no JavaScript in the browser. This is
+ * the still version for visitors who prefer reduced motion, and the fallback
+ * for text Tegaki cannot write (see tegaki.ts).
  */
 import opentype from 'opentype.js';
 // Inlined as a data URI at build time, so the path survives bundling. Only
 // the build reads the font; browsers receive plain SVG paths.
-import fontData from '../assets/fonts/Caveat-wght.ttf?inline';
+import fontData from '../assets/fonts/quote/Fraunces-Italic-300.ttf?inline';
 
 let font: opentype.Font | undefined;
 
@@ -20,7 +22,7 @@ function loadFont(): opentype.Font {
 
 /**
  * Serialises outline commands with one decimal. Done by hand because the
- * library's own rounding emits NaN for some points of this variable font.
+ * library's own rounding emits NaN for some points of some fonts.
  */
 function toPath(commands: opentype.PathCommand[]): string {
   const n = (v: number) => String(Math.round(v * 10) / 10);

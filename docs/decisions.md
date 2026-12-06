@@ -237,20 +237,33 @@ details shared by the whole set (type, country, tags) are given once.
 ## 5. Handwritten quote without a font download or JavaScript
 
 The quote is drawn at build time and animated by the SVG itself; the real text stays
-in a `<blockquote>`. Two ways of writing, chosen per quote at build time:
+in a `<blockquote>`. It is set in **Fraunces Italic** (weight 300), the italic of the
+heading typeface, and written in about 4.5 seconds.
+**Why this face:** the first version used Caveat, a casual script. Visitors found it
+unrelated to the rest of the page and the writing slow (6 to 7 seconds). Compared on
+the home photo: other scripts (still a third typeface), Figtree Italic (reads as
+interface text), Fraunces upright (looks typeset, not written), and Fraunces Italic at
+200, 300 and 400. Weight 300 kept the lightness and stayed legible over the photo.
 
-1. **Tegaki** (https://tegaki.ink, MIT): real pen strokes, in order, with a pen-width
-   line. Its bundled Caveat has stroke data for plain Latin letters, digits and basic
-   punctuation only, so this is used when the whole quote is made of those.
-2. **Outline tracing** (our own): each letter's outline is traced and then filled.
-   Used for any other text, such as Polish diacritics or curly quotes, and shown
+Two ways of showing it, chosen per quote at build time:
+
+1. **Tegaki** (https://tegaki.ink, MIT): the letters are written along pen strokes, in
+   order, clipped to the letter outlines. Tegaki draws a font from a "bundle" of
+   strokes per letter. Ours was made in Tegaki Studio from the font file and covers
+   Latin Extended (330 letters, Polish included); how is written down in
+   `apps/web/src/assets/fonts/quote/README.md`. It needs the `harfbuzzjs` package at
+   build time to place the letters.
+2. **Outline tracing** (our own): each letter's outline is traced and then filled, in
+   the same typeface. Used for text with a character outside the bundle, and shown
    still to visitors who prefer reduced motion, because Tegaki's SVG animation cannot
    be switched off from CSS.
 
-**Cost:** the Tegaki drawing adds about 15 KB compressed to the home page's HTML
-(tuned down from 46 KB with settings that look the same at display size).
-**To lift the character limit:** generate a full Caveat bundle with stroke data for
-Latin Extended in Tegaki Studio and point `lib/tegaki.ts` at it.
+**Cost:** the drawing adds about 27 KB compressed to the home page's HTML. With
+Tegaki's default settings it was 119 KB; a constant pen width looks the same once the
+strokes are clipped to the outlines. The bundle adds about 1 MB to the repository.
+**Speed:** at its natural pace this typeface takes over a minute to write, so the
+4.5 seconds is a speed-up of about fifteen times; longer quotes get proportionally
+more time.
 
 ## 6. Data saver
 

@@ -3,9 +3,11 @@
  * A quote that writes itself. The real text sits in a <blockquote> for
  * screen readers and search engines; the animated SVG is decorative.
  *
- * Two ways of writing, chosen at build time:
- *   1. Tegaki: real pen strokes in order. Used when every character of the
- *      quote has stroke data (plain Latin letters and basic punctuation).
+ * It is set in Fraunces Italic, the italic of the site's heading typeface.
+ * Two ways of showing it, chosen at build time:
+ *   1. Tegaki: the letters are written along pen strokes, in order. Used when
+ *      every character of the quote has stroke data (Latin Extended, so
+ *      Polish letters are fine).
  *   2. Outline tracing: each letter's outline is traced, then filled. Used
  *      for any other text, and shown still to visitors who prefer reduced
  *      motion (Tegaki's SVG animation cannot be switched off from CSS).
@@ -22,8 +24,8 @@ interface Props {
 const {text, author, lang} = Astro.props;
 // Quotes up to this length stay on one line; longer ones wrap into even lines.
 const MAX_LINE = 32;
-const quote = handwriting(text, {maxChars: MAX_LINE});
-const ink = tegakiQuote(text, {maxChars: MAX_LINE});
+const quote = handwriting(text, {maxChars: MAX_LINE, lineHeight: 1.06});
+const ink = await tegakiQuote(text, {maxChars: MAX_LINE});
 const STEP = 55; // ms between glyphs
 const total = (quote.glyphs.at(-1)?.order ?? 0) * STEP;
 ---
@@ -120,6 +122,10 @@ const total = (quote.glyphs.at(-1)?.order ?? 0) * STEP;
     .quote__svg path,
     .quote__author {
       animation: none;
+    }
+    /* Standing still, the outline's stroke would only make the letters heavier than the written ones. */
+    .quote__svg path {
+      stroke: none;
     }
     .quote :global(.quote__ink) {
       display: none;
