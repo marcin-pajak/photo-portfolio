@@ -1,0 +1,17 @@
+# Netlify: how the public site is built and published. These settings take
+# precedence over the ones entered in Netlify's web interface.
+
+[build]
+  # Resize the photos (pnpm images), then build the site. Tests are not run
+  # here: GitHub Actions runs the full check on every pull request.
+  command = "pnpm build"
+  publish = "apps/web/dist"
+
+[build.environment]
+  # The same Node as CI.
+  NODE_VERSION = "24"
+
+# Keeps the resized photos between builds, so a deploy resizes only photos
+# that are new or changed instead of all of them (see the plugin's index.js).
+[[plugins]]
+  package = "./netlify/plugins/media-cache"
