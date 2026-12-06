@@ -1,65 +1,95 @@
 /**
  * Build-time handwriting with Tegaki (https://tegaki.ink): the quote is
- * written along real pen strokes, in order, as a self-drawing SVG. No
- * JavaScript reaches the browser.
+ * written along pen strokes, in order, as a self-drawing SVG. No JavaScript
+ * reaches the browser.
  *
- * Tegaki's bundled Caveat only has stroke data for plain Latin letters,
- * digits and basic punctuation. For any other text (Polish diacritics,
- * curly quotes) this returns null and the caller falls back to tracing the
- * letter outlines (see handwriting.ts).
+ * The typeface is Fraunces Italic (weight 300), the italic of the site's
+ * heading face, so the quote belongs to the page. Tegaki draws a font from a
+ * "bundle" of pen strokes per letter; this one was made in Tegaki Studio
+ * (https://tegaki.ink/studio/) from the font file beside it and covers Latin
+ * Extended, Polish letters included. See assets/fonts/quote/README.md.
+ *
+ * For text with a character the bundle lacks this returns null, and the
+ * caller falls back to tracing the letter outlines (see handwriting.ts).
  */
-import {execFileSync} from 'node:child_process';
-import {existsSync, readFileSync} from 'node:fs';
-import {join} from 'node:path';
+import {textToSvg, computeTimeline, type TegakiBundle} from 'tegaki';
+import {createHarfbuzzShaper} from 'tegaki/shaper-harfbuzz';
+// Inlined at build time, so the paths survive bundling. Only the build reads
+// these; browsers receive the finished SVG.
+import fontData from '../assets/fonts/quote/Fraunces-Italic-300.ttf?inline';
+import glyphDataJson from '../assets/fonts/quote/glyphData.json?raw';
+import glyphDataByIdJson from '../assets/fonts/quote/glyphDataById.json?raw';
 import {wrapBalanced} from './handwriting';
 
-const PACKAGE = join(process.cwd(), 'node_modules/tegaki');
+/** Seconds the writing takes for a quote of ordinary length. */
+const WRITING_SECONDS = 4.5;
+/** Quotes longer than this many characters get proportionally more time. */
+const ORDINARY_LENGTH = 70;
+/** Line height in px at Tegaki's font size of 100: the font's own is too airy for a short quote. */
+const LINE_HEIGHT = 106;
+
+type Shaper = Awaited<ReturnType<typeof createHarfbuzzShaper>>;
+let loaded: Promise<{bundle: TegakiBundle; shaper: Shaper; chars: Set<string>}> | undefined;
+
+function load() {
+  loaded ??= (async () => {
+    const glyphData = JSON.parse(glyphDataJson) as TegakiBundle['glyphData'];
+    const bundle = {
+      version: 1,
+      family: 'Fraunces Italic 300',
+      lineCap: 'round',
+      fontUrl: '',
+      fontFaceCSS: '',
+      // The font's own measurements (2000 units per em).
+      unitsPerEm: 2000,
+      ascender: 1956,
+      descender: -510,
+      glyphData,
+      glyphDataById: JSON.parse(glyphDataByIdJson),
+      features: ['liga', 'rvrn'],
+    } as unknown as TegakiBundle;
+    const bytes = Buffer.from(fontData.slice(fontData.indexOf(',') + 1), 'base64');
+    const font = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer;
+    // The shaper places the letters as the font intends (spacing, ligatures)
+    // and supplies the outlines the strokes are clipped to.
+    const shaper = await createHarfbuzzShaper(bundle, [font]);
+    return {bundle, shaper, chars: new Set(Object.keys(glyphData))};
+  })();
+  return loaded;
+}
+
 const cache = new Map<string, string | null>();
-let supported: Set<string> | undefined;
 
-function supportedChars(): Set<string> {
-  if (!supported) {
-    const file = join(PACKAGE, 'fonts/caveat/glyphData.json');
-    supported = new Set(existsSync(file) ? Object.keys(JSON.parse(readFileSync(file, 'utf8'))) : []);
-  }
-  return supported;
-}
-
-export function canWrite(text: string): boolean {
-  const chars = supportedChars();
-  return chars.size > 0 && [...text].every((c) => c === ' ' || c === '\n' || chars.has(c));
-}
-
-export function tegakiQuote(text: string, opts: {maxChars?: number} = {}): string | null {
+export async function tegakiQuote(text: string, opts: {maxChars?: number} = {}): Promise<string | null> {
   const lines = wrapBalanced(text, opts.maxChars ?? 26).join('\n');
   if (cache.has(lines)) return cache.get(lines)!;
   let svg: string | null = null;
-  if (canWrite(lines)) {
-    try {
-      svg = execFileSync(
-        process.execPath,
-        [
-          join(PACKAGE, 'dist/cli.mjs'),
-          lines,
-          '--mode', 'once',
-          '--color', 'currentColor',
-          // Longer quotes are written faster, so the whole thing still takes about six seconds.
-          '--speed', (2.4 * Math.max(1, lines.length / 36)).toFixed(2),
-          // The font's own line height is 126% of its size: too airy for a two-line quote.
-          '--line-height', '88',
-          // Lightest settings that look the same at display size (19 KB instead of 46 KB compressed).
-          '--segment-size=24',
-          '--pressure=0',
-          '-o', '-',
-        ],
-        {encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 16 * 1024 * 1024},
-      )
+  try {
+    const {bundle, shaper, chars} = await load();
+    if ([...lines].every((c) => c === ' ' || c === '\n' || chars.has(c))) {
+      // Written at its natural pace the quote would take about a minute:
+      // speed it up to the time we want.
+      const natural = computeTimeline(lines, bundle, {}, shaper).totalDuration;
+      const seconds = WRITING_SECONDS * Math.max(1, lines.length / ORDINARY_LENGTH);
+      svg = textToSvg(lines, bundle, {
+        mode: 'once',
+        color: 'currentColor',
+        shaper,
+        // The strokes are clipped to the letter outlines, which is what gives
+        // the thick and thin of the typeface.
+        clipText: 1.2,
+        // Constant pen width: clipped, it looks the same as a varying one and
+        // the drawing is a quarter of the size (27 KB instead of 119 KB compressed).
+        pressure: 0,
+        lineHeight: LINE_HEIGHT,
+        speed: natural / seconds,
+      })
         // Let CSS size it.
         .replace(/(<svg[^>]*?)\swidth="[\d.]+"\sheight="[\d.]+"/, '$1 class="quote__ink" aria-hidden="true" focusable="false"');
       if (!svg.startsWith('<svg')) svg = null;
-    } catch {
-      svg = null; // any failure: fall back rather than break the build
     }
+  } catch {
+    svg = null; // any failure: fall back rather than break the build
   }
   cache.set(lines, svg);
   return svg;

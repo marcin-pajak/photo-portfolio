@@ -87,14 +87,19 @@ test.describe('home', () => {
     // Real text for screen readers and search engines; the drawing is decorative.
     await expect(page.locator('.quote blockquote')).toHaveText(site.home.quote.en);
     const ink = page.locator('.quote svg.quote__ink');
-    const plain = /^[A-Za-z0-9 .,;:!?'"()-]+$/.test(site.home.quote.en);
-    test.skip(!plain, 'this quote has characters without stroke data, so the outline version is used');
     await expect(ink).toBeVisible();
     await expect(ink).toHaveAttribute('aria-hidden', 'true');
     expect(await ink.locator('animate').count()).toBeGreaterThan(10);
     await expect(page.locator('.quote__svg--still')).toBeHidden();
     // No script is involved in the writing.
     expect(await page.locator('.quote script').count()).toBe(0);
+    // It is written in about four and a half seconds: not six or seven as before, and not rushed.
+    const seconds = await ink.evaluate((svg) => Math.max(...[...svg.querySelectorAll('animate')].map((a) => parseFloat(a.getAttribute('begin') ?? '0') + parseFloat(a.getAttribute('dur') ?? '0'))));
+    expect(seconds).toBeGreaterThan(4);
+    expect(seconds).toBeLessThan(5.2);
+    // The Polish page is written the same way (the typeface has Polish letters).
+    await page.goto('/pl/');
+    await expect(page.locator('.quote svg.quote__ink')).toBeVisible();
 
     const calm = await browser.newContext({reducedMotion: 'reduce'});
     const still = await calm.newPage();
