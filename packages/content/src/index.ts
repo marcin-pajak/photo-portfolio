@@ -4,3 +4,4 @@ export * from './model.ts';
 export * from './schema.ts';
 export * from './filter.ts';
 export * from './media.ts';
+export * from './rights.ts';

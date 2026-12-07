@@ -3,7 +3,7 @@
  * One page per photo: the shareable, indexable home of each image, and the
  * no-JavaScript target of every grid tile.
  */
-import {LANGS, fallbackUrl, localize, sortPhotos, taxonomyLabel, toCard, type Lang, type Photo} from '@portfolio/content/client';
+import {LICENSING_PATH, RIGHTS_PATH, rightsFor, LANGS, fallbackUrl, localize, sortPhotos, taxonomyLabel, toCard, type Lang, type Photo} from '@portfolio/content/client';
 import Base from '../../../layouts/Base.astro';
 import Picture from '../../../components/Picture.astro';
 import PhotoDetails from '../../../components/PhotoDetails';
@@ -38,6 +38,8 @@ const country = photo.country ? taxonomyLabel(taxonomy, 'countries', photo.count
 const place = [photo.region, country].filter(Boolean).join(', ');
 const galleries = membership(lang)[photo.id] ?? [];
 const landscape = photo.image.width >= photo.image.height;
+// The same author and terms as are written into the image files.
+const rights = rightsFor(photo, site);
 ---
 
 <Base
@@ -51,8 +53,15 @@ const landscape = photo.image.width >= photo.image.height;
     name: title,
     description: description || undefined,
     contentUrl: new URL(fallbackUrl(photo.id, photo.image), Astro.site).toString(),
-    creator: {'@type': 'Person', name: photo.credit?.author ?? site.name},
-    license: photo.credit?.licenseUrl,
+    creator: {'@type': 'Person', name: rights.creator},
+    // Whose it is and on what terms: shown beside the photo in image search, with
+    // a link to where permission can be asked for.
+    copyrightHolder: {'@type': 'Person', name: rights.creator},
+    copyrightNotice: rights.notice,
+    copyrightYear: photo.year,
+    creditText: rights.creator,
+    license: rights.statementUrl ?? new URL(RIGHTS_PATH, Astro.site).toString(),
+    acquireLicensePage: rights.own ? new URL(LICENSING_PATH, Astro.site).toString() : undefined,
     contentLocation: place || undefined,
     dateCreated: photo.year ? String(photo.year) : undefined,
     inLanguage: lang,

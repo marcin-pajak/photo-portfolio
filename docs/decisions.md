@@ -311,6 +311,36 @@ folder decide what is resized again (see 8).
 **Free plan:** builds of a private repository run only for commits by the one Git
 identity linked to the Netlify account.
 
+## 7c. Copyright: who the photographs belong to, said in four places
+
+Copyright exists without any of this; the point is that the claim is visible, travels
+with the files, and is readable by machines. One helper (`rightsFor` in
+`packages/content/src/rights.ts`) supplies the author and the notice to all of them.
+
+1. **Inside every served image.** The resized files used to carry no metadata at all.
+   Each now carries the author and "© year name. All rights reserved." as EXIF
+   (Artist, Copyright; plain ASCII, so "(C)" and no accents) and as XMP with the IPTC
+   fields: creator, copyright notice, credit line, usage terms, web statement of
+   rights, licensor, and "data mining prohibited except search-engine indexing".
+   Nothing else from the camera is written: no serial numbers, settings or software.
+   A change of author, year or site address rewrites the files (it is part of each
+   photo's fingerprint).
+2. **In each photo page's data for search engines:** copyright holder, notice, credit,
+   a licence link (the terms) and where to ask for a licence.
+3. **On the site:** a Copyright section on About, in both languages; the footer's
+   "All rights reserved." links to it.
+4. **Reserved for machines.** In the EU an opt-out from text and data mining counts
+   only if it is machine-readable. Every page has `noai, noimageai` and the W3C TDM
+   Reservation Protocol tags; the same goes out as response headers for pages and
+   images (`netlify.toml`), in `/.well-known/tdmrep.json`, and `robots.txt` asks the
+   known AI crawlers to stay out. Search engines are unaffected.
+
+A photograph credited to another author under their own licence gets their name and
+their terms instead, and none of the reservations above.
+**Limits:** metadata can be stripped by whoever re-saves a file, and the crawler rules
+bind only crawlers that respect them. No visible watermark: it would spoil the
+photographs.
+
 ## 8. Originals are committed
 
 `content/originals` is in git, as web-sized masters (3200px on the long edge, about

@@ -88,6 +88,15 @@ const emailParts = {
           </section>
         )
       }
+      {/* The terms of use. Image files and search-engine data point here (see RIGHTS_PATH in @portfolio/content). */}
+      <section class="about__section about__rights" aria-labelledby="copyright">
+        <OrganicRule short />
+        <h2 id="copyright" class="pebble-heading">{t.about.copyright}</h2>
+        <div class="prose">
+          {t.about.rights(site.name).map((line) => <p>{line}</p>)}
+          <p>{hasContact ? <a class="text-link" href="#contact-heading">{t.about.licensing}</a> : t.about.licensing}</p>
+        </div>
+      </section>
     </div>
   </div>
 </Base>

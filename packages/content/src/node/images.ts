@@ -6,6 +6,8 @@
  *   <media>/<id>/1280.jpg       social cards / legacy fallback
  *
  * and <media>/<id>/.source, a fingerprint of the original they were made from.
+ * Each rendition carries the author and the copyright notice, and nothing else
+ * from the camera.
  *
  * Plus two things stored in the photo's JSON so pages can paint instantly:
  * a ~20px blurred preview (inlined data URI) and the dominant colour.
@@ -15,8 +17,9 @@ import {existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync}
 import {join} from 'node:path';
 import sharp from 'sharp';
 import {FALLBACK_WIDTH, FORMATS, widthsFor} from '../media.ts';
+import {DATA_MINING, USAGE_TERMS, rightsFor, type Rights} from '../rights.ts';
 import type {ImageMeta, Photo} from '../schema.ts';
-import {paths} from './repo.ts';
+import {getSite, paths} from './repo.ts';
 
 const QUALITY = {avif: 55, webp: 78, jpg: 82} as const;
 
@@ -29,7 +32,45 @@ const QUALITY = {avif: 55, webp: 78, jpg: 82} as const;
  */
 const STAMP_FILE = '.source';
 const SETTINGS = createHash('sha1').update(JSON.stringify({QUALITY, avifEffort: 3, webpEffort: 4})).digest('hex').slice(0, 8);
-const stampOf = (original: string) => `${createHash('sha1').update(readFileSync(original)).digest('hex').slice(0, 16)} ${SETTINGS}`;
+const stampOf = (original: string, rights: string) =>
+  `${createHash('sha1').update(readFileSync(original)).digest('hex').slice(0, 16)} ${SETTINGS} ${createHash('sha1').update(rights).digest('hex').slice(0, 8)}`;
+
+const xml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+/**
+ * The author and the terms, written into every image the site serves, so they
+ * stay with a file that is saved or passed on. Everything else from the
+ * camera (serial numbers, settings, software) is left out. Two forms, because
+ * programs read one or the other:
+ *   EXIF  Artist and Copyright
+ *   XMP   the IPTC fields: creator, copyright notice, credit line, usage
+ *         terms, web statement of rights, licensor, and "data mining
+ *         prohibited" for a photograph that is the site owner's own
+ */
+function rightsMetadata(rights: Rights): {exif: {IFD0: Record<string, string>}; xmp: string} {
+  const attrs = [
+    `photoshop:Credit="${xml(rights.creator)}"`,
+    'xmpRights:Marked="True"',
+    rights.statementUrl ? `xmpRights:WebStatement="${xml(rights.statementUrl)}"` : '',
+    rights.own ? `plus:DataMining="${DATA_MINING}"` : '',
+  ].filter(Boolean);
+  const alt = (tag: string, text: string) => `<${tag}><rdf:Alt><rdf:li xml:lang="x-default">${xml(text)}</rdf:li></rdf:Alt></${tag}>`;
+  const body = [
+    `<dc:creator><rdf:Seq><rdf:li>${xml(rights.creator)}</rdf:li></rdf:Seq></dc:creator>`,
+    alt('dc:rights', rights.notice),
+    rights.own ? alt('xmpRights:UsageTerms', USAGE_TERMS) : '',
+    rights.own && rights.licensingUrl
+      ? `<plus:Licensor><rdf:Seq><rdf:li rdf:parseType="Resource"><plus:LicensorName>${xml(rights.creator)}</plus:LicensorName><plus:LicensorURL>${xml(rights.licensingUrl)}</plus:LicensorURL></rdf:li></rdf:Seq></plus:Licensor>`
+      : '',
+  ].filter(Boolean);
+  const xmp =
+    '<?xpacket begin="\uFEFF" id="W5M0MpCehiHzreSzNTczkc9d"?>' +
+    '<x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">' +
+    '<rdf:Description rdf:about="" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:photoshop="http://ns.adobe.com/photoshop/1.0/"' +
+    ' xmlns:xmpRights="http://ns.adobe.com/xap/1.0/rights/" xmlns:plus="http://ns.useplus.org/ldf/xmp/1.0/" ' +
+    `${attrs.join(' ')}>${body.join('')}</rdf:Description></rdf:RDF></x:xmpmeta><?xpacket end="w"?>`;
+  return {exif: {IFD0: {Artist: rights.creator, Copyright: rights.notice}}, xmp};
+}
 
 const hex = (n: number) => Math.round(n).toString(16).padStart(2, '0');
 
@@ -56,13 +97,18 @@ export interface RenditionResult {
 }
 
 /** Writes any missing or stale renditions for one photo. */
-export async function renderPhoto(photo: Pick<Photo, 'id' | 'file' | 'image'>, opts: {force?: boolean} = {}): Promise<RenditionResult> {
+export async function renderPhoto(
+  photo: Pick<Photo, 'id' | 'file' | 'image'> & Partial<Pick<Photo, 'year' | 'credit'>>,
+  opts: {force?: boolean} = {},
+): Promise<RenditionResult> {
   const original = join(paths.originals, photo.file);
   if (!existsSync(original)) throw new Error(`Original missing for "${photo.id}": ${original}`);
   const outDir = join(paths.media, photo.id);
   mkdirSync(outDir, {recursive: true});
   const stampFile = join(outDir, STAMP_FILE);
-  const stamp = stampOf(original);
+  const meta = rightsMetadata(rightsFor(photo, getSite()));
+  // The author or the year changing is a reason to write the files again, like the picture changing.
+  const stamp = stampOf(original, meta.xmp);
   const current = !opts.force && existsSync(stampFile) && readFileSync(stampFile, 'utf8') === stamp;
   const fresh = (file: string) => current && existsSync(file);
 
@@ -84,7 +130,7 @@ export async function renderPhoto(photo: Pick<Photo, 'id' | 'file' | 'image'>, o
       skipped++;
       continue;
     }
-    const resized = base.clone().resize({width: job.width, withoutEnlargement: true});
+    const resized = base.clone().resize({width: job.width, withoutEnlargement: true}).withExif(meta.exif).withXmp(meta.xmp);
     if (job.format === 'avif') await resized.avif({quality: QUALITY.avif, effort: 3}).toFile(job.file);
     else if (job.format === 'webp') await resized.webp({quality: QUALITY.webp, effort: 4}).toFile(job.file);
     else await resized.jpeg({quality: QUALITY.jpg, mozjpeg: true, progressive: true}).toFile(job.file);

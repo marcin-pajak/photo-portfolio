@@ -195,7 +195,7 @@ export function createApp(): Hono {
       const id = inGallery ? uniqueId(`${inGallery.slug}-${number}`) : uniqueId(name);
       created = id;
       // Render before saving: an entry must never exist without its files.
-      await renderPhoto({id, file, image});
+      await renderPhoto({id, file, image, ...(year ? {year} : {})});
       const photo = savePhoto({
         id,
         file,
@@ -254,7 +254,7 @@ export function createApp(): Hono {
       const [image, {exif}] = await Promise.all([analyse(original), readExif(original)]);
       const {exif: _old, ...rest} = current;
       // Render the new image first; the entry switches over only on success.
-      await renderPhoto({id, file, image}, {force: true});
+      await renderPhoto({...current, file, image}, {force: true});
       const photo = savePhoto({...rest, file, image, ...(exif ? {exif} : {})});
       if (current.file !== file) rmSync(join(paths.originals, current.file), {force: true});
       return c.json(photo);

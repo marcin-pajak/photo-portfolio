@@ -707,6 +707,16 @@ main {
   justify-content: space-between;
   gap: var(--spacing-2) var(--spacing-8);
 }
+/* "All rights reserved." leads to the terms on the About page. */
+.site-footer__rights {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.site-footer__rights:hover {
+  text-decoration-thickness: 2px;
+}
 
 /* ── Pictures ───────────────────────────────────────────────────────── */
 

@@ -55,3 +55,65 @@ describe('resizing only what changed', () => {
     expect((await renderPhoto(await photo())).written).toBe(1);
   });
 });
+
+describe('author and copyright inside every served image', () => {
+  const file = 'coast.jpg';
+  const siteFile = join(root, 'content', 'site.json');
+  const site = (name: string, url: string) => writeFileSync(siteFile, JSON.stringify({name, url, home: {}, about: {}}));
+  /** What a rendition carries: its EXIF block and its XMP packet, as text. */
+  const read = async (name: string) => {
+    const m = await sharp(join(media, 'coast', name)).metadata();
+    return {exif: m.exif?.toString('latin1') ?? '', xmp: m.xmp?.toString('utf8') ?? ''};
+  };
+
+  it('writes the author and the notice, in EXIF and XMP, to every format, and nothing from the camera', async () => {
+    // A camera file: it carries a serial number, which must not travel on.
+    const camera = await sharp({create: {width: 900, height: 600, channels: 3, background: '#224466'}})
+      .withExif({IFD0: {Make: 'Canon', Model: 'EOS R5', Software: 'Some Editor'}, IFD2: {BodySerialNumber: '0123456789'}})
+      .jpeg()
+      .toBuffer();
+    expect((await sharp(camera).metadata()).exif?.toString('latin1')).toContain('0123456789');
+    writeFileSync(join(originals, file), camera);
+    site('Marcin Pająk', 'https://example.photos');
+    await renderPhoto({id: 'coast', file, image: await analyse(join(originals, file)), year: 2024});
+    for (const name of ['400.avif', '400.webp', '800.avif', '800.webp', '800.jpg']) {
+      const {exif, xmp} = await read(name);
+      // EXIF text is plain ASCII, so the name and the sign are written without accents there...
+      expect(exif, name).toContain('Marcin Pajak');
+      expect(exif, name).toContain('(C) 2024 Marcin Pajak. All rights reserved.');
+      // ...and exactly in XMP, where the IPTC fields live.
+      expect(xmp, name).toContain('<dc:creator><rdf:Seq><rdf:li>Marcin Pająk</rdf:li>');
+      expect(xmp, name).toContain('© 2024 Marcin Pająk. All rights reserved.');
+      expect(xmp, name).toContain('xmpRights:WebStatement="https://example.photos/en/about/#copyright"');
+      expect(xmp, name).toContain('without written permission');
+      expect(xmp, name).toContain('plus:DataMining="http://ns.useplus.org/ldf/vocab/DMI-PROHIBITED-EXCEPTSEARCHENGINEINDEXING"');
+      expect(xmp, name).toContain('<plus:LicensorURL>https://example.photos/en/about/#contact-heading</plus:LicensorURL>');
+      for (const leaked of ['Canon', 'EOS R5', 'Some Editor', '0123456789']) expect(exif + xmp, `${name} ${leaked}`).not.toContain(leaked);
+    }
+  });
+
+  it('writes the files again when the author changes, and names a credited photographer instead', async () => {
+    const photo = async () => ({id: 'coast', file, image: await analyse(join(originals, file)), year: 2024});
+    expect((await renderPhoto(await photo())).written).toBe(0);
+    site('Someone Else', 'https://example.photos');
+    expect((await renderPhoto(await photo())).written).toBeGreaterThan(0);
+    expect((await read('800.jpg')).exif).toContain('(C) 2024 Someone Else. All rights reserved.');
+    // A photograph credited to another author under their own licence: their name, their terms, no claim of ours.
+    await renderPhoto({...(await photo()), credit: {author: 'Jane Doe', license: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/'}});
+    const {exif, xmp} = await read('800.jpg');
+    expect(exif).toContain('(C) 2024 Jane Doe. CC BY 4.0.');
+    expect(xmp).toContain('xmpRights:WebStatement="https://creativecommons.org/licenses/by/4.0/"');
+    expect(xmp).not.toContain('DataMining');
+    expect(xmp).not.toContain('UsageTerms');
+    expect(xmp).not.toContain('Someone Else');
+  });
+
+  it('leaves a local address out of the files', async () => {
+    site('Marcin Pająk', 'http://localhost:4321');
+    await renderPhoto({id: 'coast', file, image: await analyse(join(originals, file)), year: 2024});
+    const {xmp} = await read('800.jpg');
+    expect(xmp).toContain('© 2024 Marcin Pająk. All rights reserved.');
+    expect(xmp).not.toContain('WebStatement');
+    expect(xmp).not.toContain('localhost');
+  });
+});

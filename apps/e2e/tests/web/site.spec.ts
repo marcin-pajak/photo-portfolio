@@ -416,8 +416,9 @@ test.describe('pages', () => {
     await expect(page.locator('.about__section .prose p').first()).toContainText(site.about.body.en.split('\n')[0]!.slice(0, 40));
     const hasContact = !!(site.contact?.email || site.contact?.instagram || site.contact?.fivehundredpx);
     await expect(page.getByRole('heading', {level: 2, name: 'Contact'})).toHaveCount(hasContact ? 1 : 0);
-    // The short stroke only appears between sections, never above the first.
-    await expect(page.locator('.about__section .organic-rule--short')).toHaveCount(hasContact ? 1 : 0);
+    // The short stroke only appears between sections, never above the first:
+    // one above Contact (when there is one) and one above Copyright.
+    await expect(page.locator('.about__section .organic-rule--short')).toHaveCount(hasContact ? 2 : 1);
 
     // An email address must never be written whole in the HTML (harvesters),
     // yet visitors get a working link.
@@ -496,6 +497,48 @@ test.describe('pages', () => {
     await expect(instagram).toHaveAccessibleName(/opens in a new tab/);
     await page.goto('/pl/about/');
     await expect(page.locator('.about__contact a[href^="https://500px.com/"]')).toHaveAccessibleName(/otwiera się w nowej karcie/);
+  });
+
+  test('copyright: stated on About, in the photo page data, and reserved in a form machines read', async ({page}) => {
+    // The terms, in both languages, with a way to ask for a licence.
+    await page.goto('/en/about/');
+    const terms = page.locator('.about__rights');
+    await expect(terms.getByRole('heading', {level: 2, name: 'Copyright'})).toBeVisible();
+    await expect(terms).toContainText(`All photographs on this site are © ${site.name}. All rights reserved.`);
+    await expect(terms).toContainText('without written permission');
+    await expect(terms).toContainText('To license a photograph or order a print, please get in touch.');
+    await page.goto('/pl/about/');
+    await expect(page.locator('.about__rights').getByRole('heading', {level: 2, name: 'Prawa autorskie'})).toBeVisible();
+    await expect(page.locator('.about__rights')).toContainText('bez pisemnej zgody');
+    // The footer's "All rights reserved." leads there from every page.
+    await page.goto('/en/photos/');
+    await page.locator('.site-footer__rights').click();
+    await expect(page).toHaveURL(/\/en\/about\/#copyright$/);
+
+    // A photo page tells search engines whose the photo is, on what terms, and where to ask.
+    const photo = photos.find((p) => !p.credit?.author) ?? photos[0]!;
+    await page.goto(`/en/photos/${photo.id}/`);
+    const data = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!);
+    expect(data.creator.name).toBe(site.name);
+    expect(data.copyrightHolder.name).toBe(site.name);
+    expect(data.copyrightNotice).toMatch(new RegExp(`^© (\\d{4} )?${site.name}\\. All rights reserved\\.$`));
+    expect(data.creditText).toBe(site.name);
+    expect(data.license).toMatch(/\/en\/about\/#copyright$/);
+    expect(data.acquireLicensePage).toMatch(/\/en\/about\/#contact-heading$/);
+
+    // Every page reserves rights for machines; indexing by search engines stays allowed.
+    for (const path of ['/en/', '/pl/photos/', `/en/photos/${photo.id}/`]) {
+      await page.goto(path);
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noai, noimageai');
+      await expect(page.locator('meta[name="tdm-reservation"]')).toHaveAttribute('content', '1');
+      await expect(page.locator('meta[name="tdm-policy"]')).toHaveAttribute('content', /\/en\/about\/#copyright$/);
+    }
+    const robots = await (await page.request.get('/robots.txt')).text();
+    expect(robots).toMatch(/^User-agent: \*\nAllow: \/\n/);
+    for (const bot of ['GPTBot', 'ClaudeBot', 'Google-Extended', 'CCBot']) expect(robots).toContain(`User-agent: ${bot}\n`);
+    expect(robots).toMatch(/User-agent: img2dataset\nDisallow: \/\n/);
+    expect(robots).toContain('Sitemap: ');
+    expect(await (await page.request.get('/.well-known/tdmrep.json')).json()).toEqual([{location: '/', 'tdm-reservation': 1}]);
   });
 
   test('unknown URLs get the 404 page', async ({page}) => {
