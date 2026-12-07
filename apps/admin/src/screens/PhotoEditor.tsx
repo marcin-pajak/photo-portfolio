@@ -13,7 +13,7 @@ import {Switch} from '@astryxdesign/core/Switch';
 import {Text} from '@astryxdesign/core/Text';
 import {TextInput} from '@astryxdesign/core/TextInput';
 import {useToast} from '@astryxdesign/core/Toast';
-import {resolveGallery, type Photo} from '@portfolio/content';
+import {slugify, resolveGallery, type Photo} from '@portfolio/content';
 import {api, errorMessage, toFieldErrors, type FieldErrors} from '../api.ts';
 import {navigate, useDirty} from '../router.ts';
 import {GroupTitle, LocalizedField, Page, TokenField, fieldStatus, thumbUrl, useLoad} from '../ui.tsx';
@@ -53,6 +53,7 @@ export function PhotoEditor({id, review}: {id: string; review?: string}) {
   const [saving, setSaving] = useState(false);
   const [replacing, setReplacing] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [confirmAddress, setConfirmAddress] = useState(false);
   const [bust, setBust] = useState(0);
 
   useEffect(() => {
@@ -87,7 +88,11 @@ export function PhotoEditor({id, review}: {id: string; review?: string}) {
     set({credit: Object.values(credit).some(Boolean) ? credit : undefined});
   };
 
-  const save = async (change: Partial<Photo> = {}) => {
+  // Where this editor lives for a given photo: on its own, or within a gallery's review.
+  const editorPath = (photoId: string) => (review ? reviewPath(photoId) : `/photos/${photoId}`);
+
+  /** `stay`: after a save that changed the photo's address, reopen the editor at the new one. */
+  const save = async (change: Partial<Photo> = {}, opts: {stay?: boolean} = {}) => {
     setSaving(true);
     try {
       const photo = await api.savePhoto({...draft, ...change});
@@ -96,6 +101,8 @@ export function PhotoEditor({id, review}: {id: string; review?: string}) {
       setErrors({});
       facets.reload();
       toast({body: photo.published ? 'Saved. The photo is live on the next site build.' : 'Saved as hidden.'});
+      // A hidden photo's address follows its title, so the save may have moved it.
+      if (photo.id !== id && opts.stay !== false) navigate(editorPath(photo.id), {force: true});
       return true;
     } catch (err) {
       setErrors(toFieldErrors(err));
@@ -109,9 +116,23 @@ export function PhotoEditor({id, review}: {id: string; review?: string}) {
   // Review: save, then open the next photo of the gallery; after the last one, the gallery itself.
   saveAndNext.current = () => {
     if (saving) return;
-    void save().then((ok) => {
+    void save({}, {stay: false}).then((ok) => {
       if (ok) navigate(following ? reviewPath(following.id) : `/galleries/${review}`, {force: true});
     });
+  };
+
+  // What the address would be if it followed the title as saved.
+  const titleAddress = saved ? slugify(saved.title.en) : '';
+  const addressDiffers = Boolean(saved && titleAddress && titleAddress !== saved.id);
+  const changeAddress = async () => {
+    setConfirmAddress(false);
+    try {
+      const photo = await api.changeAddress(id);
+      toast({body: `The address is now /photos/${photo.id}/. The old one redirects to it.`});
+      navigate(editorPath(photo.id), {force: true});
+    } catch (err) {
+      toast({body: errorMessage(err), type: 'error'});
+    }
   };
 
   const replace = async (picked: File | File[] | null) => {
@@ -234,6 +255,30 @@ export function PhotoEditor({id, review}: {id: string; review?: string}) {
               <GroupTitle title="Text" hint="Polish is optional; the site shows English where Polish is empty." />
               <LocalizedField label="Title" path="title" value={draft.title} onChange={(title) => set({title})} errors={errors} isRequired />
               <LocalizedField label="Description" path="description" value={draft.description} onChange={(description) => set({description})} errors={errors} multiline />
+              <VStack gap={2}>
+                <Text weight="medium">Address</Text>
+                <Text type="supporting" color="secondary">
+                  <code className="id">/photos/{id}/</code>{' '}
+                  {draft.published
+                    ? 'Fixed while the photo is published, so links to it keep working.'
+                    : 'Follows the English title each time you save, until the photo is published.'}
+                </Text>
+                {draft.published && addressDiffers ? (
+                  <HStack gap={3} vAlign="center" wrap="wrap">
+                    <Button label={`Change address to /photos/${titleAddress}/`} variant="secondary" size="sm" onClick={() => setConfirmAddress(true)} isDisabled={dirty || saving} />
+                    {dirty ? (
+                      <Text type="supporting" color="secondary">
+                        Save your changes first.
+                      </Text>
+                    ) : null}
+                  </HStack>
+                ) : null}
+                {draft.aliases.length > 0 ? (
+                  <Text type="supporting" color="secondary">
+                    Earlier addresses that redirect here: {draft.aliases.map((a) => `/photos/${a}/`).join(', ')}
+                  </Text>
+                ) : null}
+              </VStack>
             </VStack>
           </Card>
 
@@ -325,6 +370,14 @@ export function PhotoEditor({id, review}: {id: string; review?: string}) {
         </VStack>
       </div>
 
+      <AlertDialog
+        isOpen={confirmAddress}
+        onOpenChange={setConfirmAddress}
+        title="Change this photo's address?"
+        description={`It moves from /photos/${id}/ to /photos/${titleAddress}/. The old address keeps working: it redirects to the new one after the next site build.`}
+        actionLabel="Change address"
+        onAction={() => void changeAddress()}
+      />
       <AlertDialog
         isOpen={confirmDelete}
         onOpenChange={setConfirmDelete}

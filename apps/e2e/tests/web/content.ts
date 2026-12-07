@@ -27,6 +27,8 @@ export interface P {
   print?: boolean;
   exif?: {camera?: string; aperture?: string};
   credit?: {author?: string};
+  /** Addresses the photo had before; they redirect to the current one. */
+  aliases?: string[];
 }
 
 export const photos: P[] = readAll('photos').filter((p: P) => p.published);

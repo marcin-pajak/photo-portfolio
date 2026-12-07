@@ -40,12 +40,13 @@ describe('prefilling a gallery with suggestions', () => {
     expect(listing.gallery).toEqual({slug: 'lofoten', title: 'Lofoten'});
     expect(listing.vocabulary.tags).toContain('sea');
     expect(listing.vocabulary.countries).toContain('norway');
-    expect(listing.photos.map((p) => p.id).sort()).toEqual(['lofoten-1', 'lofoten-2', 'lofoten-3', 'lofoten-4']);
+    // The photo the owner titled took its address from that title.
+    expect(listing.photos.map((p) => p.id).sort()).toEqual(['lofoten-1', 'lofoten-2', 'lofoten-4', 'my-own-title']);
     const by = Object.fromEntries(listing.photos.map((p) => [p.id, p]));
     expect(by['lofoten-1']).toMatchObject({title: 'Lofoten 1', country: 'norway', tags: ['sea']});
     expect(by['lofoten-1']!.skip).toBeUndefined();
     expect(existsSync(by['lofoten-1']!.view)).toBe(true);
-    expect(by['lofoten-3']!.skip).toBe('already has a title of its own');
+    expect(by['my-own-title']!.skip).toBe('already has a title of its own');
     expect(by['lofoten-4']!.skip).toBe('already published');
   });
 
@@ -53,34 +54,38 @@ describe('prefilling a gallery with suggestions', () => {
     const result = await applyPrefill(app, 'lofoten', {
       'lofoten-1': {title: {en: ' Harbour at dusk ', pl: 'Port o zmierzchu'}, description: {en: 'Fishing huts under the last light.', pl: 'Chaty rybackie w ostatnim świetle.'}, tags: ['Blue hour', 'sea'], region: 'Reine'},
       'lofoten-2': {tags: ['mountains']},
-      'lofoten-3': {title: {en: 'Suggested over the owner'}},
+      'my-own-title': {title: {en: 'Suggested over the owner'}},
       'lofoten-4': {title: {en: 'Suggested over a live photo'}},
     });
     expect(result.applied).toEqual(['lofoten-1', 'lofoten-2']);
-    expect(result.skipped).toEqual([{id: 'lofoten-3', reason: 'already has a title of its own'}, {id: 'lofoten-4', reason: 'already published'}]);
-    expect(read('photos', 'lofoten-1.json')).toMatchObject({
+    expect(result.skipped).toEqual([{id: 'my-own-title', reason: 'already has a title of its own'}, {id: 'lofoten-4', reason: 'already published'}]);
+    // A suggested title gives the hidden photo a readable address; tags alone leave it be.
+    expect(result.renamed).toEqual({'lofoten-1': 'harbour-at-dusk'});
+    expect(existsSync(join(temp.content, 'photos', 'lofoten-1.json'))).toBe(false);
+    expect(read('photos', 'harbour-at-dusk.json')).toMatchObject({
       title: {en: 'Harbour at dusk', pl: 'Port o zmierzchu'},
       description: {en: 'Fishing huts under the last light.', pl: 'Chaty rybackie w ostatnim świetle.'},
-      tags: ['sea', 'blue-hour'], region: 'Reine', country: 'norway', published: false, file: 'lofoten-1.jpg',
+      tags: ['sea', 'blue-hour'], region: 'Reine', country: 'norway', published: false, file: 'harbour-at-dusk.jpg',
     });
     // Tags only: the title stays, so the photo can still be given one later.
     expect(read('photos', 'lofoten-2.json')).toMatchObject({title: {en: 'Lofoten 2'}, tags: ['sea', 'mountains'], published: false});
-    expect(read('photos', 'lofoten-3.json').title.en).toBe('My own title');
+    expect(read('photos', 'my-own-title.json').title.en).toBe('My own title');
+    expect(read('galleries', 'lofoten.json').include).toEqual(['harbour-at-dusk', 'lofoten-2', 'my-own-title', 'lofoten-4']);
     expect(read('photos', 'lofoten-4.json').title.en).toBe('Lofoten 4');
     // A new tag becomes a known category, as when typed in the editor.
     expect(read('taxonomy.json').tags['blue-hour']).toBeTruthy();
   });
 
   it('overwrites a hand-written title only when told to, and never a published photo', async () => {
-    const result = await applyPrefill(app, 'lofoten', {'lofoten-3': {title: {en: 'Second thought'}}, 'lofoten-4': {title: {en: 'Still no'}}}, {overwrite: true});
-    expect(result.applied).toEqual(['lofoten-3']);
-    expect(read('photos', 'lofoten-3.json').title.en).toBe('Second thought');
+    const result = await applyPrefill(app, 'lofoten', {'my-own-title': {title: {en: 'Second thought'}}, 'lofoten-4': {title: {en: 'Still no'}}}, {overwrite: true});
+    expect(result.applied).toEqual(['my-own-title']);
+    expect(read('photos', 'second-thought.json').title.en).toBe('Second thought');
     expect(read('photos', 'lofoten-4.json').title.en).toBe('Lofoten 4');
   });
 
   it('refuses a whole file that names a photo outside the gallery, or has an empty title, before writing anything', async () => {
     await expect(applyPrefill(app, 'lofoten', {'lofoten-2': {title: {en: 'Would be written'}}, 'somewhere-else': {title: {en: 'x'}}})).rejects.toThrow(/Not in the gallery.*somewhere-else.*Nothing was changed/);
-    await expect(applyPrefill(app, 'lofoten', {'lofoten-2': {title: {en: 'Would be written'}}, 'lofoten-1': {title: {en: '  '}}}, {overwrite: true})).rejects.toThrow(/needs English text/);
+    await expect(applyPrefill(app, 'lofoten', {'lofoten-2': {title: {en: 'Would be written'}}, 'harbour-at-dusk': {title: {en: '  '}}}, {overwrite: true})).rejects.toThrow(/needs English text/);
     expect(read('photos', 'lofoten-2.json').title.en).toBe('Lofoten 2');
     await expect(listForPrefill(app, 'nowhere')).rejects.toThrow(/Gallery not found/);
   });

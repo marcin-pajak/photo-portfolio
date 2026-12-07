@@ -40,6 +40,7 @@ try {
     const file = isAbsolute(values.apply!) ? values.apply! : resolve(from, values.apply!);
     const result = await applyPrefill(app, slug, JSON.parse(readFileSync(file, 'utf8')), {overwrite: values.overwrite});
     console.log(`Suggestions written for ${result.applied.length} ${result.applied.length === 1 ? 'photo' : 'photos'}: ${result.applied.join(', ') || 'none'}`);
+    for (const [from, to] of Object.entries(result.renamed)) console.log(`  address ${from} → ${to}`);
     for (const s of result.skipped) console.log(`  skipped ${s.id}: ${s.reason}`);
     console.log(`They are suggestions on hidden photos. Review: http://127.0.0.1:4311/#/galleries/${slug}`);
   }

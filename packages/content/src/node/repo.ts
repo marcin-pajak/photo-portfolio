@@ -15,7 +15,7 @@ import {existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, wr
 import {dirname, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {humanize} from '../model.ts';
-import {Gallery, Photo, Site, Taxonomy, type TaxonomyKind} from '../schema.ts';
+import {Gallery, Id, Photo, Site, Taxonomy, type TaxonomyKind} from '../schema.ts';
 
 function findRoot(): string {
   if (process.env.PORTFOLIO_ROOT) return resolve(process.env.PORTFOLIO_ROOT);
@@ -83,6 +83,59 @@ export function savePhoto(input: unknown): Photo {
   writeJson(join(paths.photos, `${photo.id}.json`), photo);
   ensureTaxonomy(photo);
   return photo;
+}
+
+/**
+ * An address for a photo that nothing else uses: `wanted`, or `wanted-2`,
+ * `wanted-3`… Taken means another photo has it now or had it before (its old
+ * address still redirects there). The photo's own id and old addresses are free to it.
+ */
+export function freePhotoId(wanted: string, forId?: string): string {
+  const others = listPhotos({includeUnpublished: true}).filter((p) => p.id !== forId);
+  const taken = new Set(others.flatMap((p) => [p.id, ...p.aliases]));
+  let id = wanted;
+  for (let n = 2; taken.has(id); n++) id = `${wanted.slice(0, 76)}-${n}`;
+  return id;
+}
+
+/**
+ * Gives a photo a new address: its entry, its original and its resized files
+ * move with it, and every gallery and setting that names it is updated. With
+ * `keepOld`, the old address is remembered so that it redirects to the new one.
+ */
+export function renamePhoto(id: string, nextId: string, opts: {keepOld?: boolean} = {}): Photo {
+  const photo = getPhoto(id);
+  if (!photo) throw new Error(`Photo not found: ${id}`);
+  const to = Id.parse(nextId);
+  if (to === id) return photo;
+  if (freePhotoId(to, id) !== to) throw new Error(`The address "${to}" is in use by another photo.`);
+
+  // The original keeps its extension and takes the new name, unless a file of that name is in the way.
+  const ext = photo.file.includes('.') ? photo.file.slice(photo.file.lastIndexOf('.')) : '';
+  let file = photo.file;
+  const wantedFile = `${to}${ext}`;
+  if (wantedFile !== photo.file && !existsSync(join(paths.originals, wantedFile)) && existsSync(join(paths.originals, photo.file))) {
+    renameSync(join(paths.originals, photo.file), join(paths.originals, wantedFile));
+    file = wantedFile;
+  }
+  // The resized files are named by address: move the folder (their fingerprint does not depend on the name).
+  const media = join(paths.media, id);
+  if (existsSync(media) && !existsSync(join(paths.media, to))) renameSync(media, join(paths.media, to));
+
+  const aliases = [...new Set([...photo.aliases, ...(opts.keepOld ? [id] : [])])].filter((a) => a !== to);
+  const moved = savePhoto({...photo, id: to, file, aliases});
+  rmSync(join(paths.photos, `${id}.json`), {force: true});
+
+  const swap = (x: string) => (x === id ? to : x);
+  for (const g of listGalleries({includeUnpublished: true})) {
+    const next = {...g, cover: g.cover ? swap(g.cover) : g.cover, include: g.include.map(swap), exclude: g.exclude.map(swap), pinned: g.pinned.map(swap)};
+    if (JSON.stringify(next) !== JSON.stringify(g)) saveGallery(next);
+  }
+  const site = getSite();
+  if (site.home.photo === id || site.about.photo === id) {
+    saveSite({...site, home: {...site.home, photo: site.home.photo ? swap(site.home.photo) : undefined}, about: {...site.about, photo: site.about.photo ? swap(site.about.photo) : undefined}});
+  }
+  return moved;
 }
 
 export function deletePhoto(id: string): void {

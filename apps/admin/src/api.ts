@@ -71,6 +71,8 @@ export const api = {
     return request<Photo>('POST', '/api/photos', form);
   },
   savePhoto: (photo: Photo) => request<Photo>('PUT', `/api/photos/${photo.id}`, photo),
+  /** Changes a photo's address to match its title, or to `address`. Returns the photo under its new id. */
+  changeAddress: (id: string, address?: string) => request<Photo>('POST', `/api/photos/${id}/address`, address ? {address} : {}),
   setFavorite: (id: string, favorite: boolean) => request<Photo>('POST', `/api/photos/${id}/favorite`, {favorite}),
   replaceImage: (id: string, file: File) => request<Photo>('POST', `/api/photos/${id}/image`, fileForm(file)),
   deletePhoto: (id: string) => request<{ok: true}>('DELETE', `/api/photos/${id}`),

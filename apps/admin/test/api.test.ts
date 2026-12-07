@@ -84,10 +84,18 @@ describe('photos', () => {
       file: '../../hack.jpg', image: {width: 1, height: 1, lqip: 'x', dominant: '#000000'},
     });
     expect(res.status).toBe(200);
+    // The photo was hidden until this save, so its address follows its new title.
+    const was = id;
+    id = (await res.json()).id;
+    expect(id).toBe('morning-light');
+    expect(existsSync(join(temp.content, 'photos', `${was}.json`))).toBe(false);
     const saved = read('photos', `${id}.json`);
-    expect(saved).toMatchObject({title: {pl: 'Poranne światło'}, country: 'poland', year: 2023, published: true});
-    // Server-owned fields cannot be overwritten from the form.
-    expect(saved.file).toBe('morning-light-zakopane.jpg');
+    expect(saved).toMatchObject({title: {pl: 'Poranne światło'}, country: 'poland', year: 2023, published: true, aliases: []});
+    // Server-owned fields cannot be overwritten from the form: the file is the server's, named after the address.
+    expect(saved.file).toBe('morning-light.jpg');
+    expect(existsSync(join(temp.content, 'originals', 'morning-light.jpg'))).toBe(true);
+    expect(readdirSync(join(temp.media, id))).toContain('1280.jpg');
+    expect(existsSync(join(temp.media, was))).toBe(false);
     expect(saved.image.width).toBe(1400);
     const tax = read('taxonomy.json');
     expect(tax.countries.poland).toEqual({en: 'Poland'});
@@ -116,7 +124,7 @@ describe('photos', () => {
     const photo = await res.json();
     expect(photo.image).toMatchObject({width: 900, height: 1200});
     expect(photo.title.pl).toBe('Poranne światło');
-    expect(existsSync(join(temp.content, 'originals', 'morning-light-zakopane.jpg'))).toBe(false);
+    expect(existsSync(join(temp.content, 'originals', 'morning-light.jpg'))).toBe(false);
     expect(existsSync(join(temp.content, 'originals', photo.file))).toBe(true);
     expect(readdirSync(join(temp.media, id)).sort()).toEqual(['.source', '400.avif', '400.webp', '800.avif', '800.jpg', '800.webp']);
   });
@@ -177,7 +185,7 @@ describe('galleries, categories, site', () => {
     expect((await (await app.request('/api/galleries/batch/publish', {method: 'POST', headers: HOST})).json()).published).toEqual([]);
     expect((await app.request('/api/galleries/nowhere/publish', {method: 'POST', headers: HOST})).status).toBe(404);
   });
-  const gallery = {slug: 'tatra', title: {en: 'Tatra', pl: 'Tatry'}, filter: {countries: ['poland']}, include: ['morning-light-zakopane-2'], cover: 'morning-light-zakopane'};
+  const gallery = {slug: 'tatra', title: {en: 'Tatra', pl: 'Tatry'}, filter: {countries: ['poland']}, include: ['morning-light-zakopane-2'], cover: 'morning-light'};
 
   it('creates, refuses duplicates, renames and deletes a gallery', async () => {
     expect((await json('/api/galleries', 'POST', gallery)).status).toBe(201);
@@ -199,19 +207,67 @@ describe('galleries, categories, site', () => {
   });
 
   it('saves site settings and validates them', async () => {
-    const res = await json('/api/site', 'PUT', {name: 'Marcin Pająk', home: {photo: 'morning-light-zakopane', quote: {en: 'Light is everything.'}}, about: {}});
+    const res = await json('/api/site', 'PUT', {name: 'Marcin Pająk', home: {photo: 'morning-light', quote: {en: 'Light is everything.'}}, about: {}});
     expect(res.status).toBe(200);
-    expect(read('site.json')).toMatchObject({name: 'Marcin Pająk', home: {photo: 'morning-light-zakopane'}});
+    expect(read('site.json')).toMatchObject({name: 'Marcin Pająk', home: {photo: 'morning-light'}});
     expect((await json('/api/site', 'PUT', {name: '', home: {}, about: {}})).status).toBe(422);
   });
 
   it('deleting a photo removes its files and every reference to it', async () => {
-    expect((await app.request('/api/photos/morning-light-zakopane', {method: 'DELETE', headers: HOST})).status).toBe(200);
-    expect(existsSync(join(temp.content, 'photos', 'morning-light-zakopane.json'))).toBe(false);
-    expect(existsSync(join(temp.media, 'morning-light-zakopane'))).toBe(false);
+    expect((await app.request('/api/photos/morning-light', {method: 'DELETE', headers: HOST})).status).toBe(200);
+    expect(existsSync(join(temp.content, 'photos', 'morning-light.json'))).toBe(false);
+    expect(existsSync(join(temp.media, 'morning-light'))).toBe(false);
     expect(read('galleries', 'tatra-mountains.json').cover).toBeUndefined();
     expect(read('site.json').home.photo).toBeUndefined();
-    expect((await get('/api/photos/morning-light-zakopane')).status).toBe(404);
+    expect((await get('/api/photos/morning-light')).status).toBe(404);
+  });
+
+  it('a hidden photo takes its address from its title; a published one keeps its address', async () => {
+    const fresh = await (await upload('/api/photos', '_M0A1234-Enhanced-NR.jpg', await fixtureImage({width: 800, height: 600}))).json();
+    expect(fresh.id).toBe('m0a1234-enhanced-nr');
+    await json('/api/galleries', 'POST', {slug: 'addresses', title: {en: 'Addresses'}, include: [fresh.id], pinned: [fresh.id], cover: fresh.id, published: false});
+    // Titled while hidden: the address, the file, the resized images and the gallery all follow.
+    const titled = await (await json(`/api/photos/${fresh.id}`, 'PUT', {...fresh, title: {en: 'Łódź at dawn', pl: 'Łódź o świcie'}})).json();
+    expect(titled).toMatchObject({id: 'lodz-at-dawn', file: 'lodz-at-dawn.jpg', aliases: [], published: false});
+    expect(existsSync(join(temp.content, 'photos', `${fresh.id}.json`))).toBe(false);
+    expect(existsSync(join(temp.content, 'originals', 'lodz-at-dawn.jpg'))).toBe(true);
+    expect(readdirSync(join(temp.media, 'lodz-at-dawn'))).toContain('800.jpg');
+    expect(read('galleries', 'addresses.json')).toMatchObject({include: ['lodz-at-dawn'], pinned: ['lodz-at-dawn'], cover: 'lodz-at-dawn'});
+    // Retitled and published in one save: this is the address it goes live with.
+    const live = await (await json('/api/photos/lodz-at-dawn', 'PUT', {...titled, title: {en: 'Morning in Łódź'}, published: true})).json();
+    expect(live).toMatchObject({id: 'morning-in-lodz', published: true, aliases: []});
+    // Published: a new title no longer moves it.
+    const retitled = await (await json('/api/photos/morning-in-lodz', 'PUT', {...live, title: {en: 'A different title'}})).json();
+    expect(retitled).toMatchObject({id: 'morning-in-lodz', title: {en: 'A different title'}});
+    expect(existsSync(join(temp.content, 'photos', 'morning-in-lodz.json'))).toBe(true);
+  });
+
+  it('changes a published photo\'s address on request and keeps the old one as a redirect', async () => {
+    const res = await json('/api/photos/morning-in-lodz/address', 'POST', {});
+    expect(res.status).toBe(200);
+    const moved = await res.json();
+    expect(moved).toMatchObject({id: 'a-different-title', aliases: ['morning-in-lodz'], published: true});
+    expect(read('galleries', 'addresses.json').cover).toBe('a-different-title');
+    expect((await get('/api/photos/morning-in-lodz')).status).toBe(404);
+    // A chosen address; the earlier ones are both remembered.
+    const chosen = await (await json('/api/photos/a-different-title/address', 'POST', {address: 'Piotrkowska Street!'})).json();
+    expect(chosen).toMatchObject({id: 'piotrkowska-street', aliases: ['morning-in-lodz', 'a-different-title']});
+    // Going back to an earlier address takes it off the list of redirects.
+    const back = await (await json('/api/photos/piotrkowska-street/address', 'POST', {address: 'morning-in-lodz'})).json();
+    expect(back).toMatchObject({id: 'morning-in-lodz', aliases: ['a-different-title', 'piotrkowska-street']});
+    // An address in use by another photo, or one that redirects to another photo, is refused.
+    const other = await (await upload('/api/photos', 'other.jpg', await fixtureImage({width: 800, height: 600}))).json();
+    for (const taken of ['morning-in-lodz', 'a-different-title']) {
+      const refused = await json(`/api/photos/${other.id}/address`, 'POST', {address: taken});
+      expect(refused.status, taken).toBe(409);
+      expect((await refused.json()).issues[0].path).toBe('address');
+    }
+    expect((await json(`/api/photos/${other.id}/address`, 'POST', {address: '???'})).status).toBe(422);
+    // A hidden photo titled like an existing one gets the next free address instead of failing.
+    const twin = await (await json(`/api/photos/${other.id}`, 'PUT', {...other, title: {en: 'A different title'}})).json();
+    expect(twin.id).toBe('a-different-title-2');
+    // A hidden photo's old address is not kept: nobody had it.
+    expect(twin.aliases).toEqual([]);
   });
 
   it('refuses the reserved gallery address "new"', async () => {

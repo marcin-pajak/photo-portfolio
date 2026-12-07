@@ -13,8 +13,8 @@ import sharp from 'sharp';
 import {ZodError} from 'zod';
 import {Gallery, Photo, Site, Taxonomy, humanize, resolveGallery, slugify, type TaxonomyKind} from '@portfolio/content';
 import {
-  analyse, deleteGallery, deletePhoto, getGallery, getPhoto, getSite, getTaxonomy, listGalleries, listPhotos,
-  paths, readExif, renderPhoto, saveGallery, savePhoto, saveSite, saveTaxonomy, toMaster,
+  analyse, deleteGallery, deletePhoto, freePhotoId, getGallery, getPhoto, getSite, getTaxonomy, listGalleries, listPhotos,
+  paths, readExif, renamePhoto, renderPhoto, saveGallery, savePhoto, saveSite, saveTaxonomy, toMaster,
 } from '@portfolio/content/node';
 
 export const MAX_UPLOAD_BYTES = 80 * 1024 * 1024;
@@ -230,9 +230,32 @@ export function createApp(): Hono {
     // An empty date means "not known"; a date decides the year.
     if (body.takenAt === '' || body.takenAt === null) delete body.takenAt;
     if (typeof body.takenAt === 'string' && /^\d{4}-/.test(body.takenAt)) body.year = Number(body.takenAt.slice(0, 4));
-    // The file, its measurements and the id are owned by the server.
-    const photo = savePhoto({...body, id, file: current.file, image: current.image, createdAt: current.createdAt, exif: current.exif});
+    // The file, its measurements, the id and its earlier addresses are owned by the server.
+    const photo = savePhoto({...body, id, file: current.file, image: current.image, createdAt: current.createdAt, exif: current.exif, aliases: current.aliases});
+    // While a photo is hidden nobody has its address, so the address follows
+    // the English title: "dolomites-1" becomes "larches-by-the-lake" when it is
+    // titled. Once published the address stays put, unless it is changed on
+    // purpose (see /address below), because links to it may be out in the world.
+    if (!current.published) {
+      const wanted = slugify(photo.title.en);
+      const next = wanted && wanted !== id ? freePhotoId(wanted, id) : id;
+      if (next !== id) return c.json(renamePhoto(id, next));
+    }
     return c.json(photo);
+  });
+
+  // Changes a photo's address on purpose: to match its title, or to the address given.
+  // For a published photo the old address is kept as a redirect.
+  app.post('/api/photos/:id/address', async (c) => {
+    const id = safeName(c.req.param('id'));
+    const current = getPhoto(id);
+    if (!current) throw new HttpError(404, 'Photo not found');
+    const body = (await c.req.json().catch(() => ({}))) as {address?: unknown};
+    const wanted = slugify(typeof body.address === 'string' && body.address.trim() ? body.address : current.title.en);
+    if (!wanted) throw new HttpError(422, 'An address needs at least one letter or digit.', 'address');
+    if (wanted === id) return c.json(current);
+    if (freePhotoId(wanted, id) !== wanted) throw new HttpError(409, `The address "${wanted}" is in use by another photo.`, 'address');
+    return c.json(renamePhoto(id, wanted, {keepOld: current.published}));
   });
 
   app.post('/api/photos/:id/favorite', async (c) => {

@@ -71,6 +71,11 @@ export const Photo = z.object({
   id: Id,
   /** File name of the original inside content/originals. */
   file: z.string().min(1),
+  /**
+   * Addresses this photo used to have while it was published. They redirect
+   * to the current one, so links that were shared or indexed keep working.
+   */
+  aliases: z.array(Id).default([]),
   title: Localized,
   description: OptionalLocalized.default({en: ''}),
   /** Photography types (taxonomy ids), e.g. landscape, travel. One or more. */

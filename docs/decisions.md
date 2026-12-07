@@ -211,8 +211,9 @@ is chosen (or a folder is dropped or chosen, and its name becomes a new gallery)
 details shared by the whole set (type, country, tags) are given once.
 - **Names:** photos uploaded into a gallery are named after it and numbered
   (`lofoten-1`, `lofoten-2`, …), in file-name order with numbers compared as numbers.
-  Camera file names are dropped. The number is both the file name and the photo's
-  address; a later drop into the same gallery carries on counting.
+  Camera file names are dropped. That is the photo's first address; it follows the
+  title once the photo is titled (see 4m). A later drop into the same gallery carries
+  on counting.
 - **Hidden until confirmed:** the photos are hidden, and so is a gallery created this
   way, so a half-finished set never reaches the site.
 - **Membership:** the photos are added to the gallery by hand (its include list), so
@@ -233,6 +234,31 @@ details shared by the whole set (type, country, tags) are given once.
   still have their upload title, tags are added to the existing ones, and a file that
   names a photo outside the gallery is refused whole. The wording itself is the one
   part of an import that is not the same every time; the rules for it are in the skill.
+
+## 4m. A photo's address follows its title, until it is published
+
+A photo's address (`/photos/<address>/`) is also the name of its files. The rule:
+
+- **Hidden photo:** the address follows the English title every time the photo is
+  saved in the back panel. `dolomites-1` becomes `larches-by-the-lake` when it is
+  titled, and changes again if the title does. Nobody has the address yet, so nothing
+  can break. Two photos with the same title get `…-2`.
+- **Published photo:** the address stays, whatever happens to the title, because
+  links to it may have been shared or indexed. The editor offers "Change address to
+  /photos/…/" when title and address differ; that is a deliberate act with a
+  confirmation.
+- **Old addresses keep working.** A published photo that is moved remembers its
+  earlier addresses (`aliases` in its file). The build makes each one a small page that
+  sends visitors and search engines to the current address, in both languages, and
+  leaves it out of the sitemap. Pages rather than a host's redirect rules, so it works
+  on any host and in the local preview.
+
+Renaming moves the photo's entry, its original and its resized files, and updates
+every gallery and setting that names it (`renamePhoto` in `packages/content`).
+**Why not always automatic:** polishing the title of a live photo would silently break
+every link to it.
+**Cost:** suggested titles from `pnpm gallery:prefill` also set addresses, since they
+are saved onto hidden photos; the command prints each change.
 
 ## 5. Handwritten quote without a font download or JavaScript
 
