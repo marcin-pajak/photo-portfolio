@@ -16,11 +16,5 @@
 [[plugins]]
   package = "./netlify/plugins/media-cache"
 
-# Rights reserved, in the form machines read, on every response: pages and
-# image files alike (an image has no <meta> tag of its own). See the comment in
-# apps/web/src/layouts/Base.astro.
-[[headers]]
-  for = "/*"
-  [headers.values]
-    X-Robots-Tag = "noai, noimageai"
-    tdm-reservation = "1"
+# Response headers live in apps/web/public/_headers, a file every static host
+# reads, so they are not tied to Netlify.

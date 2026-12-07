@@ -297,19 +297,35 @@ yet published looked empty.
 **Cost:** with a saved filter, "publish" also publishes hidden photos that merely match
 the filter. The button and the dialog state the number first.
 
-## 7b. Hosting on Netlify
+## 7b. Hosting, and deploying from GitHub Actions
 
-The public site is built and served by Netlify (site `pajak-photos`), with a
-preview of every pull request. `netlify.toml` holds the build settings so they are
-reviewed like code: `pnpm build`, publish `apps/web/dist`, Node 24. Tests are not
-run there; GitHub Actions runs `pnpm check` on every pull request.
-**Resized photos between builds:** Netlify starts each build from a fresh checkout,
-and the resized photos are not in git, so every deploy resized all of them. A small
-local build plugin (`netlify/plugins/media-cache`) restores them from Netlify's build
-cache before the build and saves them after it; the fingerprints in each photo's
-folder decide what is resized again (see 8).
-**Free plan:** builds of a private repository run only for commits by the one Git
-identity linked to the Netlify account.
+The public site is static files, so any static host will do. It is on Netlify (site
+`pajak-photos`); the setup is kept host-neutral so that moving, for example to
+Cloudflare Pages, is a change of settings.
+
+**One pipeline.** GitHub Actions checks, builds and then publishes what it built: a
+preview for each pull request (its address is written on the pull request) and the
+live site for `main`. The host does not build anything, so what is published is
+exactly what passed the tests, and the resized photos come from the Actions cache.
+The deploy steps at the end of `.github/workflows/ci.yml` run only when a host's
+credentials are stored as repository secrets:
+
+| Host | Repository secrets | Also |
+|---|---|---|
+| Netlify | `NETLIFY_AUTH_TOKEN`, `NETLIFY_SITE_ID` | in Netlify, stop its own builds, or every push is built twice |
+| Cloudflare Pages | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` | repository variable `CLOUDFLARE_PAGES_PROJECT` |
+
+With none stored, the workflow only checks, and the host can build from Git as before
+(`netlify.toml` holds those settings: `pnpm build`, publish `apps/web/dist`, Node 24,
+and a small plugin that keeps the resized photos between Netlify's builds).
+
+**Why not let the host build:** Netlify's free plan builds a private repository only
+for one linked Git identity; a second pipeline can drift from the first; and
+Cloudflare cannot keep the resized photos between its builds.
+**Headers** are in `apps/web/public/_headers`, a file both hosts read.
+**Cost:** publishing adds about a minute to the workflow.
+**To switch host:** store the other host's secrets, remove the old ones, point the
+domain's DNS at the new host.
 
 ## 7c. Copyright: who the photographs belong to, said in four places
 
