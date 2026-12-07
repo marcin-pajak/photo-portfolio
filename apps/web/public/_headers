@@ -1,0 +1,9 @@
+# Response headers for every page and file. Both Netlify and Cloudflare Pages
+# read this file from the published folder, so it works on either host.
+#
+# Rights reserved, in the form machines read, on pages and image files alike
+# (an image has no <meta> tag of its own). See the comment in
+# apps/web/src/layouts/Base.astro and docs/decisions.md, section 7c.
+/*
+  X-Robots-Tag: noai, noimageai
+  tdm-reservation: 1

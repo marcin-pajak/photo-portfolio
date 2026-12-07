@@ -15,6 +15,10 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      # To write the preview's address on the pull request.
+      pull-requests: write
     # Normally about four minutes. A large batch of new photographs is resized
     # from scratch on its first run (about seven seconds a photo), which needs the room.
     timeout-minutes: 45
@@ -79,3 +83,62 @@ jobs:
           path: |
             apps/e2e/playwright-report
             apps/e2e/test-results
+
+      # ── Deploy ────────────────────────────────────────────────────────
+      # The site that was just built and tested is published from here: a
+      # preview for a pull request, the live site for main. Nothing is
+      # rebuilt by the host, so what is published is exactly what passed.
+      #
+      # Which host is decided by which credentials are stored as repository
+      # secrets (Settings → Secrets and variables → Actions). With none, these
+      # steps are skipped and the workflow only checks.
+      #   Netlify      secrets NETLIFY_AUTH_TOKEN and NETLIFY_SITE_ID
+      #   Cloudflare   secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID,
+      #                variable CLOUDFLARE_PAGES_PROJECT
+      # See docs/decisions.md, section 7b.
+      - name: Where to deploy
+        id: host
+        if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
+        run: |
+          echo "netlify=${{ secrets.NETLIFY_AUTH_TOKEN != '' && secrets.NETLIFY_SITE_ID != '' }}" >> "$GITHUB_OUTPUT"
+          echo "cloudflare=${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' && vars.CLOUDFLARE_PAGES_PROJECT != '' }}" >> "$GITHUB_OUTPUT"
+          if [ "${{ github.event_name }}" = "pull_request" ]; then echo "name=pr-${{ github.event.pull_request.number }}" >> "$GITHUB_OUTPUT"; else echo "name=main" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Deploy to Netlify
+        id: netlify
+        if: steps.host.outputs.netlify == 'true'
+        # A preview that fails to upload must not block a pull request; the live site failing must be seen.
+        continue-on-error: ${{ github.event_name == 'pull_request' }}
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+        run: |
+          if [ "${{ steps.host.outputs.name }}" = "main" ]; then target="--prod"; else target="--alias ${{ steps.host.outputs.name }}"; fi
+          # --no-build: publish the folder as it is; the CLI would otherwise run the build again.
+          npx --yes netlify-cli@27 deploy --dir=apps/web/dist --no-build $target --json --message "${{ github.sha }}" > deploy.json
+          echo "url=$(node -e "const d=require('./deploy.json'); console.log(d.deploy_url || d.url || '')")" >> "$GITHUB_OUTPUT"
+
+      - name: Deploy to Cloudflare Pages
+        id: cloudflare
+        if: steps.host.outputs.cloudflare == 'true'
+        continue-on-error: ${{ github.event_name == 'pull_request' }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          # The branch name decides: "main" is the live site, anything else a preview.
+          npx --yes wrangler@4 pages deploy apps/web/dist --project-name="${{ vars.CLOUDFLARE_PAGES_PROJECT }}" --branch="${{ steps.host.outputs.name }}" --commit-hash="${{ github.sha }}" --commit-dirty=true | tee deploy.log
+          echo "url=$(grep -o 'https://[^ ]*\.pages\.dev' deploy.log | tail -1)" >> "$GITHUB_OUTPUT"
+
+      - name: Say where it was published
+        if: steps.netlify.outputs.url != '' || steps.cloudflare.outputs.url != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          URL: ${{ steps.netlify.outputs.url || steps.cloudflare.outputs.url }}
+        run: |
+          echo "Published: $URL" >> "$GITHUB_STEP_SUMMARY"
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            body="Preview of this pull request: $URL"
+            # One comment per pull request, updated on each push.
+            gh pr comment "${{ github.event.pull_request.number }}" --repo "${{ github.repository }}" --edit-last --body "$body" 2>/dev/null || gh pr comment "${{ github.event.pull_request.number }}" --repo "${{ github.repository }}" --body "$body"
+          fi
