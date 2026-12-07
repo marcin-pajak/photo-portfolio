@@ -91,7 +91,19 @@ const en = {
     available: 'These photographs are available as prints.',
     ask: 'Sizes, paper and prices on request.',
   },
-  about: {title: 'About', bio: 'Bio', contact: 'Contact', email: 'Email'},
+  about: {
+    title: 'About',
+    bio: 'Bio',
+    contact: 'Contact',
+    email: 'Email',
+    copyright: 'Copyright',
+    /** The site's terms of use; `name` is the photographer. */
+    rights: (name: string) => [
+      `All photographs on this site are © ${name}. All rights reserved.`,
+      'They may not be used, copied, published or altered in any form, commercially or non-commercially, without written permission, and may not be used to train or develop artificial-intelligence systems.',
+    ],
+    licensing: 'To license a photograph or order a print, please get in touch.',
+  },
   notFound: {title: 'Page not found', body: 'The page you are looking for does not exist or has moved.', home: 'Back to home'},
   footer: {rights: 'All rights reserved.', ownWork: 'All photographs are my own.'},
 };
@@ -194,7 +206,18 @@ const pl: Dict = {
     available: 'Te zdjęcia są dostępne jako wydruki.',
     ask: 'Formaty, papier i ceny na zapytanie.',
   },
-  about: {title: 'O mnie', bio: 'Bio', contact: 'Kontakt', email: 'E-mail'},
+  about: {
+    title: 'O mnie',
+    bio: 'Bio',
+    contact: 'Kontakt',
+    email: 'E-mail',
+    copyright: 'Prawa autorskie',
+    rights: (name: string) => [
+      `Wszystkie zdjęcia na tej stronie są chronione prawem autorskim: © ${name}. Wszelkie prawa zastrzeżone.`,
+      'Nie mogą być wykorzystywane, kopiowane, publikowane ani modyfikowane w żadnej formie, komercyjnie ani niekomercyjnie, bez pisemnej zgody, ani używane do trenowania lub rozwijania systemów sztucznej inteligencji.',
+    ],
+    licensing: 'W sprawie licencji na zdjęcie lub zamówienia wydruku proszę o kontakt.',
+  },
   notFound: {title: 'Nie znaleziono strony', body: 'Strona, której szukasz, nie istnieje lub została przeniesiona.', home: 'Wróć na stronę główną'},
   footer: {rights: 'Wszelkie prawa zastrzeżone.', ownWork: 'Wszystkie zdjęcia są mojego autorstwa.'},
 };

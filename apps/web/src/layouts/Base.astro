@@ -9,7 +9,7 @@ import '@portfolio/theme/tokens.css';
 import '@portfolio/theme/theme.css';
 import '../styles/site.css';
 import OrganicRule from '../components/OrganicRule.astro';
-import {LANGS, fallbackUrl, type Lang, type PhotoCard} from '@portfolio/content/client';
+import {RIGHTS_PATH, LANGS, fallbackUrl, type Lang, type PhotoCard} from '@portfolio/content/client';
 import {content} from '../lib/content';
 import {OG_LOCALE, href, swapLang, ui} from '../i18n/ui';
 import saverScript from '../lib/saver-inline.js?raw';
@@ -62,7 +62,17 @@ const isCurrent = (path: string) => pathname.startsWith(href(lang, path));
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
-    {noindex && <meta name="robots" content="noindex" />}
+    {/*
+      Rights reserved in a form machines read. In the EU, opting out of text and
+      data mining only counts when it is machine-readable, so the sentence in
+      the footer is not enough. "noai" and "noimageai" ask AI crawlers not to
+      use the page or its images; "tdm-reservation" is the W3C TDM Reservation
+      Protocol. Search engines ignore values they do not know, so indexing is
+      unaffected. The same is sent as headers (netlify.toml) and in robots.txt.
+    */}
+    <meta name="robots" content={noindex ? 'noindex, noai, noimageai' : 'noai, noimageai'} />
+    <meta name="tdm-reservation" content="1" />
+    <meta name="tdm-policy" content={abs(RIGHTS_PATH)} />
     <link rel="canonical" href={abs(pathname)} />
     {LANGS.map((l) => <link rel="alternate" hreflang={l} href={abs(swapLang(pathname, l))} />)}
     <link rel="alternate" hreflang="x-default" href={abs(swapLang(pathname, 'en'))} />
@@ -166,7 +176,9 @@ const isCurrent = (path: string) => pathname.startsWith(href(lang, path));
     <footer class="site-footer">
       <OrganicRule class="site-footer__edge" />
       <div class="wrap site-footer__inner">
-        <p>© {new Date().getFullYear()} {site.name}. {t.footer.rights}</p>
+        <p>
+          © {new Date().getFullYear()} {site.name}. <a class="site-footer__rights" href={`/${lang}/about/#copyright`}>{t.footer.rights}</a>
+        </p>
         <p>{t.footer.ownWork}</p>
       </div>
     </footer>
