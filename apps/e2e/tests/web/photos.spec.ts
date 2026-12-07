@@ -58,20 +58,32 @@ test.describe('photos explorer', () => {
     await expect(count(page)).toHaveText(plural(photos.length));
   });
 
-  test('a tap that leaves focus nowhere (Safari, iPhone) still ticks the choice', async ({page}) => {
+  test('a tap that takes focus away from the list (Safari, iPhone) still ticks the choice', async ({page}) => {
     await visit(page, '/en/photos/?show=all');
-    await page.getByRole('group', {name: 'Filters'}).getByRole('button', {name: /^Type/}).click();
+    const open = async () => {
+      await page.getByRole('group', {name: 'Filters'}).getByRole('button', {name: /^Type/}).click();
+      await expect(first).toBeFocused();
+    };
     const group = page.getByRole('group', {name: 'Type', exact: true});
     const first = group.getByRole('checkbox').first();
-    await expect(first).toBeFocused();
-    // What Safari does on a tap: the focused choice loses focus and nothing gains it.
-    await page.evaluate(() => (document.activeElement as HTMLElement).blur());
+    // What Safari does on a tap: it does not focus the tapped checkbox. Focus
+    // goes to the page's <main> (its nearest focusable ancestor), or to nothing.
+    for (const safari of ['main', 'nothing'] as const) {
+      await open();
+      await page.evaluate((to) => (to === 'main' ? document.querySelector<HTMLElement>('main')!.focus() : (document.activeElement as HTMLElement).blur()), safari);
+      await expect(group, `focus to ${safari}`).toBeVisible();
+      const was = await first.isChecked();
+      await group.locator('.filter__option').first().click();
+      await expect(first).toBeChecked({checked: !was});
+      // A click elsewhere on the page still closes the list.
+      await page.locator('h1').click();
+      await expect(group).toBeHidden();
+    }
+    // And the keyboard still closes it by tabbing out.
+    await open();
+    await page.keyboard.press('Shift+Tab'); // back to the filter's own button: still inside
     await expect(group).toBeVisible();
-    await group.locator('.filter__option').first().click();
-    await expect(first).toBeChecked();
-    await expect(page).toHaveURL(/type=/);
-    // A click elsewhere on the page still closes the list.
-    await page.locator('h1').click();
+    await page.keyboard.press('Shift+Tab'); // out of the filter
     await expect(group).toBeHidden();
   });
 
