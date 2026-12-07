@@ -10,8 +10,8 @@
  *                   skipping unavailable ones); Home / End jump to the ends;
  *                   typing letters jumps to the next choice that starts so;
  *                   Space or Enter ticks or unticks
- *   anywhere        Escape closes and returns focus to the button; moving
- *                   focus to something outside the filter closes it too
+ *   anywhere        Escape closes and returns focus to the button; tabbing
+ *                   out of the filter closes it too
  */
 import {useEffect, useId, useRef, useState} from 'react';
 
@@ -42,6 +42,8 @@ export default function FilterMenu({label, options, selected, onChange, anyLabel
   // Which end to land on when the list opens: 'last' after ArrowUp on the button.
   const landOn = useRef<'first' | 'last'>('first');
   const typed = useRef({text: '', at: 0});
+  // True while the keyboard's Tab key is what is moving focus (see onBlur below).
+  const tabbing = useRef(false);
   const id = useId();
 
   const choices = () => [...(panel.current?.querySelectorAll<HTMLInputElement>('input:not(:disabled)') ?? [])];
@@ -84,14 +86,24 @@ export default function FilterMenu({label, options, selected, onChange, anyLabel
       ref={root}
       data-open={open || undefined}
       data-active={chosen.length > 0 || undefined}
-      // Tabbing away closes the list. Only when focus really lands somewhere
-      // else: Safari (and every iPhone browser) does not focus a checkbox or a
-      // button that is tapped, so a tap on a choice blurs the list with focus
-      // going nowhere. Closing then would hide the choice before it is ticked.
-      // Taps and clicks outside are handled by the pointerdown listener above.
+      // Tabbing away closes the list, and only tabbing. A tap or click must
+      // not: Safari (so every iPhone browser) does not focus a checkbox that is
+      // tapped. It moves focus to the nearest focusable ancestor instead (here
+      // the page's <main>) or to nothing, which looks exactly like focus
+      // leaving, and closing then hides the choice before it is ticked. Taps
+      // and clicks outside the filter are handled by the pointerdown listener above.
+      onKeyDownCapture={(e) => {
+        tabbing.current = e.key === 'Tab';
+      }}
+      onPointerDownCapture={() => {
+        tabbing.current = false;
+      }}
       onBlur={(e) => {
-        const to = e.relatedTarget as Node | null;
-        if (to && !root.current?.contains(to)) setOpen(false);
+        if (!tabbing.current) return;
+        if (!root.current?.contains(e.relatedTarget as Node | null)) {
+          tabbing.current = false;
+          setOpen(false);
+        }
       }}
     >
       <span className="filter__label" id={`${id}-label`}>
