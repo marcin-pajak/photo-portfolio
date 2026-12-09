@@ -298,15 +298,23 @@ describe('galleries, categories, site', () => {
     expect((await res.json()).issues[0].path).toBe('credit.source');
   });
 
-  it('stores a large upload as a web-sized master, and a small one untouched', async () => {
+  it('stores an upload as a web master: no larger than the site serves, and without the camera\'s data', async () => {
     const big = await fixtureImage({width: 4800, height: 3200});
     const photo = await (await upload('/api/photos', 'huge.jpg', big)).json();
-    expect(photo.image).toMatchObject({width: 3200, height: 2133});
+    expect(photo.image).toMatchObject({width: 2560, height: 1707});
     const stored = readFileSync(join(temp.content, 'originals', photo.file));
     expect(stored.length).toBeLessThan(big.length);
-    const small = await fixtureImage({width: 900, height: 600});
-    const kept = await (await upload('/api/photos', 'small.jpg', small)).json();
-    expect(readFileSync(join(temp.content, 'originals', kept.file)).equals(small)).toBe(true);
+    // What the camera recorded is kept in the photo's entry, read from the upload, not in the stored file.
+    const sharp = (await import('sharp')).default;
+    const fromCamera = await sharp(await fixtureImage({width: 900, height: 600}))
+      .withExif({IFD0: {Make: 'Canon', Model: 'EOS R5'}, IFD2: {BodySerialNumber: '0123456789', LensModel: 'RF24-70mm', DateTimeOriginal: '2024:06:18 06:42:10'}})
+      .jpeg()
+      .toBuffer();
+    const kept = await (await upload('/api/photos', 'small.jpg', fromCamera)).json();
+    expect(kept).toMatchObject({year: 2024, takenAt: '2024-06-18T06:42:10', exif: {camera: 'Canon EOS R5', lens: 'RF24-70mm'}});
+    expect(kept.image).toMatchObject({width: 900, height: 600});
+    const exif = (await sharp(readFileSync(join(temp.content, 'originals', kept.file))).metadata()).exif?.toString('latin1') ?? '';
+    for (const leaked of ['Canon', '0123456789', 'RF24-70mm']) expect(exif).not.toContain(leaked);
     // Resizing a 4800px photo into every web size takes about a second here and up
     // to five on CI's two cores, which is vitest's default limit: give it room.
   }, 30_000);

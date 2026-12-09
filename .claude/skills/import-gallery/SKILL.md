@@ -14,7 +14,7 @@ What the command does:
 
 - Reads every image in the folder (sub-folders too), in file-name order with numbers compared as numbers.
 - Creates a **hidden** gallery titled after the folder (or `--title`).
-- Stores each photo as a master of at most 3200px, named `<gallery>-1`, `<gallery>-2`, …; camera file names are dropped.
+- Stores each photo as a master of at most 2560px (the largest size the site serves), without the camera's own data, named `<gallery>-1`, `<gallery>-2`, …; camera file names are dropped.
   That name is the photo's first address. While a photo is hidden its address follows its English title on
   every save, so a titled photo becomes `/photos/<its-title>/`. Never rename files or ids by hand.
 - Writes each photo **hidden**, titled "<Gallery> <n>", with camera data and date read from the file, and adds it to the gallery.

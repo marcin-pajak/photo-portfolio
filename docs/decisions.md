@@ -383,13 +383,29 @@ their terms instead, and none of the reservations above.
 bind only crawlers that respect them. No visible watermark: it would spoil the
 photographs.
 
-## 8. Originals are committed
+## 8. Originals are committed, as web masters
 
-`content/originals` is in git, as web-sized masters (3200px on the long edge, about
-1 MB each; the full-size files stay outside the repository), so the repository
-is self-contained. The back panel enforces this on upload: a larger file is stored
-reduced to 3200px with its camera data kept, a smaller one as it is. Past a few hundred photos, move originals to object storage or
-Git LFS.
+`content/originals` is in git, so the repository is self-contained: every size the
+site serves is made from these files. The repository is public, so what is stored
+is held to what the site shows:
+
+- **Size:** no larger than the largest size the site serves (2560px on the long edge,
+  taken from the size ladder in `media.ts`). A bigger file would be a photograph nobody
+  sees on the site but anyone can download from the repository. It was 3200px at first.
+- **No camera data:** serial numbers, software and the like are not kept. What the
+  site shows of it (camera, lens, settings, date) is read from the upload and stored in
+  the photo's entry.
+- **The author and the copyright notice** are written in, as in the served images.
+
+The back panel applies this to every upload, and the full-size files stay outside the
+repository. `pnpm masters` brings originals stored under earlier rules in line
+(`--dry-run` lists them); it leaves compliant files alone.
+**Cost:** a JPEG is encoded once more at upload (quality 90), also when it needs no
+resizing, because the camera's data cannot be dropped otherwise.
+**History:** files replaced in git stay in its history. Shrinking the repository, or
+removing the larger files for good, takes a rewrite of history; see the note in the
+pull request that introduced this.
+Past a few hundred photos, move originals to object storage or Git LFS.
 
 ## 9. Known gaps
 

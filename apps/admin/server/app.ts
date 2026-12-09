@@ -73,7 +73,13 @@ function nextInGallery(slug: string): number {
 const UploadDefaults = Photo.pick({types: true, country: true, region: true, tags: true}).partial();
 
 /** Reads the uploaded file, proves it is a real image and stores the original. */
-async function storeUpload(c: Context, stem?: string | ((body: Record<string, unknown>) => string | undefined)): Promise<{file: string; name: string; body: Record<string, unknown>}> {
+type Camera = Awaited<ReturnType<typeof readExif>>;
+
+async function storeUpload(
+  c: Context,
+  stem?: string | ((body: Record<string, unknown>) => string | undefined),
+  credit?: Photo['credit'],
+): Promise<{file: string; name: string; body: Record<string, unknown>; camera: Camera}> {
   const length = Number(c.req.header('content-length') ?? 0);
   if (length > MAX_UPLOAD_BYTES) throw new HttpError(413, 'File is too large (80 MB max)');
   if (!(c.req.header('content-type') ?? '').startsWith('multipart/form-data')) throw new HttpError(415, 'Expected a file upload');
@@ -97,9 +103,11 @@ async function storeUpload(c: Context, stem?: string | ((body: Record<string, un
   mkdirSync(paths.originals, {recursive: true});
   const wanted = typeof stem === 'function' ? stem(body) : stem;
   const file = uniqueOriginal(wanted ?? name, ext);
-  // Kept at a web-sized master, not at camera size (see toMaster).
-  writeFileSync(join(paths.originals, file), await toMaster(bytes));
-  return {file, name, body};
+  // What the camera recorded is read from the upload: the stored master does not keep it.
+  const camera = await readExif(bytes);
+  // Kept as a web master: no larger than the site serves, and without the camera's own data (see toMaster).
+  writeFileSync(join(paths.originals, file), await toMaster(bytes, {year: camera.year, credit}));
+  return {file, name, body, camera};
 }
 
 function usage() {
@@ -176,7 +184,7 @@ export function createApp(): Hono {
     // (iceland-1, iceland-2, …): camera file names are not worth keeping.
     let gallery: Gallery | undefined;
     let number = 0;
-    const {file, name, body} = await storeUpload(c, (form) => {
+    const {file, name, body, camera} = await storeUpload(c, (form) => {
       if (typeof form.gallery !== 'string' || !form.gallery) return undefined;
       gallery = getGallery(safeName(form.gallery));
       if (!gallery) throw new HttpError(404, 'Gallery not found', 'gallery');
@@ -188,7 +196,8 @@ export function createApp(): Hono {
     try {
       let defaults: ReturnType<typeof UploadDefaults.parse> = {};
       if (typeof body.defaults === 'string' && body.defaults) defaults = UploadDefaults.parse(JSON.parse(body.defaults));
-      const [image, {exif, year, takenAt}] = await Promise.all([analyse(original), readExif(original)]);
+      const image = await analyse(original);
+      const {exif, year, takenAt} = camera;
       const inGallery = gallery as Gallery | undefined;
       const title = inGallery ? `${inGallery.title.en} ${number}` : humanize(slugify(name) || 'untitled');
       const titlePl = inGallery?.title.pl ? `${inGallery.title.pl} ${number}` : undefined;
@@ -271,10 +280,11 @@ export function createApp(): Hono {
     const id = safeName(c.req.param('id'));
     const current = getPhoto(id);
     if (!current) throw new HttpError(404, 'Photo not found');
-    const {file} = await storeUpload(c, id);
+    const {file, camera} = await storeUpload(c, id, current.credit);
     const original = join(paths.originals, file);
     try {
-      const [image, {exif}] = await Promise.all([analyse(original), readExif(original)]);
+      const image = await analyse(original);
+      const {exif} = camera;
       const {exif: _old, ...rest} = current;
       // Render the new image first; the entry switches over only on success.
       await renderPhoto({...current, file, image}, {force: true});

@@ -180,7 +180,7 @@ export function Upload() {
   const failed = jobs.filter((j) => j.state === 'failed').length;
 
   return (
-    <Page title="Upload" description="Each photo is resized into web sizes and stays hidden until you publish it. Photos larger than 3200 px are stored at 3200 px.">
+    <Page title="Upload" description="Each photo is resized into web sizes and stays hidden until you publish it. The file kept is no larger than the site shows (2560 px) and does not keep the camera's own data, such as serial numbers.">
       <Card padding={6}>
         <VStack gap={4}>
           <GroupTitle

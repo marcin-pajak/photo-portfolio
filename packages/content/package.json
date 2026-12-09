@@ -11,7 +11,7 @@
   },
   "scripts": {
     "images": "tsx scripts/images.ts",
-    "backfill:taken": "tsx scripts/backfill-taken.ts",
+    "masters": "tsx scripts/masters.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },

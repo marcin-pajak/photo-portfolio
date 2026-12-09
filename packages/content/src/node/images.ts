@@ -16,10 +16,10 @@ import {createHash} from 'node:crypto';
 import {existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import sharp from 'sharp';
-import {FALLBACK_WIDTH, FORMATS, widthsFor} from '../media.ts';
+import {FALLBACK_WIDTH, FORMATS, WIDTHS, widthsFor} from '../media.ts';
 import {DATA_MINING, USAGE_TERMS, rightsFor, type Rights} from '../rights.ts';
 import type {ImageMeta, Photo} from '../schema.ts';
-import {getSite, paths} from './repo.ts';
+import {getSite, paths, savePhoto} from './repo.ts';
 
 const QUALITY = {avif: 55, webp: 78, jpg: 82} as const;
 
@@ -141,29 +141,65 @@ export async function renderPhoto(
   return {written, skipped};
 }
 
-/** Longest edge of a stored original. Larger uploads are reduced to this. */
-export const MASTER_EDGE = 3200;
+/**
+ * Longest edge of a stored original: the largest size the site serves. A
+ * bigger file in the repository would be a photograph nobody sees on the
+ * site, but anyone can download from it.
+ */
+export const MASTER_EDGE: number = WIDTHS.at(-1)!;
+
+type MasterOf = Partial<Pick<Photo, 'year' | 'credit'>>;
 
 /**
- * The file kept as a photo's original: the upload itself when it is small
- * enough, otherwise a copy reduced to MASTER_EDGE on its longest edge. The
- * repository holds these files, so they are web-sized masters, not camera
- * files; camera data (EXIF) is kept.
+ * The file kept as a photo's original, made from an upload:
+ *   - no larger than MASTER_EDGE on its longest edge, and upright;
+ *   - without the camera's own data (serial numbers, software, place): what
+ *     the site shows of it is read at upload and kept in the photo's entry;
+ *   - carrying the author and the copyright notice, like the served images.
+ * The repository holds these files, so they are web masters, not camera files.
  */
-export async function toMaster(bytes: Buffer): Promise<Buffer> {
+export async function toMaster(bytes: Buffer, photo: MasterOf = {}): Promise<Buffer> {
   const meta = await sharp(bytes).metadata();
-  if (Math.max(meta.width ?? 0, meta.height ?? 0) <= MASTER_EDGE) return bytes;
-  // rotate() applies the camera's orientation before resizing, so the copy is upright.
-  const resized = sharp(bytes).rotate().resize({width: MASTER_EDGE, height: MASTER_EDGE, fit: 'inside', withoutEnlargement: true}).keepExif();
-  if (meta.format === 'jpeg') return resized.jpeg({quality: 90, mozjpeg: true}).toBuffer();
-  if (meta.format === 'webp') return resized.webp({quality: 90}).toBuffer();
-  if (meta.format === 'heif') return resized.avif({quality: 80}).toBuffer();
+  const rights = rightsMetadata(rightsFor(photo, getSite()));
+  // rotate() applies the camera's orientation, which is dropped with the rest of its data.
+  const out = sharp(bytes).rotate().resize({width: MASTER_EDGE, height: MASTER_EDGE, fit: 'inside', withoutEnlargement: true}).withExif(rights.exif).withXmp(rights.xmp);
+  if (meta.format === 'jpeg') return out.jpeg({quality: 90, mozjpeg: true}).toBuffer();
+  if (meta.format === 'webp') return out.webp({quality: 90}).toBuffer();
+  if (meta.format === 'heif') return out.avif({quality: 80}).toBuffer();
   // PNG and TIFF are lossless: keep the format as it is.
-  return resized.toBuffer();
+  return out.toBuffer();
 }
 
-/** Reads camera settings from EXIF when the file has them. */
-export async function readExif(original: string): Promise<{exif?: Photo['exif']; year?: number; takenAt?: string}> {
+/** Tags only a camera file has. A master must not carry them. */
+const CAMERA_TAGS = ['Make', 'Model', 'Software', 'BodySerialNumber', 'LensSerialNumber', 'SerialNumber', 'InternalSerialNumber', 'latitude', 'GPSLatitude'];
+
+/** True when a stored original is already a master: small enough, and free of the camera's data. */
+export async function isMaster(original: string): Promise<boolean> {
+  const meta = await sharp(original).metadata();
+  if (Math.max(meta.width ?? 0, meta.height ?? 0) > MASTER_EDGE) return false;
+  const {default: exifr} = await import('exifr');
+  const data = await exifr.parse(original, {tiff: true, exif: true, gps: true}).catch(() => null);
+  return !CAMERA_TAGS.some((tag) => data?.[tag] !== undefined);
+}
+
+/**
+ * Brings a stored original in line with toMaster: for originals stored before
+ * the rules changed (larger, or still carrying the camera's data). Returns the
+ * updated photo, or null when its original was already a master. The photo's
+ * measurements are updated; its resized images are remade on the next `pnpm images`.
+ */
+export async function remaster(photo: Photo): Promise<Photo | null> {
+  const original = join(paths.originals, photo.file);
+  if (!existsSync(original) || (await isMaster(original))) return null;
+  writeFileSync(original, await toMaster(readFileSync(original), photo));
+  return savePhoto({...photo, image: await analyse(original)});
+}
+
+/**
+ * Reads camera settings from EXIF when the file has them. Takes the upload
+ * itself: the stored master no longer carries them.
+ */
+export async function readExif(original: string | Buffer): Promise<{exif?: Photo['exif']; year?: number; takenAt?: string}> {
   try {
     const {default: exifr} = await import('exifr');
     const d = await exifr.parse(original, ['Make', 'Model', 'LensModel', 'FocalLength', 'FNumber', 'ExposureTime', 'ISO', 'DateTimeOriginal']);
