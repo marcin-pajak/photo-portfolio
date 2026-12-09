@@ -100,6 +100,7 @@ More detail: [docs/architecture.md](docs/architecture.md) · decisions and trade
 
 ## Content
 
-The photographs are the site owner's own. Each is committed as a web-sized master
-(3200px on the long edge) in `content/originals`; the full-size files are kept
+The photographs are the site owner's own. Each is committed as a web master in
+`content/originals`, no larger than the largest size the site serves (2560px on the
+long edge) and without the camera's own data; the full-size files are kept
 outside the repository. Photos are added and edited in the back panel.
