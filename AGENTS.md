@@ -15,12 +15,19 @@ Rules for any coding agent (and a reminder for humans).
 
 ## Guards
 
-GitHub's branch protection is not available for this private repo on the free plan, so the rule is enforced on the machine instead:
+`main` is protected on GitHub (the repository is public, so the rules are available on the free plan):
+
+- Changes reach `main` only through a pull request. Direct pushes are refused, for admins too.
+- The `check` job of the CI workflow must pass before a pull request can be merged.
+- No force pushes to `main`, and it cannot be deleted.
+- No approving review is required: there is one maintainer, and nobody can approve their own pull request.
+
+Two local guards remain as a second line, and give the refusal earlier, before anything is sent:
 
 - `.githooks/pre-push` refuses any push that would update `main`. Enable it once per clone with `git config core.hooksPath .githooks`.
 - `.claude/hooks/no-commits-on-main.sh` stops Claude Code before it commits, merges or pushes onto `main`.
 
-Neither replaces the rule above. If the repo moves to a plan with branch protection, turn it on (require a pull request and the CI check) and keep these as a second line.
+To change the rules: GitHub → Settings → Branches → `main`. If CI itself is broken and a fix cannot get through, the rule has to be switched off there by the owner, on purpose, and back on afterwards.
 
 ## Before pushing
 
