@@ -8,7 +8,9 @@
  *   applyPrefill     writes a file of suggestions through the panel's own API
  *
  * Suggestions are a starting point for the owner. They only ever go onto
- * hidden photos, and never over text the owner has already written.
+ * hidden photos, and never over text the owner has already written. A hidden
+ * photo's address follows its title, so a suggested title also gives the
+ * photo a readable address in place of "gallery-3".
  */
 import {join} from 'node:path';
 import type {Hono} from 'hono';
@@ -78,6 +80,8 @@ export interface Suggestion {
 export interface PrefillResult {
   applied: string[];
   skipped: {id: string; reason: string}[];
+  /** Photos whose address changed with their new title (a hidden photo's address follows its title): old → new. */
+  renamed: Record<string, string>;
 }
 
 /**
@@ -93,7 +97,7 @@ export async function applyPrefill(app: Hono, slug: string, suggestions: Record<
   for (const [id, s] of Object.entries(suggestions)) {
     if (s.title && !s.title.en?.trim()) throw new Error(`${id}: a suggested title needs English text. Nothing was changed.`);
   }
-  const result: PrefillResult = {applied: [], skipped: []};
+  const result: PrefillResult = {applied: [], skipped: [], renamed: {}};
   for (const [id, s] of Object.entries(suggestions)) {
     const photo = byId.get(id)!;
     if (photo.published) {
@@ -112,8 +116,9 @@ export async function applyPrefill(app: Hono, slug: string, suggestions: Record<
       ...(clean(s.region) && !photo.region ? {region: clean(s.region)} : {}),
       tags: [...new Set([...photo.tags, ...(s.tags ?? []).map(slugify).filter(Boolean)])],
     };
-    await call(app, `/api/photos/${id}`, {method: 'PUT', headers: {'content-type': 'application/json'}, body: JSON.stringify(next)});
+    const saved = await call<Photo>(app, `/api/photos/${id}`, {method: 'PUT', headers: {'content-type': 'application/json'}, body: JSON.stringify(next)});
     result.applied.push(id);
+    if (saved.id !== id) result.renamed[id] = saved.id;
   }
   return result;
 }

@@ -541,6 +541,21 @@ test.describe('pages', () => {
     expect(await (await page.request.get('/.well-known/tdmrep.json')).json()).toEqual([{location: '/', 'tdm-reservation': 1}]);
   });
 
+  test('a photo whose address was changed is still found at its old address', async ({page}) => {
+    const moved = photos.find((p) => p.aliases?.some((a) => !photos.some((q) => q.id === a)));
+    test.skip(!moved, 'no published photo has an earlier address');
+    const old = moved!.aliases!.find((a) => !photos.some((q) => q.id === a))!;
+    for (const lang of ['en', 'pl']) {
+      await page.goto(`/${lang}/photos/${old}/`);
+      await expect(page).toHaveURL(new RegExp(`/${lang}/photos/${moved!.id}/$`));
+      await expect(page.getByRole('heading', {level: 1})).toBeVisible();
+    }
+    // The old address tells search engines where the photo is now, and is not listed as a page of its own.
+    const html = await (await page.request.get(`/en/photos/${old}/`)).text();
+    expect(html).toContain(`<link rel="canonical" href="${new URL(`/en/photos/${moved!.id}/`, site.url).href}">`);
+    expect(await (await page.request.get('/sitemap-0.xml')).text()).not.toContain(`/photos/${old}/`);
+  });
+
   test('unknown URLs get the 404 page', async ({page}) => {
     const res = await page.goto('/en/nope/');
     expect(res?.status()).toBe(404);

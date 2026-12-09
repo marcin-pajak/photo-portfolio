@@ -100,3 +100,24 @@ export function humanize(id: string): string {
 export function taxonomyLabel(tax: Taxonomy, kind: TaxonomyKind, id: string, lang: Lang): string {
   return localize(tax[kind][id], lang) || humanize(id);
 }
+
+/**
+ * Old photo addresses and where they lead now, for every language: the
+ * site's redirects. Only published photos: a hidden one has no page to lead to.
+ */
+export function photoRedirects(
+  photos: readonly {id: string; aliases?: readonly string[]; published?: boolean}[],
+  langs: readonly string[],
+): Record<string, string> {
+  const current = new Set(photos.map((p) => p.id));
+  const out: Record<string, string> = {};
+  for (const p of photos) {
+    if (p.published === false) continue;
+    for (const old of p.aliases ?? []) {
+      // An address that a photo has taken since is that photo's, not a redirect.
+      if (current.has(old)) continue;
+      for (const lang of langs) out[`/${lang}/photos/${old}/`] = `/${lang}/photos/${p.id}/`;
+    }
+  }
+  return out;
+}

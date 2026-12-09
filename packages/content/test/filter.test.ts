@@ -1,6 +1,6 @@
 import {describe, expect, it} from 'vitest';
 import {
-  Credit, DEFAULT_QUERY, EMPTY_FACETS, Gallery, Id, Photo, toCard, facetCounts, filterPhotos, paginate, parseQuery, placeInGallery, resolveGallery,
+  Credit, DEFAULT_QUERY, EMPTY_FACETS, Gallery, Id, Photo, toCard, facetCounts, filterPhotos, paginate, parseQuery, photoRedirects, placeInGallery, resolveGallery,
   runQuery, slugify, sortPhotos, srcset, toQueryString, widthsFor, type PhotoCard, type Query,
 } from '../src/index.ts';
 
@@ -198,5 +198,27 @@ describe('helpers', () => {
   });
   it('caps srcset for data saver', () => {
     expect(srcset('x', {width: 3000}, 'webp', {maxWidth: 800})).toBe('/media/x/400.webp 400w, /media/x/800.webp 800w');
+  });
+});
+
+describe('old photo addresses', () => {
+  it('lead to the current address in every language, for published photos only', () => {
+    const redirects = photoRedirects(
+      [
+        {id: 'larches-by-the-lake', aliases: ['dolomites-1', 'autumn-lake'], published: true},
+        {id: 'hidden-one', aliases: ['was-live-once'], published: false},
+        {id: 'plain', published: true},
+        // "dolomites-9" was once this photo's address, but another photo has it now.
+        {id: 'ridge', aliases: ['dolomites-9'], published: true},
+        {id: 'dolomites-9', published: true},
+      ],
+      ['en', 'pl'],
+    );
+    expect(redirects).toEqual({
+      '/en/photos/dolomites-1/': '/en/photos/larches-by-the-lake/',
+      '/pl/photos/dolomites-1/': '/pl/photos/larches-by-the-lake/',
+      '/en/photos/autumn-lake/': '/en/photos/larches-by-the-lake/',
+      '/pl/photos/autumn-lake/': '/pl/photos/larches-by-the-lake/',
+    });
   });
 });

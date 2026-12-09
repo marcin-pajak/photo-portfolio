@@ -96,9 +96,20 @@ test('edits metadata, creates new categories and publishes', async () => {
   await page.getByRole('switch', {name: 'Favourite'}).check();
   await expect(page.getByText('Unsaved changes')).toBeVisible();
 
+  // Until now the photo was hidden, so its address follows its title.
+  await expect(page.locator('code.id', {hasText: `/photos/${photoId}/`})).toBeVisible();
+  await expect(page.getByText('Follows the English title each time you save, until the photo is published.')).toBeVisible();
+  const uploadedAs = photoId;
+
   await page.getByRole('button', {name: 'Save & publish'}).click();
   await expect(toast(/Saved\. The photo is live/)).toBeVisible();
+  // The editor reopens at the new address, which is the one the photo goes live with.
+  await expect(page).toHaveURL(/#\/photos\/evening-over-the-fjord(-\d+)?$/);
+  photoId = decodeURIComponent(page.url().split('#/photos/')[1]!);
   await expect(page.getByText('All changes saved')).toBeVisible();
+  await expect(page.getByText('Fixed while the photo is published, so links to it keep working.')).toBeVisible();
+  expect(existsSync(join(contentDir, 'photos', `${uploadedAs}.json`))).toBe(false);
+  expect(existsSync(join(contentDir, 'originals', `${photoId}.jpg`))).toBe(true);
 
   expect(readJson('photos', `${photoId}.json`)).toMatchObject({
     title: {en: 'Evening over the fjord', pl: 'Wieczór nad fiordem'},
@@ -118,12 +129,35 @@ test('edits metadata, creates new categories and publishes', async () => {
   expect(tax.tags.fjord).toMatchObject({en: 'Fjord'});
 });
 
+test('a published photo keeps its address when retitled, until it is changed on purpose', async () => {
+  const before = photoId;
+  await page.getByRole('textbox', {name: 'Title (English)'}).fill('Last light on the fjord');
+  // The offer waits for the title to be saved.
+  await expect(page.getByRole('button', {name: /^Change address to/})).toHaveCount(0);
+  await page.getByRole('button', {name: 'Save', exact: true}).click();
+  await expect(toast(/Saved\. The photo is live/)).toBeVisible();
+  await expect(page).toHaveURL(new RegExp(`#/photos/${before}$`)); // still where it was
+  expect(readJson('photos', `${before}.json`)).toMatchObject({title: {en: 'Last light on the fjord'}, aliases: []});
+
+  await page.getByRole('button', {name: /^Change address to \/photos\/last-light-on-the-fjord/}).click();
+  const dialog = page.getByRole('alertdialog');
+  await expect(dialog).toContainText(`It moves from /photos/${before}/ to /photos/last-light-on-the-fjord`);
+  await expect(dialog).toContainText('The old address keeps working');
+  await dialog.getByRole('button', {name: 'Change address'}).click();
+  await expect(page).toHaveURL(/#\/photos\/last-light-on-the-fjord(-\d+)?$/);
+  photoId = decodeURIComponent(page.url().split('#/photos/')[1]!);
+  await expect(page.getByText(`Earlier addresses that redirect here: /photos/${before}/`)).toBeVisible();
+  await expect(page.getByRole('button', {name: /^Change address to/})).toHaveCount(0);
+  expect(readJson('photos', `${photoId}.json`)).toMatchObject({id: photoId, aliases: [before], published: true});
+  expect(existsSync(join(contentDir, 'photos', `${before}.json`))).toBe(false);
+});
+
 test('shows field errors from validation', async () => {
   await page.getByRole('textbox', {name: 'Title (English)'}).fill('');
   await page.getByRole('button', {name: 'Save', exact: true}).click();
   await expect(page.getByText('English text is required').first()).toBeVisible();
-  expect(readJson('photos', `${photoId}.json`).title.en).toBe('Evening over the fjord');
-  await page.getByRole('textbox', {name: 'Title (English)'}).fill('Evening over the fjord');
+  expect(readJson('photos', `${photoId}.json`).title.en).toBe('Last light on the fjord');
+  await page.getByRole('textbox', {name: 'Title (English)'}).fill('Last light on the fjord');
   await page.getByRole('button', {name: 'Save', exact: true}).click();
   await expect(page.getByText('All changes saved')).toBeVisible();
 });
@@ -230,16 +264,22 @@ test('reviews a hidden gallery photo by photo, then publishes everything at once
   await page.getByRole('textbox', {name: 'Title (English)'}).press('ControlOrMeta+Enter');
   await expect(page).toHaveURL(new RegExp(`/review/${ids[1]}$`));
   await expect(page.getByText('photo 2 of 2')).toBeVisible();
+  // The titled photo took its address from the title; the gallery still holds it.
+  expect(existsSync(join(contentDir, 'photos', `${ids[0]}.json`))).toBe(false);
+  ids[0] = `first-light-${run}`;
   expect(readJson('photos', `${ids[0]}.json`)).toMatchObject({title: {en: `First light ${run}`}, published: false});
+  expect(readJson('galleries', `${slug}.json`).include).toEqual(ids);
 
   // Back and forth without saving, then the last photo ends in the gallery.
   await page.getByRole('button', {name: 'Previous'}).click();
+  await expect(page).toHaveURL(new RegExp(`/review/${ids[0]}$`));
   await expect(page.getByText('photo 1 of 2')).toBeVisible();
   await page.getByRole('button', {name: 'Skip'}).click();
   await expect(page.getByText('photo 2 of 2')).toBeVisible();
   await page.getByRole('textbox', {name: 'Title (English)'}).fill(`Second light ${run}`);
   await page.getByRole('button', {name: 'Save and finish'}).click();
   await expect(page).toHaveURL(new RegExp(`#/galleries/${slug}$`));
+  ids[1] = `second-light-${run}`;
 
   await page.getByRole('button', {name: 'Publish gallery and 2 hidden photos'}).click();
   const dialog = page.getByRole('alertdialog');
