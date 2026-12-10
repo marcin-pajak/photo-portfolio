@@ -2,7 +2,12 @@
 /**
  * Root URL: forwards to the visitor's language. English is the default and
  * the canonical target for crawlers; Polish browsers are sent to /pl/.
+ *
+ * No "noindex" here: the bare domain is the address people type and link to,
+ * and search engines report it as blocked when it carries one. The canonical
+ * link says the English home page is the one to list instead.
  */
+const home = (lang: string) => new URL(`/${lang}/`, Astro.site).href;
 ---
 
 <!doctype html>
@@ -10,8 +15,11 @@
   <head>
     <meta charset="utf-8" />
     <title>Marcin Pająk</title>
-    <link rel="canonical" href="/en/" />
-    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={home('en')} />
+    <link rel="alternate" hreflang="en" href={home('en')} />
+    <link rel="alternate" hreflang="pl" href={home('pl')} />
+    <link rel="alternate" hreflang="x-default" href={home('en')} />
+    <meta name="robots" content="noai, noimageai" />
     <script is:inline>
       (function () {
         var langs = navigator.languages || [navigator.language || 'en'];
