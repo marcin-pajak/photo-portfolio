@@ -40,7 +40,8 @@ export default defineConfig({
     react(),
     sitemap({
       i18n: { defaultLocale: 'en', locales: { en: 'en', pl: 'pl' } },
-      filter: (page) => !page.endsWith('/404/'),
+      // The root only forwards to a language; the page to list is /en/ or /pl/.
+      filter: (page) => !page.endsWith('/404/') && new URL(page).pathname !== '/',
     }),
   ],
   server: { port: 4321 },

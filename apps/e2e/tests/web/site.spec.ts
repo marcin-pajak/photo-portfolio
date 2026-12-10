@@ -580,6 +580,17 @@ test.describe('SEO', () => {
     expect(xml.match(/<url>/g)!.length).toBeGreaterThanOrEqual(photos.length * 2);
   });
 
+  test('the bare address can be indexed: it points search engines at the English home page', async ({request}) => {
+    const html = await (await request.get('/')).text();
+    expect(html).not.toMatch(/noindex/i);
+    expect(html).toMatch(/<link rel="canonical" href="https?:\/\/[^"/]+\/en\/"/);
+    expect(html).toMatch(/hreflang="pl" href="https?:\/\/[^"/]+\/pl\/"/);
+    // It only forwards, so the sitemap lists the language pages and not the root.
+    const xml = await (await request.get('/sitemap-0.xml')).text();
+    expect(xml).not.toMatch(/<loc>https?:\/\/[^/<]+\/<\/loc>/);
+    expect(xml).toMatch(/<loc>https?:\/\/[^/<]+\/en\/<\/loc>/);
+  });
+
   test('robots.txt names the sitemap with an absolute URL that resolves', async ({request}) => {
     const robots = await (await request.get('/robots.txt')).text();
     const line = /^Sitemap: (\S+)$/m.exec(robots);
