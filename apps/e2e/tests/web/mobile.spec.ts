@@ -229,3 +229,30 @@ test('mobile: a tap on the photo goes full screen, and sideways the photo uses t
   const photo = (await page.locator('.viewer__pic').boundingBox())!;
   expect(Math.max(photo.height / 390, photo.width / 844)).toBeGreaterThan(0.9);
 });
+
+test('mobile: in full screen the buttons fade out by themselves, entered by a tap on the photo or on the button', async ({page, isMobile}) => {
+  test.skip(!isMobile, 'touch check');
+  await page.goto('/en/photos/');
+  await expect(page.locator('.masonry[data-ready]')).toBeVisible();
+  await page.locator('.masonry__link').first().tap();
+  const dialog = page.locator('dialog');
+  await expect(page.locator('dialog.is-settled')).toBeVisible();
+  const gone = async () => {
+    await expect(dialog).not.toHaveAttribute('data-controls', '', {timeout: 6000});
+    await expect(dialog.locator('.viewer__full')).toHaveCSS('opacity', '0');
+  };
+
+  // By a tap on the photo: shown for a moment, then gone.
+  await page.locator('.viewer__slide').tap();
+  await expect(dialog).toHaveAttribute('data-full', 'true');
+  await expect(dialog).toHaveAttribute('data-controls', '');
+  await gone();
+  // A tap on the photo still leaves full screen while they are hidden.
+  await page.locator('.viewer__slide').tap();
+  await expect(dialog).not.toHaveAttribute('data-full', 'true');
+
+  // By a tap on the button: a finger does not rest on it the way a mouse does.
+  await dialog.locator('.viewer__full').tap();
+  await expect(dialog).toHaveAttribute('data-full', 'true');
+  await gone();
+});
